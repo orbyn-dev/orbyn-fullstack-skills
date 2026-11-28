@@ -49,6 +49,17 @@ correctness and appropriate abstention as separate judgments. Good retrieval
 can feed a bad answer; a plausible answer does not prove adequate retrieval.
 Reference-free model scores alone cannot establish source truth or completeness.
 
+Run the held-out cases through the production path: the same query construction,
+filters, truncation and context budget that the application sends to the model. A
+benchmark that calls a low-level search helper on short single-topic queries can
+look strong while real inputs fail. When production accepts a whole document or a
+multi-topic request, use long, multi-topic fixtures with a topic near the end, and
+report recall per topic or section rather than one aggregate. Also report the source
+mix of the final assembled context: repeated template or boilerplate text can crowd
+out the authoritative passage even when the candidate list scores well. When one
+whole-document query loses later topics, try per-section retrieval with fused
+results as the next diagnostic.
+
 Distinguish a successful empty authorized search from denied access, incomplete
 retrieval or a provider/index error; do not disguise failure as absence or fall
 back to an unfiltered/global corpus.

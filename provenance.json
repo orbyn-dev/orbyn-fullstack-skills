@@ -721,6 +721,13 @@
           "source": "https://github.com/cursor/plugins/tree/2776ddd2355d6d6c8747d3964600f28daf62f049",
           "revision": "2776ddd2355d6d6c8747d3964600f28daf62f049",
           "relationship": "reviewed; pstack tree unchanged since c742dd6, later commits outside pstack; no source text or code imported; not an advance of original import pins"
+        },
+        {
+          "credit": "Alibaba Open Code Review contributors",
+          "source": "https://github.com/alibaba/open-code-review/tree/d4f568f71d3a9d5c5ec972791b1509e40cd31ad1",
+          "revision": "d4f568f71d3a9d5c5ec972791b1509e40cd31ad1",
+          "relationship": "reviewed; C and C++ test and benchmark exclusion rules and the secret-path reason restated as prose in the existing owner, no pattern file or code imported; not an advance of the 9007ae8 import pin",
+          "license": "Apache-2.0"
         }
       ],
       "authoring": [
@@ -757,6 +764,13 @@
           "effort": "not exposed by the host",
           "date": "2026-11-27",
           "scope": "Diff review's tests question applies tdd's two-edit check; a failing test is rewritten to keep its result checks"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-sonnet-5-5 (worker)",
+          "effort": "medium",
+          "date": "2026-11-29",
+          "scope": "Upstream corrections: production-path retrieval evaluation with per-topic recall and final-context source mix; C and C++ test and benchmark exclusion rules and secret-exclusion reason"
         }
       ],
       "incorporated_material": [
@@ -4789,6 +4803,13 @@
           "source": "https://github.com/cursor/plugins/tree/2776ddd2355d6d6c8747d3964600f28daf62f049",
           "revision": "2776ddd2355d6d6c8747d3964600f28daf62f049",
           "relationship": "reviewed; pstack tree unchanged since c742dd6, later commits outside pstack; no source text or code imported; not an advance of original import pins"
+        },
+        {
+          "credit": "Affaan Mustafa (affaan-m, ECC)",
+          "source": "https://github.com/affaan-m/ECC/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+          "revision": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+          "relationship": "reviewed-inspiration; agents/rag-pipeline-reviewer.md evaluation method independently authored, no source text or code imported; not an advance of original import pins",
+          "license": "MIT"
         }
       ],
       "authoring": [
@@ -4811,6 +4832,13 @@
           "effort": "medium",
           "date": "2026-11-12",
           "scope": "Tool effects: text-matching deny lists are defence in depth, not a boundary"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-sonnet-5-5 (worker)",
+          "effort": "medium",
+          "date": "2026-11-29",
+          "scope": "Upstream corrections: production-path retrieval evaluation with per-topic recall and final-context source mix; C and C++ test and benchmark exclusion rules and secret-exclusion reason"
         }
       ],
       "incorporated_material": [
