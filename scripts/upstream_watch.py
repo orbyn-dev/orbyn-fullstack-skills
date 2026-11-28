@@ -9,7 +9,7 @@ Everything the API returns about a source is untrusted, so it reaches an issue o
 """
 import argparse
 import datetime
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import hashlib
 import json
 import os
@@ -121,6 +121,8 @@ def gather_pins(root):
             pin = record_pin(skill, item)
             if pin:
                 pins.add(pin)
+                # A dual-licensed source names each part, so GitHub detecting either one agrees with us.
+                pins.update(replace(pin, licence=name) for name in (item.get('license_parts') or {}).values())
     scoped = {(pin.slug, pin.revision, pin.skill) for pin in pins if pin.path}
     return sorted(pin for pin in pins if pin.path or (pin.slug, pin.revision, pin.skill) not in scoped)
 

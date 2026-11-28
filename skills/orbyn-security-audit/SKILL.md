@@ -20,9 +20,9 @@ Security work moves through four stages. Each passes the next a file with stable
 1. **Threat model** (this skill): design-level threats, each with `path:start-end` evidence, counterevidence and a check to run later. Output: `threat-model.json`.
 2. **Audit** (this skill): each threat marked `observed_weakness` or worth testing becomes a coverage unit. A fresh verifier tries to disprove it. Output: findings that are `confirmed`, `needs_validation` or `rejected`, carrying the threat id first in each `fingerprint`, as `tm:T1`.
 3. **Remediation** ([orbyn-security-remediation](../orbyn-security-remediation/SKILL.md)): fixes each confirmed finding at the owning boundary and adds a preventive check. Output: a ledger naming the invariant, the patch and the check.
-4. **Verification** (this skill, a fresh verifier): re-reads the fix against the original invariant and the threat's `not_run` check, and returns `closed`, `still open` or `regression` per id. Remediation never grades its own fix.
+4. **Verification** (this skill, a fresh verifier): re-reads the fix against the original invariant and the threat's `not_run` check, searches its [siblings](references/evidence-and-variants.md#check-variants-and-regressions), and returns `closed`, `still open` or `regression` per id. Remediation never grades its own fix.
 
-Start at the stage the request names and take the earlier stage's file when it exists. A request to threat-model and fix is four handoffs, not one step.
+Start at the stage the request names, taking the earlier stage's file when it exists. Threat-model-and-fix is four handoffs.
 
 ## Method: threat-model mode
 
@@ -65,4 +65,5 @@ Use local source and bundled references offline. Without isolation, keep inspect
 - For the artifact files and the JSON the checker enforces, read [the artifact contract](references/threat-model/artifact-contract.md).
 - For GDPR or CCPA/CPRA questions, once [privacy review](references/threat-model/privacy.md#choose-profiles) selects one, read [GDPR](references/threat-model/privacy-gdpr.md) or [CCPA/CPRA](references/threat-model/privacy-ccpa-cpra.md).
 - For a vulnerability class in source (where it lives, proof, false positives, fix), read the [class index](references/vuln-classes.md).
+- For what a finding record keeps, redaction and variant checks, read [evidence and variants](references/evidence-and-variants.md).
 - For agents, RAG, tools or supply chain, read the matching file in `references/threat-model/architectures/` and [tool credential boundaries](references/threat-model/tool-credential-boundaries.md).

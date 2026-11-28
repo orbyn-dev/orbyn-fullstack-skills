@@ -141,6 +141,10 @@ def check_licences(root, name, record):
     for item in record.get('incorporated_material') or []:
         if item.get('license') not in ALLOWED_LICENCES:
             errors.append(f"{name}: incorporated material needs a licence that requires nothing beyond credit: {item.get('source')}")
+        parts = item.get('license_parts')
+        if parts is not None and (not isinstance(parts, dict) or item.get('license') not in parts.values()
+                                  or any(part not in ALLOWED_LICENCES for part in parts.values())):
+            errors.append(f"{name}: license_parts must name each part's allowed licence, including the one adapted: {item.get('source')}")
     for path in sorted((root/'skills'/name).glob('references/upstream/*/snapshot.json')):
         license_name = json.loads(path.read_text()).get('license')
         if license_name not in ALLOWED_LICENCES:

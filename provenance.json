@@ -4008,7 +4008,11 @@
           "local_path": "skills/orbyn-security-audit/references/vuln-classes/access-control.md",
           "license_file": "skills/orbyn-security-audit/references/vuln-classes/claude-bughunter-LICENSE.txt",
           "license_sha256": "093b6fe272cc4e6dac6bc04f92a422fb0734f1aac35eae905146ce421cb018c2",
-          "changes": "Vulnerability-class knowledge (hunt-* skills and their false-positive traps) and the 7-question validation gate rewritten for read-only source review: where each class lives in code, proof at path:line, false positives and fix. No payloads, recon, live-testing steps, tooling or disclosed-report citations imported; nothing run from the source."
+          "changes": "Vulnerability-class knowledge (hunt-* skills and their false-positive traps) and the 7-question validation gate rewritten for read-only source review: where each class lives in code, proof at path:line, false positives and fix. No payloads, recon, live-testing steps, tooling or disclosed-report citations imported; nothing run from the source.",
+          "license_parts": {
+            "code": "MIT",
+            "content": "CC-BY-4.0"
+          }
         },
         {
           "relationship": "adapted",
@@ -4020,7 +4024,11 @@
           "local_path": "skills/orbyn-security-audit/references/vuln-classes/accounts-sessions.md",
           "license_file": "skills/orbyn-security-audit/references/vuln-classes/claude-bughunter-LICENSE.txt",
           "license_sha256": "093b6fe272cc4e6dac6bc04f92a422fb0734f1aac35eae905146ce421cb018c2",
-          "changes": "Vulnerability-class knowledge (hunt-* skills and their false-positive traps) and the 7-question validation gate rewritten for read-only source review: where each class lives in code, proof at path:line, false positives and fix. No payloads, recon, live-testing steps, tooling or disclosed-report citations imported; nothing run from the source."
+          "changes": "Vulnerability-class knowledge (hunt-* skills and their false-positive traps) and the 7-question validation gate rewritten for read-only source review: where each class lives in code, proof at path:line, false positives and fix. No payloads, recon, live-testing steps, tooling or disclosed-report citations imported; nothing run from the source.",
+          "license_parts": {
+            "code": "MIT",
+            "content": "CC-BY-4.0"
+          }
         },
         {
           "relationship": "adapted",
@@ -4032,7 +4040,11 @@
           "local_path": "skills/orbyn-security-audit/references/vuln-classes/client-side.md",
           "license_file": "skills/orbyn-security-audit/references/vuln-classes/claude-bughunter-LICENSE.txt",
           "license_sha256": "093b6fe272cc4e6dac6bc04f92a422fb0734f1aac35eae905146ce421cb018c2",
-          "changes": "Vulnerability-class knowledge (hunt-* skills and their false-positive traps) and the 7-question validation gate rewritten for read-only source review: where each class lives in code, proof at path:line, false positives and fix. No payloads, recon, live-testing steps, tooling or disclosed-report citations imported; nothing run from the source."
+          "changes": "Vulnerability-class knowledge (hunt-* skills and their false-positive traps) and the 7-question validation gate rewritten for read-only source review: where each class lives in code, proof at path:line, false positives and fix. No payloads, recon, live-testing steps, tooling or disclosed-report citations imported; nothing run from the source.",
+          "license_parts": {
+            "code": "MIT",
+            "content": "CC-BY-4.0"
+          }
         },
         {
           "relationship": "adapted",
@@ -4044,7 +4056,11 @@
           "local_path": "skills/orbyn-security-audit/references/vuln-classes/injection.md",
           "license_file": "skills/orbyn-security-audit/references/vuln-classes/claude-bughunter-LICENSE.txt",
           "license_sha256": "093b6fe272cc4e6dac6bc04f92a422fb0734f1aac35eae905146ce421cb018c2",
-          "changes": "Vulnerability-class knowledge (hunt-* skills and their false-positive traps) and the 7-question validation gate rewritten for read-only source review: where each class lives in code, proof at path:line, false positives and fix. No payloads, recon, live-testing steps, tooling or disclosed-report citations imported; nothing run from the source."
+          "changes": "Vulnerability-class knowledge (hunt-* skills and their false-positive traps) and the 7-question validation gate rewritten for read-only source review: where each class lives in code, proof at path:line, false positives and fix. No payloads, recon, live-testing steps, tooling or disclosed-report citations imported; nothing run from the source.",
+          "license_parts": {
+            "code": "MIT",
+            "content": "CC-BY-4.0"
+          }
         },
         {
           "relationship": "adapted",
@@ -4056,7 +4072,11 @@
           "local_path": "skills/orbyn-security-audit/references/vuln-classes/platforms.md",
           "license_file": "skills/orbyn-security-audit/references/vuln-classes/claude-bughunter-LICENSE.txt",
           "license_sha256": "093b6fe272cc4e6dac6bc04f92a422fb0734f1aac35eae905146ce421cb018c2",
-          "changes": "Vulnerability-class knowledge (hunt-* skills and their false-positive traps) and the 7-question validation gate rewritten for read-only source review: where each class lives in code, proof at path:line, false positives and fix. No payloads, recon, live-testing steps, tooling or disclosed-report citations imported; nothing run from the source."
+          "changes": "Vulnerability-class knowledge (hunt-* skills and their false-positive traps) and the 7-question validation gate rewritten for read-only source review: where each class lives in code, proof at path:line, false positives and fix. No payloads, recon, live-testing steps, tooling or disclosed-report citations imported; nothing run from the source.",
+          "license_parts": {
+            "code": "MIT",
+            "content": "CC-BY-4.0"
+          }
         },
         {
           "relationship": "adapted",
@@ -4068,7 +4088,11 @@
           "local_path": "skills/orbyn-security-audit/references/vuln-classes/request-trust.md",
           "license_file": "skills/orbyn-security-audit/references/vuln-classes/claude-bughunter-LICENSE.txt",
           "license_sha256": "093b6fe272cc4e6dac6bc04f92a422fb0734f1aac35eae905146ce421cb018c2",
-          "changes": "Vulnerability-class knowledge (hunt-* skills and their false-positive traps) and the 7-question validation gate rewritten for read-only source review: where each class lives in code, proof at path:line, false positives and fix. No payloads, recon, live-testing steps, tooling or disclosed-report citations imported; nothing run from the source."
+          "changes": "Vulnerability-class knowledge (hunt-* skills and their false-positive traps) and the 7-question validation gate rewritten for read-only source review: where each class lives in code, proof at path:line, false positives and fix. No payloads, recon, live-testing steps, tooling or disclosed-report citations imported; nothing run from the source.",
+          "license_parts": {
+            "code": "MIT",
+            "content": "CC-BY-4.0"
+          }
         },
         {
           "relationship": "adapted",
@@ -4080,7 +4104,11 @@
           "local_path": "skills/orbyn-security-audit/references/vuln-classes/server-fetch-and-files.md",
           "license_file": "skills/orbyn-security-audit/references/vuln-classes/claude-bughunter-LICENSE.txt",
           "license_sha256": "093b6fe272cc4e6dac6bc04f92a422fb0734f1aac35eae905146ce421cb018c2",
-          "changes": "Vulnerability-class knowledge (hunt-* skills and their false-positive traps) and the 7-question validation gate rewritten for read-only source review: where each class lives in code, proof at path:line, false positives and fix. No payloads, recon, live-testing steps, tooling or disclosed-report citations imported; nothing run from the source."
+          "changes": "Vulnerability-class knowledge (hunt-* skills and their false-positive traps) and the 7-question validation gate rewritten for read-only source review: where each class lives in code, proof at path:line, false positives and fix. No payloads, recon, live-testing steps, tooling or disclosed-report citations imported; nothing run from the source.",
+          "license_parts": {
+            "code": "MIT",
+            "content": "CC-BY-4.0"
+          }
         },
         {
           "relationship": "adapted",
@@ -4092,7 +4120,11 @@
           "local_path": "skills/orbyn-security-audit/references/vuln-classes/state-and-logic.md",
           "license_file": "skills/orbyn-security-audit/references/vuln-classes/claude-bughunter-LICENSE.txt",
           "license_sha256": "093b6fe272cc4e6dac6bc04f92a422fb0734f1aac35eae905146ce421cb018c2",
-          "changes": "Vulnerability-class knowledge (hunt-* skills and their false-positive traps) and the 7-question validation gate rewritten for read-only source review: where each class lives in code, proof at path:line, false positives and fix. No payloads, recon, live-testing steps, tooling or disclosed-report citations imported; nothing run from the source."
+          "changes": "Vulnerability-class knowledge (hunt-* skills and their false-positive traps) and the 7-question validation gate rewritten for read-only source review: where each class lives in code, proof at path:line, false positives and fix. No payloads, recon, live-testing steps, tooling or disclosed-report citations imported; nothing run from the source.",
+          "license_parts": {
+            "code": "MIT",
+            "content": "CC-BY-4.0"
+          }
         },
         {
           "relationship": "adapted",
@@ -4104,7 +4136,11 @@
           "local_path": "skills/orbyn-security-audit/references/protocol.md",
           "license_file": "skills/orbyn-security-audit/references/vuln-classes/claude-bughunter-LICENSE.txt",
           "license_sha256": "093b6fe272cc4e6dac6bc04f92a422fb0734f1aac35eae905146ce421cb018c2",
-          "changes": "Seven-question validation gate and evidence-redaction rules adapted from triage-validation and evidence-hygiene for read-only source review."
+          "changes": "Seven-question validation gate and evidence-redaction rules adapted from triage-validation and evidence-hygiene for read-only source review.",
+          "license_parts": {
+            "code": "MIT",
+            "content": "CC-BY-4.0"
+          }
         },
         {
           "relationship": "adapted",
@@ -4116,7 +4152,27 @@
           "local_path": "skills/orbyn-security-audit/references/vuln-classes.md",
           "license_file": "skills/orbyn-security-audit/references/vuln-classes/claude-bughunter-LICENSE.txt",
           "license_sha256": "093b6fe272cc4e6dac6bc04f92a422fb0734f1aac35eae905146ce421cb018c2",
-          "changes": "Index of the adapted vulnerability-class references."
+          "changes": "Index of the adapted vulnerability-class references.",
+          "license_parts": {
+            "code": "MIT",
+            "content": "CC-BY-4.0"
+          }
+        },
+        {
+          "relationship": "adapted",
+          "credit": "Sachin Sharma (elementalsouls), Claude-BugHunter; Orbyn adaptations by Anh Dang and contributors",
+          "copyright": "Copyright (c) 2026 Sachin Sharma",
+          "license": "CC-BY-4.0",
+          "license_parts": {
+            "code": "MIT",
+            "content": "CC-BY-4.0"
+          },
+          "source": "https://github.com/elementalsouls/Claude-BugHunter/tree/a72c7289a88cf8cb9d4e20c47c48da6a0098f8db",
+          "revision": "a72c7289a88cf8cb9d4e20c47c48da6a0098f8db",
+          "local_path": "skills/orbyn-security-audit/references/evidence-and-variants.md",
+          "license_file": "skills/orbyn-security-audit/references/vuln-classes/claude-bughunter-LICENSE.txt",
+          "license_sha256": "093b6fe272cc4e6dac6bc04f92a422fb0734f1aac35eae905146ce421cb018c2",
+          "changes": "Finding-record, corroboration, redaction and variant-check rules adapted from skills/evidence-hygiene, skills/regression-hunting and skills/exploit-completion (content, CC BY 4.0) and the redaction and corroboration rules of engine/verifier.py (code, MIT, ideas rewritten as prose) for read-only source review. Exploit completion's live mechanics (following redirects with requests, out-of-band callbacks, resending payloads) were not adopted because this skill never exploits or contacts a live system; only naming the deciding observation first and tracing past the first hop were kept. No commands, tools, payloads or platform steps imported; nothing run from the source."
         }
       ],
       "authoring": [
@@ -4174,6 +4230,13 @@
           "effort": "medium",
           "date": "2026-11-23",
           "scope": "Vulnerability-class references, seven-question gate and evidence rules adapted from Claude-BugHunter for read-only source review"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-5 (lead)",
+          "effort": "medium",
+          "date": "2026-11-29",
+          "scope": "Evidence, corroboration and variant-check reference adapted from Claude-BugHunter a72c728; licence record states code MIT and content CC-BY-4.0"
         }
       ]
     },

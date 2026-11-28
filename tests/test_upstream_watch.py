@@ -322,6 +322,15 @@ class LicenceTests(WatcherCase):
         repo = api()[f'repos/{SLUG}']['json']
         self.assert_loud(api(**{f'repos/{SLUG}': {'json': {**repo, 'license': {'spdx_id': 'GPL-3.0'}}}}), 'DISPUTED')
 
+    def test_a_dual_licensed_source_agrees_when_github_detects_either_part(self):
+        material = {**self.record(license='CC-BY-4.0'), 'license_parts': {'code': 'MIT', 'content': 'CC-BY-4.0'}}
+        self.provenance({'kit-skill': {'license': 'MIT', 'incorporated_material': [material]}})
+        self.run_watch()
+        body, args = self.created_body()
+        self.assertNotIn('DISPUTED', body)
+        self.assertIn('Recorded CC-BY-4.0, MIT', body)
+        self.assertNotIn('upstream-licence-change', args)
+
     def test_a_licence_only_in_our_folder_is_compared_when_the_root_has_none(self):
         answers = api(**{f'repos/{SLUG}': {'json': {'full_name': SLUG, 'default_branch': 'main', 'license': None}},
                          f'repos/{SLUG}/git/trees/{PIN}': tree(('skills', 'tree', 'skills-old')),
