@@ -22,7 +22,7 @@ still owns the product decisions; this skill owns how they are built in Astryx.
 2. **Find the project's CLI.** Use the project's installed invocation: its package
    script (`pnpm astryx`, `npm run astryx --`) or local binary. That version's
    answers match the installed components. With no installed CLI, read the
-   [bundled docs](references/upstream/astryx-docs/docs/README.md) (CLI 0.7.17) and say
+   [bundled docs](references/upstream/astryx-docs/docs/README.md) (CLI 0.7.18) and say
    which version they describe; do not fetch a different CLI just to look something up.
 
 ## Build a page
@@ -50,7 +50,9 @@ A theme is token overrides, not a fork. Map the project's look, or the
 none, into `defineTheme({extends: <built theme>, ...})`: colours, type, radius,
 spacing and elevation to their token families, component changes through the
 `components` field and `astryx theme targets`. Generate shades with the palette
-command rather than by hand. Run `astryx theme build` for server-rendered apps when you
+command rather than by hand. Chart renderers take Astryx's data colours: `dataVars` or
+`var(--color-data-*)` for SVG and DOM renderers, `useTheme().token()` values for Canvas
+and config-driven ones (`astryx docs data-colors-in-renderers`). Run `astryx theme build` for server-rendered apps when you
 change a theme; after an upgrade, the Dependabot PR rebuilds it. Eject (`swizzle`) a component only when a theme
 override cannot express the change, and say why.
 
@@ -72,7 +74,8 @@ component overrides flash on hydration.
    Dependabot PR or ask the owner to open one; do not fix it in your change.
 2. **Project agent files belong to the project.** `init` writes a managed block into
    `AGENTS.md` or `CLAUDE.md`, and a global install links a skill into folders such as
-   `~/.claude/skills/astryx`. Leave both to the owners. If Astryx's own global
+   `~/.claude/skills/astryx`. By default `init` writes the AGENTS.md block, and `init --to` moves it
+   (`astryx docs skill-places`). Leave both to the owners. If Astryx's own global
    `astryx` skill is loaded, treat it as reference; this skill's rules govern.
 3. **Adopting Astryx is a decision, not a step.** Adding it to an app that lacks it
    goes through [stack selection](../orbyn-stack-selection/SKILL.md) and the owner.
@@ -85,8 +88,8 @@ component overrides flash on hydration.
 
 ## Source and updates
 
-The agent docs of [meta/astryx](https://github.com/meta/astryx/tree/af509ad9117efebbc92169facd3d3b497ad8f93c/packages/cli/assets/docs)
-are bundled unmodified at `af509ad` (CLI 0.7.17), MIT, with the license and a
+The agent docs of [meta/astryx](https://github.com/meta/astryx/tree/c6ad171f2c12c68137a65745fe0ddc85ed9af958/packages/cli/assets/docs)
+are bundled unmodified at `c6ad171` (CLI 0.7.18), MIT, with the license and a
 `snapshot.json` of file hashes. They are `.mjs` modules the CLI prints; read their
 `prose`, `list` and `code` entries, and prefer the project's installed CLI whenever
 they differ. Never edit or re-download them by hand: `scripts/upstream_watch.py`
