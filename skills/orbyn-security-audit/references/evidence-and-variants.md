@@ -68,9 +68,10 @@ Sort what you saw before you retain anything:
 - Captures in the target (request archives, packet captures, logs, database dumps)
   are cited by path and kind, never copied.
 - Before delivery, search the retained files for the sensitive key names and token
-  shapes above and look at each recorded secret location. Never type a real secret,
-  or part of one, into a command. A hit that shows an unmasked value means the run
-  is not ready; a masked value beside its key name is the expected result.
+  shapes above, then look at every hit, including hits outside the recorded secret
+  locations. Never type a real secret, or part of one, into a command. A hit that
+  shows an unmasked value means the run is not ready; a masked value beside its key
+  name is the expected result.
 
 ## Check variants and regressions
 
