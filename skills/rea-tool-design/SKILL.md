@@ -5,7 +5,8 @@ description: "Audit, design or change REA tools or CLI/MCP contracts when workin
 
 # Design a REA tool contract
 
-Use this local method to audit, investigate, design or change REA tooling itself. Ordinary APIs belong to
+Use this local method to audit, investigate, design or change REA tooling itself.
+Ordinary APIs belong to
 [backend design](../orbyn-backend-design/SKILL.md); unsettled ownership belongs to
 [architect](../architect/SKILL.md). Read the target checkout's instructions and
 nearest existing contracts from disk, including its tool-design, testing and
@@ -58,7 +59,8 @@ coverage and errors. Keep observed, derived and inferred relationships distinct.
 Keep the requested answer and provenance usable inline, with supported
 summaries/paging for large facts and access to full evidence. Report unknown
 coverage as unknown, not as an empty complete result; complete static direct edges
-do not establish all runtime edges. Use the shared [evidence contract](../reverse-engineer-anything/references/evidence-and-recovery.md)
+do not establish all runtime edges. Use the shared
+[evidence contract](../reverse-engineer-anything/references/evidence-and-recovery.md)
 for summary-versus-dossier composition and integrity failures.
 
 When local CLI observations feed a deeper operation, accept them only as the

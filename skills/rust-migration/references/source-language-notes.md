@@ -5,8 +5,9 @@ recorded cases differ from a plain Rust translation. The general traps (UTF-16
 offsets, regex classes, integer and float handling, map order, errors versus panics)
 are in the [Rust porting guide](../../language-best-practices/references/rust.md#porting-into-rust);
 C, C++, Java, Kotlin, C# and Go are covered by their own language guides. These notes
-come from a reviewed upstream port guide and are leads: confirm each with a recorded
-case before relying on it.
+are adapted from an upstream port guide (MIT;
+[licence](rust-anything-LICENSE.txt)) and are leads: confirm each with a recorded case
+before relying on it.
 
 ## Python
 

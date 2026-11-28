@@ -64,9 +64,10 @@ and witness the result.
   so the receiver supplies their own.
 - **The seed is synthetic.** Never put real personal data in it, and keep a seed
   made from the user's real data local.
-- **Install from the archive first,** then a vendor repository, then a package file,
-  AppImage or tarball pinned by URL and SHA-256 supplied by the user. Do not fetch a
-  vendor download page yourself. Sandboxed package formats may not run in the
+- **Install the app only inside the build machine** of an environment the user
+  requested, never on the host: from the archive first, then a vendor repository, then
+  a package file, AppImage or tarball pinned by URL and SHA-256 supplied by the user.
+  Do not fetch a vendor download page yourself. Sandboxed package formats may not run in the
   computer; say so and stop.
 - **Drive only through the build computer's action operation.** Do not script the
   app or write its files another way. The one command you write is a reader that
