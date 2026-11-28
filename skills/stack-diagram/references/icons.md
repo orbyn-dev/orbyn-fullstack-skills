@@ -50,6 +50,14 @@ With `--allow-network`, the script refuses a folder Git would commit, and it sto
 
 `k8s/<Resource>` (also `kubernetes/<Resource>`) reads one pinned commit of kubernetes/community from `raw.githubusercontent.com`, under `icons/svg/` only, and only the file names in the script's table. Any other name is a miss that prints every name, and a miss falls back to a pictogram, never a third-party copy. The bare slugs `k8s` and `kubernetes` are the Kubernetes mark and go through the usual chain. The host and path rule applies to `k8s/` specs only: an explicit `name=URL` is unchanged. See [Kubernetes diagrams](kubernetes.md).
 
+## CNCF and Databricks icons
+
+These have no spec form of their own. Pass the official file as `name=URL` with `--allow-network`; the https, size, sanitising and untracked-folder limits above apply as for any URL.
+
+- **CNCF projects:** the official artwork is github.com/cncf/artwork. Use a colour icon from `projects/<project>/icon/color/` on `raw.githubusercontent.com`, at a pinned commit rather than a branch so it cannot change under a diagram. The `white` variant suits a dark group label. Credit `CNCF Artwork` in the footer.
+- **Databricks products:** Databricks publishes no icon package. A community catalog (github.com/oieduardorabelo/databricks-architecture-icons, MIT) maps each product to its SVG on `www.databricks.com`; pass that file as `name=URL`. Most are marketing glyphs, not product marks, so write the product's full name beside it (`Unity Catalog`, not `UC`). `databricks/mlflow` and `databricks/delta-lake` glyphs are not the open-source projects' logos; use the project's own file for those. The bare `databricks` slug is the Databricks mark for a group label, through the usual chain.
+- Both keep the normal white tile. Brand logos remain their owners' trademarks.
+
 ## Placing marks
 
 - **White or light logo.** Use a dark tile (`tile dark`). The manifest's `white_fill` flag is a heuristic: a white fill can be an inner detail on a coloured mark, so read the SVG first.

@@ -118,7 +118,7 @@
       "relationship": "maintained-adaptation"
     },
     "references/build-and-render.md": {
-      "sha256": "cb38b5952b7fbb2de1106aa0152baf5da1a7b3aeefbc9b3fbcef1cfc2459606f",
+      "sha256": "3b64b7f7b3b399a6c49ee9fac7401b1847409b41c291fa06183f1d447cc02a8c",
       "source_path": "skills/stack-diagram/SKILL.md",
       "original_sha256": "b32b05b7eeb0f93fcc297fa1e1d8e56a7306b6b7c989c4ed4f8522a996a9086e",
       "relationship": "maintained-adaptation"
@@ -136,7 +136,7 @@
       "relationship": "maintained-adaptation"
     },
     "references/icons.md": {
-      "sha256": "98db026a6babaa4f889d72449a1da085b39736cde9e78120d9b2cad0bceac081",
+      "sha256": "410e53352a4ce632578b93b2c2fe6c3f92e81d32a94b7f5ae7b96c6e2207efd6",
       "source_path": "skills/stack-diagram/SKILL.md",
       "original_sha256": "b32b05b7eeb0f93fcc297fa1e1d8e56a7306b6b7c989c4ed4f8522a996a9086e",
       "relationship": "maintained-adaptation"

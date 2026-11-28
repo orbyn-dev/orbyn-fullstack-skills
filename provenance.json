@@ -1293,6 +1293,13 @@
           "effort": "medium",
           "date": "2026-11-06",
           "scope": "Growth teardown method, adapted from marketingskills reverse-engineer-marketing"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-sonnet-5-5 (worker)",
+          "effort": "medium",
+          "date": "2026-11-29",
+          "scope": "Upstream corrections: brand-file read, outlier scoring against an account's own median, Chinese-platform note; landscape, weak-spots and launch-radar teardown methods"
         }
       ],
       "incorporated_material": [
@@ -1305,6 +1312,15 @@
           "relationship": "selected-method-adaptation; stages and evidence standard condensed in our words; scripts, vendor commands, play routing and templates not imported",
           "license_file": "skills/orbyn-research/references/marketingskills-LICENSE.txt",
           "license_sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591"
+        }
+      ],
+      "reviewed_sources": [
+        {
+          "credit": "Corey Haines (marketingskills)",
+          "source": "https://github.com/coreyhaines31/marketingskills/tree/2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+          "revision": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+          "relationship": "reviewed-inspiration; landscape, weak-spots and launch-radar methods restated independently, no source text, teardown.mjs or job-board and app-store calls imported; not an advance of the 88c79f6 import pin",
+          "license": "MIT"
         }
       ]
     },
@@ -3590,6 +3606,13 @@
           "effort": "medium",
           "date": "2026-11-16",
           "scope": "New ship-post reference: build-in-public posts from the commit log, from reviewed marketingskills (1f83744)."
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-sonnet-5-5 (worker)",
+          "effort": "medium",
+          "date": "2026-11-29",
+          "scope": "Upstream corrections: brand-file read, outlier scoring against an account's own median, Chinese-platform note; landscape, weak-spots and launch-radar teardown methods"
         }
       ],
       "reviewed_sources": [
@@ -3599,6 +3622,13 @@
           "revision": "88c79f6528a9347420e57ceb1fff9a60de651768",
           "license": "MIT",
           "relationship": "reviewed; version bump and a cross-reference to a skill we do not carry; no source text imported; not an advance of the pin"
+        },
+        {
+          "credit": "Corey Haines (marketingskills)",
+          "source": "https://github.com/coreyhaines31/marketingskills/tree/2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+          "revision": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+          "relationship": "reviewed-inspiration; brand-file read, outlier scoring and Chinese-platform facts restated independently, no source text imported; not an advance of the 96798cf snapshot",
+          "license": "MIT"
         }
       ],
       "incorporated_material": [
@@ -5070,6 +5100,13 @@
           "effort": "medium",
           "date": "2026-11-16",
           "scope": "Kubernetes icon support (k8s/ specs, pinned kubernetes/community icons, allowlist and tests) and accurate source records"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-sonnet-5-5 (worker)",
+          "effort": "medium",
+          "date": "2026-11-29",
+          "scope": "Upstream corrections: never read a built diagram whole, CNCF and Databricks icon sources via name=URL under the network gate"
         }
       ],
       "reviewed_sources": [
@@ -5086,6 +5123,13 @@
           "revision": "f333b47160442dc28f10b6e3c026ecbdac181ff8",
           "license": "MIT",
           "relationship": "reviewed 2026-11-16; tile radius 12px and redrawn examples not adopted, this template keeps its 8px radius"
+        },
+        {
+          "credit": "caru-ini",
+          "source": "https://github.com/caru-ini/stack-diagram/tree/1b375941783ff0b1503b91afa079cdf59a966523",
+          "revision": "1b375941783ff0b1503b91afa079cdf59a966523",
+          "relationship": "reviewed; built-file reading rule and CNCF and Databricks icon sources restated in references, share.py and gallery step not adopted, assets/template.html and scripts untouched; not an advance of the pin",
+          "license": "MIT"
         }
       ]
     },
