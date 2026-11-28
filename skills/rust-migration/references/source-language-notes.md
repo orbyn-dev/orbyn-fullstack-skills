@@ -94,7 +94,8 @@ before relying on it.
   `/` gives a double, and `[int]` casts round halves to even. Write each conversion out.
 - Matching can depend on the machine's globalization settings. Record on the machine
   the code runs on.
-- `ConvertFrom-Json` turns ISO-date-shaped strings into dates by default, but PowerShell
-  7.5 `-DateKind String` keeps them as strings; check the source command's settings
-  before choosing the Rust representation.
+- `ConvertFrom-Json` date handling depends on the runtime: PowerShell 7 turns
+  ISO-date-shaped strings into dates by default (7.5 `-DateKind String` keeps them as
+  strings), while Windows PowerShell 5.x keeps them as strings. Record the source's
+  PowerShell version and command settings before choosing the Rust representation.
 - Pass the clock and random seed in as parameters.
