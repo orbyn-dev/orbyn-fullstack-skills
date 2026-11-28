@@ -14,7 +14,8 @@ publication or engine installation. Execute checks only within the requested sco
 
 ## Establish what actually runs
 
-Pin baseline/candidate revisions, workflow revision, toolchain, host prerequisites,
+Read the checkout's testing guide at the path it has (`docs/development/testing.md`
+in recent REA revisions, `docs/testing.md` in older ones). Pin baseline/candidate revisions, workflow revision, toolchain, host prerequisites,
 command and selected tests. Preserve other work in its checkout. Credit a historical
 pass only to the revision it ran on. If offline history or runtime is missing, assess
 available source/logs and label the missing baseline or lane explicitly.
@@ -68,7 +69,10 @@ does not qualify a new runtime, permissions or engine contents.
 
 If fixes are authorized, change the owning boundary and verify affected consumers
 and meaningful negative cases. Do not suppress failures, blanket-retry, raise all
-timeouts or prune checks solely to make CI green. Run a full suite for broad risk
+timeouts or prune checks solely to make CI green. A slow-host failure at a literal
+test, child-process or wait deadline is a design fault: remove the literal in favor of
+waiting on the observable event, rather than raising the number, and keep any
+check that proves a result arrives promptly as an explicit, separately named oracle. Run a full suite for broad risk
 or unresolved discovery, not for every documentation correction.
 
 Return revision, scope, reproduction, observed/expected result, consequence,

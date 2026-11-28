@@ -3321,6 +3321,23 @@
           "effort": "medium",
           "date": "2026-11-06",
           "scope": "Measure only for performance work, from REA upstream review"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-sonnet-5-5 (worker)",
+          "effort": "medium",
+          "date": "2026-11-29",
+          "scope": "Optimization patterns and moved doc paths, from REA 295bdfa review"
+        }
+      ],
+      "reviewed_guidance": [
+        {
+          "credit": "REA contributors",
+          "source": "https://github.com/morluto/rea/tree/295bdfaf73d4102928bd9043dc5f44d03fda9a86/.agents/skills",
+          "revision": "295bdfaf73d4102928bd9043dc5f44d03fda9a86",
+          "license": "MIT",
+          "relationship": "selected-guidance-adaptation; measure-only-for-performance rule already local; correction table (owned-payload validate once, streaming hash, incremental index, bounded listings, backpressure) restated in our words; historical source pin unchanged",
+          "local_record": "skills/reverse-engineer-anything/references/source-record.md"
         }
       ]
     },
@@ -3338,6 +3355,23 @@
           "model": "unrecorded",
           "date": "2026-11-02",
           "scope": "Work before this record existed"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-sonnet-5-5 (worker)",
+          "effort": "medium",
+          "date": "2026-11-29",
+          "scope": "Moved release doc path and agent co-author credit rule, from REA 295bdfa review"
+        }
+      ],
+      "reviewed_guidance": [
+        {
+          "credit": "REA contributors",
+          "source": "https://github.com/morluto/rea/tree/295bdfaf73d4102928bd9043dc5f44d03fda9a86/.agents/skills",
+          "revision": "295bdfaf73d4102928bd9043dc5f44d03fda9a86",
+          "license": "MIT",
+          "relationship": "selected-guidance-adaptation; Copilot co-author credit rule and moved release doc path restated in our words; historical source pin unchanged",
+          "local_record": "skills/reverse-engineer-anything/references/source-record.md"
         }
       ]
     },
@@ -3355,6 +3389,23 @@
           "model": "unrecorded",
           "date": "2026-11-02",
           "scope": "Work before this record existed"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-sonnet-5-5 (worker)",
+          "effort": "medium",
+          "date": "2026-11-29",
+          "scope": "Moved testing doc path and literal-deadline rule, from REA 295bdfa review"
+        }
+      ],
+      "reviewed_guidance": [
+        {
+          "credit": "REA contributors",
+          "source": "https://github.com/morluto/rea/tree/295bdfaf73d4102928bd9043dc5f44d03fda9a86/.agents/skills",
+          "revision": "295bdfaf73d4102928bd9043dc5f44d03fda9a86",
+          "license": "MIT",
+          "relationship": "selected-guidance-adaptation; moved testing doc path and test-deadline rule restated in our words; historical source pin unchanged",
+          "local_record": "skills/reverse-engineer-anything/references/source-record.md"
         }
       ]
     },
@@ -3379,6 +3430,23 @@
           "effort": "medium",
           "date": "2026-11-06",
           "scope": "Provider and audit checks, from REA upstream review"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-sonnet-5-5 (worker)",
+          "effort": "medium",
+          "date": "2026-11-29",
+          "scope": "Audit mode, provider-backed verification, pagination and schema rules and moved doc paths, from REA 295bdfa review"
+        }
+      ],
+      "reviewed_guidance": [
+        {
+          "credit": "REA contributors",
+          "source": "https://github.com/morluto/rea/tree/295bdfaf73d4102928bd9043dc5f44d03fda9a86/.agents/skills",
+          "revision": "295bdfaf73d4102928bd9043dc5f44d03fda9a86",
+          "license": "MIT",
+          "relationship": "selected-guidance-adaptation; audit mode, provider-backed verification, pagination, flat-schema and shared-runner rules restated in our words; historical source pin unchanged",
+          "local_record": "skills/reverse-engineer-anything/references/source-record.md"
         }
       ]
     },
@@ -3470,6 +3538,14 @@
           "license": "MIT",
           "relationship": "selected-guidance-adaptation; benchmark scope, provider and audit checks and plugin-owned server recovery adapted in our words; new tool inventory reviewed only; historical source pin unchanged",
           "local_record": "skills/reverse-engineer-anything/references/source-record.md"
+        },
+        {
+          "credit": "REA contributors",
+          "source": "https://github.com/morluto/rea/tree/295bdfaf73d4102928bd9043dc5f44d03fda9a86/.agents/skills",
+          "revision": "295bdfaf73d4102928bd9043dc5f44d03fda9a86",
+          "license": "MIT",
+          "relationship": "selected-guidance-adaptation; metadata-limit table, agent-environment building method, runtime-observation and recovery lessons restated in our words; desktop build tooling, client list and tool inventory reviewed only; historical source pin unchanged",
+          "local_record": "skills/reverse-engineer-anything/references/source-record.md"
         }
       ],
       "authoring": [
@@ -3492,6 +3568,13 @@
           "effort": "medium",
           "date": "2026-11-06",
           "scope": "Origin-scoped capture, tri-state hardening, full batch results and desktop-application task rules, from REA 0beedcd review"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-sonnet-5-5 (worker)",
+          "effort": "medium",
+          "date": "2026-11-29",
+          "scope": "Artifact metadata limits, environment building, runtime and recovery rules and source record, from REA 295bdfa review"
         }
       ]
     },
