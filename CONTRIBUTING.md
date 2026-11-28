@@ -80,7 +80,9 @@ and report the limitation; do not copy shared policy into the target to mask it.
    credit as the only obligation, such as MIT, Apache-2.0, BSD, ISC, CC-BY or CC0. Record
    it in `provenance.json`, and keep its licence text and any NOTICE file. Copyleft licences
    such as GPL and AGPL, non-commercial terms, and code with no licence may only be
-   reviewed for ideas, with no text copied. [CREDITS.md](CREDITS.md) is generated from those records.
+   reviewed for ideas, with no text copied. A source with separate code and content licences, such as MIT code with
+   CC-BY-4.0 text, records both in `license_parts` (`{"code": "MIT", "content": "CC-BY-4.0"}`)
+   beside `license`, which names the one that covers what we adapted. [CREDITS.md](CREDITS.md) is generated from those records.
 6. Push your branch and open a PR to `orbyn-dev/orbyn-fullstack-skills:main`, with a
    [short](skills/unslop/references/short-by-default.md) description. The
    [PR gate](.github/workflows/pr-gate.yml) labels it `needs-disclosure` until the
