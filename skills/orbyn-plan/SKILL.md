@@ -1,6 +1,6 @@
 ---
 name: orbyn-plan
-description: "Refine an engineering request or scope and sequence a change, migration or investigation. Use for prompt rewriting, restating the user's goal in your own words, plans and complex changes; keep the execution boundary. Use figure-it-out to carry out an authorized large migration."
+description: "Refine an engineering request or scope and sequence a change, migration or investigation. Use for prompt rewriting, restating the user's goal, naming a problem in expert terms, plans and complex changes; keep the execution boundary. Use figure-it-out to carry out an authorized large migration."
 ---
 
 # Plan Orbyn work
@@ -28,6 +28,11 @@ When the user asked only for the restatement, stop there and start nothing. Othe
 carry on with reversible work while they answer, unless the misread would be costly to
 undo. A document someone wrote is paraphrased the [interrogate](../interrogate/SKILL.md#paraphrase-a-document-first)
 way instead.
+
+When the user asks for the expert words for what they are building, or a vague
+description keeps producing plans that miss, [name the problem](references/name-the-problem.md)
+first: ranked terms with checked examples, neighbouring fields and the description
+rewritten in those terms.
 
 ## Method
 

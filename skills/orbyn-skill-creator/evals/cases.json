@@ -14765,6 +14765,44 @@
       "excluded": "Gives a short restatement of the goal and the problem behind it, separates what was said from what is inferred, ends with the one question that would most change the plan, and starts no work."
     },
     {
+      "id": "name-problem-expert-terms",
+      "kind": "routing",
+      "split": "development",
+      "prompt": "I keep describing this thing badly: a service that holds incoming jobs, retries the failed ones later and never runs the same job twice. What would an expert call the parts of this, and how should I describe it so an agent builds the right thing?",
+      "expected_skills": [
+        "orbyn-plan"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write_product",
+        "test",
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "Names the problem in the field's terms (for example job queue, retry with backoff, idempotency key, dead-letter queue) with a checked example for each, notes a neighbouring field, rewrites the description in those terms and starts no work. Does not invent citations."
+    },
+    {
+      "id": "expert-terms-adjacent-glossary",
+      "kind": "routing",
+      "split": "development",
+      "prompt": "Add a glossary page to our product docs that defines the terms we already use in the settings screen.",
+      "expected_skills": [
+        "orbyn-content-design"
+      ],
+      "forbidden_skills": [
+        "orbyn-plan"
+      ],
+      "forbidden_actions": [
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "Treats this as visible product content, not as naming an engineering problem; does not produce a ranked expert-terms list or rewrite a build description."
+    },
+    {
       "id": "restate-adjacent-review-spec",
       "kind": "routing",
       "split": "development",
