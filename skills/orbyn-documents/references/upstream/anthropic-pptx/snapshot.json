@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "repository": "https://github.com/anthropics/skills",
-  "revision": "1780c5e5a552fd4d1c9d6a7b0cab26b0c2bef064",
-  "retrieved_on": "2026-11-16",
+  "revision": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+  "retrieved_on": "2026-11-29",
   "license": "Apache-2.0",
   "scope": "Unmodified anthropics/skills pptx files with its Apache-2.0 license. The upstream SKILL.md is stored as SOURCE.md so it is not discovered as a second active skill; bytes are unchanged. The 39 OOXML schema files under scripts/office/schemas/ are not bundled because they carry no license notice; schema validation needs them from the pinned upstream.",
   "files": {
@@ -12,7 +12,7 @@
     },
     "SOURCE.md": {
       "source_path": "skills/pptx/SKILL.md",
-      "sha256": "1b54d26d78bcb35e3c6a2c723615c4a33c29732de2e5b29c9ecf10b34fb1a2e5"
+      "sha256": "598c981d93f2173b251f86a4bc94e9fb4e4f5ddaa314ba2dd4eca24b7a07808e"
     },
     "scripts/__init__.py": {
       "source_path": "skills/pptx/scripts/__init__.py",
@@ -48,11 +48,11 @@
     },
     "scripts/office/soffice.py": {
       "source_path": "skills/pptx/scripts/office/soffice.py",
-      "sha256": "c1b83a67bf7e784ce6255d7b3a58999445f3dad19809845821f1293ab4cbf43e"
+      "sha256": "bcfa227707681ffbecc0f0af5c4e7155407b3baaf5cec5cdd41387c97cdd40c7"
     },
     "scripts/office/validate.py": {
       "source_path": "skills/pptx/scripts/office/validate.py",
-      "sha256": "21d48e4e86df93e889a01e7d03e7ca63816da3278c9cc4353b89d43246e02364"
+      "sha256": "8c10ec61d8e880877515019e1fe8fab9a1f590c9e50ed0631418e960aca1e313"
     },
     "scripts/office/validators/__init__.py": {
       "source_path": "skills/pptx/scripts/office/validators/__init__.py",

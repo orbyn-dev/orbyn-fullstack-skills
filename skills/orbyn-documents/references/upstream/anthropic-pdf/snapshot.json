@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "repository": "https://github.com/anthropics/skills",
-  "revision": "1780c5e5a552fd4d1c9d6a7b0cab26b0c2bef064",
-  "retrieved_on": "2026-11-16",
+  "revision": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+  "retrieved_on": "2026-11-29",
   "license": "Apache-2.0",
   "scope": "Unmodified anthropics/skills pdf files with its Apache-2.0 license. The upstream SKILL.md is stored as SOURCE.md so it is not discovered as a second active skill; bytes are unchanged.",
   "files": {
