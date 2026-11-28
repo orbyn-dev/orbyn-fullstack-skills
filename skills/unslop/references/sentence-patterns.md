@@ -41,7 +41,7 @@ and exact product or API names stay as written.
 A fragment the reader has to decode is not short. Chat fragments and bullets are
 fine ([short by default](short-by-default.md)); arrows, symbols and private
 abbreviations are not. "Cache → stale; fix TTL" makes the reader decode; "the cache
-serves stale entries, so shorten the TTL" does not.
+serves stale entries, so fix the TTL" does not.
 
 ## Openers and closers
 
