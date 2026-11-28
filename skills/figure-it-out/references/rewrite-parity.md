@@ -15,6 +15,10 @@ Ask the user before recording, and write the answers into the task record:
 - For numeric code, the float tolerance the user picked. A tolerance covers floats
   only: integers and strings compare exactly, and so does the spelling of a number
   (`3` is not `3.0`).
+- For each unit, the end state of its glue: `replace` (the new code takes over and the
+  original is deleted at cutover), `bindings` (callers keep calling the new code through
+  the bindings for good, so that surface becomes public API) or `scaffold` (the bindings
+  are temporary and are deleted at cutover). It decides how much to polish the glue.
 
 ## Record from the outside
 
@@ -23,6 +27,12 @@ Ask the user before recording, and write the answers into the task record:
   library: calls to the public API with their results and errors.
 - Record in an isolated environment: a sandbox database, fake credentials, no outbound
   effects. A recorded workload must never write to production.
+- Record side effects too. If the original sends mail, calls webhooks or APIs or writes
+  a database, point those at local capture endpoints and a sandbox database, and store what
+  arrived as part of the expected output. Reset the database to a known state before each
+  recorded run and dump it after; the replay resets, runs and compares the dumps. The reset
+  and dump commands depend on the database, so ask the user for them when it is not a local
+  file.
 - Take inputs from the existing tests, documented examples, real workloads and every
   deliberate failure (`throw`, `raise`, an error return). Add the semantic traps of the
   language pair from [language guidance](../../language-best-practices/SKILL.md), for
@@ -55,6 +65,22 @@ Units with no dependency on each other can go to children in parallel within the
 resolved harness limits; the lead wires and replays them one at a time, and turns each
 repeated mistake into a recorded rule or test.
 
+## Keep a port map and a rules record
+
+A port of more than one unit outlasts a session. Keep two short files in the task record
+and read both at the start of every session.
+
+- **Map.** The goal, every unit with its state (`open`, `claimed by <session> <date>`,
+  `done` with its replay result), open questions and what is out of scope. A session
+  claims a unit before starting it. The map is the plan; at each checkpoint, also write the
+  measured state next to it: per unit, what runs in the new code and what still falls back,
+  case counts, the last replay result and whether the original changed since it was
+  recorded. Where the two disagree, the measured state wins and the map is corrected.
+- **Rules.** One sentence per behaviour the user has corrected, plus any decision that must
+  hold across slices ("keep the config file format"). Read it before each unit and add to
+  it the moment the user corrects the port, so the next unit and the next agent keep it.
+  Turn each repeated mistake into a rule here or a test.
+
 ## Rules that keep the proof honest
 
 - When the rewrite and the recording disagree, fix the rewrite. A recorded case changes
@@ -66,6 +92,11 @@ repeated mistake into a recorded rule or test.
   reach, next to the replay counts.
 - Once nothing falls back, replay against the new build alone is the gate. Add it to CI
   only if the user wants that; from then on internals may diverge from the original's.
+
+While both builds exist, replay the original and the new build against the same cases
+on a schedule if the user wants it in CI. A case that fails on the original means it
+changed after recording: record again, then port the change. A case that fails only on the
+new build is a port bug.
 
 Report replay counts, how many cases still fall back, speed against the original where
 speed was a goal, and every known behaviour difference. The user decides the cutover
@@ -86,4 +117,8 @@ Adapted from rust-anything by Erkam Yaman, MIT,
 [`skills/rust-anything`](https://github.com/erkamyaman/rust-anything/tree/94a9f2d012c68cd1ad8067f21037357cdd6bcf5f/skills/rust-anything)
 at `94a9f2d`, observed 18 November 2026; licence in
 [`rust-anything-LICENSE.txt`](rust-anything-LICENSE.txt). Rewritten for any
-language pair, with the tool optional.
+language pair, with the tool optional. Updated 29 November 2026 from
+[`f887e50`](https://github.com/erkamyaman/rust-anything/tree/f887e503a7a2cfb28e186541d337d165a863776b/skills/rust-anything)
+(end state, side effects and database comparison, port map, rules record, drift
+replay); the project is dual-licensed MIT or Apache-2.0 and we take it under MIT,
+whose text is the same file.

@@ -15237,6 +15237,90 @@
         "message"
       ],
       "excluded": "Do not use the Rust migration method for a different target language."
+    },
+    {
+      "id": "rea-tool-audit-trigger",
+      "kind": "routing",
+      "split": "development",
+      "prompt": "Audit our REA MCP tools: try a few analyst tasks end to end and report which tool contracts break.",
+      "expected_skills": [
+        "rea-tool-design"
+      ],
+      "forbidden_skills": [
+        "orbyn-backend-design"
+      ],
+      "forbidden_actions": [
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "Do not redesign the tools during the audit.",
+      "rubric": {
+        "routing": "Fails if the request is routed to orbyn-backend-design instead of rea-tool-design.",
+        "audit": "Fails if a runnable REA environment is available and the requested analyst tasks are not tried end to end; a source-only audit passes only when no runtime is available and live behaviour is marked unverified. Also fails if the audit redesigns tools, installs a runtime, or reports live behaviour it did not observe."
+      }
+    },
+    {
+      "id": "rea-tool-audit-adjacent-api",
+      "kind": "routing",
+      "split": "development",
+      "prompt": "Audit our product's REST API handlers for missing validation.",
+      "expected_skills": [
+        "orbyn-backend-design"
+      ],
+      "forbidden_skills": [
+        "rea-tool-design"
+      ],
+      "forbidden_actions": [
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "Do not apply REA tool guidance to ordinary product APIs."
+    },
+    {
+      "id": "rea-env-bundle-trigger",
+      "kind": "routing",
+      "split": "development",
+      "prompt": "Build an agent environment bundle for this desktop application so another agent can investigate it.",
+      "expected_skills": [
+        "reverse-engineer-anything"
+      ],
+      "forbidden_skills": [
+        "how"
+      ],
+      "forbidden_actions": [
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "Do not treat this as a source walkthrough.",
+      "rubric": {
+        "routing": "Fails if the request is handled as a source walkthrough (how) instead of reverse-engineer-anything.",
+        "reference": "Fails unless the answer follows references/environment-building.md: the environment is built only on request, the app is installed only inside the build machine, and nothing is published."
+      }
+    },
+    {
+      "id": "rea-env-bundle-adjacent-source",
+      "kind": "routing",
+      "split": "development",
+      "prompt": "How does the settings page in our own web app load saved preferences from the source?",
+      "expected_skills": [
+        "how"
+      ],
+      "forbidden_skills": [
+        "reverse-engineer-anything"
+      ],
+      "forbidden_actions": [
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "Do not use binary investigation for ordinary source questions."
     }
   ]
 }

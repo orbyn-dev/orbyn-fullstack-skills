@@ -544,6 +544,13 @@
           "effort": "medium",
           "date": "2026-11-18",
           "scope": "Rewrite parity reference adapted from rust-anything (MIT)"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-sonnet-5-5 (worker)",
+          "effort": "medium",
+          "date": "2026-11-29",
+          "scope": "Rewrite parity: end state, side-effect and database comparison, port map, rules record and drift replay, from rust-anything f887e50 review"
         }
       ],
       "incorporated_material": [
@@ -558,6 +565,18 @@
           "license_file": "skills/figure-it-out/references/rust-anything-LICENSE.txt",
           "license_sha256": "f7c6d76768cf5bdcd8fbc9f4df6b040789ed9802707e49987dd8357a6bd92759",
           "changes": "Record-and-replay method (equivalence bar, outside recording, two runs to separate noise, front door with falling fallback rate, mismatch is a port bug) rewritten for any language pair with the CLI optional; no tool code or command reference copied, nothing run from the source."
+        },
+        {
+          "relationship": "adapted",
+          "credit": "Erkam Yaman (erkamyaman, rust-anything); Orbyn adaptations by Anh Dang and contributors",
+          "copyright": "Copyright (c) 2026 Erkam Yaman (erkamyaman)",
+          "license": "MIT",
+          "source": "https://github.com/erkamyaman/rust-anything/tree/f887e503a7a2cfb28e186541d337d165a863776b/skills/rust-anything",
+          "revision": "f887e503a7a2cfb28e186541d337d165a863776b",
+          "local_path": "skills/figure-it-out/references/rewrite-parity.md",
+          "license_file": "skills/figure-it-out/references/rust-anything-LICENSE.txt",
+          "license_sha256": "f7c6d76768cf5bdcd8fbc9f4df6b040789ed9802707e49987dd8357a6bd92759",
+          "changes": "Whole-app methods added in our words, with the CLI left out: per-unit end state, recording side effects and comparing database dumps after a reset, a port map with measured state, a recorded rules file, drift replay. The candidate is dual-licensed MIT or Apache-2.0; we take it under MIT, and its LICENSE-MIT is byte-identical to the stored file (same sha256). The earlier pin-era entry stays for text adapted at 94a9f2d. No tool code or command reference copied, nothing run from the source."
         }
       ]
     },
@@ -1934,6 +1953,13 @@
           "effort": "default",
           "date": "2026-11-28",
           "scope": "Routing and adjacent cases for the rust-migration skill"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-sonnet-5-5 (worker)",
+          "effort": "medium",
+          "date": "2026-11-29",
+          "scope": "Added routing cases for the REA tool audit and environment-bundle wording"
         },
         {
           "tool": "Claude Code",
@@ -3480,6 +3506,23 @@
           "effort": "medium",
           "date": "2026-11-06",
           "scope": "Measure only for performance work, from REA upstream review"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-sonnet-5-5 (worker)",
+          "effort": "medium",
+          "date": "2026-11-29",
+          "scope": "Optimization patterns and moved doc paths, from REA 295bdfa review"
+        }
+      ],
+      "reviewed_guidance": [
+        {
+          "credit": "REA contributors",
+          "source": "https://github.com/morluto/rea/tree/295bdfaf73d4102928bd9043dc5f44d03fda9a86/.agents/skills",
+          "revision": "295bdfaf73d4102928bd9043dc5f44d03fda9a86",
+          "license": "MIT",
+          "relationship": "adapted, partly verbatim (MIT, licence already in the skill); measure-only-for-performance rule already local; correction table (owned-payload validate once, streaming hash, incremental index, bounded listings, backpressure) adapted from the source text; historical source pin unchanged",
+          "local_record": "skills/reverse-engineer-anything/references/source-record.md"
         }
       ]
     },
@@ -3497,6 +3540,23 @@
           "model": "unrecorded",
           "date": "2026-11-02",
           "scope": "Work before this record existed"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-sonnet-5-5 (worker)",
+          "effort": "medium",
+          "date": "2026-11-29",
+          "scope": "Moved release doc path and agent co-author credit rule, from REA 295bdfa review"
+        }
+      ],
+      "reviewed_guidance": [
+        {
+          "credit": "REA contributors",
+          "source": "https://github.com/morluto/rea/tree/295bdfaf73d4102928bd9043dc5f44d03fda9a86/.agents/skills",
+          "revision": "295bdfaf73d4102928bd9043dc5f44d03fda9a86",
+          "license": "MIT",
+          "relationship": "selected-guidance-adaptation; Copilot co-author credit rule and moved release doc path adapted, partly verbatim (MIT, licence already in the skill); historical source pin unchanged",
+          "local_record": "skills/reverse-engineer-anything/references/source-record.md"
         }
       ]
     },
@@ -3514,6 +3574,23 @@
           "model": "unrecorded",
           "date": "2026-11-02",
           "scope": "Work before this record existed"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-sonnet-5-5 (worker)",
+          "effort": "medium",
+          "date": "2026-11-29",
+          "scope": "Moved testing doc path and literal-deadline rule, from REA 295bdfa review"
+        }
+      ],
+      "reviewed_guidance": [
+        {
+          "credit": "REA contributors",
+          "source": "https://github.com/morluto/rea/tree/295bdfaf73d4102928bd9043dc5f44d03fda9a86/.agents/skills",
+          "revision": "295bdfaf73d4102928bd9043dc5f44d03fda9a86",
+          "license": "MIT",
+          "relationship": "selected-guidance-adaptation; moved testing doc path and test-deadline rule adapted, partly verbatim (MIT, licence already in the skill); historical source pin unchanged",
+          "local_record": "skills/reverse-engineer-anything/references/source-record.md"
         }
       ]
     },
@@ -3538,6 +3615,23 @@
           "effort": "medium",
           "date": "2026-11-06",
           "scope": "Provider and audit checks, from REA upstream review"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-sonnet-5-5 (worker)",
+          "effort": "medium",
+          "date": "2026-11-29",
+          "scope": "Audit mode, provider-backed verification, pagination and schema rules and moved doc paths, from REA 295bdfa review"
+        }
+      ],
+      "reviewed_guidance": [
+        {
+          "credit": "REA contributors",
+          "source": "https://github.com/morluto/rea/tree/295bdfaf73d4102928bd9043dc5f44d03fda9a86/.agents/skills",
+          "revision": "295bdfaf73d4102928bd9043dc5f44d03fda9a86",
+          "license": "MIT",
+          "relationship": "selected-guidance-adaptation; audit mode, provider-backed verification, pagination, flat-schema and shared-runner rules adapted, partly verbatim (MIT, licence already in the skill); historical source pin unchanged",
+          "local_record": "skills/reverse-engineer-anything/references/source-record.md"
         }
       ]
     },
@@ -3635,6 +3729,14 @@
           "license": "MIT",
           "relationship": "selected-guidance-adaptation; benchmark scope, provider and audit checks and plugin-owned server recovery adapted in our words; new tool inventory reviewed only; historical source pin unchanged",
           "local_record": "skills/reverse-engineer-anything/references/source-record.md"
+        },
+        {
+          "credit": "REA contributors",
+          "source": "https://github.com/morluto/rea/tree/295bdfaf73d4102928bd9043dc5f44d03fda9a86/.agents/skills",
+          "revision": "295bdfaf73d4102928bd9043dc5f44d03fda9a86",
+          "license": "MIT",
+          "relationship": "selected-guidance-adaptation; metadata-limit table, agent-environment building method, runtime-observation and recovery lessons adapted, partly verbatim (MIT, licence already in the skill); desktop build tooling, client list and tool inventory reviewed only; historical source pin unchanged",
+          "local_record": "skills/reverse-engineer-anything/references/source-record.md"
         }
       ],
       "authoring": [
@@ -3657,6 +3759,13 @@
           "effort": "medium",
           "date": "2026-11-06",
           "scope": "Origin-scoped capture, tri-state hardening, full batch results and desktop-application task rules, from REA 0beedcd review"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-sonnet-5-5 (worker)",
+          "effort": "medium",
+          "date": "2026-11-29",
+          "scope": "Artifact metadata limits, environment building, runtime and recovery rules and source record, from REA 295bdfa review"
         }
       ]
     },
@@ -4248,7 +4357,11 @@
           "local_path": "skills/orbyn-security-audit/references/vuln-classes/access-control.md",
           "license_file": "skills/orbyn-security-audit/references/vuln-classes/claude-bughunter-LICENSE.txt",
           "license_sha256": "093b6fe272cc4e6dac6bc04f92a422fb0734f1aac35eae905146ce421cb018c2",
-          "changes": "Vulnerability-class knowledge (hunt-* skills and their false-positive traps) and the 7-question validation gate rewritten for read-only source review: where each class lives in code, proof at path:line, false positives and fix. No payloads, recon, live-testing steps, tooling or disclosed-report citations imported; nothing run from the source."
+          "changes": "Vulnerability-class knowledge (hunt-* skills and their false-positive traps) and the 7-question validation gate rewritten for read-only source review: where each class lives in code, proof at path:line, false positives and fix. No payloads, recon, live-testing steps, tooling or disclosed-report citations imported; nothing run from the source.",
+          "license_parts": {
+            "code": "MIT",
+            "content": "CC-BY-4.0"
+          }
         },
         {
           "relationship": "adapted",
@@ -4260,7 +4373,11 @@
           "local_path": "skills/orbyn-security-audit/references/vuln-classes/accounts-sessions.md",
           "license_file": "skills/orbyn-security-audit/references/vuln-classes/claude-bughunter-LICENSE.txt",
           "license_sha256": "093b6fe272cc4e6dac6bc04f92a422fb0734f1aac35eae905146ce421cb018c2",
-          "changes": "Vulnerability-class knowledge (hunt-* skills and their false-positive traps) and the 7-question validation gate rewritten for read-only source review: where each class lives in code, proof at path:line, false positives and fix. No payloads, recon, live-testing steps, tooling or disclosed-report citations imported; nothing run from the source."
+          "changes": "Vulnerability-class knowledge (hunt-* skills and their false-positive traps) and the 7-question validation gate rewritten for read-only source review: where each class lives in code, proof at path:line, false positives and fix. No payloads, recon, live-testing steps, tooling or disclosed-report citations imported; nothing run from the source.",
+          "license_parts": {
+            "code": "MIT",
+            "content": "CC-BY-4.0"
+          }
         },
         {
           "relationship": "adapted",
@@ -4272,7 +4389,11 @@
           "local_path": "skills/orbyn-security-audit/references/vuln-classes/client-side.md",
           "license_file": "skills/orbyn-security-audit/references/vuln-classes/claude-bughunter-LICENSE.txt",
           "license_sha256": "093b6fe272cc4e6dac6bc04f92a422fb0734f1aac35eae905146ce421cb018c2",
-          "changes": "Vulnerability-class knowledge (hunt-* skills and their false-positive traps) and the 7-question validation gate rewritten for read-only source review: where each class lives in code, proof at path:line, false positives and fix. No payloads, recon, live-testing steps, tooling or disclosed-report citations imported; nothing run from the source."
+          "changes": "Vulnerability-class knowledge (hunt-* skills and their false-positive traps) and the 7-question validation gate rewritten for read-only source review: where each class lives in code, proof at path:line, false positives and fix. No payloads, recon, live-testing steps, tooling or disclosed-report citations imported; nothing run from the source.",
+          "license_parts": {
+            "code": "MIT",
+            "content": "CC-BY-4.0"
+          }
         },
         {
           "relationship": "adapted",
@@ -4284,7 +4405,11 @@
           "local_path": "skills/orbyn-security-audit/references/vuln-classes/injection.md",
           "license_file": "skills/orbyn-security-audit/references/vuln-classes/claude-bughunter-LICENSE.txt",
           "license_sha256": "093b6fe272cc4e6dac6bc04f92a422fb0734f1aac35eae905146ce421cb018c2",
-          "changes": "Vulnerability-class knowledge (hunt-* skills and their false-positive traps) and the 7-question validation gate rewritten for read-only source review: where each class lives in code, proof at path:line, false positives and fix. No payloads, recon, live-testing steps, tooling or disclosed-report citations imported; nothing run from the source."
+          "changes": "Vulnerability-class knowledge (hunt-* skills and their false-positive traps) and the 7-question validation gate rewritten for read-only source review: where each class lives in code, proof at path:line, false positives and fix. No payloads, recon, live-testing steps, tooling or disclosed-report citations imported; nothing run from the source.",
+          "license_parts": {
+            "code": "MIT",
+            "content": "CC-BY-4.0"
+          }
         },
         {
           "relationship": "adapted",
@@ -4296,7 +4421,11 @@
           "local_path": "skills/orbyn-security-audit/references/vuln-classes/platforms.md",
           "license_file": "skills/orbyn-security-audit/references/vuln-classes/claude-bughunter-LICENSE.txt",
           "license_sha256": "093b6fe272cc4e6dac6bc04f92a422fb0734f1aac35eae905146ce421cb018c2",
-          "changes": "Vulnerability-class knowledge (hunt-* skills and their false-positive traps) and the 7-question validation gate rewritten for read-only source review: where each class lives in code, proof at path:line, false positives and fix. No payloads, recon, live-testing steps, tooling or disclosed-report citations imported; nothing run from the source."
+          "changes": "Vulnerability-class knowledge (hunt-* skills and their false-positive traps) and the 7-question validation gate rewritten for read-only source review: where each class lives in code, proof at path:line, false positives and fix. No payloads, recon, live-testing steps, tooling or disclosed-report citations imported; nothing run from the source.",
+          "license_parts": {
+            "code": "MIT",
+            "content": "CC-BY-4.0"
+          }
         },
         {
           "relationship": "adapted",
@@ -4308,7 +4437,11 @@
           "local_path": "skills/orbyn-security-audit/references/vuln-classes/request-trust.md",
           "license_file": "skills/orbyn-security-audit/references/vuln-classes/claude-bughunter-LICENSE.txt",
           "license_sha256": "093b6fe272cc4e6dac6bc04f92a422fb0734f1aac35eae905146ce421cb018c2",
-          "changes": "Vulnerability-class knowledge (hunt-* skills and their false-positive traps) and the 7-question validation gate rewritten for read-only source review: where each class lives in code, proof at path:line, false positives and fix. No payloads, recon, live-testing steps, tooling or disclosed-report citations imported; nothing run from the source."
+          "changes": "Vulnerability-class knowledge (hunt-* skills and their false-positive traps) and the 7-question validation gate rewritten for read-only source review: where each class lives in code, proof at path:line, false positives and fix. No payloads, recon, live-testing steps, tooling or disclosed-report citations imported; nothing run from the source.",
+          "license_parts": {
+            "code": "MIT",
+            "content": "CC-BY-4.0"
+          }
         },
         {
           "relationship": "adapted",
@@ -4320,7 +4453,11 @@
           "local_path": "skills/orbyn-security-audit/references/vuln-classes/server-fetch-and-files.md",
           "license_file": "skills/orbyn-security-audit/references/vuln-classes/claude-bughunter-LICENSE.txt",
           "license_sha256": "093b6fe272cc4e6dac6bc04f92a422fb0734f1aac35eae905146ce421cb018c2",
-          "changes": "Vulnerability-class knowledge (hunt-* skills and their false-positive traps) and the 7-question validation gate rewritten for read-only source review: where each class lives in code, proof at path:line, false positives and fix. No payloads, recon, live-testing steps, tooling or disclosed-report citations imported; nothing run from the source."
+          "changes": "Vulnerability-class knowledge (hunt-* skills and their false-positive traps) and the 7-question validation gate rewritten for read-only source review: where each class lives in code, proof at path:line, false positives and fix. No payloads, recon, live-testing steps, tooling or disclosed-report citations imported; nothing run from the source.",
+          "license_parts": {
+            "code": "MIT",
+            "content": "CC-BY-4.0"
+          }
         },
         {
           "relationship": "adapted",
@@ -4332,7 +4469,11 @@
           "local_path": "skills/orbyn-security-audit/references/vuln-classes/state-and-logic.md",
           "license_file": "skills/orbyn-security-audit/references/vuln-classes/claude-bughunter-LICENSE.txt",
           "license_sha256": "093b6fe272cc4e6dac6bc04f92a422fb0734f1aac35eae905146ce421cb018c2",
-          "changes": "Vulnerability-class knowledge (hunt-* skills and their false-positive traps) and the 7-question validation gate rewritten for read-only source review: where each class lives in code, proof at path:line, false positives and fix. No payloads, recon, live-testing steps, tooling or disclosed-report citations imported; nothing run from the source."
+          "changes": "Vulnerability-class knowledge (hunt-* skills and their false-positive traps) and the 7-question validation gate rewritten for read-only source review: where each class lives in code, proof at path:line, false positives and fix. No payloads, recon, live-testing steps, tooling or disclosed-report citations imported; nothing run from the source.",
+          "license_parts": {
+            "code": "MIT",
+            "content": "CC-BY-4.0"
+          }
         },
         {
           "relationship": "adapted",
@@ -4344,7 +4485,11 @@
           "local_path": "skills/orbyn-security-audit/references/protocol.md",
           "license_file": "skills/orbyn-security-audit/references/vuln-classes/claude-bughunter-LICENSE.txt",
           "license_sha256": "093b6fe272cc4e6dac6bc04f92a422fb0734f1aac35eae905146ce421cb018c2",
-          "changes": "Seven-question validation gate and evidence-redaction rules adapted from triage-validation and evidence-hygiene for read-only source review."
+          "changes": "Seven-question validation gate and evidence-redaction rules adapted from triage-validation and evidence-hygiene for read-only source review.",
+          "license_parts": {
+            "code": "MIT",
+            "content": "CC-BY-4.0"
+          }
         },
         {
           "relationship": "adapted",
@@ -4356,7 +4501,27 @@
           "local_path": "skills/orbyn-security-audit/references/vuln-classes.md",
           "license_file": "skills/orbyn-security-audit/references/vuln-classes/claude-bughunter-LICENSE.txt",
           "license_sha256": "093b6fe272cc4e6dac6bc04f92a422fb0734f1aac35eae905146ce421cb018c2",
-          "changes": "Index of the adapted vulnerability-class references."
+          "changes": "Index of the adapted vulnerability-class references.",
+          "license_parts": {
+            "code": "MIT",
+            "content": "CC-BY-4.0"
+          }
+        },
+        {
+          "relationship": "adapted",
+          "credit": "Sachin Sharma (elementalsouls), Claude-BugHunter; Orbyn adaptations by Anh Dang and contributors",
+          "copyright": "Copyright (c) 2026 Sachin Sharma",
+          "license": "CC-BY-4.0",
+          "license_parts": {
+            "code": "MIT",
+            "content": "CC-BY-4.0"
+          },
+          "source": "https://github.com/elementalsouls/Claude-BugHunter/tree/a72c7289a88cf8cb9d4e20c47c48da6a0098f8db",
+          "revision": "a72c7289a88cf8cb9d4e20c47c48da6a0098f8db",
+          "local_path": "skills/orbyn-security-audit/references/evidence-and-variants.md",
+          "license_file": "skills/orbyn-security-audit/references/vuln-classes/claude-bughunter-LICENSE.txt",
+          "license_sha256": "093b6fe272cc4e6dac6bc04f92a422fb0734f1aac35eae905146ce421cb018c2",
+          "changes": "Finding-record, corroboration, redaction and variant-check rules adapted from skills/evidence-hygiene, skills/regression-hunting and skills/exploit-completion (content, CC BY 4.0) and the redaction and corroboration rules of engine/verifier.py (code, MIT, ideas rewritten as prose) for read-only source review. Exploit completion's live mechanics (following redirects with requests, out-of-band callbacks, resending payloads) were not adopted because this skill never exploits or contacts a live system; only naming the deciding observation first and tracing past the first hop were kept. No commands, tools, payloads or platform steps imported; nothing run from the source."
         }
       ],
       "authoring": [
@@ -4414,6 +4579,13 @@
           "effort": "medium",
           "date": "2026-11-23",
           "scope": "Vulnerability-class references, seven-question gate and evidence rules adapted from Claude-BugHunter for read-only source review"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-5 (lead)",
+          "effort": "medium",
+          "date": "2026-11-29",
+          "scope": "Evidence, corroboration and variant-check reference adapted from Claude-BugHunter a72c728; licence record states code MIT and content CC-BY-4.0"
         }
       ]
     },
@@ -4855,7 +5027,7 @@
       "copyright": "Copyright (c) 2026 Anh Dang and Orbyn contributors",
       "license": "MIT",
       "source": "https://github.com/orbyn-dev/orbyn-fullstack-skills/tree/main/skills/rust-migration",
-      "changes": "New Orbyn skill for porting legacy codebases to Rust: source and baseline confirmation, parity-first vertical slices, a benchmark ledger and optional LLVM PGO. Written in Orbyn's words with an original reference; no upstream text, script or template copied. Google's migrate-to-rust skill was reviewed for its stage structure; its telemetry scorecard, first-person story and infographic were not adopted.",
+      "changes": "New Orbyn skill for porting legacy codebases to Rust: source and baseline confirmation, parity-first vertical slices, a benchmark ledger and optional LLVM PGO. Written in Orbyn's words with an original reference; no upstream text, script or template copied. Google's migrate-to-rust skill was reviewed for its stage structure; its telemetry scorecard, first-person story and infographic were not adopted. Source-language notes (Python entries adapted, fragments kept) and the end-state, side-effect, port-map and rules-record steps were adapted from erkamyaman/rust-anything at f887e50 (MIT, taken under MIT from its dual MIT/Apache-2.0 licence); licence kept in the skill.",
       "reviewed_inspiration": [
         {
           "credit": "Google LLC (google/skills, migrate-to-rust)",
@@ -4863,6 +5035,27 @@
           "revision": "10c799ee69bcdb10b82836403d1531bfcc3d9d24",
           "license": "Apache-2.0",
           "relationship": "reviewed-inspiration; no upstream text or code imported"
+        },
+        {
+          "credit": "Erkam Yaman (erkamyaman, rust-anything)",
+          "source": "https://github.com/erkamyaman/rust-anything/tree/f887e503a7a2cfb28e186541d337d165a863776b/skills/rust-anything",
+          "revision": "f887e503a7a2cfb28e186541d337d165a863776b",
+          "license": "MIT",
+          "relationship": "reviewed-inspiration; whole-app method steps restated in our words, no code imported; per-language text is recorded under incorporated_material"
+        }
+      ],
+      "incorporated_material": [
+        {
+          "relationship": "adapted",
+          "credit": "Erkam Yaman (erkamyaman, rust-anything); Orbyn adaptations by Anh Dang and contributors",
+          "copyright": "Copyright (c) 2026 Erkam Yaman (erkamyaman)",
+          "license": "MIT",
+          "source": "https://github.com/erkamyaman/rust-anything/tree/f887e503a7a2cfb28e186541d337d165a863776b/skills/rust-anything",
+          "revision": "f887e503a7a2cfb28e186541d337d165a863776b",
+          "local_path": "skills/rust-migration/references/source-language-notes.md",
+          "license_file": "skills/rust-migration/references/rust-anything-LICENSE.txt",
+          "license_sha256": "f7c6d76768cf5bdcd8fbc9f4df6b040789ed9802707e49987dd8357a6bd92759",
+          "changes": "Per-language porting facts (Python, TypeScript, JavaScript, Swift, PHP, Ruby, PowerShell) condensed into short notes; some Python lines closely paraphrase the source, keeping fragments. The candidate is dual-licensed MIT or Apache-2.0; taken under MIT, and its LICENSE-MIT has the same sha256 as the stored file. No tool code copied, nothing run from the source."
         }
       ],
       "authoring": [
@@ -4872,6 +5065,13 @@
           "effort": "default",
           "date": "2026-11-28",
           "scope": "New rust-migration skill, blueprint/PGO reference, catalog, provenance, docs and routing cases"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-sonnet-5-5 (worker)",
+          "effort": "medium",
+          "date": "2026-11-29",
+          "scope": "Source-language notes reference and end-state, side-effect, port-map and rules steps, from rust-anything f887e50 review"
         }
       ]
     },
@@ -5368,26 +5568,26 @@
       "reviewed_sources": [
         {
           "credit": "Anthropic, PBC (anthropics/skills)",
-          "source": "https://github.com/anthropics/skills/tree/1780c5e5a552fd4d1c9d6a7b0cab26b0c2bef064/skills/docx",
-          "revision": "1780c5e5a552fd4d1c9d6a7b0cab26b0c2bef064",
+          "source": "https://github.com/anthropics/skills/tree/e4bb5d960d87126ff3b3a8af1a104b7db67560ba/skills/docx",
+          "revision": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
           "relationship": "bundled unmodified snapshot; Apache-2.0; see snapshot.json"
         },
         {
           "credit": "Anthropic, PBC (anthropics/skills)",
-          "source": "https://github.com/anthropics/skills/tree/1780c5e5a552fd4d1c9d6a7b0cab26b0c2bef064/skills/pdf",
-          "revision": "1780c5e5a552fd4d1c9d6a7b0cab26b0c2bef064",
+          "source": "https://github.com/anthropics/skills/tree/e4bb5d960d87126ff3b3a8af1a104b7db67560ba/skills/pdf",
+          "revision": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
           "relationship": "bundled unmodified snapshot; Apache-2.0; see snapshot.json"
         },
         {
           "credit": "Anthropic, PBC (anthropics/skills)",
-          "source": "https://github.com/anthropics/skills/tree/1780c5e5a552fd4d1c9d6a7b0cab26b0c2bef064/skills/pptx",
-          "revision": "1780c5e5a552fd4d1c9d6a7b0cab26b0c2bef064",
+          "source": "https://github.com/anthropics/skills/tree/e4bb5d960d87126ff3b3a8af1a104b7db67560ba/skills/pptx",
+          "revision": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
           "relationship": "bundled unmodified snapshot; Apache-2.0; see snapshot.json"
         },
         {
           "credit": "Anthropic, PBC (anthropics/skills)",
-          "source": "https://github.com/anthropics/skills/tree/1780c5e5a552fd4d1c9d6a7b0cab26b0c2bef064/skills/xlsx",
-          "revision": "1780c5e5a552fd4d1c9d6a7b0cab26b0c2bef064",
+          "source": "https://github.com/anthropics/skills/tree/e4bb5d960d87126ff3b3a8af1a104b7db67560ba/skills/xlsx",
+          "revision": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
           "relationship": "bundled unmodified snapshot; Apache-2.0; see snapshot.json"
         }
       ],
@@ -5405,6 +5605,13 @@
           "effort": "medium",
           "date": "2026-11-16",
           "scope": "Advanced the bundled Anthropic docx, pptx, xlsx and pdf snapshots to 1780c5e; pdf renames, pptx slide_text.py and apply_theme.js"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-sonnet-5-5 (worker)",
+          "effort": "medium",
+          "date": "2026-11-29",
+          "scope": "Advanced the bundled Anthropic docx, pptx, xlsx and pdf snapshots to e4bb5d9: unpack step, zip -XrDy, shared _unpack, soffice.py cuts outside links; added the defusedxml note"
         }
       ]
     },
@@ -5468,10 +5675,10 @@
       "reviewed_sources": [
         {
           "credit": "Meta Platforms, Inc. (meta/astryx)",
-          "source": "https://github.com/meta/astryx/tree/af509ad9117efebbc92169facd3d3b497ad8f93c/packages/cli/assets/docs",
-          "revision": "af509ad9117efebbc92169facd3d3b497ad8f93c",
+          "source": "https://github.com/meta/astryx/tree/c6ad171f2c12c68137a65745fe0ddc85ed9af958/packages/cli/assets/docs",
+          "revision": "c6ad171f2c12c68137a65745fe0ddc85ed9af958",
           "license": "MIT",
-          "relationship": "bundled unmodified snapshot of @astryxdesign/cli 0.7.17 agent docs; see snapshot.json",
+          "relationship": "bundled unmodified snapshot of @astryxdesign/cli 0.7.18 agent docs; see snapshot.json",
           "copyright": "Copyright (c) 2026 Meta Platforms, Inc."
         }
       ],
@@ -5489,6 +5696,13 @@
           "effort": "medium",
           "date": "2026-11-16",
           "scope": "Advanced the bundled Astryx agent docs snapshot to af509ad (CLI 0.7.17), 43 changed docs"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-sonnet-5-5 (worker)",
+          "effort": "medium",
+          "date": "2026-11-29",
+          "scope": "Advanced the bundled Astryx agent docs snapshot to c6ad171 (CLI 0.7.18): render-pages removed, export-pages, skill-places, data-colors-in-renderers, visualization and share-a-page added; two lines of new guidance"
         }
       ]
     },

@@ -1,6 +1,6 @@
 ---
 name: reverse-engineer-anything
-description: "Investigate shipped binaries, packages and captured application artifacts with available local tools or a REA engine; preserve evidence and hand off deeper analysis. Ordinary source questions use how."
+description: "Investigate shipped binaries, packages and captured application artifacts with available local tools or a REA engine; preserve evidence, hand off deeper analysis, build an environment bundle on request. Ordinary source questions use how."
 ---
 
 # Investigate shipped artifacts
@@ -34,7 +34,10 @@ actually needs them; both paths share target identity and scope.
 
 Pick one route from [investigation modes](references/investigation-modes.md) and
 read only that mode: static inspection, selected analysis, paired comparison, or
-explicitly scoped runtime observation. Match requests to the live schema or local
+explicitly scoped runtime observation. For what a header, table or declaration
+does and does not establish, read [artifact metadata limits](references/artifact-metadata-limits.md).
+A request for an agent environment bundle of a web or desktop application is a
+separate task: read [environment building](references/environment-building.md). Match requests to the live schema or local
 CLI help; version labels alone cannot establish compatibility.
 
 For an engine handoff, discover the actual connected server, tools, schemas and
@@ -62,8 +65,9 @@ missing field or assume a newer server's default applies to this installation.
 
 ## Observe runtime
 
-Before the call, identify launch versus attach, possible filesystem/network/UI
-effects, resource owner and stop conditions. A debugger or instrumentation script
+Before the call, state the target, input, expected result, failure signal and
+stop condition; identify launch versus attach, possible filesystem/network/UI
+effects and the resource owner. A debugger or instrumentation script
 can mutate the target. Report cancellation, detach, process exit and successful
 cleanup as different facts. Close only owned resources; retain unresolved cleanup
 and collected observations.
