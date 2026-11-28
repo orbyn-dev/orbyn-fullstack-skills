@@ -46,6 +46,8 @@ exceptions.
   others: measure on each target before relying on them.
 - To hide an element, fade `opacity`, then set `visibility: hidden` when the fade
   ends so it stops taking clicks. Do not animate `display` or `visibility` itself.
+  When a dialog or menu closes, make it `inert` (or drop pointer events and move
+  focus out) at once; only the visual removal waits for the fade.
 - Measure once, then animate with `transform`/`opacity`. For layout-like effects
   use FLIP: record first, apply the final state, record last, play the inverse
   transform back to identity.
