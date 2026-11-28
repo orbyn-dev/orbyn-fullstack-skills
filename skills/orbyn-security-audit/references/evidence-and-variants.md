@@ -69,7 +69,8 @@ Sort what you saw before you retain anything:
   are cited by path and kind, never copied.
 - Before delivery, search the retained files for the sensitive key names and token
   shapes above and look at each recorded secret location. Never type a real secret,
-  or part of one, into a command. A hit means the run is not ready.
+  or part of one, into a command. A hit that shows an unmasked value means the run
+  is not ready; a masked value beside its key name is the expected result.
 
 ## Check variants and regressions
 
@@ -77,7 +78,9 @@ Use this when verifying a patched finding and when auditing a later revision of 
 target audited before.
 
 1. **Diff the revisions.** Compare the audited revision with the new one, read-only.
-   Changed and new files are unreviewed surface; unchanged units keep their verdict,
+   Changed and new files are unreviewed surface. Reopen an unchanged unit when a
+   changed caller, mount, configuration, shared helper or dependency can change what
+   reaches it or which controls apply. Other unchanged units keep their verdict,
    stated against the revision that earned it. The first audit has no baseline, so it
    reports no regressions. With no change since the audited revision, say so and do
    not repeat the audit.

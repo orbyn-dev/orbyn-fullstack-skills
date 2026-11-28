@@ -316,6 +316,10 @@ class LicenceTests(unittest.TestCase):
             for bad in ({'code': 'GPL-3.0', 'content': 'CC-BY-4.0'}, {'code': 'MIT'}):
                 record = {'license': 'MIT', 'incorporated_material': [{**parts, 'license_parts': bad}]}
                 self.assertIn('license_parts', self.contracts.check_licences(root, 'b', record)[0])
+            top = {'license': 'MIT', 'license_parts': {'code': 'MIT', 'content': 'CC-BY-4.0'}}
+            self.assertEqual(self.contracts.check_licences(root, 'b', top), [])
+            self.assertIn('license_parts', self.contracts.check_licences(
+                root, 'b', {**top, 'license_parts': {'code': 'GPL-3.0', 'content': 'MIT'}})[0])
 
     def test_the_library_bundles_only_allowed_licences(self):
         records = json.loads((ROOT/'provenance.json').read_text())['skills']
