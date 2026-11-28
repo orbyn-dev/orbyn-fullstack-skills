@@ -148,6 +148,8 @@ bigger visual, a statement, or a merge with its neighbour.
 - Space follows mass: a large gap frames a large section and leaves a hole under a
   small one. Fix an empty-looking page with a bigger visual or fuller section, not a
   smaller gap.
+- Add a steps section only for a process the visitor goes through, and a schedule
+  only for times they pick or plan around. Skip both when the content has neither.
 - Do not repeat one skeleton (head then block) in more than two neighbours; alternate
   dense sections with quiet ones; end on what the visitor came to do.
 - Narrow widths stack in reading order; visuals keep aspect ratio; only a named rail
@@ -160,10 +162,10 @@ A working screen is judged on familiarity, not on marketing composition.
 
 - Borrow a theme's palette, faces and radius, not its layout. Use the accent for the
   primary action and the current selection; a second neutral carries panels.
-- Keep the project's shell. Add a sidebar only for many destinations, and prefer
-  inline editing or disclosure before a modal.
-- Density is a design choice: tables before cards for comparison, control heights
-  consistent with a comfortable hit target.
+- Keep the project's shell. Add a sidebar only past about seven destinations, and
+  prefer inline editing or disclosure before a modal.
+- Density is a design choice: tables before cards for comparable records, controls
+  32 to 40px tall with a 44px touch target.
 - Every region that loads data shows loading, empty, error and full states; draw the
   states the logic has and list the rest for the owner.
 - Filters, tabs and pagination live in the URL; a destructive action is undone or

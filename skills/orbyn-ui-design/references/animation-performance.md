@@ -44,6 +44,8 @@ exceptions.
 - Only `transform` and `opacity` are reliably compositor-only. `filter`,
   `clip-path` and `background-color` are composited in some engines and repaint in
   others: measure on each target before relying on them.
+- To hide an element, fade `opacity`, then set `visibility: hidden` when the fade
+  ends so it stops taking clicks. Do not animate `display` or `visibility` itself.
 - Measure once, then animate with `transform`/`opacity`. For layout-like effects
   use FLIP: record first, apply the final state, record last, play the inverse
   transform back to identity.

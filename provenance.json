@@ -2337,6 +2337,27 @@
           "revision": "observed 2026-11-22",
           "license": "Unverified; review only, no copied material",
           "relationship": "reviewed-inspiration; independently authored synthesis, no source text or code imported"
+        },
+        {
+          "credit": "Emil Kowalski skills",
+          "source": "https://github.com/emilkowalski/skills/tree/64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+          "revision": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+          "relationship": "reviewed-inspiration; independently authored selective methods, no source text or code imported; not an advance of original import pins",
+          "license": "Unverified; review only, no copied material"
+        },
+        {
+          "credit": "Hallmark contributors",
+          "source": "https://github.com/nutlope/hallmark/tree/04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+          "revision": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+          "relationship": "reviewed-inspiration; independently authored selective methods, no source text or code imported; not an advance of original import pins; first-review pin unchanged",
+          "license": "MIT"
+        },
+        {
+          "credit": "Affaan Mustafa (affaan-m, ECC)",
+          "source": "https://github.com/affaan-m/ECC/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+          "revision": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+          "relationship": "reviewed-inspiration; independently authored selective methods, no source text or code imported; not an advance of original import pins",
+          "license": "MIT"
         }
       ],
       "palette_reference": {
@@ -2564,6 +2585,13 @@
           "effort": "medium",
           "date": "2026-11-23",
           "scope": "Folded orbyn-ux-audit into orbyn-ui-design references; universality, WCAG accuracy, delegation and safety fixes after review"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-sonnet-5-5 (worker)",
+          "effort": "medium",
+          "date": "2026-11-29",
+          "scope": "Upstream corrections: composite-only hide, drag-release momentum, app-screen density and schedule rules, live-region announcements; Swift baseline, caller-actor and access-level notes"
         }
       ]
     },
@@ -4522,6 +4550,13 @@
           "source": "https://github.com/cursor/plugins/tree/2776ddd2355d6d6c8747d3964600f28daf62f049",
           "revision": "2776ddd2355d6d6c8747d3964600f28daf62f049",
           "relationship": "reviewed; pstack tree unchanged since c742dd6, later commits outside pstack; no source text or code imported; not an advance of original import pins"
+        },
+        {
+          "credit": "Emil Kowalski skills",
+          "source": "https://github.com/emilkowalski/skills/tree/64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+          "revision": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+          "relationship": "reviewed-inspiration; independently authored selective methods, no source text or code imported; not an advance of original import pins",
+          "license": "Unverified; review only, no copied material"
         }
       ],
       "authoring": [
@@ -4579,6 +4614,13 @@
           "effort": "medium",
           "date": "2026-11-25",
           "scope": "Link or eval case for the diff review pipeline"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-sonnet-5-5 (worker)",
+          "effort": "medium",
+          "date": "2026-11-29",
+          "scope": "Upstream corrections: composite-only hide, drag-release momentum, app-screen density and schedule rules, live-region announcements; Swift baseline, caller-actor and access-level notes"
         }
       ],
       "reviewed_inspiration": [
