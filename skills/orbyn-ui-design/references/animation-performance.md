@@ -45,12 +45,15 @@ exceptions.
   `clip-path` and `background-color` are composited in some engines and repaint in
   others: measure on each target before relying on them.
 - To hide an element, fade `opacity`, then set `visibility: hidden` when the fade
-  ends so it stops taking clicks. Do not animate `display` or `visibility` itself.
+  ends so it stops taking clicks. Do not animate `display` or `visibility` itself,
+  except for the native dialog exit below.
   When a dialog or menu closes, make it `inert` at once, which removes it from
   clicks, keyboard focus and assistive technology; only the visual removal waits for
   the fade. Dropping pointer events alone still lets Tab reach it. A native
   `<dialog>` opened with `showModal()` keeps the rest of the page inert until
-  `close()` runs, so close it first and fade a supported exit transition or a
+  `close()` runs, so close it first. `close()` sets `display: none` at once, so the
+  fade needs `display` and `overlay` in its transition with
+  `transition-behavior: allow-discrete`; where that is unsupported, fade a
   non-interactive copy.
 - Measure once, then animate with `transform`/`opacity`. For layout-like effects
   use FLIP: record first, apply the final state, record last, play the inverse
