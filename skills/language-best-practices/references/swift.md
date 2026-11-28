@@ -4,7 +4,7 @@
 
 Inspect Package.swift, resolved dependencies, Xcode/Swift language mode and deployment targets. Concurrency checking and SDK availability depend on that actual configuration, so preserve the language mode during migration.
 
-Run `swift --version`. Treat Swift 6.3 as the baseline and gate 6.4 features on the project's toolchain. Concurrency guidance below assumes the 6.2 model.
+Check `swift --version` and the language mode. The concurrency notes assume the 6.2 model or later.
 
 ## Apply at the affected boundary
 

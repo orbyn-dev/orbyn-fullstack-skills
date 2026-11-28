@@ -941,13 +941,6 @@
           "source": "https://github.com/cursor/plugins/tree/2776ddd2355d6d6c8747d3964600f28daf62f049",
           "revision": "2776ddd2355d6d6c8747d3964600f28daf62f049",
           "relationship": "reviewed; pstack tree unchanged since c742dd6, later commits outside pstack; no source text or code imported; not an advance of original import pins"
-        },
-        {
-          "credit": "Expo contributors",
-          "source": "https://github.com/expo/skills/tree/8f2b6c0c65533e695243aa401eaa1cb6f1fe86c2",
-          "revision": "8f2b6c0c65533e695243aa401eaa1cb6f1fe86c2",
-          "relationship": "reviewed; release-safety methods restated in the existing owner, no source text, CLI commands or versions imported; not an advance of the a9e5bd3 import pin",
-          "license": "MIT"
         }
       ],
       "incorporated_material": [
@@ -1006,6 +999,30 @@
           "license_file": "skills/orbyn-ci-design/references/ecc-LICENSE.txt",
           "license_sha256": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
           "changes": "Consumers plus one executable acceptance command per module, and a missing command is a gap; the REGRESSION.md ledger ritual is not adopted. Reviewed at the pinned ECC revision only; written in Orbyn voice with synthetic examples, nothing run from the source."
+        },
+        {
+          "local_path": "skills/orbyn-ci-design/references/mobile/distribution.md",
+          "changes": "Release gates, credential ownership, upload-exclusion and private job-JSON rules restated in shorter form from the eas-app-stores skill; EAS CLI commands, versions and scripts not copied, nothing run from the source. Not an advance of the a9e5bd3 import pin.",
+          "relationship": "adapted",
+          "credit": "Expo contributors; Orbyn adaptations by Anh Dang and contributors",
+          "copyright": "Copyright (c) 2025-present 650 Industries, Inc. (aka Expo)",
+          "license": "MIT",
+          "revision": "8f2b6c0c65533e695243aa401eaa1cb6f1fe86c2",
+          "source": "https://github.com/expo/skills/tree/8f2b6c0c65533e695243aa401eaa1cb6f1fe86c2/plugins/expo/skills/eas-app-stores",
+          "license_file": "skills/orbyn-ci-design/references/mobile/expo-LICENSE.txt",
+          "license_sha256": "49c5f9c7097c9a940ff663a54c27a4c60e379df6cc2b3052df0d37a09a85df93"
+        },
+        {
+          "local_path": "skills/orbyn-ci-design/references/mobile/workflows-and-hosting.md",
+          "changes": "Release approval and preview-revision trust rules restated in shorter form from the eas-app-stores workflow guidance; workflow YAML and CLI commands not copied. Not an advance of the a9e5bd3 import pin.",
+          "relationship": "adapted",
+          "credit": "Expo contributors; Orbyn adaptations by Anh Dang and contributors",
+          "copyright": "Copyright (c) 2025-present 650 Industries, Inc. (aka Expo)",
+          "license": "MIT",
+          "revision": "8f2b6c0c65533e695243aa401eaa1cb6f1fe86c2",
+          "source": "https://github.com/expo/skills/tree/8f2b6c0c65533e695243aa401eaa1cb6f1fe86c2/plugins/expo/skills/eas-app-stores",
+          "license_file": "skills/orbyn-ci-design/references/mobile/expo-LICENSE.txt",
+          "license_sha256": "49c5f9c7097c9a940ff663a54c27a4c60e379df6cc2b3052df0d37a09a85df93"
         }
       ],
       "authoring": [
@@ -1312,15 +1329,18 @@
           "relationship": "selected-method-adaptation; stages and evidence standard condensed in our words; scripts, vendor commands, play routing and templates not imported",
           "license_file": "skills/orbyn-research/references/marketingskills-LICENSE.txt",
           "license_sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591"
-        }
-      ],
-      "reviewed_sources": [
+        },
         {
-          "credit": "Corey Haines (marketingskills)",
-          "source": "https://github.com/coreyhaines31/marketingskills/tree/2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+          "source": "https://github.com/coreyhaines31/marketingskills/tree/2bf95edb4ebd37198ab7fd18b99ba95c2145ec64/skills/reverse-engineer-marketing",
+          "local_path": "skills/orbyn-research/references/growth-teardown.md",
+          "license_file": "skills/orbyn-research/references/marketingskills-LICENSE.txt",
+          "changes": "Landscape, weak-spots and launch-radar methods adapted from references/landscape.md, references/weak-spots.md and SKILL.md Watch Mode: signal sorting, the five-review theme bar, reading-the-pattern rules and the launch cluster are close restatements, shortened; teardown.mjs commands, tables and skill cross-references not copied, nothing run from the source. Not an advance of the 88c79f6 import pin.",
+          "relationship": "adapted",
+          "credit": "Corey Haines (marketingskills); Orbyn adaptations by Anh Dang and contributors",
+          "copyright": "Copyright (c) 2025 Corey Haines",
+          "license": "MIT",
           "revision": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
-          "relationship": "reviewed-inspiration; landscape, weak-spots and launch-radar methods restated independently, no source text, teardown.mjs or job-board and app-store calls imported; not an advance of the 88c79f6 import pin",
-          "license": "MIT"
+          "license_sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591"
         }
       ]
     },
@@ -2387,7 +2407,7 @@
           "source": "https://github.com/emilkowalski/skills/tree/64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
           "revision": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
           "relationship": "reviewed-inspiration; independently authored selective methods, no source text or code imported; not an advance of original import pins",
-          "license": "Unverified; review only, no copied material"
+          "license": "MIT"
         },
         {
           "credit": "Hallmark contributors",
@@ -3622,13 +3642,6 @@
           "revision": "88c79f6528a9347420e57ceb1fff9a60de651768",
           "license": "MIT",
           "relationship": "reviewed; version bump and a cross-reference to a skill we do not carry; no source text imported; not an advance of the pin"
-        },
-        {
-          "credit": "Corey Haines (marketingskills)",
-          "source": "https://github.com/coreyhaines31/marketingskills/tree/2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
-          "revision": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
-          "relationship": "reviewed-inspiration; brand-file read, outlier scoring and Chinese-platform facts restated independently, no source text imported; not an advance of the 96798cf snapshot",
-          "license": "MIT"
         }
       ],
       "incorporated_material": [
@@ -3642,6 +3655,18 @@
           "changes": "Ship-post method adapted: platform list generalised, Orbyn evidence rules and an original worked failure; X/Reddit specifics and tracking tags dropped.",
           "local_path": "skills/social-content/references/ship-post.md",
           "license_file": "skills/social-content/references/upstream/marketingskills-social/LICENSE",
+          "license_sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591"
+        },
+        {
+          "source": "https://github.com/coreyhaines31/marketingskills/tree/2bf95edb4ebd37198ab7fd18b99ba95c2145ec64/skills/social",
+          "local_path": "skills/social-content/SKILL.md",
+          "license_file": "skills/social-content/references/upstream/marketingskills-social/LICENSE",
+          "changes": "Brand-file read (SKILL.md), outlier scoring against an account's own median (references/listening.md, itself adapted there from ScrapeCreators' outlier-post-finder, MIT) and the Xiaohongshu search and hidden-view-count facts (references/chinese-platforms.md, dated October 2026) restated in shorter form; commands, tables and platform lists not copied. Not an advance of the 96798cf snapshot.",
+          "relationship": "adapted",
+          "credit": "Corey Haines (marketingskills); Orbyn adaptations by Anh Dang and contributors",
+          "copyright": "Copyright (c) 2025 Corey Haines",
+          "license": "MIT",
+          "revision": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
           "license_sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591"
         }
       ]
@@ -4614,7 +4639,7 @@
           "source": "https://github.com/emilkowalski/skills/tree/64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
           "revision": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
           "relationship": "reviewed-inspiration; independently authored selective methods, no source text or code imported; not an advance of original import pins",
-          "license": "Unverified; review only, no copied material"
+          "license": "MIT"
         }
       ],
       "authoring": [
@@ -4847,13 +4872,6 @@
           "source": "https://github.com/cursor/plugins/tree/2776ddd2355d6d6c8747d3964600f28daf62f049",
           "revision": "2776ddd2355d6d6c8747d3964600f28daf62f049",
           "relationship": "reviewed; pstack tree unchanged since c742dd6, later commits outside pstack; no source text or code imported; not an advance of original import pins"
-        },
-        {
-          "credit": "Affaan Mustafa (affaan-m, ECC)",
-          "source": "https://github.com/affaan-m/ECC/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
-          "revision": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
-          "relationship": "reviewed-inspiration; agents/rag-pipeline-reviewer.md evaluation method independently authored, no source text or code imported; not an advance of original import pins",
-          "license": "MIT"
         }
       ],
       "authoring": [
@@ -4897,6 +4915,18 @@
           "license_file": "skills/orbyn-ai-application/references/ecc-LICENSE.txt",
           "license_sha256": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
           "changes": "Stable prefix with volatile content last, cache reuse is not authorization, savings unmeasured until measured. Source frontmatter names cyberspace-cs as author inside the MIT repository; provider tables and pricing not copied. Reviewed at the pinned ECC revision only; written in Orbyn voice with synthetic examples, nothing run from the source."
+        },
+        {
+          "relationship": "adapted",
+          "credit": "Affaan Mustafa (affaan-m, ECC); Orbyn adaptations by Anh Dang and contributors",
+          "copyright": "Copyright (c) 2026 Affaan Mustafa",
+          "license": "MIT",
+          "source": "https://github.com/affaan-m/ECC/blob/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/agents/rag-pipeline-reviewer.md",
+          "revision": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+          "local_path": "skills/orbyn-ai-application/references/retrieval.md",
+          "license_file": "skills/orbyn-ai-application/references/ecc-LICENSE.txt",
+          "license_sha256": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
+          "changes": "Production-path evaluation paragraph (same query construction and context budget, multi-topic fixtures, per-topic recall, final-context source mix, per-section retrieval with fused results) adapted from the Verify step, shortened; reviewer prompt, handoffs and examples not copied. Not an advance of the b38be6a import pin."
         }
       ]
     },
@@ -5049,6 +5079,30 @@
           "copyright": "Copyright (c) 2026 caru-ini",
           "license_sha256": "7b153fc3f5f1ccce2b9ac98a35301c666c025db85d6c44565e13304774d144a9",
           "changes": "Kubernetes icon support: k8s/ spec form with the icon table and aliases and the kubernetes/community commit upstream pins, rewritten into this skill's package class, limits, fallback and manifest rules; reads, including redirects, are restricted to raw.githubusercontent.com, that pinned commit and table-derived icons/svg paths. Guidance in references/kubernetes.md and references/icons.md. Gallery sharing (share.py) and the 12px tile radius not adopted; k8s-* and kubernetes-* slug forms not adopted."
+        },
+        {
+          "local_path": "skills/stack-diagram/references/build-and-render.md",
+          "changes": "Never-read-a-built-file rule and the sed filter that cuts base64 data URIs adapted from SKILL.md, shortened. share.py and the gallery step not adopted. Not an advance of the 9175bde import pin.",
+          "relationship": "adapted",
+          "credit": "caru-ini (stack-diagram); Orbyn adaptations by Anh Dang and contributors",
+          "copyright": "Copyright (c) 2026 caru-ini",
+          "license": "MIT",
+          "source": "https://github.com/caru-ini/stack-diagram/blob/1b375941783ff0b1503b91afa079cdf59a966523/skills/stack-diagram/SKILL.md",
+          "revision": "1b375941783ff0b1503b91afa079cdf59a966523",
+          "license_file": "skills/stack-diagram/references/upstream/stack-diagram/LICENSE",
+          "license_sha256": "7b153fc3f5f1ccce2b9ac98a35301c666c025db85d6c44565e13304774d144a9"
+        },
+        {
+          "local_path": "skills/stack-diagram/references/icons.md",
+          "changes": "CNCF and Databricks icon-source notes (community catalog, marketing glyphs, full product name beside the icon) adapted from SKILL.md and recast as name=URL under this script's network gate; the name:databricks/ and name:cncf/ spec forms are not in this script. Not an advance of the 9175bde import pin.",
+          "relationship": "adapted",
+          "credit": "caru-ini (stack-diagram); Orbyn adaptations by Anh Dang and contributors",
+          "copyright": "Copyright (c) 2026 caru-ini",
+          "license": "MIT",
+          "source": "https://github.com/caru-ini/stack-diagram/blob/1b375941783ff0b1503b91afa079cdf59a966523/skills/stack-diagram/SKILL.md",
+          "revision": "1b375941783ff0b1503b91afa079cdf59a966523",
+          "license_file": "skills/stack-diagram/references/upstream/stack-diagram/LICENSE",
+          "license_sha256": "7b153fc3f5f1ccce2b9ac98a35301c666c025db85d6c44565e13304774d144a9"
         }
       ],
       "authoring": [
@@ -5123,13 +5177,6 @@
           "revision": "f333b47160442dc28f10b6e3c026ecbdac181ff8",
           "license": "MIT",
           "relationship": "reviewed 2026-11-16; tile radius 12px and redrawn examples not adopted, this template keeps its 8px radius"
-        },
-        {
-          "credit": "caru-ini",
-          "source": "https://github.com/caru-ini/stack-diagram/tree/1b375941783ff0b1503b91afa079cdf59a966523",
-          "revision": "1b375941783ff0b1503b91afa079cdf59a966523",
-          "relationship": "reviewed; built-file reading rule and CNCF and Databricks icon sources restated in references, share.py and gallery step not adopted, assets/template.html and scripts untouched; not an advance of the pin",
-          "license": "MIT"
         }
       ]
     },
