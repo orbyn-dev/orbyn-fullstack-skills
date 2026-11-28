@@ -118,7 +118,7 @@
       "relationship": "maintained-adaptation"
     },
     "references/build-and-render.md": {
-      "sha256": "3b64b7f7b3b399a6c49ee9fac7401b1847409b41c291fa06183f1d447cc02a8c",
+      "sha256": "d69069b07b12fded224546a88631f8a65213d36d72d849d7b119c02cb19a20d4",
       "source_path": "skills/stack-diagram/SKILL.md",
       "original_sha256": "b32b05b7eeb0f93fcc297fa1e1d8e56a7306b6b7c989c4ed4f8522a996a9086e",
       "relationship": "maintained-adaptation"

@@ -42,7 +42,7 @@ happened, so reconcile it or retry under a bounded policy.
 
 ## Traps to check
 
-- `async` does not leave the current actor for CPU work, and `Task { }` inherits the enclosing isolation. A `nonisolated` async function runs on the caller's actor only when approachable concurrency enables `NonisolatedNonsendingByDefault` (SE-0461); otherwise it runs concurrently; use `@concurrent` where that feature is available. Module default isolation (SE-0466) can make unannotated code MainActor. Read the build settings before moving work.
+- `async` does not leave the current actor for CPU work, and `Task { }` inherits the enclosing isolation. A `nonisolated` async function runs on the caller's actor when it is marked `nonisolated(nonsending)`, or when `NonisolatedNonsendingByDefault` (SE-0461) is on, directly or through approachable concurrency; otherwise it runs concurrently; use `@concurrent` where that feature is available. Module default isolation (SE-0466) can make unannotated code MainActor. Read the build settings before moving work.
 - A struct copy still aliases any stored class reference. Copying `[Box]` is not a deep snapshot; use immutable value payloads or an explicit copy when isolation needs one.
 - `some` is one hidden concrete type and `any` is an existential. Extension-only methods do not gain dynamic dispatch when a concrete type shadows the name; protocol requirements do.
 - Keep noncopyable and transfer features gated to the declared compiler and language mode.
