@@ -95,7 +95,9 @@ before relying on it.
 - Matching can depend on the machine's globalization settings. Record on the machine
   the code runs on.
 - `ConvertFrom-Json` date handling depends on the runtime: PowerShell 7 turns
-  ISO-date-shaped strings into dates by default (7.5 `-DateKind String` keeps them as
+  ISO 8601 timestamps (date, `T`, time) into dates by default, while date-only strings
+  such as `"2024-01-01"` stay strings (7.5 `-DateKind String` keeps them as
   strings), while Windows PowerShell 5.x keeps them as strings. Record the source's
-  PowerShell version and command settings before choosing the Rust representation.
+  PowerShell version and command settings, and replay real inputs through it, before
+  choosing the Rust representation.
 - Pass the clock and random seed in as parameters.
