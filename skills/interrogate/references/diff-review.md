@@ -46,10 +46,10 @@ Exclude a file only for one of these reasons, and record the reason:
 | Reason | Rule |
 | --- | --- |
 | `binary` | Git reports it as binary. |
-| `secret` | The old or new path is a credential file: `.env` or `.env.*` (but not `.env.example`, `.env.sample` or `.env.template`), `.ssh/`, `id_rsa`, `id_dsa`, `id_ecdsa`, `id_ed25519`, `.netrc`, `_netrc`, `.npmrc`, `.pypirc`, `.dockercfg`. No include rule admits it. Never open it. |
+| `secret` | The old or new path is a credential file: `.env` or `.env.*` (but not `.env.example`, `.env.sample` or `.env.template`), `.ssh/`, `id_rsa`, `id_dsa`, `id_ecdsa`, `id_ed25519`, `.netrc`, `_netrc`, `.npmrc`, `.pypirc`, `.dockercfg`. No include rule admits it, because a credential's content must not reach a reviewer, a finding or a log. Never open it. |
 | `user-excluded` | Matches a pattern the user or project gave. An explicit include beats the next two rules. |
 | `extension` | Not a source, config, query, markup or build file. |
-| `default-path` | Test files, snapshots, fixtures and `testdata/`; generated code (`*.generated.*`, `*.pb.go`, `*.gen.go`, minified bundles); dependency and build output (`node_modules/`, `vendor/`, `dist/`, `target/`, `.venv/`, `Pods/`, framework caches); lockfiles. Review tests only when the user or project includes them. |
+| `default-path` | Test files (C and C++ included: `*_test`, `*_tests`, `*_unittest`, `*_benchmark` with a `.c`, `.cc`, `.cpp` or `.cxx` extension, and `test/`, `tests/`, `unittests/`, `bench/` and `benchmarks/` trees of C and C++ sources and headers, so a CUDA kernel under `tests/` stays in), snapshots, fixtures and `testdata/`; generated code (`*.generated.*`, `*.pb.go`, `*.gen.go`, minified bundles); dependency and build output (`node_modules/`, `vendor/`, `dist/`, `target/`, `.venv/`, `Pods/`, framework caches); lockfiles. Review tests only when the user or project includes them. |
 | `deleted` | Removed. Not reviewed, but its old side stays available as context, because a removed interface can still break callers. |
 | `too-large` | Too big to read at once. Write the diff to a file outside the repository with `--output=<absolute path>`, read it all in chunks, then delete it. If Git fails or times out, retry, then mark the row `skipped: <error>`. |
 
@@ -211,3 +211,6 @@ disprove; removed guards are reportable, with old-side lines, where OCR keeps
 deleted code as context only; commit mode diffs against the first parent so a
 merge commit's changes are not hidden by a combined diff. The native pipeline
 drops a too-large file; we use the delegation skill's chunked read instead.
+The C and C++ test and benchmark globs and the secret-path reason follow the same
+project at commit `d4f568f` (`internal/config/allowlist`, `selection.go` docs);
+the globs are restated as prose rules, not copied as a pattern file.

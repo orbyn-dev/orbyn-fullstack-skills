@@ -52,6 +52,9 @@ A gesture has two phases, and most wrong-feeling gestures mix them up:
   velocity rather than a fixed-duration curve, so a fling and a slow drag land
   differently. Anything a gesture can catch mid-flight uses springs or transitions,
   never keyframes, which restart from zero.
+  Turn off a drag library's built-in release momentum when your own spring
+  finishes the motion, so two systems do not move the element. A CSS-only
+  component such as a sheet or hold-to-confirm may finish with a transition.
 - **Decide on distance or speed.** Commit when the drag passes its distance
   threshold or the release is a fast flick; a distance-only rule ignores flicks.
   Below both, snap back quickly.

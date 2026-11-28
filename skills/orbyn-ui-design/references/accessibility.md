@@ -37,6 +37,9 @@ Fix earlier items first.
 6. **Announcements (medium-high).** Critical errors use a live region; loading
    uses `aria-busy` or status text; a toast is never the only carrier of critical
    information; expanders use `aria-expanded` and `aria-controls`.
+   Keep the status visible, then announce it once without moving focus: web
+   `aria-live="polite"`, Android `liveRegion`, iOS 17+
+   `AccessibilityNotification.Announcement` at low priority.
 7. **Contrast and states (medium).** Enough contrast for text and icons. Hover-only
    behavior has a keyboard equivalent. Disabled state does not rely on colour
    alone. Never remove an outline without a visible replacement.
