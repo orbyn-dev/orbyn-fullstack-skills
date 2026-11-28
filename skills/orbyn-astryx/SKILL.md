@@ -52,7 +52,7 @@ spacing and elevation to their token families, component changes through the
 `components` field and `astryx theme targets`. Generate shades with the palette
 command rather than by hand. Chart renderers take Astryx's data colours: `dataVars` or
 `var(--color-data-*)` for SVG and DOM renderers, `useTheme().token()` values for Canvas
-and config-driven ones (`astryx docs data-colors-in-renderers`). Run `astryx theme build` for server-rendered apps when you
+and config-driven ones (`astryx docs visualization/data-colors-in-renderers`). Run `astryx theme build` for server-rendered apps when you
 change a theme; after an upgrade, the Dependabot PR rebuilds it. Eject (`swizzle`) a component only when a theme
 override cannot express the change, and say why.
 
@@ -75,13 +75,16 @@ component overrides flash on hydration.
 2. **Project agent files belong to the project.** `init` writes a managed block into
    `AGENTS.md` or `CLAUDE.md`, and a global install links a skill into folders such as
    `~/.claude/skills/astryx`. By default `init` writes the AGENTS.md block, and `init --to` moves it
-   (`astryx docs skill-places`). Leave both to the owners. If Astryx's own global
+   (`astryx docs cli/skill-places`). Leave both to the owners. If Astryx's own global
    `astryx` skill is loaded, treat it as reference; this skill's rules govern.
 3. **Adopting Astryx is a decision, not a step.** Adding it to an app that lacks it
    goes through [stack selection](../orbyn-stack-selection/SKILL.md) and the owner.
 4. **The hosted docs are optional.** Astryx's docs site serves an MCP endpoint. Adding
    that MCP server to a host is a configuration change: ask first.
-5. **Our checks still apply.** Verify in a real render: light and dark, the widths in
+5. **Sharing a page is publishing.** Rendering or exporting a page to a local file is
+   fine. Uploading or sharing it, as `astryx docs share-a-page` describes, needs the
+   user's OK first.
+6. **Our checks still apply.** Verify in a real render: light and dark, the widths in
    [design rules](../orbyn-ui-design/references/design-rules.md), and for a desktop app
    the built window's chrome. Review Astryx code with its rubric (`astryx docs
    is-my-code-good`), marking anything you could not see `not inspected`.
