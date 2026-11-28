@@ -941,6 +941,13 @@
           "source": "https://github.com/cursor/plugins/tree/2776ddd2355d6d6c8747d3964600f28daf62f049",
           "revision": "2776ddd2355d6d6c8747d3964600f28daf62f049",
           "relationship": "reviewed; pstack tree unchanged since c742dd6, later commits outside pstack; no source text or code imported; not an advance of original import pins"
+        },
+        {
+          "credit": "Expo contributors",
+          "source": "https://github.com/expo/skills/tree/8f2b6c0c65533e695243aa401eaa1cb6f1fe86c2",
+          "revision": "8f2b6c0c65533e695243aa401eaa1cb6f1fe86c2",
+          "relationship": "reviewed; release-safety methods restated in the existing owner, no source text, CLI commands or versions imported; not an advance of the a9e5bd3 import pin",
+          "license": "MIT"
         }
       ],
       "incorporated_material": [
@@ -1084,6 +1091,13 @@
           "effort": "medium",
           "date": "2026-11-23",
           "scope": "Cut the suite before buying CI speed"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-sonnet-5-5 (worker)",
+          "effort": "medium",
+          "date": "2026-11-29",
+          "scope": "Upstream corrections: mobile release gates, protected-branch builds, upload exclusions, credential ownership and private job JSON"
         }
       ]
     },
