@@ -7,7 +7,9 @@ description: "Optimize a measured REA analysis bottleneck while preserving evide
 
 Use this to reduce REA analysis cost, not ordinary application performance or
 test-suite speed. Route suite costs to [REA CI audit](../rea-ci-tests-audit/SKILL.md).
-Read the consuming checkout's instructions and current implementation; use
+Read the consuming checkout's instructions, its performance priorities and its
+tool-design and testing guides (under `docs/development/` in recent REA revisions,
+`docs/` in older ones) and current implementation; use
 [how](../how/SKILL.md) to trace unfamiliar source.
 
 Measure only when the change targets performance or a regression is suspected.
@@ -50,6 +52,24 @@ comparing performance across different coverage.
 - Prefer eliminating repeated interpretation or scanning at its owner.
 - Push selection to the earliest capable boundary and reuse validated immutable
   facts when appropriate.
+- Match the correction to the observed cost, and name the condition that keeps
+  answers identical:
+  - Repeated scans of validated facts: reuse existing order, a map or set index or a
+    single pass.
+  - A full re-parse or deep clone of an owned payload: validate once at the owning
+    decoder boundary.
+  - A secondary pass or spawn: skip it only when a small summary from the first pass
+    is exact for the primary stream.
+  - Full-file buffering of an archive: stream the hash and a prefix, read members
+    with random access, and re-verify the single descriptor's stability before
+    close.
+  - Re-indexing a whole collection per change: update secondary indexes
+    incrementally, tested equal to a full rebuild, with reset isolating snapshots.
+  - Unbounded listings or traversals: add optional `limit`/`offset` or
+    `max_depth`/`max_nodes` so producer work stops early. Omitted bounds stay
+    complete; a truncated reply reports `partial` with continuation facts.
+  - Unbounded pipe or IPC frame buffers: apply high-water pause and resume
+    backpressure, with cancellation and close still clean.
 - Avoid a new cache/index without a demonstrated cost. For reuse, define key, owner,
   invalidation, retained size and lifetime. Include result-affecting bytes,
   engine/schema/options and mapping; revalidate live state before calling it current.

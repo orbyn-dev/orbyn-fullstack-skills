@@ -125,7 +125,8 @@ The [vulnerability classes](vuln-classes.md) list each class's usual false posit
 Evidence proves the bug, not the data. Quote the code and config that matter;
 for a secret found in source, give its location and kind, never its value. Mask
 tokens, cookies, keys and other people's personal data in anything retained, keep
-only the fields that show the defect, and never retain raw request captures.
+only the fields that show the defect, and never retain raw request captures
+([evidence rules](evidence-and-variants.md#keep-secrets-and-personal-data-out-of-evidence)).
 
 Use distinct scratch roots. Target-controlled processes must finish before any
 result is retained. Promote only allowlisted, size-bounded regular single-link
@@ -196,7 +197,9 @@ own `not_run` check from the threat model when execution is authorized under
 section 3, and tries the alternate path to the same effect. It returns `closed`,
 `still open` or `regression` for each id, with the lines read and the checks run.
 An unrun check keeps the id `still open` with the missing result named. A passing
-focused test the engineer added is evidence, not the verification.
+focused test the engineer added is evidence, not the verification. Search the fixed
+root cause in its siblings and diff the revisions as in
+[variant checks](evidence-and-variants.md#check-variants-and-regressions).
 
 Remediation, live checks, issue publication, messages and hosted scanner runs
 remain separately authorized effects. Return the local result without requiring

@@ -8,8 +8,10 @@ description: "Prepare REA release notes from pinned upstream history when reques
 This local method prepares user-facing notes and attribution. It does not tag,
 merge, publish, fetch history or rewrite released notes without scope.
 
-Read the actual REA checkout's release policy when operating on that project.
-Without a checkout, use supplied verified history and keep its limits explicit. The
+Read the actual REA checkout's release policy when operating on that project: it is
+`docs/development/releasing.md` in recent revisions and `docs/releasing.md` in older
+ones, so open the path the checkout has. Without a checkout, use supplied verified
+history and keep its limits explicit. The
 [upstream review skill](../orbyn-upstream-review/SKILL.md) owns source freshness.
 
 ## Fix the editorial range
@@ -51,6 +53,9 @@ default.
 ## Preserve attribution
 
 Verify human author/coauthor/issue-reporter identities using actual metadata.
+Co-author trailers from coding agents (Claude, Cursor, Codex and Copilot) can resolve
+to GitHub accounts of type `User`; check the account before crediting it, treat an
+agent account as metadata rather than human credit, and keep it in the inventory.
 Unknown handles stay unknown; do not credit the merger as a substitute or guess
 accounts from email. Preserve source attribution and the project's credit rules;
 do not copy another maintainer's self-thanks or bot policy as a universal rule.

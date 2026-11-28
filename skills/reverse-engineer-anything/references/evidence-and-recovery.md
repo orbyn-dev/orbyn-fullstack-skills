@@ -52,6 +52,13 @@ Check the next tool's accepted input before composing it:
 - If no compatible retrieval exists, report the comparison as unavailable. Do
   not expand a summary into invented full evidence or bypass integrity checks.
 
+A retained reference works on the connection that holds it. If it is missing,
+import an exported bundle or supply the complete inline record; do not rerun a
+producer or retry an unchanged reference just to move a record. In a call with
+several sources, each can independently be inline or retained. Keep each source's
+identity, coverage and unknowns, and its domain role: a native dossier cannot stand
+in for a managed-member observation.
+
 Comparison requires identified targets, compatible observation roles, scope,
 versions and coverage. Different engine/options can explain a delta. Retain
 unsupported facets as unknown and avoid equating root-byte equality with runtime
@@ -82,7 +89,7 @@ Follow actual remediation, rather than guessing settings or fields.
 
 | Observation | Next step | Stop / preserve |
 | --- | --- | --- |
-| No tools or missing registration | Inspect supported local registration diagnostics, such as `rea doctor`, when available and in scope. Inspect the host connection state separately. | A skill install does not register MCP; doctor cannot establish a live connection. Prepare scoped setup only if authorized. When a client plugin supplied REA, the plugin owns the server: doctor and setup may report it missing, and applying setup would add a second server. Check the client's plugin list and launch error instead. |
+| No tools or missing registration | Tool-name prefixes belong to the client: find the REA operation in the client's actual tool listing and its server association before concluding it is absent, and do not assume an approval wildcard on a shared prefix covers this server. Inspect supported local registration diagnostics, such as `rea doctor`, when available and in scope. Inspect the host connection state separately. | A skill install does not register MCP; doctor cannot establish a live connection. Prepare scoped setup only if authorized. When a client plugin supplied REA, the plugin owns the server: doctor and setup may report it missing, and applying setup would add a second server. Check the client's plugin list and launch error instead. |
 | Connection dropped | Retry once only if safe to repeat or known not to have started. | If effects may already have happened, preserve uncertainty and inspect supported status/receipts first. Repeated drops need client reconnection, not repeated target actions. |
 | Server cannot start | Read the launch error; inspect actual PATH/runtime and registration. One retry is useful only with a transient explanation or changed condition. | Do not repeat the same unchanged startup failure. Explain a required human-only restart when the host cannot reconnect itself. |
 | `invalid_request` | Correct every reported field against the actual schema. | No unchanged retry or guessed newer fields. |
@@ -90,7 +97,7 @@ Follow actual remediation, rather than guessing settings or fields.
 | Timeout / cancellation | Read remediation, partial evidence and owned-resource status. | Client wait expiry does not prove server stop. Do not repeat possibly active/effectful work; do not assume a larger client deadline changes a provider limit. |
 | `cleanup_incomplete` or reported live owners | Use the exact owner's supported cleanup/recovery operation. Retry only unresolved resources. | Block replacement work needing those resources until release is confirmed; retain the primary failure and completed observations. Restarting the original analysis is not cleanup. |
 | Retryable resource capacity | Wait within the caller's budget for the reported active admission to finish, then make a bounded retry. | Do not restart to steal capacity or spin indefinitely. A nonretryable limit needs a supported smaller selection or an explicit limitation. |
-| Invalid configuration | Correct only the named setting, in its actual launch environment, within authorized configuration scope. | Restart only when required for startup-read settings. Do not invent `REA_*` controls, raise memory blindly or rewrite shared config. |
+| Invalid configuration | Correct only the named setting, in its actual launch environment, within authorized configuration scope. When the error names an editable runtime setting and its bounds, change it through the server's supported settings operation and retry after work and cleanup settle; it affects new work only, explicit per-call arguments win, and it does not change host deadlines or fixed limits. | Restart only when required for startup-read settings. Do not invent `REA_*` controls, raise memory blindly or rewrite shared config. |
 | Evidence integrity mismatch | Preserve the original record and diagnostic; obtain a fresh compatible observation if authorized. | Do not rewrite IDs, hashes, nulls or provenance to force acceptance. |
 
 Changing configuration, installing an engine, launching or attaching a target,
