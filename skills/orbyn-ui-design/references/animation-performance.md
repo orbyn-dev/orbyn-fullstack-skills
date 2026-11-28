@@ -48,7 +48,10 @@ exceptions.
   ends so it stops taking clicks. Do not animate `display` or `visibility` itself.
   When a dialog or menu closes, make it `inert` at once, which removes it from
   clicks, keyboard focus and assistive technology; only the visual removal waits for
-  the fade. Dropping pointer events alone still lets Tab reach it.
+  the fade. Dropping pointer events alone still lets Tab reach it. A native
+  `<dialog>` opened with `showModal()` keeps the rest of the page inert until
+  `close()` runs, so close it first and fade a supported exit transition or a
+  non-interactive copy.
 - Measure once, then animate with `transform`/`opacity`. For layout-like effects
   use FLIP: record first, apply the final state, record last, play the inverse
   transform back to identity.
