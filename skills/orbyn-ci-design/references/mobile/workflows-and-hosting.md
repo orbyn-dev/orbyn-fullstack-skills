@@ -31,6 +31,21 @@ or promote a cache/baseline simply because a prior job succeeded. Scope credenti
 permissions, concurrency and idempotency to actual effects. Local schema validation
 does not start cloud jobs or prove remote service readiness.
 
+## Release approval and trust
+
+Default to an approval job before a credentialed release pipeline's build and
+submit jobs; drop it only when the user asks for unattended releases and protected
+refs and credential policy supply that authorization. Build only from protected,
+reviewed branches or tags and restrict who can create release tags, because build
+jobs run project and dependency scripts with signing credentials available.
+
+For preview updates, approve the exact revision before the credentialed job: a label
+or an earlier revision's approval does not cover newly pushed code. Give preview jobs
+preview-only variables, and enable a separate transfer such as source-map upload only
+for a requested, verified integration. Submit each platform's own build output by ID.
+A store track in a profile decides the audience whatever the profile is named, and
+public release stays a separate, explicit step.
+
 ## Router hosting
 
 Server API routes need a compatible server export/adapter; a static client export

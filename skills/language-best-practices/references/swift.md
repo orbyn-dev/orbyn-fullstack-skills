@@ -4,11 +4,14 @@
 
 Inspect Package.swift, resolved dependencies, Xcode/Swift language mode and deployment targets. Concurrency checking and SDK availability depend on that actual configuration, so preserve the language mode during migration.
 
+Check `swift --version` and the language mode. The concurrency notes assume the 6.2 model or later.
+
 ## Apply at the affected boundary
 
 - Use value/reference semantics deliberately and make ownership of escaping closures explicit. Use weak captures for real retain cycles only; a weak owner silently disappearing can lose a necessary completion.
 - Respect actor isolation and Sendable contracts. Fix the owner of a demonstrated cross-actor mutation instead of silencing it. `@unchecked Sendable` requires an audited synchronization proof.
 - Treat cancellation as cooperative and keep child tasks attached to their lifecycle. Keep task groups bounded and drain them. A detached or unstructured Task needs explicit lifetime and error ownership, and cancelling a task does not roll back a remote write.
+- Choose the narrowest access level: `private` covers the declaration and its same-file extensions, `fileprivate` the whole file. Keep `public` and `package` for real boundaries.
 - Keep UI state on its platform owner, often MainActor. Preserve throwing errors and avoid forced unwrap/try on external data. Codable decoding does not establish domain authorization.
 
 ## Worked failure and correction
@@ -39,7 +42,7 @@ happened, so reconcile it or retry under a bounded policy.
 
 ## Traps to check
 
-- `async` does not leave the current actor for CPU work, and `Task { }` inherits the enclosing isolation. Nonisolated async functions run on the caller's actor with `NonisolatedNonsendingByDefault` (SE-0461), otherwise concurrently; use `@concurrent` where that feature is available. Module default isolation (SE-0466) can make unannotated code MainActor. Read the build settings before moving work.
+- `async` does not leave the current actor for CPU work, and `Task { }` inherits the enclosing isolation. A `nonisolated` async function runs on the caller's actor when it is marked `nonisolated(nonsending)`, or by default when `NonisolatedNonsendingByDefault` (SE-0461) is on, directly or through approachable concurrency; otherwise it runs concurrently. `@concurrent` overrides that default and always leaves the caller's actor, so use it for CPU work. Running on the caller's actor is not the function's isolation: a `Task { }` created inside a `nonisolated(nonsending)` function inherits `nonisolated`, not the caller's `MainActor`. Module default isolation (SE-0466) can make unannotated code MainActor. Read the build settings before moving work.
 - A struct copy still aliases any stored class reference. Copying `[Box]` is not a deep snapshot; use immutable value payloads or an explicit copy when isolation needs one.
 - `some` is one hidden concrete type and `any` is an existential. Extension-only methods do not gain dynamic dispatch when a concrete type shadows the name; protocol requirements do.
 - Keep noncopyable and transfer features gated to the declared compiler and language mode.

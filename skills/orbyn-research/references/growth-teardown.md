@@ -45,4 +45,53 @@ connected, which paid data tools they have, and a spending cap for paid calls.
    budget and channels. Each play gives effort, time to first result, the metric to
    watch and its cost. List plays to skip, and end with the one to start this week.
 
+## Compare a field first (landscape mode)
+
+For "what is everyone in this category doing", compare three to five competitors
+before tearing one down; fewer gives no pattern and more than six is noise. For each,
+list the same observable signals: ad and analytics tools on the homepage, email and
+verification records in DNS, page families in the sitemap with ten or more pages,
+and the channels in open job posts. Then sort every signal:
+
+- **Everyone shows it:** table stakes. A gap here is real, but close it only when it
+  fits the user's stage.
+- **Only one shows it:** that company's bet. Check whether it is also growing
+  fastest, using the same vendor's estimate for all.
+- **Nobody shows it:** an open lane or a dead end. Check search demand and an archived
+  copy for a page family that once existed before calling it an opportunity.
+- **Hiring leads the rest.** A channel hired for today shows as pages or programs in
+  three to six months.
+
+Signals are observed; strategy is inferred. "Has a Meta pixel" is observed, "runs Meta
+ads" needs the ad library, and "Meta ads drive growth" needs a full teardown. End with
+the one company to tear down first and one gap to close this month.
+
+## Where they are weak
+
+Copying what worked is half of a teardown; the other half is where the target loses.
+Read low-rated reviews the user supplies or can open by hand, "switched from" and
+"alternative" posts, price rises, search families the target dropped, markets it left
+and slow support found at stage 3. Give each theme its count, share of low reviews,
+first month and two short quotes with links. A theme needs five or more low reviews
+across more than one month; one loud thread is an anecdote.
+
+- A complaint about a recent change is the most usable, since those customers are
+  still deciding. A complaint that never changes is structural.
+- Complaints that grow with traffic can mean the target is winning.
+- Praise inside a low review shows what not to attack.
+- Attack the gap, not the company. Each comparative claim is true, current, dated and
+  sourced, and counsel checks it before a paid ad names a competitor.
+- Quote reviews without names or handles, and do not contact reviewers.
+
+Each theme the user can solve becomes a play: an alternative page, a switching offer,
+a positioning angle or a battle card. Also list what will not transfer, such as brand
+searches, years of links or an audience and funding the user lacks.
+
+## Launch radar
+
+On a repeat run, flag a likely launch when two or more of these land within a few
+weeks: a new subdomain, a trademark filing, new job titles in one area, a sitemap
+jump or a new domain verification. Name what the cluster points to, and say "no new
+moves" when there are none.
+
 Save each run with its pull dates, so a later run can show what changed.

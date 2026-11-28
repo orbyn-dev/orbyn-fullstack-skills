@@ -12,6 +12,12 @@ python3 scripts/build.py <job>/draft.html <job>/icons <job>/diagram.html
 
 The build embeds icons as data URIs, sanitises every SVG again and writes the footer credit. It fails on an unresolved token or anything that would load at view time. For a dark default, set `data-theme="dark"` on `<html>`. To show a deploy to a platform that is a group, point the arrow at the most representative node inside it and label the edge.
 
+Never read a built file whole. Its two font lines alone are about 80K characters of base64, and each icon adds 1 to 5K more, enough to flood the context. To change a diagram, edit `draft.html` and rebuild. When only the built file exists, print it with the data URIs cut short and edit its text and layout in place. `build.py` will not take a built file, because it needs the `%%CREDITS%%` token the build replaced, so adding an icon means rebuilding from a draft.
+
+```bash
+sed -E 's#(;base64,)[A-Za-z0-9+/=]{64,}#\1...#g' <job>/diagram.html
+```
+
 ## Render and look
 
 ```bash
