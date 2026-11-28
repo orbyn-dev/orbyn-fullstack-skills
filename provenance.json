@@ -1822,6 +1822,13 @@
           "effort": "default",
           "date": "2026-11-28",
           "scope": "Routing and adjacent cases for the rust-migration skill"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-sonnet-5-5 (worker)",
+          "effort": "medium",
+          "date": "2026-11-29",
+          "scope": "Added routing cases for the REA tool audit and environment-bundle wording"
         }
       ],
       "reviewed_inspiration": [

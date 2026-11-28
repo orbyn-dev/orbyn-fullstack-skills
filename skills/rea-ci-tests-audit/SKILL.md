@@ -72,8 +72,9 @@ If fixes are authorized, change the owning boundary and verify affected consumer
 and meaningful negative cases. Do not suppress failures, blanket-retry, raise all
 timeouts or prune checks solely to make CI green. A slow-host failure at a literal
 test, child-process or wait deadline is a design fault: remove the literal in favor of
-waiting on the observable event, rather than raising the number, and keep any
-check that proves a result arrives promptly as an explicit,
+waiting on the observable event, rather than raising the number. Keep a separate,
+generous failure deadline on each such wait so a missing event fails the test and
+runs cleanup. Keep any check that proves a result arrives promptly as an explicit,
 separately named oracle. Run a full suite for broad risk
 or unresolved discovery, not for every documentation correction.
 

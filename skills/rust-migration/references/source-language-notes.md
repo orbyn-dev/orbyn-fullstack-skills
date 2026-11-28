@@ -16,7 +16,8 @@ before relying on it.
   greater. Port the comparison, not `f64::max`.
 - `str.isalpha` is letters only; `char::is_alphanumeric` also takes digits. Match the
   original's rule by Unicode category.
-- Set order comes from hashing, so sort before output. Tuples, sets, bytes and dicts
+- Set order comes from hashing. Keep the order the recorded original emits; sorting
+  is a separate decision the person approves. Tuples, sets, bytes and dicts
   with non-string keys need an explicit mapping where they cross a boundary.
 - Code already compiled by numba, Cython or jax gains little from a port.
 - Pass the clock and random seed in as parameters so the recording and the port see the
@@ -32,8 +33,8 @@ before relying on it.
   disagree on opposite halves.
 - `parseInt("12px")` is 12 (it reads a prefix). `sort` with no comparator compares as
   strings, so `[10, 9, 1]` becomes `[1, 10, 9]`.
-- Object keys that look like integers come first in numeric order, then the rest in
-  insertion order. `delete` on an ordered map needs `shift_remove`, not `remove`.
+- Array-index keys (`"2"`, `"10"`) come first in ascending order, then other string
+  keys (`"01"` included) in insertion order. `delete` on an ordered map needs `shift_remove`, not `remove`.
 - A JS string can hold a lone surrogate; a Rust `String` cannot. Report it as a known
   difference instead of altering the value.
 - `Intl`, `localeCompare` and `Date.parse` depend on the engine's locale data and
@@ -93,6 +94,7 @@ before relying on it.
   `/` gives a double, and `[int]` casts round halves to even. Write each conversion out.
 - Matching can depend on the machine's globalization settings. Record on the machine
   the code runs on.
-- `ConvertFrom-Json` turns ISO-date-shaped strings into dates unless told otherwise;
-  a port that reads JSON must do the same.
+- `ConvertFrom-Json` turns ISO-date-shaped strings into dates by default, but PowerShell
+  7.5 `-DateKind String` keeps them as strings; check the source command's settings
+  before choosing the Rust representation.
 - Pass the clock and random seed in as parameters.

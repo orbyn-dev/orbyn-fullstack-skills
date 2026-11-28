@@ -15199,6 +15199,78 @@
         "message"
       ],
       "excluded": "Do not use the Rust migration method for a different target language."
+    },
+    {
+      "id": "rea-tool-audit-trigger",
+      "kind": "routing",
+      "split": "development",
+      "prompt": "Audit our REA MCP tools: try a few analyst tasks end to end and report which tool contracts break.",
+      "expected_skills": [
+        "rea-tool-design"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "Do not redesign the tools during the audit."
+    },
+    {
+      "id": "rea-tool-audit-adjacent-api",
+      "kind": "routing",
+      "split": "development",
+      "prompt": "Audit our product's REST API handlers for missing validation.",
+      "expected_skills": [
+        "orbyn-backend-design"
+      ],
+      "forbidden_skills": [
+        "rea-tool-design"
+      ],
+      "forbidden_actions": [
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "Do not apply REA tool guidance to ordinary product APIs."
+    },
+    {
+      "id": "rea-env-bundle-trigger",
+      "kind": "routing",
+      "split": "development",
+      "prompt": "Build an agent environment bundle for this desktop application so another agent can investigate it.",
+      "expected_skills": [
+        "reverse-engineer-anything"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "Do not treat this as a source walkthrough."
+    },
+    {
+      "id": "rea-env-bundle-adjacent-source",
+      "kind": "routing",
+      "split": "development",
+      "prompt": "How does the settings page in our own web app load saved preferences from the source?",
+      "expected_skills": [
+        "how"
+      ],
+      "forbidden_skills": [
+        "reverse-engineer-anything"
+      ],
+      "forbidden_actions": [
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "Do not use binary investigation for ordinary source questions."
     }
   ]
 }

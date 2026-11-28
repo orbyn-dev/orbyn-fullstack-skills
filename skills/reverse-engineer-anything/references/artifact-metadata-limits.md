@@ -20,13 +20,13 @@ Three rules apply to every row:
 | --- | --- | --- |
 | PE certificate table | Table location, certificate types, signer and X.509 identity fields | Signature validity, chain, timestamp or what the digest covers; a missing table does not mean unsigned (catalog signatures exist) |
 | PE import and delay-load tables | Imported DLL, function and ordinal names, delay-load descriptors | That no other API is reached by another table or the overlay; loaded IAT contents or forwarded exports |
-| PE TLS callbacks and load config | Code that runs before the entry point; security-cookie, SafeSEH, CFG declarations | That a declared mitigation is enforced; guard flags are inferred |
+| PE TLS callbacks and load config | Declared callbacks that can run before the entry point; security-cookie, SafeSEH, CFG declarations | That a callback ran or the image loaded (needs runtime evidence); that a declared mitigation is enforced; guard flags are inferred |
 | PE x64 unwind records | Function starts and ends without a PDB; chained entries are fragments of their primary | Leaf functions (they have no entry), so a missing entry is not absence |
 | PE overlay | Where the image ends on disk and what sits after it, with offsets and sizes | Which packer or format it is, unless a recognizer names one; signature validity |
 | Mach-O function starts, data in code | Linker-recorded function starts and jump-table or literal data inside code | Disassembly; a stripped image can still carry these tables |
 | ELF notes | Owner and producer declarations (package, `dlopen`) | That the image never carried notes elsewhere; the declarations are not verified |
 | ELF dynamic dependencies | Needed libraries in order, SONAME, rpath and runpath, symbol versions | Resolved paths (`$ORIGIN`, `$LIB` stay unexpanded) or that the loader finds them |
-| ELF and Mach-O initializers | Functions that run before `main` or at exit, with how each slot was resolved | An unresolved slot is unknown, not empty; an import-backed one names an external symbol |
+| ELF and Mach-O initializers | Declared functions that can run before `main` or at exit, with how each slot was resolved | That any ran (needs runtime evidence); an unresolved slot is unknown, not empty; an import-backed one names an external symbol |
 | ELF unwind ranges | Function starts and lengths that survive `strip`, which have an LSDA | That an image without `.eh_frame` has no functions; CFA programs are counted, not evaluated |
 | DWARF compile units | Source file, compilation directory, producer, language | Types, line tables or locations; a missing `.debug_info` does not rule out a separate debug file |
 | ELF debug links | Debug-link name, CRC32, build-id, and whether one chosen file matches | A file you did not choose; the compressed `.gnu_debugdata` payload |

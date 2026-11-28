@@ -25,7 +25,9 @@ provider's own API.
 
 ## Audit existing tools
 
-Scope a few representative analyst tasks, run the live workflow for each, and keep
+Scope a few representative analyst tasks, run the live workflow for each (with no
+runnable REA environment, audit from source only, never install a runtime, and mark
+live behaviour unverified), and keep
 reproduced bugs, supported limits, design opportunities and unverified claims apart.
 Check rendered prompts, guided workflows and packaged skill advice against the live
 contracts, and try the handoffs they suggest. Report working alternatives and
