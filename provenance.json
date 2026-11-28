@@ -5052,26 +5052,26 @@
       "reviewed_sources": [
         {
           "credit": "Anthropic, PBC (anthropics/skills)",
-          "source": "https://github.com/anthropics/skills/tree/1780c5e5a552fd4d1c9d6a7b0cab26b0c2bef064/skills/docx",
-          "revision": "1780c5e5a552fd4d1c9d6a7b0cab26b0c2bef064",
+          "source": "https://github.com/anthropics/skills/tree/e4bb5d960d87126ff3b3a8af1a104b7db67560ba/skills/docx",
+          "revision": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
           "relationship": "bundled unmodified snapshot; Apache-2.0; see snapshot.json"
         },
         {
           "credit": "Anthropic, PBC (anthropics/skills)",
-          "source": "https://github.com/anthropics/skills/tree/1780c5e5a552fd4d1c9d6a7b0cab26b0c2bef064/skills/pdf",
-          "revision": "1780c5e5a552fd4d1c9d6a7b0cab26b0c2bef064",
+          "source": "https://github.com/anthropics/skills/tree/e4bb5d960d87126ff3b3a8af1a104b7db67560ba/skills/pdf",
+          "revision": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
           "relationship": "bundled unmodified snapshot; Apache-2.0; see snapshot.json"
         },
         {
           "credit": "Anthropic, PBC (anthropics/skills)",
-          "source": "https://github.com/anthropics/skills/tree/1780c5e5a552fd4d1c9d6a7b0cab26b0c2bef064/skills/pptx",
-          "revision": "1780c5e5a552fd4d1c9d6a7b0cab26b0c2bef064",
+          "source": "https://github.com/anthropics/skills/tree/e4bb5d960d87126ff3b3a8af1a104b7db67560ba/skills/pptx",
+          "revision": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
           "relationship": "bundled unmodified snapshot; Apache-2.0; see snapshot.json"
         },
         {
           "credit": "Anthropic, PBC (anthropics/skills)",
-          "source": "https://github.com/anthropics/skills/tree/1780c5e5a552fd4d1c9d6a7b0cab26b0c2bef064/skills/xlsx",
-          "revision": "1780c5e5a552fd4d1c9d6a7b0cab26b0c2bef064",
+          "source": "https://github.com/anthropics/skills/tree/e4bb5d960d87126ff3b3a8af1a104b7db67560ba/skills/xlsx",
+          "revision": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
           "relationship": "bundled unmodified snapshot; Apache-2.0; see snapshot.json"
         }
       ],
@@ -5089,6 +5089,13 @@
           "effort": "medium",
           "date": "2026-11-16",
           "scope": "Advanced the bundled Anthropic docx, pptx, xlsx and pdf snapshots to 1780c5e; pdf renames, pptx slide_text.py and apply_theme.js"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-sonnet-5-5 (worker)",
+          "effort": "medium",
+          "date": "2026-11-29",
+          "scope": "Advanced the bundled Anthropic docx, pptx, xlsx and pdf snapshots to e4bb5d9: unpack step, zip -XrDy, shared _unpack, soffice.py cuts outside links; added the defusedxml note"
         }
       ]
     },
