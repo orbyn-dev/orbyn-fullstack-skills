@@ -30,15 +30,22 @@ to [language guidance](../language-best-practices/SKILL.md).
 3. **Write the blueprint.** Cover the source modules and state, target crate and
    module map, error and ownership model, parity contract, benchmark plan, slice
    order and open questions. Use the [blueprint and PGO reference](references/blueprint-and-pgo.md).
-   If the person wants to review the blueprint before code changes, stop here and
-   hand it over.
+   Ask each unit's end state: `replace`, `bindings` (callers keep the new code
+   through its bindings, so that surface is public API) or `scaffold` (bindings are
+   deleted at cutover). If the person wants to review the blueprint before code
+   changes, stop here and hand it over.
 4. **Build the parity harness before the port.** Treat the original's recorded
    behavior as the specification. Follow [rewrite parity](../figure-it-out/references/rewrite-parity.md):
    settle what counts as equal, record from the outside, replay the original
    against its own recording, and keep a front door that falls back to the
    original until each slice is ported. Include error paths, exit codes, edge
-   cases and the language traps in the [Rust porting guide](../language-best-practices/references/rust.md#porting-into-rust).
-5. **Port vertical slices.** Move one replayable slice at a time. Keep the
+   cases and the language traps in the [Rust porting guide](../language-best-practices/references/rust.md#porting-into-rust)
+   and the [source-language notes](references/source-language-notes.md). Record side
+   effects (mail, webhooks, database writes) against local fakes and a sandbox
+   database, compared by dump after a reset.
+5. **Port vertical slices.** Keep the port map and rules record from
+   [rewrite parity](../figure-it-out/references/rewrite-parity.md#keep-a-port-map-and-a-rules-record)
+   current, and read the rules before each slice. Move one replayable slice at a time. Keep the
    fallback until the slice passes. Preserve the original's observable errors,
    ordering and numeric behavior before making the code more idiomatic. Use safe
    ownership and `Result` for expected failures; do not put `unwrap` or `expect`
@@ -107,6 +114,7 @@ fallback until the full replay is green.
 - Blueprint sections, benchmark ledger and LLVM PGO: [blueprint and PGO](references/blueprint-and-pgo.md).
 - Recording and replaying the original: [rewrite parity](../figure-it-out/references/rewrite-parity.md).
 - Rust ownership, numeric, string and regex traps: [Rust guide](../language-best-practices/references/rust.md#porting-into-rust).
+- Python, TypeScript, JavaScript, Swift, PHP, Ruby or PowerShell source: [source-language notes](references/source-language-notes.md).
 - Test design and critical-property checks: [tdd](../tdd/SKILL.md).
 - Decision and evidence trail: [show me your work](../show-me-your-work/SKILL.md).
 - A replay gate in CI: [CI design](../orbyn-ci-design/SKILL.md).

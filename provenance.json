@@ -526,6 +526,13 @@
           "effort": "medium",
           "date": "2026-11-18",
           "scope": "Rewrite parity reference adapted from rust-anything (MIT)"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-sonnet-5-5 (worker)",
+          "effort": "medium",
+          "date": "2026-11-29",
+          "scope": "Rewrite parity: end state, side-effect and database comparison, port map, rules record and drift replay, from rust-anything f887e50 review"
         }
       ],
       "incorporated_material": [
@@ -540,6 +547,18 @@
           "license_file": "skills/figure-it-out/references/rust-anything-LICENSE.txt",
           "license_sha256": "f7c6d76768cf5bdcd8fbc9f4df6b040789ed9802707e49987dd8357a6bd92759",
           "changes": "Record-and-replay method (equivalence bar, outside recording, two runs to separate noise, front door with falling fallback rate, mismatch is a port bug) rewritten for any language pair with the CLI optional; no tool code or command reference copied, nothing run from the source."
+        },
+        {
+          "relationship": "adapted",
+          "credit": "Erkam Yaman (erkamyaman, rust-anything); Orbyn adaptations by Anh Dang and contributors",
+          "copyright": "Copyright (c) 2026 Erkam Yaman (erkamyaman)",
+          "license": "MIT",
+          "source": "https://github.com/erkamyaman/rust-anything/tree/f887e503a7a2cfb28e186541d337d165a863776b/skills/rust-anything",
+          "revision": "f887e503a7a2cfb28e186541d337d165a863776b",
+          "local_path": "skills/figure-it-out/references/rewrite-parity.md",
+          "license_file": "skills/figure-it-out/references/rust-anything-LICENSE.txt",
+          "license_sha256": "f7c6d76768cf5bdcd8fbc9f4df6b040789ed9802707e49987dd8357a6bd92759",
+          "changes": "Whole-app methods added in our words, with the CLI left out: per-unit end state, recording side effects and comparing database dumps after a reset, a port map with measured state, a recorded rules file, drift replay. The candidate is dual-licensed MIT or Apache-2.0; we take it under MIT, and its LICENSE-MIT is byte-identical to the stored file (same sha256). The earlier pin-era entry stays for text adapted at 94a9f2d. No tool code or command reference copied, nothing run from the source."
         }
       ]
     },
@@ -4595,7 +4614,7 @@
       "copyright": "Copyright (c) 2026 Anh Dang and Orbyn contributors",
       "license": "MIT",
       "source": "https://github.com/orbyn-dev/orbyn-fullstack-skills/tree/main/skills/rust-migration",
-      "changes": "New Orbyn skill for porting legacy codebases to Rust: source and baseline confirmation, parity-first vertical slices, a benchmark ledger and optional LLVM PGO. Written in Orbyn's words with an original reference; no upstream text, script or template copied. Google's migrate-to-rust skill was reviewed for its stage structure; its telemetry scorecard, first-person story and infographic were not adopted.",
+      "changes": "New Orbyn skill for porting legacy codebases to Rust: source and baseline confirmation, parity-first vertical slices, a benchmark ledger and optional LLVM PGO. Written in Orbyn's words with an original reference; no upstream text, script or template copied. Google's migrate-to-rust skill was reviewed for its stage structure; its telemetry scorecard, first-person story and infographic were not adopted. Source-language notes and the end-state, side-effect, port-map and rules-record steps were restated in our words from erkamyaman/rust-anything at f887e50 (MIT, taken under MIT from its dual MIT/Apache-2.0 licence); no upstream text copied.",
       "reviewed_inspiration": [
         {
           "credit": "Google LLC (google/skills, migrate-to-rust)",
@@ -4603,6 +4622,13 @@
           "revision": "10c799ee69bcdb10b82836403d1531bfcc3d9d24",
           "license": "Apache-2.0",
           "relationship": "reviewed-inspiration; no upstream text or code imported"
+        },
+        {
+          "credit": "Erkam Yaman (erkamyaman, rust-anything)",
+          "source": "https://github.com/erkamyaman/rust-anything/tree/f887e503a7a2cfb28e186541d337d165a863776b/skills/rust-anything",
+          "revision": "f887e503a7a2cfb28e186541d337d165a863776b",
+          "license": "MIT",
+          "relationship": "reviewed-inspiration; per-language porting facts (Python, TypeScript, JavaScript, Swift, PHP, Ruby, PowerShell) and whole-app method restated in our words, no upstream text or code imported"
         }
       ],
       "authoring": [
@@ -4612,6 +4638,13 @@
           "effort": "default",
           "date": "2026-11-28",
           "scope": "New rust-migration skill, blueprint/PGO reference, catalog, provenance, docs and routing cases"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-sonnet-5-5 (worker)",
+          "effort": "medium",
+          "date": "2026-11-29",
+          "scope": "Source-language notes reference and end-state, side-effect, port-map and rules steps, from rust-anything f887e50 review"
         }
       ]
     },
