@@ -544,6 +544,13 @@
           "effort": "medium",
           "date": "2026-11-18",
           "scope": "Rewrite parity reference adapted from rust-anything (MIT)"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-sonnet-5-5 (worker)",
+          "effort": "medium",
+          "date": "2026-11-29",
+          "scope": "Rewrite parity: end state, side-effect and database comparison, port map, rules record and drift replay, from rust-anything f887e50 review"
         }
       ],
       "incorporated_material": [
@@ -558,6 +565,18 @@
           "license_file": "skills/figure-it-out/references/rust-anything-LICENSE.txt",
           "license_sha256": "f7c6d76768cf5bdcd8fbc9f4df6b040789ed9802707e49987dd8357a6bd92759",
           "changes": "Record-and-replay method (equivalence bar, outside recording, two runs to separate noise, front door with falling fallback rate, mismatch is a port bug) rewritten for any language pair with the CLI optional; no tool code or command reference copied, nothing run from the source."
+        },
+        {
+          "relationship": "adapted",
+          "credit": "Erkam Yaman (erkamyaman, rust-anything); Orbyn adaptations by Anh Dang and contributors",
+          "copyright": "Copyright (c) 2026 Erkam Yaman (erkamyaman)",
+          "license": "MIT",
+          "source": "https://github.com/erkamyaman/rust-anything/tree/f887e503a7a2cfb28e186541d337d165a863776b/skills/rust-anything",
+          "revision": "f887e503a7a2cfb28e186541d337d165a863776b",
+          "local_path": "skills/figure-it-out/references/rewrite-parity.md",
+          "license_file": "skills/figure-it-out/references/rust-anything-LICENSE.txt",
+          "license_sha256": "f7c6d76768cf5bdcd8fbc9f4df6b040789ed9802707e49987dd8357a6bd92759",
+          "changes": "Whole-app methods added in our words, with the CLI left out: per-unit end state, recording side effects and comparing database dumps after a reset, a port map with measured state, a recorded rules file, drift replay. The candidate is dual-licensed MIT or Apache-2.0; we take it under MIT, and its LICENSE-MIT is byte-identical to the stored file (same sha256). The earlier pin-era entry stays for text adapted at 94a9f2d. No tool code or command reference copied, nothing run from the source."
         }
       ]
     },
@@ -1870,6 +1889,13 @@
           "effort": "default",
           "date": "2026-11-28",
           "scope": "Routing and adjacent cases for the rust-migration skill"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-sonnet-5-5 (worker)",
+          "effort": "medium",
+          "date": "2026-11-29",
+          "scope": "Added routing cases for the REA tool audit and environment-bundle wording"
         },
         {
           "tool": "Claude Code",
@@ -3388,6 +3414,23 @@
           "effort": "medium",
           "date": "2026-11-06",
           "scope": "Measure only for performance work, from REA upstream review"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-sonnet-5-5 (worker)",
+          "effort": "medium",
+          "date": "2026-11-29",
+          "scope": "Optimization patterns and moved doc paths, from REA 295bdfa review"
+        }
+      ],
+      "reviewed_guidance": [
+        {
+          "credit": "REA contributors",
+          "source": "https://github.com/morluto/rea/tree/295bdfaf73d4102928bd9043dc5f44d03fda9a86/.agents/skills",
+          "revision": "295bdfaf73d4102928bd9043dc5f44d03fda9a86",
+          "license": "MIT",
+          "relationship": "adapted, partly verbatim (MIT, licence already in the skill); measure-only-for-performance rule already local; correction table (owned-payload validate once, streaming hash, incremental index, bounded listings, backpressure) adapted from the source text; historical source pin unchanged",
+          "local_record": "skills/reverse-engineer-anything/references/source-record.md"
         }
       ]
     },
@@ -3405,6 +3448,23 @@
           "model": "unrecorded",
           "date": "2026-11-02",
           "scope": "Work before this record existed"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-sonnet-5-5 (worker)",
+          "effort": "medium",
+          "date": "2026-11-29",
+          "scope": "Moved release doc path and agent co-author credit rule, from REA 295bdfa review"
+        }
+      ],
+      "reviewed_guidance": [
+        {
+          "credit": "REA contributors",
+          "source": "https://github.com/morluto/rea/tree/295bdfaf73d4102928bd9043dc5f44d03fda9a86/.agents/skills",
+          "revision": "295bdfaf73d4102928bd9043dc5f44d03fda9a86",
+          "license": "MIT",
+          "relationship": "selected-guidance-adaptation; Copilot co-author credit rule and moved release doc path adapted, partly verbatim (MIT, licence already in the skill); historical source pin unchanged",
+          "local_record": "skills/reverse-engineer-anything/references/source-record.md"
         }
       ]
     },
@@ -3422,6 +3482,23 @@
           "model": "unrecorded",
           "date": "2026-11-02",
           "scope": "Work before this record existed"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-sonnet-5-5 (worker)",
+          "effort": "medium",
+          "date": "2026-11-29",
+          "scope": "Moved testing doc path and literal-deadline rule, from REA 295bdfa review"
+        }
+      ],
+      "reviewed_guidance": [
+        {
+          "credit": "REA contributors",
+          "source": "https://github.com/morluto/rea/tree/295bdfaf73d4102928bd9043dc5f44d03fda9a86/.agents/skills",
+          "revision": "295bdfaf73d4102928bd9043dc5f44d03fda9a86",
+          "license": "MIT",
+          "relationship": "selected-guidance-adaptation; moved testing doc path and test-deadline rule adapted, partly verbatim (MIT, licence already in the skill); historical source pin unchanged",
+          "local_record": "skills/reverse-engineer-anything/references/source-record.md"
         }
       ]
     },
@@ -3446,6 +3523,23 @@
           "effort": "medium",
           "date": "2026-11-06",
           "scope": "Provider and audit checks, from REA upstream review"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-sonnet-5-5 (worker)",
+          "effort": "medium",
+          "date": "2026-11-29",
+          "scope": "Audit mode, provider-backed verification, pagination and schema rules and moved doc paths, from REA 295bdfa review"
+        }
+      ],
+      "reviewed_guidance": [
+        {
+          "credit": "REA contributors",
+          "source": "https://github.com/morluto/rea/tree/295bdfaf73d4102928bd9043dc5f44d03fda9a86/.agents/skills",
+          "revision": "295bdfaf73d4102928bd9043dc5f44d03fda9a86",
+          "license": "MIT",
+          "relationship": "selected-guidance-adaptation; audit mode, provider-backed verification, pagination, flat-schema and shared-runner rules adapted, partly verbatim (MIT, licence already in the skill); historical source pin unchanged",
+          "local_record": "skills/reverse-engineer-anything/references/source-record.md"
         }
       ]
     },
@@ -3543,6 +3637,14 @@
           "license": "MIT",
           "relationship": "selected-guidance-adaptation; benchmark scope, provider and audit checks and plugin-owned server recovery adapted in our words; new tool inventory reviewed only; historical source pin unchanged",
           "local_record": "skills/reverse-engineer-anything/references/source-record.md"
+        },
+        {
+          "credit": "REA contributors",
+          "source": "https://github.com/morluto/rea/tree/295bdfaf73d4102928bd9043dc5f44d03fda9a86/.agents/skills",
+          "revision": "295bdfaf73d4102928bd9043dc5f44d03fda9a86",
+          "license": "MIT",
+          "relationship": "selected-guidance-adaptation; metadata-limit table, agent-environment building method, runtime-observation and recovery lessons adapted, partly verbatim (MIT, licence already in the skill); desktop build tooling, client list and tool inventory reviewed only; historical source pin unchanged",
+          "local_record": "skills/reverse-engineer-anything/references/source-record.md"
         }
       ],
       "authoring": [
@@ -3565,6 +3667,13 @@
           "effort": "medium",
           "date": "2026-11-06",
           "scope": "Origin-scoped capture, tri-state hardening, full batch results and desktop-application task rules, from REA 0beedcd review"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-sonnet-5-5 (worker)",
+          "effort": "medium",
+          "date": "2026-11-29",
+          "scope": "Artifact metadata limits, environment building, runtime and recovery rules and source record, from REA 295bdfa review"
         }
       ]
     },
@@ -4793,7 +4902,7 @@
       "copyright": "Copyright (c) 2026 Anh Dang and Orbyn contributors",
       "license": "MIT",
       "source": "https://github.com/orbyn-dev/orbyn-fullstack-skills/tree/main/skills/rust-migration",
-      "changes": "New Orbyn skill for porting legacy codebases to Rust: source and baseline confirmation, parity-first vertical slices, a benchmark ledger and optional LLVM PGO. Written in Orbyn's words with an original reference; no upstream text, script or template copied. Google's migrate-to-rust skill was reviewed for its stage structure; its telemetry scorecard, first-person story and infographic were not adopted.",
+      "changes": "New Orbyn skill for porting legacy codebases to Rust: source and baseline confirmation, parity-first vertical slices, a benchmark ledger and optional LLVM PGO. Written in Orbyn's words with an original reference; no upstream text, script or template copied. Google's migrate-to-rust skill was reviewed for its stage structure; its telemetry scorecard, first-person story and infographic were not adopted. Source-language notes (Python entries adapted, fragments kept) and the end-state, side-effect, port-map and rules-record steps were adapted from erkamyaman/rust-anything at f887e50 (MIT, taken under MIT from its dual MIT/Apache-2.0 licence); licence kept in the skill.",
       "reviewed_inspiration": [
         {
           "credit": "Google LLC (google/skills, migrate-to-rust)",
@@ -4801,6 +4910,27 @@
           "revision": "10c799ee69bcdb10b82836403d1531bfcc3d9d24",
           "license": "Apache-2.0",
           "relationship": "reviewed-inspiration; no upstream text or code imported"
+        },
+        {
+          "credit": "Erkam Yaman (erkamyaman, rust-anything)",
+          "source": "https://github.com/erkamyaman/rust-anything/tree/f887e503a7a2cfb28e186541d337d165a863776b/skills/rust-anything",
+          "revision": "f887e503a7a2cfb28e186541d337d165a863776b",
+          "license": "MIT",
+          "relationship": "reviewed-inspiration; whole-app method steps restated in our words, no code imported; per-language text is recorded under incorporated_material"
+        }
+      ],
+      "incorporated_material": [
+        {
+          "relationship": "adapted",
+          "credit": "Erkam Yaman (erkamyaman, rust-anything); Orbyn adaptations by Anh Dang and contributors",
+          "copyright": "Copyright (c) 2026 Erkam Yaman (erkamyaman)",
+          "license": "MIT",
+          "source": "https://github.com/erkamyaman/rust-anything/tree/f887e503a7a2cfb28e186541d337d165a863776b/skills/rust-anything",
+          "revision": "f887e503a7a2cfb28e186541d337d165a863776b",
+          "local_path": "skills/rust-migration/references/source-language-notes.md",
+          "license_file": "skills/rust-migration/references/rust-anything-LICENSE.txt",
+          "license_sha256": "f7c6d76768cf5bdcd8fbc9f4df6b040789ed9802707e49987dd8357a6bd92759",
+          "changes": "Per-language porting facts (Python, TypeScript, JavaScript, Swift, PHP, Ruby, PowerShell) condensed into short notes; some Python lines closely paraphrase the source, keeping fragments. The candidate is dual-licensed MIT or Apache-2.0; taken under MIT, and its LICENSE-MIT has the same sha256 as the stored file. No tool code copied, nothing run from the source."
         }
       ],
       "authoring": [
@@ -4810,6 +4940,13 @@
           "effort": "default",
           "date": "2026-11-28",
           "scope": "New rust-migration skill, blueprint/PGO reference, catalog, provenance, docs and routing cases"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-sonnet-5-5 (worker)",
+          "effort": "medium",
+          "date": "2026-11-29",
+          "scope": "Source-language notes reference and end-state, side-effect, port-map and rules steps, from rust-anything f887e50 review"
         }
       ]
     },
