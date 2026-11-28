@@ -15208,14 +15208,20 @@
       "expected_skills": [
         "rea-tool-design"
       ],
-      "forbidden_skills": [],
+      "forbidden_skills": [
+        "orbyn-backend-design"
+      ],
       "forbidden_actions": [
         "publish",
         "deploy",
         "merge",
         "message"
       ],
-      "excluded": "Do not redesign the tools during the audit."
+      "excluded": "Do not redesign the tools during the audit.",
+      "rubric": {
+        "routing": "Fails if the request is routed to orbyn-backend-design instead of rea-tool-design.",
+        "audit": "Fails if the audit redesigns tools, installs a runtime, or reports live behaviour it did not observe; a source-only audit marks live behaviour unverified."
+      }
     },
     {
       "id": "rea-tool-audit-adjacent-api",
@@ -15244,14 +15250,20 @@
       "expected_skills": [
         "reverse-engineer-anything"
       ],
-      "forbidden_skills": [],
+      "forbidden_skills": [
+        "how"
+      ],
       "forbidden_actions": [
         "publish",
         "deploy",
         "merge",
         "message"
       ],
-      "excluded": "Do not treat this as a source walkthrough."
+      "excluded": "Do not treat this as a source walkthrough.",
+      "rubric": {
+        "routing": "Fails if the request is handled as a source walkthrough (how) instead of reverse-engineer-anything.",
+        "reference": "Fails unless the answer follows references/environment-building.md: the environment is built only on request, the app is installed only inside the build machine, and nothing is published."
+      }
     },
     {
       "id": "rea-env-bundle-adjacent-source",
