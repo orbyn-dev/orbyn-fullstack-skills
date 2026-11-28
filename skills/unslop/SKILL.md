@@ -26,7 +26,8 @@ first, fragments and bullets, only what the reader needs to act. Follow
 5. Replace vague claims with supported actions or outcomes. Remove filler,
    repetition, duplicated setup, inflated claims, forced contrasts and decorative
    formatting. Do not manufacture metrics or a numerical benefit, and do not remove
-   evidence to make prose sound stronger.
+   evidence to make prose sound stronger. [Sentence patterns](references/sentence-patterns.md)
+   lists the common ones, as a reading aid.
 6. Read the complete result as a whole, for meaning. A checklist of forbidden words
    cannot prove clear writing, and word-count reduction alone is not a quality
    measure.
