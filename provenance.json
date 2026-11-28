@@ -257,6 +257,12 @@
           "revision": "d42aff08aa58965d2735c4ead61a9af82b89d0d0",
           "license": "MIT",
           "relationship": "reviewed 2026-11-21; the bundled compiler snapshot is refreshed to this revision as unmodified bytes (see bundled_compiler), and the Windows run note in statechart-compiler.md restates upstream's published Node requirement in our words; the shortened upstream skill texts, model routing and removed references are not adopted"
+        },
+        {
+          "credit": "Cursor plugin contributors; existing pstack and other upstream notices retained",
+          "source": "https://github.com/cursor/plugins/tree/b7b93c36be9bcc36a74db438e0fd385d660bc559",
+          "revision": "b7b93c36be9bcc36a74db438e0fd385d660bc559",
+          "relationship": "reviewed 2026-11-29 (pstack 0.15.48); worker-rule briefs, multi-phase plan and statechart fixes were already covered, model routing is not applicable; no source text or code imported; not an advance of original import pins"
         }
       ],
       "bundled_compiler": {
@@ -449,6 +455,12 @@
           "source": "https://github.com/cursor/plugins/tree/2776ddd2355d6d6c8747d3964600f28daf62f049",
           "revision": "2776ddd2355d6d6c8747d3964600f28daf62f049",
           "relationship": "reviewed; pstack tree unchanged since c742dd6, later commits outside pstack; no source text or code imported; not an advance of original import pins"
+        },
+        {
+          "credit": "Cursor plugin contributors; existing pstack and other upstream notices retained",
+          "source": "https://github.com/cursor/plugins/tree/b7b93c36be9bcc36a74db438e0fd385d660bc559",
+          "revision": "b7b93c36be9bcc36a74db438e0fd385d660bc559",
+          "relationship": "reviewed 2026-11-29 (pstack 0.15.48); worker-rule briefs, multi-phase plan and statechart fixes were already covered, model routing is not applicable; no source text or code imported; not an advance of original import pins"
         }
       ],
       "authoring": [
@@ -487,6 +499,12 @@
           "source": "https://github.com/cursor/plugins/tree/2776ddd2355d6d6c8747d3964600f28daf62f049",
           "revision": "2776ddd2355d6d6c8747d3964600f28daf62f049",
           "relationship": "reviewed; pstack tree unchanged since c742dd6, later commits outside pstack; no source text or code imported; not an advance of original import pins"
+        },
+        {
+          "credit": "Cursor plugin contributors; existing pstack and other upstream notices retained",
+          "source": "https://github.com/cursor/plugins/tree/b7b93c36be9bcc36a74db438e0fd385d660bc559",
+          "revision": "b7b93c36be9bcc36a74db438e0fd385d660bc559",
+          "relationship": "reviewed 2026-11-29 (pstack 0.15.48); worker-rule briefs, multi-phase plan and statechart fixes were already covered, model routing is not applicable; no source text or code imported; not an advance of original import pins"
         }
       ],
       "authoring": [
@@ -655,6 +673,12 @@
           "source": "https://github.com/cursor/plugins/tree/2776ddd2355d6d6c8747d3964600f28daf62f049",
           "revision": "2776ddd2355d6d6c8747d3964600f28daf62f049",
           "relationship": "reviewed; pstack tree unchanged since c742dd6, later commits outside pstack; no source text or code imported; not an advance of original import pins"
+        },
+        {
+          "credit": "Cursor plugin contributors; existing pstack and other upstream notices retained",
+          "source": "https://github.com/cursor/plugins/tree/b7b93c36be9bcc36a74db438e0fd385d660bc559",
+          "revision": "b7b93c36be9bcc36a74db438e0fd385d660bc559",
+          "relationship": "reviewed 2026-11-29 (pstack 0.15.48); worker-rule briefs, multi-phase plan and statechart fixes were already covered, model routing is not applicable; no source text or code imported; not an advance of original import pins"
         }
       ],
       "authoring": [
@@ -721,6 +745,12 @@
           "source": "https://github.com/cursor/plugins/tree/2776ddd2355d6d6c8747d3964600f28daf62f049",
           "revision": "2776ddd2355d6d6c8747d3964600f28daf62f049",
           "relationship": "reviewed; pstack tree unchanged since c742dd6, later commits outside pstack; no source text or code imported; not an advance of original import pins"
+        },
+        {
+          "credit": "Cursor plugin contributors; existing pstack and other upstream notices retained",
+          "source": "https://github.com/cursor/plugins/tree/b7b93c36be9bcc36a74db438e0fd385d660bc559",
+          "revision": "b7b93c36be9bcc36a74db438e0fd385d660bc559",
+          "relationship": "reviewed 2026-11-29 (pstack 0.15.48); worker-rule briefs, multi-phase plan and statechart fixes were already covered, model routing is not applicable; no source text or code imported; not an advance of original import pins"
         }
       ],
       "authoring": [
@@ -870,6 +900,12 @@
           "source": "https://github.com/cursor/plugins/tree/2776ddd2355d6d6c8747d3964600f28daf62f049",
           "revision": "2776ddd2355d6d6c8747d3964600f28daf62f049",
           "relationship": "reviewed; pstack tree unchanged since c742dd6, later commits outside pstack; no source text or code imported; not an advance of original import pins"
+        },
+        {
+          "credit": "Cursor plugin contributors; existing pstack and other upstream notices retained",
+          "source": "https://github.com/cursor/plugins/tree/b7b93c36be9bcc36a74db438e0fd385d660bc559",
+          "revision": "b7b93c36be9bcc36a74db438e0fd385d660bc559",
+          "relationship": "reviewed 2026-11-29 (pstack 0.15.48); worker-rule briefs, multi-phase plan and statechart fixes were already covered, model routing is not applicable; no source text or code imported; not an advance of original import pins"
         }
       ],
       "authoring": [
@@ -927,6 +963,12 @@
           "source": "https://github.com/cursor/plugins/tree/2776ddd2355d6d6c8747d3964600f28daf62f049",
           "revision": "2776ddd2355d6d6c8747d3964600f28daf62f049",
           "relationship": "reviewed; pstack tree unchanged since c742dd6, later commits outside pstack; no source text or code imported; not an advance of original import pins"
+        },
+        {
+          "credit": "Cursor plugin contributors; existing pstack and other upstream notices retained",
+          "source": "https://github.com/cursor/plugins/tree/b7b93c36be9bcc36a74db438e0fd385d660bc559",
+          "revision": "b7b93c36be9bcc36a74db438e0fd385d660bc559",
+          "relationship": "reviewed 2026-11-29 (pstack 0.15.48); worker-rule briefs, multi-phase plan and statechart fixes were already covered, model routing is not applicable; no source text or code imported; not an advance of original import pins"
         }
       ],
       "incorporated_material": [
@@ -1191,6 +1233,12 @@
           "source": "https://github.com/cursor/plugins/tree/2776ddd2355d6d6c8747d3964600f28daf62f049",
           "revision": "2776ddd2355d6d6c8747d3964600f28daf62f049",
           "relationship": "reviewed; pstack tree unchanged since c742dd6, later commits outside pstack; no source text or code imported; not an advance of original import pins"
+        },
+        {
+          "credit": "Cursor plugin contributors; existing pstack and other upstream notices retained",
+          "source": "https://github.com/cursor/plugins/tree/b7b93c36be9bcc36a74db438e0fd385d660bc559",
+          "revision": "b7b93c36be9bcc36a74db438e0fd385d660bc559",
+          "relationship": "adapted 2026-11-29 (pstack 0.15.48); name-the-problem reference adapted from the reframe skill under MIT with its notice in this skill's LICENSE; not an advance of original import pins"
         }
       ],
       "authoring": [
@@ -1220,6 +1268,13 @@
           "effort": "medium",
           "date": "2026-11-23",
           "scope": "Pointer to simplify in order before scoping sizeable work"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-5 (lead)",
+          "effort": "medium",
+          "date": "2026-11-29",
+          "scope": "Name the problem in expert terms, reviewed from pstack reframe"
         }
       ]
     },
@@ -1337,6 +1392,12 @@
           "source": "https://github.com/cursor/plugins/tree/2776ddd2355d6d6c8747d3964600f28daf62f049",
           "revision": "2776ddd2355d6d6c8747d3964600f28daf62f049",
           "relationship": "reviewed; pstack tree unchanged since c742dd6, later commits outside pstack; no source text or code imported; not an advance of original import pins"
+        },
+        {
+          "credit": "Cursor plugin contributors; existing pstack and other upstream notices retained",
+          "source": "https://github.com/cursor/plugins/tree/b7b93c36be9bcc36a74db438e0fd385d660bc559",
+          "revision": "b7b93c36be9bcc36a74db438e0fd385d660bc559",
+          "relationship": "reviewed 2026-11-29 (pstack 0.15.48); worker-rule briefs, multi-phase plan and statechart fixes were already covered, model routing is not applicable; no source text or code imported; not an advance of original import pins"
         }
       ],
       "authoring": [
@@ -1445,6 +1506,12 @@
           "source": "https://github.com/cursor/plugins/tree/2776ddd2355d6d6c8747d3964600f28daf62f049",
           "revision": "2776ddd2355d6d6c8747d3964600f28daf62f049",
           "relationship": "reviewed; pstack tree unchanged since c742dd6, later commits outside pstack; no source text or code imported; not an advance of original import pins"
+        },
+        {
+          "credit": "Cursor plugin contributors; existing pstack and other upstream notices retained",
+          "source": "https://github.com/cursor/plugins/tree/b7b93c36be9bcc36a74db438e0fd385d660bc559",
+          "revision": "b7b93c36be9bcc36a74db438e0fd385d660bc559",
+          "relationship": "reviewed 2026-11-29 (pstack 0.15.48); worker-rule briefs, multi-phase plan and statechart fixes were already covered, model routing is not applicable; no source text or code imported; not an advance of original import pins"
         }
       ],
       "authoring": [
@@ -1803,6 +1870,13 @@
           "effort": "default",
           "date": "2026-11-28",
           "scope": "Routing and adjacent cases for the rust-migration skill"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-5 (lead)",
+          "effort": "medium",
+          "date": "2026-11-29",
+          "scope": "Routing cases for naming a problem in expert terms, with an adjacent glossary case"
         }
       ],
       "reviewed_inspiration": [
@@ -2337,6 +2411,12 @@
           "revision": "observed 2026-11-22",
           "license": "Unverified; review only, no copied material",
           "relationship": "reviewed-inspiration; independently authored synthesis, no source text or code imported"
+        },
+        {
+          "credit": "Cursor plugin contributors; existing pstack and other upstream notices retained",
+          "source": "https://github.com/cursor/plugins/tree/b7b93c36be9bcc36a74db438e0fd385d660bc559",
+          "revision": "b7b93c36be9bcc36a74db438e0fd385d660bc559",
+          "relationship": "reviewed 2026-11-29 (pstack 0.15.48); worker-rule briefs, multi-phase plan and statechart fixes were already covered, model routing is not applicable; no source text or code imported; not an advance of original import pins"
         }
       ],
       "palette_reference": {
@@ -2822,6 +2902,12 @@
           "revision": "d42aff08aa58965d2735c4ead61a9af82b89d0d0",
           "license": "MIT",
           "relationship": "reviewed-inspiration (observed 2026-11-21); independently authored short rules in pr-iteration.md, prototype.md and, from worker.md's standing rules, a subsection of lead-contract.md (carry the goal and the owner's rules into every brief, the stated bar is the whole bar, block only for what breaks, make undoable choices and ask only for what needs the person, long evidence in a file), all in our own words; not adopted: worker.md's never-show-a-question and no-gate-above-the-bar absolutes (they conflict with our consent rules), the 40-line PR body and open-every-PR-ready"
+        },
+        {
+          "credit": "Cursor plugin contributors; existing pstack and other upstream notices retained",
+          "source": "https://github.com/cursor/plugins/tree/b7b93c36be9bcc36a74db438e0fd385d660bc559",
+          "revision": "b7b93c36be9bcc36a74db438e0fd385d660bc559",
+          "relationship": "reviewed 2026-11-29 (pstack 0.15.48); worker-rule briefs, multi-phase plan and statechart fixes were already covered, model routing is not applicable; no source text or code imported; not an advance of original import pins"
         }
       ],
       "authoring": [
@@ -3397,6 +3483,12 @@
           "source": "https://github.com/cursor/plugins/tree/2776ddd2355d6d6c8747d3964600f28daf62f049",
           "revision": "2776ddd2355d6d6c8747d3964600f28daf62f049",
           "relationship": "reviewed; pstack tree unchanged since c742dd6, later commits outside pstack; no source text or code imported; not an advance of original import pins"
+        },
+        {
+          "credit": "Cursor plugin contributors; existing pstack and other upstream notices retained",
+          "source": "https://github.com/cursor/plugins/tree/b7b93c36be9bcc36a74db438e0fd385d660bc559",
+          "revision": "b7b93c36be9bcc36a74db438e0fd385d660bc559",
+          "relationship": "reviewed 2026-11-29 (pstack 0.15.48); worker-rule briefs, multi-phase plan and statechart fixes were already covered, model routing is not applicable; no source text or code imported; not an advance of original import pins"
         }
       ],
       "authoring": [
@@ -3496,6 +3588,12 @@
           "source": "https://github.com/cursor/plugins/tree/2776ddd2355d6d6c8747d3964600f28daf62f049",
           "revision": "2776ddd2355d6d6c8747d3964600f28daf62f049",
           "relationship": "reviewed; pstack tree unchanged since c742dd6, later commits outside pstack; no source text or code imported; not an advance of original import pins"
+        },
+        {
+          "credit": "Cursor plugin contributors; existing pstack and other upstream notices retained",
+          "source": "https://github.com/cursor/plugins/tree/b7b93c36be9bcc36a74db438e0fd385d660bc559",
+          "revision": "b7b93c36be9bcc36a74db438e0fd385d660bc559",
+          "relationship": "reviewed 2026-11-29 (pstack 0.15.48); worker-rule briefs, multi-phase plan and statechart fixes were already covered, model routing is not applicable; no source text or code imported; not an advance of original import pins"
         }
       ],
       "authoring": [
@@ -3579,6 +3677,12 @@
           "source": "https://github.com/cursor/plugins/tree/2776ddd2355d6d6c8747d3964600f28daf62f049",
           "revision": "2776ddd2355d6d6c8747d3964600f28daf62f049",
           "relationship": "reviewed; pstack tree unchanged since c742dd6, later commits outside pstack; no source text or code imported; not an advance of original import pins"
+        },
+        {
+          "credit": "Cursor plugin contributors; existing pstack and other upstream notices retained",
+          "source": "https://github.com/cursor/plugins/tree/b7b93c36be9bcc36a74db438e0fd385d660bc559",
+          "revision": "b7b93c36be9bcc36a74db438e0fd385d660bc559",
+          "relationship": "reviewed 2026-11-29 (pstack 0.15.48); worker-rule briefs, multi-phase plan and statechart fixes were already covered, model routing is not applicable; no source text or code imported; not an advance of original import pins"
         }
       ],
       "authoring": [
@@ -3760,6 +3864,12 @@
           "source": "https://github.com/cursor/plugins/tree/2776ddd2355d6d6c8747d3964600f28daf62f049",
           "revision": "2776ddd2355d6d6c8747d3964600f28daf62f049",
           "relationship": "reviewed; pstack tree unchanged since c742dd6, later commits outside pstack; no source text or code imported; not an advance of original import pins"
+        },
+        {
+          "credit": "Cursor plugin contributors; existing pstack and other upstream notices retained",
+          "source": "https://github.com/cursor/plugins/tree/b7b93c36be9bcc36a74db438e0fd385d660bc559",
+          "revision": "b7b93c36be9bcc36a74db438e0fd385d660bc559",
+          "relationship": "reviewed 2026-11-29 (pstack 0.15.48); worker-rule briefs, multi-phase plan and statechart fixes were already covered, model routing is not applicable; no source text or code imported; not an advance of original import pins"
         }
       ],
       "authoring": [
@@ -3897,6 +4007,12 @@
           "source": "https://github.com/cursor/plugins/tree/2776ddd2355d6d6c8747d3964600f28daf62f049",
           "revision": "2776ddd2355d6d6c8747d3964600f28daf62f049",
           "relationship": "reviewed; pstack tree unchanged since c742dd6, later commits outside pstack; no source text or code imported; not an advance of original import pins"
+        },
+        {
+          "credit": "Cursor plugin contributors; existing pstack and other upstream notices retained",
+          "source": "https://github.com/cursor/plugins/tree/b7b93c36be9bcc36a74db438e0fd385d660bc559",
+          "revision": "b7b93c36be9bcc36a74db438e0fd385d660bc559",
+          "relationship": "adapted 2026-11-29 (pstack 0.15.48); sentence-patterns reference adapted from the unslop and technical-writing skills under MIT with the existing notice; not an advance of original import pins"
         }
       ],
       "authoring": [
@@ -3933,6 +4049,13 @@
           "effort": "medium",
           "date": "2026-11-25",
           "scope": "Comment pass on a diff: cut/keep/fix verdicts, workaround comments point at root causes, suppression audit"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-5 (lead)",
+          "effort": "medium",
+          "date": "2026-11-29",
+          "scope": "Sentence patterns reference, reviewed from pstack unslop and technical-writing"
         }
       ]
     },
@@ -3956,6 +4079,12 @@
           "source": "https://github.com/cursor/plugins/tree/2776ddd2355d6d6c8747d3964600f28daf62f049",
           "revision": "2776ddd2355d6d6c8747d3964600f28daf62f049",
           "relationship": "reviewed; pstack tree unchanged since c742dd6, later commits outside pstack; no source text or code imported; not an advance of original import pins"
+        },
+        {
+          "credit": "Cursor plugin contributors; existing pstack and other upstream notices retained",
+          "source": "https://github.com/cursor/plugins/tree/b7b93c36be9bcc36a74db438e0fd385d660bc559",
+          "revision": "b7b93c36be9bcc36a74db438e0fd385d660bc559",
+          "relationship": "reviewed 2026-11-29 (pstack 0.15.48); worker-rule briefs, multi-phase plan and statechart fixes were already covered, model routing is not applicable; no source text or code imported; not an advance of original import pins"
         }
       ],
       "authoring": [
@@ -4585,6 +4714,12 @@
           "source": "https://github.com/cursor/plugins/tree/2776ddd2355d6d6c8747d3964600f28daf62f049",
           "revision": "2776ddd2355d6d6c8747d3964600f28daf62f049",
           "relationship": "reviewed; pstack tree unchanged since c742dd6, later commits outside pstack; no source text or code imported; not an advance of original import pins"
+        },
+        {
+          "credit": "Cursor plugin contributors; existing pstack and other upstream notices retained",
+          "source": "https://github.com/cursor/plugins/tree/b7b93c36be9bcc36a74db438e0fd385d660bc559",
+          "revision": "b7b93c36be9bcc36a74db438e0fd385d660bc559",
+          "relationship": "reviewed 2026-11-29 (pstack 0.15.48); worker-rule briefs, multi-phase plan and statechart fixes were already covered, model routing is not applicable; no source text or code imported; not an advance of original import pins"
         }
       ],
       "authoring": [
@@ -4810,6 +4945,12 @@
           "source": "https://github.com/cursor/plugins/tree/2776ddd2355d6d6c8747d3964600f28daf62f049",
           "revision": "2776ddd2355d6d6c8747d3964600f28daf62f049",
           "relationship": "reviewed; pstack tree unchanged since c742dd6, later commits outside pstack; no source text or code imported; not an advance of original import pins"
+        },
+        {
+          "credit": "Cursor plugin contributors; existing pstack and other upstream notices retained",
+          "source": "https://github.com/cursor/plugins/tree/b7b93c36be9bcc36a74db438e0fd385d660bc559",
+          "revision": "b7b93c36be9bcc36a74db438e0fd385d660bc559",
+          "relationship": "reviewed 2026-11-29 (pstack 0.15.48); worker-rule briefs, multi-phase plan and statechart fixes were already covered, model routing is not applicable; no source text or code imported; not an advance of original import pins"
         }
       ],
       "authoring": [
@@ -5115,26 +5256,26 @@
       "reviewed_sources": [
         {
           "credit": "Anthropic, PBC (anthropics/skills)",
-          "source": "https://github.com/anthropics/skills/tree/1780c5e5a552fd4d1c9d6a7b0cab26b0c2bef064/skills/docx",
-          "revision": "1780c5e5a552fd4d1c9d6a7b0cab26b0c2bef064",
+          "source": "https://github.com/anthropics/skills/tree/e4bb5d960d87126ff3b3a8af1a104b7db67560ba/skills/docx",
+          "revision": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
           "relationship": "bundled unmodified snapshot; Apache-2.0; see snapshot.json"
         },
         {
           "credit": "Anthropic, PBC (anthropics/skills)",
-          "source": "https://github.com/anthropics/skills/tree/1780c5e5a552fd4d1c9d6a7b0cab26b0c2bef064/skills/pdf",
-          "revision": "1780c5e5a552fd4d1c9d6a7b0cab26b0c2bef064",
+          "source": "https://github.com/anthropics/skills/tree/e4bb5d960d87126ff3b3a8af1a104b7db67560ba/skills/pdf",
+          "revision": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
           "relationship": "bundled unmodified snapshot; Apache-2.0; see snapshot.json"
         },
         {
           "credit": "Anthropic, PBC (anthropics/skills)",
-          "source": "https://github.com/anthropics/skills/tree/1780c5e5a552fd4d1c9d6a7b0cab26b0c2bef064/skills/pptx",
-          "revision": "1780c5e5a552fd4d1c9d6a7b0cab26b0c2bef064",
+          "source": "https://github.com/anthropics/skills/tree/e4bb5d960d87126ff3b3a8af1a104b7db67560ba/skills/pptx",
+          "revision": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
           "relationship": "bundled unmodified snapshot; Apache-2.0; see snapshot.json"
         },
         {
           "credit": "Anthropic, PBC (anthropics/skills)",
-          "source": "https://github.com/anthropics/skills/tree/1780c5e5a552fd4d1c9d6a7b0cab26b0c2bef064/skills/xlsx",
-          "revision": "1780c5e5a552fd4d1c9d6a7b0cab26b0c2bef064",
+          "source": "https://github.com/anthropics/skills/tree/e4bb5d960d87126ff3b3a8af1a104b7db67560ba/skills/xlsx",
+          "revision": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
           "relationship": "bundled unmodified snapshot; Apache-2.0; see snapshot.json"
         }
       ],
@@ -5152,6 +5293,13 @@
           "effort": "medium",
           "date": "2026-11-16",
           "scope": "Advanced the bundled Anthropic docx, pptx, xlsx and pdf snapshots to 1780c5e; pdf renames, pptx slide_text.py and apply_theme.js"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-sonnet-5-5 (worker)",
+          "effort": "medium",
+          "date": "2026-11-29",
+          "scope": "Advanced the bundled Anthropic docx, pptx, xlsx and pdf snapshots to e4bb5d9: unpack step, zip -XrDy, shared _unpack, soffice.py cuts outside links; added the defusedxml note"
         }
       ]
     },
@@ -5215,10 +5363,10 @@
       "reviewed_sources": [
         {
           "credit": "Meta Platforms, Inc. (meta/astryx)",
-          "source": "https://github.com/meta/astryx/tree/af509ad9117efebbc92169facd3d3b497ad8f93c/packages/cli/assets/docs",
-          "revision": "af509ad9117efebbc92169facd3d3b497ad8f93c",
+          "source": "https://github.com/meta/astryx/tree/c6ad171f2c12c68137a65745fe0ddc85ed9af958/packages/cli/assets/docs",
+          "revision": "c6ad171f2c12c68137a65745fe0ddc85ed9af958",
           "license": "MIT",
-          "relationship": "bundled unmodified snapshot of @astryxdesign/cli 0.7.17 agent docs; see snapshot.json",
+          "relationship": "bundled unmodified snapshot of @astryxdesign/cli 0.7.18 agent docs; see snapshot.json",
           "copyright": "Copyright (c) 2026 Meta Platforms, Inc."
         }
       ],
@@ -5236,6 +5384,13 @@
           "effort": "medium",
           "date": "2026-11-16",
           "scope": "Advanced the bundled Astryx agent docs snapshot to af509ad (CLI 0.7.17), 43 changed docs"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-sonnet-5-5 (worker)",
+          "effort": "medium",
+          "date": "2026-11-29",
+          "scope": "Advanced the bundled Astryx agent docs snapshot to c6ad171 (CLI 0.7.18): render-pages removed, export-pages, skill-places, data-colors-in-renderers, visualization and share-a-page added; two lines of new guidance"
         }
       ]
     },
