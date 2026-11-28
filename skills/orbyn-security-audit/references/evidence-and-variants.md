@@ -67,8 +67,9 @@ Sort what you saw before you retain anything:
 - Quote only the lines that show the defect, and bound every excerpt.
 - Captures in the target (request archives, packet captures, logs, database dumps)
   are cited by path and kind, never copied.
-- Before delivery, search the retained files for the first characters of every secret
-  you saw. A hit means the run is not ready.
+- Before delivery, search the retained files for the sensitive key names and token
+  shapes above and look at each recorded secret location. Never type a real secret,
+  or part of one, into a command. A hit means the run is not ready.
 
 ## Check variants and regressions
 
