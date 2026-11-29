@@ -1974,6 +1974,13 @@
           "effort": "medium",
           "date": "2026-11-29",
           "scope": "skill_diet.py and handoff_replay.py helpers with Cut a skill and Replay a handoff guidance"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-sonnet-5-5 (worker)",
+          "effort": "medium",
+          "date": "2026-11-29",
+          "scope": "Pointed the attribution rule in the authoring standard at copy_check.py"
         }
       ],
       "reviewed_inspiration": [
@@ -3489,6 +3496,13 @@
           "effort": "not exposed by the host",
           "date": "2026-11-27",
           "scope": "List test behavior, not implementation in the method index, pointing at tdd's two-edit check"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-5 (lead)",
+          "effort": "medium",
+          "date": "2026-11-29",
+          "scope": "Bot review triage, claim-to-receipt check for child reports, and a local cost ledger for harness tier advice"
         }
       ]
     },
@@ -4819,6 +4833,13 @@
           "effort": "medium",
           "date": "2026-11-12",
           "scope": "Slimmed SKILL.md entry: detail moved to references, no rule changed"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-sonnet-5-5 (worker)",
+          "effort": "medium",
+          "date": "2026-11-29",
+          "scope": "Added copy_check.py and pin_health.py with guidance for the ideas-only claim and source health"
         }
       ]
     },

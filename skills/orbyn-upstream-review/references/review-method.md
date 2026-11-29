@@ -23,6 +23,17 @@ differs from our record. A compare marked truncated lists at most 300 files; its
 affected skills still come from Git object ids. A snapshot whose `source_path` values
 start below the repository root records that folder in `source_root`.
 
+## Source health
+
+`python3 scripts/pin_health.py` reads our own records, offline, and lists each upstream
+source with its pins, skills, adapted and reviewed-only entries, latest recorded date and
+days since. Options: `--stale-days` (default 60), `--today`, `--json`.
+
+- `re-review`: the newest recorded date is older than `--stale-days`, or none is recorded.
+- `consider dropping`: only reviewed-only entries, nothing adapted. Dropping stays the
+  owner's call, and credits for text already adapted stay.
+- `keep`: adapted material and a recent date.
+
 ## Gap table
 
 | Gap | Upstream source (path at commit) | Our owner | Proposed change | Size |
