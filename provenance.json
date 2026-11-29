@@ -1967,6 +1967,13 @@
           "effort": "medium",
           "date": "2026-11-29",
           "scope": "Routing cases for naming a problem in expert terms, with an adjacent glossary case"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-sonnet-5-5 (worker)",
+          "effort": "medium",
+          "date": "2026-11-29",
+          "scope": "Added the key-wise JSON merge driver for provenance and evaluation cases."
         }
       ],
       "reviewed_inspiration": [
