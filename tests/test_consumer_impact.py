@@ -70,6 +70,7 @@ class ConsumerImpact(unittest.TestCase):
         self.assertEqual(targets['quiet']['not_mentioned'], ['tdd', 'why'])
 
     def test_a_rename_reports_both_skill_folders(self):
+        (self.library/'skills/newer').mkdir()
         git(self.library, 'mv', 'skills/how/SKILL.md', 'skills/newer/SKILL.md')
         git(self.library, 'commit', '-q', '-m', 'move')
         result = self.run_script('--json')
