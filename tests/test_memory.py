@@ -803,6 +803,15 @@ class GardenTests(unittest.TestCase):
         self.assertIn('alias/missing.txt', revise[0]['reason'])
         self.assertNotIn('here.txt', revise[0]['reason'])
 
+    def test_a_link_inside_a_link_target_is_expanded_before_dot_dot(self):
+        target = self.base / 'target'
+        (target / 'real/sub').mkdir(parents=True)
+        (target / 'real/kept.txt').write_text('x')
+        (target / 'jump').symlink_to('real/sub')
+        (target / 'alias.txt').symlink_to('jump/../kept.txt')
+        self.create(title='Nested', statement='Read `alias.txt` first.')
+        self.assertEqual(self.proposals(self.garden('--target', target), 'revise'), [])
+
     def test_three_near_duplicates_are_one_merge_group(self):
         ids = [self.create(title='Retry policy', statement='Retry the sync job three times with backoff before failing.')
                for _ in range(3)]

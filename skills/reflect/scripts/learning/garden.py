@@ -60,11 +60,15 @@ def missing_inside(root, name):
         if os.path.islink(candidate):
             hops += 1
             link = Path(os.readlink(candidate))
-            declared = Path(os.path.normpath(link if link.is_absolute() else current / link))
-            if hops > MAX_HOPS or not declared.is_relative_to(root):
+            if hops > MAX_HOPS:
                 return False
-            parts = list(declared.relative_to(root).parts) + parts
-            current = root
+            if link.is_absolute():
+                if not link.is_relative_to(root):
+                    return False
+                parts = list(link.relative_to(root).parts) + parts
+                current = root
+            else:
+                parts = list(link.parts) + parts
             continue
         current = candidate
     return False
