@@ -279,11 +279,12 @@ class DriverTests(RepoCase):
         self.write('provenance.json', provenance())
         self.commit('base')
         self.branch_edit('one', lambda: self.write('provenance.json', provenance(extra='x')))
-        self.write('README.md', 'main moved on\n')
+        self.write('provenance.json', {**provenance(), 'schema_version': 2})
         self.commit('main')
-        self.assertEqual(self.git('merge', '-q', '--no-ff', '-m', 'merge', 'one', check=False).returncode, 0)
-        self.assertEqual(self.git('rev-list', '--count', '--merges', 'HEAD').stdout.strip(), '1')
-        self.assertEqual(json.loads((self.repo/'provenance.json').read_text()), provenance(extra='x'))
+        done = self.git('merge', '--no-ff', '-m', 'merge', 'one', check=False)
+        self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
+        self.assertIn('Auto-merging provenance.json', done.stdout + done.stderr)
+        self.assertEqual(json.loads((self.repo/'provenance.json').read_text()), {**provenance(extra='x'), 'schema_version': 2})
 
     def test_repository_gitattributes_name_both_record_files(self):
         text = (ROOT/'.gitattributes').read_text()
