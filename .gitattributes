@@ -1,2 +1,5 @@
 # Preserve immutable upstream bytes; snapshot hashes validate these files.
 skills/**/references/upstream/** -text -whitespace
+# Merge the JSON record files by key; needs `python3 scripts/merge_records.py --install` once per clone.
+provenance.json merge=orbyn-records
+skills/orbyn-skill-creator/evals/cases.json merge=orbyn-records
