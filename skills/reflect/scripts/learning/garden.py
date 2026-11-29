@@ -37,12 +37,12 @@ def named_paths(text):
     return sorted(set(found))
 
 
-def missing_inside(root, name):
-    """True only when `name` would sit inside `root` and nothing is there.
+def check_inside(root, name):
+    """'missing', 'present' or 'unchecked' for `name` under `root`.
 
     Each component is checked before it is followed: a symlink's declared target must
     stay inside `root`, so no path outside it is ever queried. An escape, a loop or too
-    many hops returns False: the lesson's path is outside what this run may check.
+    many hops is 'unchecked': the lesson's path is outside what this run may check.
     """
     current, parts, hops = root, list(Path(name).parts), 0
     while parts:
@@ -52,32 +52,34 @@ def missing_inside(root, name):
         if part == '..':
             current = current.parent
             if not current.is_relative_to(root):
-                return False
+                return 'unchecked'
             continue
         candidate = current / part
         if not os.path.lexists(candidate):
-            return True
+            return 'missing'
         if os.path.islink(candidate):
             hops += 1
             link = Path(os.readlink(candidate))
             if hops > MAX_HOPS:
-                return False
+                return 'unchecked'
             if link.is_absolute():
                 if not link.is_relative_to(root):
-                    return False
+                    return 'unchecked'
                 parts = list(link.relative_to(root).parts) + parts
                 current = root
             else:
                 parts = list(link.parts) + parts
             continue
         current = candidate
-    return False
+    return 'present'
 
 
-def missing_paths(record, target):
+def path_status(record, target):
+    """(missing, unchecked) paths a lesson names, relative to the target."""
     text = f"{record['title']}\n{record['statement']}"
     root = Path(os.path.realpath(target))
-    return [name for name in named_paths(text) if missing_inside(root, name)]
+    found = {name: check_inside(root, name) for name in named_paths(text)}
+    return ([n for n, s in found.items() if s == 'missing'], [n for n, s in found.items() if s == 'unchecked'])
 
 
 def word_set(record):
@@ -108,9 +110,12 @@ def garden(records, target=None, stale_days=180, threshold=0.8, today=None):
     out = []
     for record in live:
         if target is not None:
-            gone = missing_paths(record, target)
+            gone, unchecked = path_status(record, target)
             if gone:
                 out.append(proposal('revise', [record['id']], 'names paths missing from the target: ' + ', '.join(gone)))
+            if unchecked:
+                out.append(proposal('note', [record['id']], 'not checked, outside the target or a link loop: '
+                                    + ', '.join(unchecked)))
         if stale(record, stale_days, today):
             out.append(proposal('forget', [record['id']], f'not updated for over {stale_days} days; revise if still true'))
     out += merge_groups(live, threshold)

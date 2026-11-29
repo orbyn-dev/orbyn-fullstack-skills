@@ -812,6 +812,44 @@ class GardenTests(unittest.TestCase):
         self.create(title='Nested', statement='Read `alias.txt` first.')
         self.assertEqual(self.proposals(self.garden('--target', target), 'revise'), [])
 
+    def test_a_link_loop_is_reported_as_unchecked(self):
+        target = self.base / 'target'
+        target.mkdir()
+        (target / 'a').symlink_to('b')
+        (target / 'b').symlink_to('a')
+        loop = self.create(title='Loop', statement='Open `a/file.txt`.')
+        result = self.garden('--target', target)
+        self.assertEqual(self.proposals(result, 'revise'), [])
+        notes = self.proposals(result, 'note')
+        self.assertEqual([p['ids'] for p in notes], [[loop]])
+        self.assertIn('a/file.txt', notes[0]['reason'])
+
+    def test_no_filesystem_query_leaves_the_target(self):
+        import importlib, os, sys
+        from unittest import mock
+        sys.path.insert(0, str(ROOT / 'skills/reflect/scripts'))
+        garden = importlib.import_module('learning.garden')
+        target = self.base / 'target'
+        target.mkdir()
+        (self.base / 'outside.txt').write_text('x')
+        (target / 'link').symlink_to(self.base)
+        (target / 'abs').symlink_to('/etc')
+        root = Path(os.path.realpath(target))
+        seen = []
+        real_lexists, real_islink, real_readlink = os.path.lexists, os.path.islink, os.readlink
+        def spy(real):
+            def wrapped(path, *a, **k):
+                seen.append(Path(path))
+                return real(path, *a, **k)
+            return wrapped
+        with mock.patch.object(garden.os.path, 'lexists', spy(real_lexists)), \
+             mock.patch.object(garden.os.path, 'islink', spy(real_islink)), \
+             mock.patch.object(garden.os, 'readlink', spy(real_readlink)):
+            for name in ('link/outside.txt', 'abs/passwd', '../outside.txt', 'link/../x'):
+                self.assertEqual(garden.check_inside(root, name), 'unchecked', name)
+        self.assertTrue(seen)
+        self.assertTrue(all(path.is_relative_to(root) for path in seen), seen)
+
     def test_three_near_duplicates_are_one_merge_group(self):
         ids = [self.create(title='Retry policy', statement='Retry the sync job three times with backoff before failing.')
                for _ in range(3)]
