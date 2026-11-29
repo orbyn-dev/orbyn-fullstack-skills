@@ -246,6 +246,20 @@ class DriverTests(RepoCase):
         self.assertEqual(done.returncode, 1)
         self.assertEqual((self.repo/'o').read_text(), '{}\n')
 
+    def test_a_reorder_of_whole_content_entries_conflicts(self):
+        a, b = {'tool': 'a'}, {'tool': 'b'}
+        base = {'authoring': [a, b]}
+        ours = {'authoring': [a, b, {'tool': 'c'}]}
+        theirs = {'authoring': [b, a, {'tool': 'd'}]}
+        self.assertEqual(self.driver(*self.files(base, ours, theirs)).returncode, 1)
+
+    def test_nested_true_and_one_are_different_values(self):
+        paths = self.files({'v': True, 'other': 0}, {'v': 1, 'other': 0}, {'v': True, 'other': 2})
+        self.assertEqual(self.driver(*paths).returncode, 0)
+        merged = json.loads((self.repo/'o').read_text())
+        self.assertEqual(merged, {'v': 1, 'other': 2})
+        self.assertIs(type(merged['v']), int)
+
     def test_add_add_with_an_empty_base(self):
         paths = self.files({}, {'a': 1}, {'b': 2})
         (self.repo/'b').write_text('')
@@ -265,7 +279,11 @@ class DriverTests(RepoCase):
         self.write('provenance.json', provenance())
         self.commit('base')
         self.branch_edit('one', lambda: self.write('provenance.json', provenance(extra='x')))
-        self.assertEqual(self.git('merge', '-q', 'one', check=False).returncode, 0)
+        self.write('README.md', 'main moved on\n')
+        self.commit('main')
+        self.assertEqual(self.git('merge', '-q', '--no-ff', '-m', 'merge', 'one', check=False).returncode, 0)
+        self.assertEqual(self.git('rev-list', '--count', '--merges', 'HEAD').stdout.strip(), '1')
+        self.assertEqual(json.loads((self.repo/'provenance.json').read_text()), provenance(extra='x'))
 
     def test_repository_gitattributes_name_both_record_files(self):
         text = (ROOT/'.gitattributes').read_text()

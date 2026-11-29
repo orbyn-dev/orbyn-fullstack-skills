@@ -66,10 +66,26 @@ def merge_list(base, ours, theirs, path, conflicts):
     for mode in keyed_modes(lists):
         maps = [index(items, mode) for items in lists]
         if all(m is not None for m in maps):
-            if mode == 'whole' and not appends_only(*maps):
+            if mode == 'whole' and not (appends_only(*maps) and extends(lists[0], ours) and extends(lists[0], theirs)):
                 return conflict(path, conflicts, ours)
             return merge_keyed(*maps, path, conflicts)
     return conflict(path, conflicts, ours)
+
+
+def same(a, b):
+    """JSON equality that keeps types apart at every depth, so `true` never equals `1`."""
+    if type(a) is not type(b):
+        return False
+    if isinstance(a, dict):
+        return a.keys() == b.keys() and all(same(a[key], b[key]) for key in a)
+    if isinstance(a, list):
+        return len(a) == len(b) and all(same(x, y) for x, y in zip(a, b))
+    return a == b
+
+
+def extends(base, items):
+    """True when `items` keeps `base` unchanged and in order at its start."""
+    return len(items) >= len(base) and all(same(x, y) for x, y in zip(base, items))
 
 
 def appends_only(base, ours, theirs):
@@ -120,11 +136,17 @@ def merge_dict(base, ours, theirs, path, conflicts):
 
 
 def merge_value(base, ours, theirs, path, conflicts):
-    if ours == theirs and type(ours) is type(theirs):
+    if ours is not MISSING and theirs is not MISSING and same(ours, theirs):
         return ours
-    if ours == base and type(ours) is type(base):
+    if ours is MISSING and theirs is MISSING:
+        return MISSING
+    if base is not MISSING and ours is not MISSING and same(ours, base):
         return theirs
-    if theirs == base and type(theirs) is type(base):
+    if base is not MISSING and theirs is not MISSING and same(theirs, base):
+        return ours
+    if base is MISSING and ours is MISSING:
+        return theirs
+    if base is MISSING and theirs is MISSING:
         return ours
     if isinstance(ours, dict) and isinstance(theirs, dict) and (base is MISSING or isinstance(base, dict)):
         return merge_dict(base, ours, theirs, path, conflicts)
