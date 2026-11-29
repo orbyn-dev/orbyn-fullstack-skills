@@ -84,7 +84,8 @@ callers/resources, recovery and supported hosts.
 Run the owning checks and meaningful helper tests when authorized. Advance an imported source pin only after actually replacing and
 verifying that source; record a review-only revision separately. Blocked checks
 retain their prior confirmed revision. Structural checks leave live model, runtime,
-formal-property and product behavior unverified; say so.
+formal-property and product behavior unverified; say so. Before recording "ideas only,
+no text copied", run the [copy check](references/applying-updates.md#check-before-you-claim-ideas-only).
 
 Return baseline/candidate identities, reference location and exclusion evidence,
 dispositions, applied files or next steps, checks/limits and actual

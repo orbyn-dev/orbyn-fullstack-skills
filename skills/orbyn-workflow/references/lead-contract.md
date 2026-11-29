@@ -275,6 +275,29 @@ failure/recovery and unrelated changes. Treat a delegate's summary as evidence t
 inspect. Route concrete fixes back to the same child and review the resulting
 diff. The lead writes the final assessment.
 
+### Check each claim against its receipt
+
+A child's report is a list of claims. Before repeating one to the user, find its
+receipt; a claim with none is reported as unverified, not passed on.
+
+| Claim | Receipt |
+| --- | --- |
+| Tests or checks pass | The summary line from a run at the reported head SHA |
+| Committed or pushed | `git rev-parse <branch>` and `git ls-remote origin <branch>` give the reported SHA |
+| Licence verified | The licence file read at the cited commit |
+| Ideas only, no text copied | `scripts/copy_check.py` against the upstream file, or your own side-by-side read |
+| File changed or left alone | The diff against the base |
+| Comment answered or thread resolved | The reply and the thread's state on the forge |
+
+Synthetic example: a worker reports "no upstream text copied" for a notes file. The
+copy check finds a 14-word run shared with the source. The record becomes an
+adaptation with the source's notice before the PR opens.
+
+After each child returns, record what it cost with this skill's
+`scripts/cost_ledger.py add` (role, tier, model, tokens and seconds from the host's
+task notification, outcome). Read its `summary` before proposing a
+harness tier change; it suggests, the harness file decides.
+
 ### Review before the PR
 
 - **When.** Spawn one reviewer child before opening a PR whose diff changes code,
