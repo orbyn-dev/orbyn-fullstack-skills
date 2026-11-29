@@ -1,3 +1,4 @@
+import os
 """The record merge driver merges parallel JSON edits through real Git merges."""
 import json
 from pathlib import Path
@@ -48,15 +49,20 @@ class RepoCase(unittest.TestCase):
         self.git('config', 'user.email', 't@example.test')
         self.git('config', 'user.name', 'Test')
 
+    def isolated_env(self):
+        env = {k: v for k, v in os.environ.items() if not k.startswith('GIT_')}
+        env.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM='1', HOME=str(self.repo))
+        return env
+
     def git(self, *args, check=True):
-        done = subprocess.run(['git', *args], cwd=self.repo, capture_output=True, text=True)
+        done = subprocess.run(['git', *args], cwd=self.repo, capture_output=True, text=True, env=self.isolated_env())
         if check and done.returncode:
             raise AssertionError(done.stderr)
         return done
 
     def driver(self, *args):
         return subprocess.run([sys.executable, 'scripts/merge_records.py', *args], cwd=self.repo,
-                              capture_output=True, text=True)
+                              capture_output=True, text=True, env=self.isolated_env())
 
     def write(self, name, value):
         (self.repo/name).write_text(dump(value), encoding='utf-8')
@@ -285,6 +291,18 @@ class DriverTests(RepoCase):
         self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
         self.assertIn('Auto-merging provenance.json', done.stdout + done.stderr)
         self.assertEqual(json.loads((self.repo/'provenance.json').read_text()), {**provenance(extra='x'), 'schema_version': 2})
+
+    def test_without_the_driver_a_same_field_edit_is_a_text_conflict(self):
+        self.write('provenance.json', provenance(note='base'))
+        self.commit('base')
+        self.branch_edit('one', lambda: self.write('provenance.json', provenance(note='one')))
+        self.write('provenance.json', provenance(note='main'))
+        self.commit('main')
+        self.assertEqual(self.git('config', '--get', 'merge.orbyn-records.driver', check=False).returncode, 1)
+        done = self.git('merge', '--no-ff', '-m', 'merge', 'one', check=False)
+        self.assertNotEqual(done.returncode, 0)
+        self.assertIn('<<<<<<<', (self.repo/'provenance.json').read_text())
+        self.assertEqual(self.git('diff', '--name-only', '--diff-filter=U').stdout.split(), ['provenance.json'])
 
     def test_repository_gitattributes_name_both_record_files(self):
         text = (ROOT/'.gitattributes').read_text()
