@@ -33,7 +33,10 @@ def build(root):
     write(big / 'references/shortcut.md', 'reached by a shortcut reference link\n')
     write(big / 'references/e.md', 'See [colon]: details\n\n[colon]: colon.md\n[titled]: titled.md "See [titled]"\n')
     write(big / 'references/colon.md', 'reached by a shortcut link followed by a colon\n')
-    write(big / 'references/f.md', '[p](paren(1).md) and [s](with%20space.md)\n')
+    write(big / 'references/f.md', '[p](paren(1).md) and [s](with%20space.md) and [collapsed][]\n\n'
+          '[collapsed]: collapsed.md\n[multi]: multi.md "See\n[multi]"\n')
+    write(big / 'references/collapsed.md', 'reached by a collapsed reference link\n')
+    write(big / 'references/multi.md', 'named only in its own two-line definition title\n')
     write(big / 'references/paren(1).md', 'a name with parentheses\n')
     write(big / 'references/with space.md', 'a name with a space\n')
     write(big / 'references/titled.md', 'only named in its own definition title\n')
@@ -64,12 +67,12 @@ class SkillDietTests(unittest.TestCase):
     def test_counts_exclude_frontmatter(self):
         big = self.rows()['big']
         self.assertEqual(big['entry_words'], 52)
-        self.assertEqual(big['references'], 18)
+        self.assertEqual(big['references'], 20)
         self.assertEqual(big['eval_cases'], 2)
 
     def test_orphans_and_missing_links(self):
         big = self.rows()['big']
-        self.assertEqual(big['orphans'], ['references/lonely.md', 'references/titled.md', 'references/unused.md'])
+        self.assertEqual(big['orphans'], ['references/lonely.md', 'references/multi.md', 'references/titled.md', 'references/unused.md'])
         self.assertEqual(big['missing_links'], ['SKILL.md -> gone.md'])
 
     def test_links_inside_code_are_not_links(self):
@@ -84,6 +87,8 @@ class SkillDietTests(unittest.TestCase):
         self.assertNotIn('references/colon.md', big['orphans'])
         self.assertNotIn('references/paren(1).md', big['orphans'])
         self.assertNotIn('references/with space.md', big['orphans'])
+        self.assertNotIn('references/collapsed.md', big['orphans'])
+        self.assertIn('references/multi.md', big['orphans'])
         self.assertIn('references/titled.md', big['orphans'])
         self.assertIn('references/unused.md', big['orphans'])
         self.assertEqual([m for m in big['missing_links'] if 'angle' in m or 'refstyle' in m], [])

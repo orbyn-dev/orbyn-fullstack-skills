@@ -15,7 +15,7 @@ LINK = re.compile(r'\]\((<[^>\n]+>|(?:[^()\s]|\([^()\s]*\))+?)(?:\s+(?:"[^"]*"|\
 DEFINITION = re.compile(r'^ {0,3}\[([^\]]+)\]:\s*(<[^>\n]+>|\S+)', re.M)
 REFERENCE = re.compile(r'\[([^\]]+)\]\[([^\]]*)\]')
 SHORTCUT = re.compile(r'(?<![\]\\])\[([^\]]+)\](?![\[(])')
-DEFINITION_LINE = re.compile(r'^ {0,3}\[[^\]]+\]:.*$', re.M)
+DEFINITION_LINE = re.compile(r'^ {0,3}\[[^\]]+\]:[ \t]*\S+(?:[ \t]*\n?[ \t]*(?:"[^"]*"|\'[^\']*\'|\([^)]*\)))?[^\n]*', re.M)
 FENCE = re.compile(r'(```|~~~).*?\1|`[^`\n]*`', re.S)
 
 
