@@ -98,6 +98,7 @@ local/committed delivery state.
   [disposable pipeline method](references/pipeline-execution.md).
 - External skill freshness and source comparisons:
   [upstream review](../orbyn-upstream-review/SKILL.md).
-- A full sweep, `SOURCE.md` text, a rewritten derived skill, consolidation or the
-  public contract: [library maintenance](references/library-maintenance.md).
+- A full sweep, `SOURCE.md` text, a rewritten derived skill, consolidation, cutting a
+  heavy skill (`scripts/skill_diet.py`) or the public contract:
+  [library maintenance](references/library-maintenance.md).
 - A shared edit before release: [release handoff](../orbyn-upstream-review/references/release-handoff.md).
