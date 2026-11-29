@@ -29,7 +29,8 @@ def build(root):
     write(big / 'references/angle.md', 'reached by an angle-bracket link\n')
     write(big / 'references/quoted.md', 'reached by a link with a single-quoted title\n')
     write(big / 'references/unused.md', 'only named by an unused definition\n')
-    write(big / 'references/d.md', "[q](quoted.md 'Title')\n\n[spare]: unused.md\n")
+    write(big / 'references/d.md', "[q](quoted.md 'Title') and [short]\n\n[spare]: unused.md\n[short]: shortcut.md\n")
+    write(big / 'references/shortcut.md', 'reached by a shortcut reference link\n')
     write(root / 'skills/orbyn-skill-creator/evals/executable/run-one/case.json', json.dumps({'expected_skill': 'small'}))
     write(big / 'references/data.json', '{}')
     write(root / 'skills/small/SKILL.md', '---\nname: small\ndescription: y\n---\nfew words\n')
@@ -57,7 +58,7 @@ class SkillDietTests(unittest.TestCase):
     def test_counts_exclude_frontmatter(self):
         big = self.rows()['big']
         self.assertEqual(big['entry_words'], 52)
-        self.assertEqual(big['references'], 11)
+        self.assertEqual(big['references'], 12)
         self.assertEqual(big['eval_cases'], 2)
 
     def test_orphans_and_missing_links(self):
@@ -73,6 +74,7 @@ class SkillDietTests(unittest.TestCase):
         self.assertNotIn('references/refstyle.md', big['orphans'])
         self.assertNotIn('references/angle.md', big['orphans'])
         self.assertNotIn('references/quoted.md', big['orphans'])
+        self.assertNotIn('references/shortcut.md', big['orphans'])
         self.assertIn('references/unused.md', big['orphans'])
         self.assertEqual([m for m in big['missing_links'] if 'angle' in m or 'refstyle' in m], [])
 

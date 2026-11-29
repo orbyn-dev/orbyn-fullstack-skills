@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[3]
 LINK = re.compile(r'\]\((<[^>\n]+>|[^)\s]+?)(?:\s+(?:"[^"]*"|\'[^\']*\'|\([^)]*\)))?\)')
 DEFINITION = re.compile(r'^ {0,3}\[([^\]]+)\]:\s*(<[^>\n]+>|\S+)', re.M)
 REFERENCE = re.compile(r'\[([^\]]+)\]\[([^\]]*)\]')
+SHORTCUT = re.compile(r'(?<![\]\\])\[([^\]]+)\](?![\[(:])')
 FENCE = re.compile(r'(```|~~~).*?\1|`[^`\n]*`', re.S)
 
 
@@ -37,6 +38,7 @@ def links(path):
     found = []
     text = FENCE.sub('', read(path))
     used = {(label or name).strip().lower() for name, label in REFERENCE.findall(text)}
+    used |= {name.strip().lower() for name in SHORTCUT.findall(text)}
     defined = [target for label, target in DEFINITION.findall(text) if label.strip().lower() in used]
     for target in LINK.findall(text) + defined:
         target = target.strip('<>').split('#')[0]
