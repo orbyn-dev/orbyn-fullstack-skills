@@ -20,7 +20,7 @@ def write(path, text):
 def build(root):
     big = root / 'skills/big'
     write(big / 'SKILL.md', '---\nname: big\ndescription: x\n---\n' + 'word ' * 50 + '\n[a](references/a.md) [gone](references/gone.md)\n')
-    write(big / 'references/a.md', 'alpha beta gamma\n[b](b.md) [c](c.md) [f](fenced.md) [d](d.md)\n')
+    write(big / 'references/a.md', 'alpha beta gamma\n[b](b.md) [c](c.md) [f](fenced.md) [d](d.md) [e](e.md)\n')
     write(big / 'references/b.md', 'one two\n')
     write(big / 'references/lonely.md', 'nobody links here\n')
     write(big / 'references/fenced.md', 'see\n```\n[lonely](lonely.md)\n```\nand `[lonely](lonely.md)` inline\n')
@@ -31,6 +31,9 @@ def build(root):
     write(big / 'references/unused.md', 'only named by an unused definition\n')
     write(big / 'references/d.md', "[q](quoted.md 'Title') and [short]\n\n[spare]: unused.md\n[short]: shortcut.md\n")
     write(big / 'references/shortcut.md', 'reached by a shortcut reference link\n')
+    write(big / 'references/e.md', 'See [colon]: details\n\n[colon]: colon.md\n[titled]: titled.md "See [titled]"\n')
+    write(big / 'references/colon.md', 'reached by a shortcut link followed by a colon\n')
+    write(big / 'references/titled.md', 'only named in its own definition title\n')
     write(root / 'skills/orbyn-skill-creator/evals/executable/run-one/case.json', json.dumps({'expected_skill': 'small'}))
     write(big / 'references/data.json', '{}')
     write(root / 'skills/small/SKILL.md', '---\nname: small\ndescription: y\n---\nfew words\n')
@@ -58,12 +61,12 @@ class SkillDietTests(unittest.TestCase):
     def test_counts_exclude_frontmatter(self):
         big = self.rows()['big']
         self.assertEqual(big['entry_words'], 52)
-        self.assertEqual(big['references'], 12)
+        self.assertEqual(big['references'], 15)
         self.assertEqual(big['eval_cases'], 2)
 
     def test_orphans_and_missing_links(self):
         big = self.rows()['big']
-        self.assertEqual(big['orphans'], ['references/lonely.md', 'references/unused.md'])
+        self.assertEqual(big['orphans'], ['references/lonely.md', 'references/titled.md', 'references/unused.md'])
         self.assertEqual(big['missing_links'], ['SKILL.md -> gone.md'])
 
     def test_links_inside_code_are_not_links(self):
@@ -75,6 +78,8 @@ class SkillDietTests(unittest.TestCase):
         self.assertNotIn('references/angle.md', big['orphans'])
         self.assertNotIn('references/quoted.md', big['orphans'])
         self.assertNotIn('references/shortcut.md', big['orphans'])
+        self.assertNotIn('references/colon.md', big['orphans'])
+        self.assertIn('references/titled.md', big['orphans'])
         self.assertIn('references/unused.md', big['orphans'])
         self.assertEqual([m for m in big['missing_links'] if 'angle' in m or 'refstyle' in m], [])
 
