@@ -1538,6 +1538,13 @@
           "effort": "medium",
           "date": "2026-11-17",
           "scope": "New agent-instructions reference: root and nested AGENTS.md layering, what stays out, hard-won facts, non-conflicting levels and host pointer files; routing line in the description."
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-5 (lead)",
+          "effort": "medium",
+          "date": "2026-11-29",
+          "scope": "Consumer impact report: which changed library skills each target's instruction files name"
         }
       ],
       "reviewed_inspiration": [
@@ -3732,6 +3739,13 @@
           "effort": "medium",
           "date": "2026-11-07",
           "scope": "Route reported workarounds to the instruction owner"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-sonnet-5-5 (worker)",
+          "effort": "medium",
+          "date": "2026-11-29",
+          "scope": "Read-only memory garden command proposing revise, merge or forget"
         }
       ]
     },

@@ -7,7 +7,7 @@ import sqlite3
 import subprocess
 import sys
 
-from . import artifacts, store
+from . import artifacts, garden, store
 from .schema import CATEGORIES, DOMAINS, Error, VERSION, require
 
 
@@ -41,6 +41,10 @@ def parser():
         s.add_argument('--applicability', type=Path, help='JSON of modules/platforms/versions/branches')
         s.add_argument('--limit', type=int, default=5)
         s.add_argument('--budget', type=int, default=4000)
+    s = sub.add_parser('garden', help='Read-only: propose revise, merge or forget; never edits')
+    s.add_argument('--target', type=Path, help='Checkout to test named paths against')
+    s.add_argument('--stale-days', type=int, default=180)
+    s.add_argument('--threshold', type=float, default=0.8, help='Jaccard bound for near-duplicates')
     s = sub.add_parser('show')
     s.add_argument('id')
     s = sub.add_parser('revalidate')
@@ -109,6 +113,8 @@ def dispatch(args):
         if cmd in ('find', 'list'):
             return memory.find(args.query, args.category, args.domain, args.tag, args.include_inactive,
                                read(args.applicability) if args.applicability else None, args.limit, args.budget)
+        if cmd == 'garden':
+            return garden.run(memory, args.target, args.stale_days, args.threshold)
         if cmd == 'show':
             return memory.show(args.id)
         if cmd == 'revalidate':
