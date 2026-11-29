@@ -32,7 +32,7 @@ def read_source(spec):
     if repo.startswith('-') or rev.startswith('-'):
         raise ValueError(f'a repository or revision may not start with "-": {spec}')
     env = {key: value for key, value in os.environ.items() if key not in GIT_LOCATION}
-    result = subprocess.run(['git', '-C', repo, 'show', f'{rev}:{path}'], capture_output=True, text=True, env=env)
+    result = subprocess.run(['git', '-C', repo, 'show', f'{rev}:{path}'], capture_output=True, text=True, encoding='utf-8', env=env)
     if result.returncode:
         raise ValueError(f'git show failed for {spec}: {result.stderr.strip()}')
     return result.stdout
@@ -73,6 +73,8 @@ def shared_runs(tokens, ours, upstream, minimum):
                 if length >= minimum and not any(r['start'] <= start and r['end'] >= index for r in runs):
                     runs.append({'start': start, 'end': index})
         live = grown
+    runs = [r for r in runs if not any(o is not r and o['start'] <= r['start'] and o['end'] >= r['end']
+                                       and (o['end'] - o['start']) > (r['end'] - r['start']) for o in runs)]
     out = []
     for run in sorted(runs, key=lambda r: r['start']):
         span = tokens[run['start']:run['end'] + GRAM - 1]

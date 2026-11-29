@@ -83,6 +83,28 @@ class CopyCheckTests(unittest.TestCase):
         ours = self.write('ours.md', 'seven words that match on both sides')
         self.assertEqual(run(ours, ours, '--run', '7').returncode, 2)
 
+    def test_repeated_text_reports_only_the_longest_run(self):
+        text = ' '.join(['echo'] * 13)
+        ours = self.write('ours.md', text)
+        data = json.loads(run(ours, ours, '--json').stdout)['results'][0]
+        self.assertEqual([r['words'] for r in data['runs']], [13])
+
+    def test_a_git_source_is_read_as_utf8(self):
+        repo = self.dir/'utf8repo'
+        repo.mkdir()
+        env = {k: v for k, v in os.environ.items() if not k.startswith('GIT_')}
+        env['PYTHONIOENCODING'] = 'cp1252'
+        git = lambda *a: subprocess.run(['git', '-C', str(repo), *a], check=True, capture_output=True, text=True, env=env)
+        git('init', '-q')
+        git('config', 'user.email', 't@example.invalid')
+        git('config', 'user.name', 't')
+        text = ' '.join(['café'] * 12)
+        (repo/'f.md').write_text(text, encoding='utf-8')
+        git('add', '.')
+        git('commit', '-q', '-m', 'one')
+        ours = self.write('ours.md', text)
+        self.assertEqual(run(ours, f'git:{repo}:HEAD:f.md').returncode, 1)
+
     def test_independent_text_on_the_same_topic_passes(self):
         ours = self.write('ours.md', 'Before you plan, say what the user asked for in a sentence. If the request hides a '
                           'different underlying need, name it and check it with them. Plans built on a misread goal waste '
