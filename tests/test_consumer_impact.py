@@ -45,6 +45,7 @@ class ConsumerImpact(unittest.TestCase):
         git(app, 'init', '-q')
         write(self.workspace/'quiet/AGENTS.md', '# Show however you like; tdd-style is not tdd-ish\n')
         write(app/'node_modules/pkg/AGENTS.md', 'tdd inside a dependency\n')
+        write(app/'.claude/node_modules/pkg/README.md', 'Run /why here.\n')
         git(self.workspace/'quiet', 'init', '-q')
         write(self.workspace/'app-wt/feature/AGENTS.md', 'tdd\n')
         (self.workspace/'app-wt/.git').mkdir(parents=True)
@@ -67,6 +68,13 @@ class ConsumerImpact(unittest.TestCase):
         self.assertEqual(targets['app']['mentioned']['tdd'], ['AGENTS.md:2', 'packages/api/AGENTS.md:1'])
         self.assertEqual(targets['app']['mentioned']['why'], ['.claude/skills/local/SKILL.md:1'])
         self.assertEqual(targets['quiet']['not_mentioned'], ['tdd', 'why'])
+
+    def test_a_rename_reports_both_skill_folders(self):
+        git(self.library, 'mv', 'skills/how/SKILL.md', 'skills/newer/SKILL.md')
+        git(self.library, 'commit', '-q', '-m', 'move')
+        result = self.run_script('--json')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout)['changed_skills'], ['how', 'newer'])
 
     def test_text_report_names_unmentioned_skills(self):
         result = self.run_script()

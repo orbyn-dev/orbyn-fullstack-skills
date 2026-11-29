@@ -1,5 +1,6 @@
 """Read-only memory gardening: propose revise, merge or forget; never edits."""
 from datetime import datetime, timedelta, timezone
+import os
 from pathlib import Path
 import re
 
@@ -10,6 +11,8 @@ BARE = re.compile(r'(?<![\w/.:~-])((?:[\w.-]+/)+[\w.-]+)')
 EXTENSION = re.compile(r'\.[A-Za-z][A-Za-z0-9]{0,5}$')
 WORDS = re.compile(r'[a-z0-9]+')
 INACTIVE = {'archived', 'superseded'}
+MAX_HOPS = 40
+MAX_MERGES = 200
 
 
 def clean(token):
@@ -34,15 +37,43 @@ def named_paths(text):
     return sorted(set(found))
 
 
+def missing_inside(root, name):
+    """True only when `name` would sit inside `root` and nothing is there.
+
+    Each component is checked before it is followed: a symlink's declared target must
+    stay inside `root`, so no path outside it is ever queried. An escape, a loop or too
+    many hops returns False: the lesson's path is outside what this run may check.
+    """
+    current, parts, hops = root, list(Path(name).parts), 0
+    while parts:
+        part = parts.pop(0)
+        if part in ('', '.'):
+            continue
+        if part == '..':
+            current = current.parent
+            if not current.is_relative_to(root):
+                return False
+            continue
+        candidate = current / part
+        if not os.path.lexists(candidate):
+            return True
+        if os.path.islink(candidate):
+            hops += 1
+            link = Path(os.readlink(candidate))
+            declared = Path(os.path.normpath(link if link.is_absolute() else current / link))
+            if hops > MAX_HOPS or not declared.is_relative_to(root):
+                return False
+            parts = list(declared.relative_to(root).parts) + parts
+            current = root
+            continue
+        current = candidate
+    return False
+
+
 def missing_paths(record, target):
     text = f"{record['title']}\n{record['statement']}"
-    root = Path(target).resolve()
-    missing = []
-    for name in named_paths(text):
-        path = (root / name).resolve()
-        if path.is_relative_to(root) and not path.exists():
-            missing.append(name)
-    return missing
+    root = Path(os.path.realpath(target))
+    return [name for name in named_paths(text) if missing_inside(root, name)]
 
 
 def word_set(record):
@@ -78,12 +109,25 @@ def garden(records, target=None, stale_days=180, threshold=0.8, today=None):
                 out.append(proposal('revise', [record['id']], 'names paths missing from the target: ' + ', '.join(gone)))
         if stale(record, stale_days, today):
             out.append(proposal('forget', [record['id']], f'not updated for over {stale_days} days; revise if still true'))
-    sets = [(r['id'], word_set(r)) for r in live]
-    for i, (a, wa) in enumerate(sets):
-        for b, wb in sets[i + 1:]:
-            if jaccard(wa, wb) >= threshold:
-                out.append(proposal('merge', [a, b], f'near-duplicate wording (Jaccard >= {threshold})'))
+    out += merge_groups(live, threshold)
     return out
+
+
+def merge_groups(live, threshold):
+    """One merge proposal per group of near-duplicates, at most MAX_MERGES groups."""
+    sets = [(r['id'], word_set(r)) for r in live]
+    placed, groups = set(), []
+    for i, (a, wa) in enumerate(sets):
+        if a in placed:
+            continue
+        group = [a] + [b for b, wb in sets[i + 1:] if b not in placed and jaccard(wa, wb) >= threshold]
+        if len(group) > 1:
+            placed.update(group)
+            groups.append(group)
+            if len(groups) == MAX_MERGES:
+                return [proposal('merge', g, f'near-duplicate wording (Jaccard >= {threshold})') for g in groups] + [
+                    proposal('note', [], f'stopped after {MAX_MERGES} groups; garden again after merging these')]
+    return [proposal('merge', g, f'near-duplicate wording (Jaccard >= {threshold})') for g in groups]
 
 
 def run(memory, target, stale_days, threshold):

@@ -792,6 +792,23 @@ class GardenTests(unittest.TestCase):
         self.create(title='Escapes', statement='See `/etc/no-such-file.conf`, `link/outside.txt` and `link/gone.txt`.')
         self.assertEqual(self.proposals(self.garden('--target', target), 'revise'), [])
 
+    def test_a_symlink_inside_the_target_is_followed(self):
+        target = self.base / 'target'
+        (target / 'real').mkdir(parents=True)
+        (target / 'real/here.txt').write_text('x')
+        (target / 'alias').symlink_to('real')
+        gone = self.create(title='Inside', statement='Read `alias/here.txt` and `alias/missing.txt`.')
+        revise = self.proposals(self.garden('--target', target), 'revise')
+        self.assertEqual([p['ids'] for p in revise], [[gone]])
+        self.assertIn('alias/missing.txt', revise[0]['reason'])
+        self.assertNotIn('here.txt', revise[0]['reason'])
+
+    def test_three_near_duplicates_are_one_merge_group(self):
+        ids = [self.create(title='Retry policy', statement='Retry the sync job three times with backoff before failing.')
+               for _ in range(3)]
+        merges = self.proposals(self.garden(), 'merge')
+        self.assertEqual([sorted(p['ids']) for p in merges], [sorted(ids)])
+
     def test_near_duplicates_are_merge_proposals(self):
         a = self.create(title='Save race', statement='A late save response must preserve newer unsaved input always.')
         b = self.create(title='Save race', statement='A late save response must preserve newer unsaved input always!')

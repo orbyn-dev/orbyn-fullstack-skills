@@ -27,7 +27,7 @@ def git(root, *args):
 
 def changed_skills(library, start, end):
     names = set()
-    for line in git(library, 'diff', '--name-only', f'{start}..{end}', '--', 'skills').splitlines():
+    for line in git(library, 'diff', '--name-only', '--no-renames', f'{start}..{end}', '--', 'skills').splitlines():
         parts = PurePosixPath(line).parts
         if len(parts) > 2 and parts[0] == 'skills':
             names.add(parts[1])
@@ -46,9 +46,12 @@ def instruction_files(target):
     found = [target/name for name in INSTRUCTION_FILES if (target/name).is_file()]
     for folder in INSTRUCTION_DIRS:
         if (target/folder).is_dir() and not (target/folder).is_symlink():
-            found += sorted(path for path in (target/folder).rglob('*')
-                            if path.is_file() and path.suffix.lower() in TEXT_SUFFIXES
-                            and path.stat().st_size <= MAX_BYTES)
+            for root, dirs, files in os.walk(target/folder):
+                dirs[:] = sorted(name for name in dirs if name not in SKIP_DIRS)
+                for name in sorted(files):
+                    path = Path(root)/name
+                    if path.suffix.lower() in TEXT_SUFFIXES and not path.is_symlink() and path.stat().st_size <= MAX_BYTES:
+                        found.append(path)
     nested = []
     for folder, dirs, files in os.walk(target):
         dirs[:] = [name for name in dirs if name not in SKIP_DIRS and not name.startswith('.')]
