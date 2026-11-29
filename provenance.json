@@ -1967,6 +1967,13 @@
           "effort": "medium",
           "date": "2026-11-29",
           "scope": "Routing cases for naming a problem in expert terms, with an adjacent glossary case"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-sonnet-5-5 (worker)",
+          "effort": "medium",
+          "date": "2026-11-29",
+          "scope": "Pointed the attribution rule in the authoring standard at copy_check.py"
         }
       ],
       "reviewed_inspiration": [
@@ -4812,6 +4819,13 @@
           "effort": "medium",
           "date": "2026-11-12",
           "scope": "Slimmed SKILL.md entry: detail moved to references, no rule changed"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-sonnet-5-5 (worker)",
+          "effort": "medium",
+          "date": "2026-11-29",
+          "scope": "Added copy_check.py and pin_health.py with guidance for the ideas-only claim and source health"
         }
       ]
     },

@@ -112,7 +112,7 @@ Reference every external skill or project you used, with its link, exact commit 
 licence, in `provenance.json`. Copy or adapt only what we may modify and redistribute with
 credit as the only obligation, such as MIT, Apache-2.0, BSD, ISC, CC-BY or CC0, and keep
 its licence text and any NOTICE file. Copyleft, non-commercial and unlicensed sources may be
-reviewed for ideas, with no text copied. **Checked:** a bundle under another licence
+reviewed for ideas, with no text copied; run `scripts/copy_check.py` before you claim that. **Checked:** a bundle under another licence
 fails `check-library`.
 
 ## Before you finish
