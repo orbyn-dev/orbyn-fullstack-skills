@@ -85,6 +85,8 @@ local/committed delivery state.
 
 ## Read when the task needs it
 
+- Parallel branches editing `provenance.json` or `cases.json`: install the key-wise
+  merge driver (`scripts/merge_records.py --install`, see CONTRIBUTING.md).
 - Offering a demonstrated reusable gap back to the library:
   [contribution feedback](references/contribution-feedback.md).
 - A selected remembered lesson: [memory-to-skill handoff](references/memory-learning.md).

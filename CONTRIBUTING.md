@@ -139,6 +139,15 @@ hands off to, so it needs no reverse entry. Every skill
 needs a portable `LICENSE` and provenance entry. Keep substantial optional guidance
 under linked references; do not pad every task with mandatory stages or panels.
 
+## Parallel branches
+
+`provenance.json` and the evaluation `cases.json` take an append from nearly every
+branch. Run `python3 scripts/merge_records.py --install` once per clone: Git then
+merges both files by key, keeping every field, and reports an ordinary conflict
+when both sides changed the same value. Without it Git uses its normal text merge.
+Generated files (`distribution/manifest.json`, `CREDITS.md`, `skills/README.md`)
+have no driver: take either side after any merge, then run the `--write` generators.
+
 ## Working on a nested target
 
 Keep target code, project instructions and local evidence in that independent
