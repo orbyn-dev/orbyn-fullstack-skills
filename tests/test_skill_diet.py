@@ -1,0 +1,78 @@
+"""skill_diet.py on a synthetic skills tree: counts, orphans, missing links, eval coverage and ranking."""
+import contextlib
+import io
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPT = ROOT / 'skills/orbyn-skill-creator/scripts/skill_diet.py'
+
+
+def write(path, text):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding='utf-8')
+
+
+def build(root):
+    big = root / 'skills/big'
+    write(big / 'SKILL.md', '---\nname: big\ndescription: x\n---\n' + 'word ' * 50 + '\n[a](references/a.md) [gone](references/gone.md)\n')
+    write(big / 'references/a.md', 'alpha beta gamma\n[b](b.md)\n')
+    write(big / 'references/b.md', 'one two\n')
+    write(big / 'references/lonely.md', 'nobody links here\n')
+    write(big / 'references/data.json', '{}')
+    write(root / 'skills/small/SKILL.md', '---\nname: small\ndescription: y\n---\nfew words\n')
+    write(root / 'skills/orbyn-skill-creator/evals/cases.json', json.dumps({'schema_version': 1, 'cases': [
+        {'id': 'one', 'expected_skills': ['big']}, {'id': 'two', 'expected_skills': ['big', 'small']}]}))
+
+
+def run(root, *args):
+    done = subprocess.run([sys.executable, str(SCRIPT), '--root', str(root), *args], capture_output=True, text=True)
+    return done.returncode, done.stdout, done.stderr
+
+
+class SkillDietTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        build(self.root)
+        self.addCleanup(self.tmp.cleanup)
+
+    def rows(self, *args):
+        code, out, _ = run(self.root, '--json', *args)
+        self.assertEqual(code, 0)
+        return {r['skill']: r for r in json.loads(out)}
+
+    def test_counts_exclude_frontmatter(self):
+        big = self.rows()['big']
+        self.assertEqual(big['entry_words'], 52)
+        self.assertEqual(big['references'], 4)
+        self.assertEqual(big['reference_words'], 4 + 2 + 3)
+        self.assertEqual(big['eval_cases'], 2)
+
+    def test_orphans_and_missing_links(self):
+        big = self.rows()['big']
+        self.assertEqual(big['orphans'], ['references/lonely.md'])
+        self.assertEqual(big['missing_links'], ['SKILL.md -> gone.md'])
+
+    def test_ranking_and_single_skill(self):
+        code, out, _ = run(self.root, '--json')
+        self.assertEqual([r['skill'] for r in json.loads(out)], ['big', 'small'])
+        self.assertEqual(list(self.rows('--skill', 'small')), ['small'])
+
+    def test_unknown_skill_fails(self):
+        code, _, err = run(self.root, '--skill', 'nope')
+        self.assertEqual(code, 2)
+        self.assertIn('unknown skill', err)
+
+    def test_table_output(self):
+        code, out, _ = run(self.root)
+        self.assertEqual(code, 0)
+        self.assertIn('big', out.splitlines()[1])
+
+
+if __name__ == '__main__':
+    unittest.main()
