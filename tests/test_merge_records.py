@@ -207,6 +207,38 @@ class DriverTests(RepoCase):
         done = self.driver(*self.files(base, {'cases': []}, {'cases': [{'id': 'k', 'v': 2}]}))
         self.assertEqual(done.returncode, 1)
 
+    def test_one_authoring_entry_edited_differently_on_both_sides_conflicts(self):
+        base = {'authoring': [{'tool': 'x', 'scope': 's'}]}
+        ours = {'authoring': [{'tool': 'x', 'scope': 's1'}]}
+        theirs = {'authoring': [{'tool': 'x', 'scope': 's2'}]}
+        paths = self.files(base, ours, theirs)
+        before = (self.repo/'o').read_bytes()
+        done = self.driver(*paths)
+        self.assertEqual(done.returncode, 1)
+        self.assertIn('authoring', done.stderr)
+        self.assertEqual((self.repo/'o').read_bytes(), before)
+
+    def test_an_authoring_edit_against_a_deletion_conflicts(self):
+        base = {'authoring': [{'tool': 'x', 'scope': 's'}, {'tool': 'y'}]}
+        ours = {'authoring': [{'tool': 'x', 'scope': 's1'}, {'tool': 'y'}]}
+        theirs = {'authoring': [{'tool': 'y'}]}
+        self.assertEqual(self.driver(*self.files(base, ours, theirs)).returncode, 1)
+
+    def test_authoring_appends_on_both_sides_still_merge(self):
+        base = {'authoring': [{'tool': 'x'}]}
+        ours = {'authoring': [{'tool': 'x'}, {'tool': 'a'}]}
+        theirs = {'authoring': [{'tool': 'x'}, {'tool': 'b'}]}
+        self.assertEqual(self.driver(*self.files(base, ours, theirs)).returncode, 0)
+        self.assertEqual(self.read('o'), {'authoring': [{'tool': 'x'}, {'tool': 'a'}, {'tool': 'b'}]})
+
+    def test_an_empty_merged_result_fails_cleanly(self):
+        paths = self.files({}, {}, {})
+        for name in ('b', 'o', 't'):
+            (self.repo/name).write_text('')
+        done = self.driver(*paths)
+        self.assertEqual(done.returncode, 1)
+        self.assertNotIn('Traceback', done.stderr)
+
     def test_invalid_json_fails_without_touching_ours(self):
         paths = self.files({}, {}, {})
         (self.repo/'t').write_text('{broken')

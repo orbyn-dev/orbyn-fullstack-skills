@@ -66,11 +66,23 @@ def merge_list(base, ours, theirs, path, conflicts):
     for mode in keyed_modes(lists):
         maps = [index(items, mode) for items in lists]
         if all(m is not None for m in maps):
+            if mode == 'whole' and not appends_only(*maps):
+                return conflict(path, conflicts, ours)
             return merge_keyed(*maps, path, conflicts)
     return conflict(path, conflicts, ours)
 
 
+def appends_only(base, ours, theirs):
+    """Entries known only by their whole content merge safely only when neither side removed one.
+
+    Otherwise an edit looks like a removal plus an addition, and two edits of one entry
+    would both survive, so that case is left to a person as a conflict.
+    """
+    return all(key in ours and key in theirs for key in base)
+
+
 def merge_keyed(base, ours, theirs, path, conflicts):
+    """Ordered union: ours' elements in order, then theirs' new ones at the end."""
     merged = []
     for key, item in ours.items():
         where = f'{path}[{label(key)}]'
@@ -169,6 +181,9 @@ def main(argv=None):
     if conflicts:
         for path in conflicts:
             print(f'{name}: conflict at {path}', file=sys.stderr)
+        return 1
+    if merged is MISSING:
+        print(f'{name}: cannot merge records: the merged file would be empty', file=sys.stderr)
         return 1
     Path(ours).write_text(dump(merged), encoding='utf-8')
     return 0
