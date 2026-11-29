@@ -761,5 +761,65 @@ class DefaultRootTests(unittest.TestCase):
         self.assertEqual(list(self.home.glob('.orbyn')), [])
 
 
+class GardenTests(unittest.TestCase):
+    setUp, create, command = MemoryTests.setUp, MemoryTests.create, MemoryTests.command
+
+    def garden(self, *args):
+        result = subprocess.run(self.command('garden', *args), text=True, capture_output=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        return json.loads(result.stdout)['result']
+
+    def proposals(self, result, action):
+        return [p for p in result['proposals'] if p['action'] == action]
+
+    def test_missing_path_is_flagged_and_existing_is_not(self):
+        target = self.base / 'target'
+        (target / 'src').mkdir(parents=True)
+        (target / 'src/kept.py').write_text('x')
+        gone = self.create(title='Gone', statement='Edit `src/removed.py` and src/kept.py first.')
+        self.create(title='Fine', statement='Only `src/kept.py` matters here.')
+        result = self.garden('--target', target)
+        revise = self.proposals(result, 'revise')
+        self.assertEqual([p['ids'] for p in revise], [[gone]])
+        self.assertIn('src/removed.py', revise[0]['reason'])
+        self.assertNotIn('kept.py', revise[0]['reason'])
+
+    def test_near_duplicates_are_merge_proposals(self):
+        a = self.create(title='Save race', statement='A late save response must preserve newer unsaved input always.')
+        b = self.create(title='Save race', statement='A late save response must preserve newer unsaved input always!')
+        self.create(title='Unrelated', statement='Run the linter before every commit in this repository.')
+        merge = self.proposals(self.garden(), 'merge')
+        self.assertEqual([sorted(p['ids']) for p in merge], [sorted([a, b])])
+
+    def test_old_records_are_stale_only_past_the_limit(self):
+        rid = self.create()
+        self.assertEqual(self.proposals(self.garden(), 'forget'), [])
+        from orbyn_learning_tests import garden as g
+        record = self.memory.show(rid)
+        later = g.parse_time(record['updated_at']) + timedelta(days=200)
+        self.assertEqual(len(g.garden([record], today=later)), 1)
+        self.assertEqual(g.garden([record], today=later - timedelta(days=100)), [])
+
+    def test_garden_changes_nothing(self):
+        rid = self.create(statement='See `src/missing.py` for the hook.')
+        before = self.memory.show(rid)
+        generation = self.memory.conn.execute("SELECT value FROM data.meta WHERE key='generation'").fetchone()[0]
+        self.garden('--target', self.base)
+        self.assertEqual(self.memory.show(rid), before)
+        self.assertEqual(self.memory.conn.execute("SELECT value FROM data.meta WHERE key='generation'").fetchone()[0],
+                         generation)
+
+    def test_archived_records_are_skipped(self):
+        target = self.base / 'target'
+        target.mkdir()
+        rid = self.create(statement='See `src/missing.py` for the hook.')
+        self.memory.update_many({rid: 1}, {'status': 'archived'}, 'archive_one')
+        self.assertEqual(self.garden('--target', target)['proposals'], [])
+
+    def test_unknown_target_is_an_error(self):
+        result = subprocess.run(self.command('garden', '--target', self.base / 'nope'), text=True, capture_output=True)
+        self.assertEqual(result.returncode, 1)
+
+
 if __name__ == '__main__':
     unittest.main()

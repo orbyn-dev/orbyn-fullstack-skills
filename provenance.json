@@ -3711,6 +3711,13 @@
           "effort": "medium",
           "date": "2026-11-07",
           "scope": "Route reported workarounds to the instruction owner"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-sonnet-5-5 (worker)",
+          "effort": "medium",
+          "date": "2026-11-29",
+          "scope": "Read-only memory garden command proposing revise, merge or forget"
         }
       ]
     },
