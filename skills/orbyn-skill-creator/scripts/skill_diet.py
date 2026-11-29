@@ -7,10 +7,11 @@ import argparse
 import json
 from pathlib import Path
 import re
+from urllib.parse import unquote
 import sys
 
 ROOT = Path(__file__).resolve().parents[3]
-LINK = re.compile(r'\]\((<[^>\n]+>|[^)\s]+?)(?:\s+(?:"[^"]*"|\'[^\']*\'|\([^)]*\)))?\)')
+LINK = re.compile(r'\]\((<[^>\n]+>|(?:[^()\s]|\([^()\s]*\))+?)(?:\s+(?:"[^"]*"|\'[^\']*\'|\([^)]*\)))?\)')
 DEFINITION = re.compile(r'^ {0,3}\[([^\]]+)\]:\s*(<[^>\n]+>|\S+)', re.M)
 REFERENCE = re.compile(r'\[([^\]]+)\]\[([^\]]*)\]')
 SHORTCUT = re.compile(r'(?<![\]\\])\[([^\]]+)\](?![\[(])')
@@ -43,7 +44,7 @@ def links(path):
     used |= {name.strip().lower() for name in SHORTCUT.findall(body)}
     defined = [target for label, target in DEFINITION.findall(text) if label.strip().lower() in used]
     for target in LINK.findall(text) + defined:
-        target = target.strip('<>').split('#')[0]
+        target = unquote(target.strip('<>').split('#')[0].split('?')[0])
         if target and not re.match(r'[a-z][a-z0-9+.-]*:', target, re.I) and not target.startswith('/'):
             found.append((path.parent / target).resolve())
     return found
