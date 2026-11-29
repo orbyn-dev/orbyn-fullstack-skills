@@ -67,6 +67,13 @@ class CostLedger(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertFalse(self.ledger.exists())
 
+    def test_non_finite_seconds_are_refused(self):
+        for value in ('nan', 'inf'):
+            result = run('add', '--role', 'r', '--tier', 't', '--model', 'm', '--tokens', '1', '--seconds', value,
+                         '--outcome', 'pass', '--task', 't', '--ledger', str(self.ledger))
+            self.assertNotEqual(result.returncode, 0, value)
+        self.assertFalse(self.ledger.exists())
+
     def test_a_corrupt_line_is_reported_with_its_number(self):
         self.ledger.parent.mkdir(parents=True)
         self.ledger.write_text('{"role": "r"}\nnot json\n')

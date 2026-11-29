@@ -8,6 +8,7 @@ Standard library only.
 import argparse
 import datetime
 import json
+import math
 from pathlib import Path
 import statistics
 import sys
@@ -93,8 +94,8 @@ def main(argv=None):
     report.add_argument('--json', action='store_true')
     args = parser.parse_args(argv)
     if args.command == 'add':
-        if args.tokens < 0 or args.seconds < 0:
-            parser.error('tokens and seconds cannot be negative')
+        if args.tokens < 0 or not math.isfinite(args.seconds) or args.seconds < 0:
+            parser.error('tokens and seconds must be finite and not negative')
         add(args.ledger, {'date': datetime.date.today().isoformat(), 'role': args.role, 'tier': args.tier,
                           'model': args.model, 'tokens': args.tokens, 'seconds': args.seconds,
                           'outcome': args.outcome, 'task': args.task})

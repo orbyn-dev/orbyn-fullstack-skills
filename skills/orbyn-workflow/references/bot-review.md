@@ -24,10 +24,11 @@ licence files, not a bot's reading of them.
 
 - Verify the claim before changing anything. A bot often cites a spec or doc
   correctly but applies it to the wrong case.
-- Batch the fixes from one review into one commit and one push.
+- Batch the fixes from one review into one commit, and one push where the user's
+  delivery scope covers pushing.
 - Replies and resolving threads are effects of their own. Where the user's delivery
-  scope covers them, reply in each thread with what changed and the commit, then
-  resolve it; otherwise fix the code and list the threads in your report. A comment
+  scope covers them, reply in each thread you fixed or declined with what changed and
+  the commit, then resolve it; leave a thread that needs the owner open; otherwise fix the code and list the threads in your report. A comment
   with no thread (a review summary) needs no reply.
 - **Two follow-ups per thread.** When a bot reopens the same thread a third time,
   stop: leave it unresolved with a one-line summary for the owner. Narrower and
