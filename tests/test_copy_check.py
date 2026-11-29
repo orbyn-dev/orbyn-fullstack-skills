@@ -105,6 +105,20 @@ class CopyCheckTests(unittest.TestCase):
         ours = self.write('ours.md', text)
         self.assertEqual(run(ours, f'git:{repo}:HEAD:f.md').returncode, 1)
 
+    def test_git_output_is_decoded_as_utf8_whatever_the_locale(self):
+        import importlib.util
+        from unittest import mock
+        spec = importlib.util.spec_from_file_location('copy_check_under_test', ROOT/'scripts/copy_check.py')
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        seen = {}
+        def fake_run(args, **kwargs):
+            seen.update(kwargs)
+            return subprocess.CompletedProcess(args, 0, stdout='text', stderr='')
+        with mock.patch.object(module.subprocess, 'run', fake_run):
+            module.read_source('git:/repo:HEAD:file.md')
+        self.assertEqual(seen.get('encoding'), 'utf-8')
+
     def test_independent_text_on_the_same_topic_passes(self):
         ours = self.write('ours.md', 'Before you plan, say what the user asked for in a sentence. If the request hides a '
                           'different underlying need, name it and check it with them. Plans built on a misread goal waste '
