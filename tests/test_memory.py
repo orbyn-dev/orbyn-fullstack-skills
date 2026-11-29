@@ -850,6 +850,29 @@ class GardenTests(unittest.TestCase):
         self.assertTrue(seen)
         self.assertTrue(all(path.is_relative_to(root) for path in seen), seen)
 
+    def test_paths_starting_with_http_are_checked_but_urls_are_not(self):
+        target = self.base / 'target'
+        target.mkdir()
+        gone = self.create(title='Client', statement='Edit `http/client.py`; docs at `https://example.test/a/b`.')
+        revise = self.proposals(self.garden('--target', target), 'revise')
+        self.assertEqual([p['ids'] for p in revise], [[gone]])
+        self.assertIn('http/client.py', revise[0]['reason'])
+        self.assertNotIn('example.test', revise[0]['reason'])
+
+    def test_the_duplicate_scan_stops_at_its_comparison_budget(self):
+        import importlib, sys
+        sys.path.insert(0, str(ROOT / 'skills/reflect/scripts'))
+        garden = importlib.import_module('learning.garden')
+        live = [{'id': f'r{n}', 'title': f'unique{n}', 'statement': f'words{n} only'} for n in range(10)]
+        old = garden.MAX_COMPARISONS
+        garden.MAX_COMPARISONS = 5
+        try:
+            found = garden.merge_groups(live, 0.8)
+        finally:
+            garden.MAX_COMPARISONS = old
+        self.assertEqual([p['action'] for p in found], ['note'])
+        self.assertIn('not compared', found[0]['reason'])
+
     def test_three_near_duplicates_are_one_merge_group(self):
         ids = [self.create(title='Retry policy', statement='Retry the sync job three times with backoff before failing.')
                for _ in range(3)]

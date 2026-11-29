@@ -13,11 +13,12 @@ WORDS = re.compile(r'[a-z0-9]+')
 INACTIVE = {'archived', 'superseded'}
 MAX_HOPS = 40
 MAX_MERGES = 200
+MAX_COMPARISONS = 2_000_000
 
 
 def clean(token):
     token = token.strip().rstrip('.,;:)')
-    if not token or ' ' in token or token.startswith(('-', 'http', '~', '$', '/', '\\')) or ':' in token[:3]:
+    if not token or ' ' in token or '://' in token or token.startswith(('-', '~', '$', '/', '\\')) or ':' in token[:3]:
         return None
     if any(c in token for c in '*?<>{}()=|') or '..' in token.split('/'):
         return None
@@ -125,11 +126,17 @@ def garden(records, target=None, stale_days=180, threshold=0.8, today=None):
 def merge_groups(live, threshold):
     """One merge proposal per group of near-duplicates, at most MAX_MERGES groups."""
     sets = [(r['id'], word_set(r)) for r in live]
-    placed, groups = set(), []
+    placed, groups, budget = set(), [], MAX_COMPARISONS
     for i, (a, wa) in enumerate(sets):
         if a in placed:
             continue
-        group = [a] + [b for b, wb in sets[i + 1:] if b not in placed and jaccard(wa, wb) >= threshold]
+        rest = [(b, wb) for b, wb in sets[i + 1:] if b not in placed]
+        if len(rest) > budget:
+            found = [proposal('merge', g, f'near-duplicate wording (Jaccard >= {threshold})') for g in groups]
+            return found + [proposal('note', [], f'stopped after {MAX_COMPARISONS} comparisons; '
+                                     f'{len(sets) - i} records not compared')]
+        budget -= len(rest)
+        group = [a] + [b for b, wb in rest if jaccard(wa, wb) >= threshold]
         if len(group) > 1:
             placed.update(group)
             groups.append(group)
