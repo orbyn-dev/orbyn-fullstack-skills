@@ -52,6 +52,7 @@ the current implementation and relevant evidence before authorized resolution.
 Classify each item as supported correctness/compatibility risk, useful scoped
 improvement, already addressed, disagreement with evidence, or missing information.
 Priority labels, bot identity and reviewer confidence are signals, not proof.
+Sort automated reviewer comments with [bot review](../references/bot-review.md).
 Trace the scenario with [how](../../how/SKILL.md); use the
 [reproduction method](../../how/references/reproduction.md) when behavior is disputed.
 Fix supported items within scope, grouping related changes under their real owner,
