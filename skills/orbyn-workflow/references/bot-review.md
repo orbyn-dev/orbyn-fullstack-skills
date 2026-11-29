@@ -10,9 +10,9 @@ it.
 
 | Kind | Examples | Action |
 | --- | --- | --- |
-| Fix | A wrong fact, a contradiction between two files, a missing case the PR claims to cover | Verify against the current head, fix, reply with the commit, resolve |
-| Decline with a reason | Edit vendored upstream bytes; a fix that belongs upstream; a change outside this PR's scope; a style preference | Reply with the reason in one line, resolve |
-| Needs the owner | Run live evals or spend a budget; change permissions, settings or branch rules; force-push; anything only a person can authorize | Do not act; reply that it waits for the owner, and name it in your report |
+| Fix | A wrong fact, a contradiction between two files, a missing case the PR claims to cover | Verify against the current head and fix; reply and resolve where your scope allows |
+| Decline with a reason | Edit vendored upstream bytes; a fix that belongs upstream; a change outside this PR's scope; a style preference | Give the reason in one line, in the thread where your scope allows |
+| Needs the owner | Run live evals or spend a budget; change permissions, settings or branch rules; force-push; anything only a person can authorize | Do not act; say it waits for the owner in your report, and in the thread where your scope allows |
 | No action | "Review in progress" placeholders, summaries, acknowledgements of an earlier reply | Nothing; do not reply |
 
 Standing decline reasons in this library: files under `references/upstream/` are
@@ -25,13 +25,18 @@ licence files, not a bot's reading of them.
 - Verify the claim before changing anything. A bot often cites a spec or doc
   correctly but applies it to the wrong case.
 - Batch the fixes from one review into one commit and one push.
-- Reply in each thread with what changed and the commit, then resolve it. A
-  comment with no thread (a review summary) needs no reply.
+- Replies and resolving threads are effects of their own. Where the user's delivery
+  scope covers them, reply in each thread with what changed and the commit, then
+  resolve it; otherwise fix the code and list the threads in your report. A comment
+  with no thread (a review summary) needs no reply.
 - **Two follow-ups per thread.** When a bot reopens the same thread a third time,
   stop: leave it unresolved with a one-line summary for the owner. Narrower and
-  narrower wording fixes cost more than they save.
-- When the owner says not to wait for a bot, open or merge on the required checks
-  alone and handle the bot's comments afterwards, if at all.
+  narrower wording fixes cost more than they save. The PR-wide three-round cap in
+  [make review rounds converge](engineering-scope.md#make-review-rounds-converge)
+  still applies.
+- When the owner says not to wait for a bot, open the PR on the required checks
+  alone and handle the bot's comments afterwards, if at all. Merging still needs
+  merge authority the owner already gave.
 
 ## Worked example
 
