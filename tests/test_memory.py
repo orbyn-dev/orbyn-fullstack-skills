@@ -853,10 +853,11 @@ class GardenTests(unittest.TestCase):
     def test_paths_starting_with_http_are_checked_but_urls_are_not(self):
         target = self.base / 'target'
         target.mkdir()
-        gone = self.create(title='Client', statement='Edit `http/client.py`; docs at `https://example.test/a/b`.')
+        gone = self.create(title='Client', statement='Edit `http/client.py` and `http.py`; docs at `https://example.test/a/b`.')
         revise = self.proposals(self.garden('--target', target), 'revise')
         self.assertEqual([p['ids'] for p in revise], [[gone]])
         self.assertIn('http/client.py', revise[0]['reason'])
+        self.assertIn('http.py', revise[0]['reason'].replace('http/client.py', ''))
         self.assertNotIn('example.test', revise[0]['reason'])
 
     def test_the_duplicate_scan_stops_at_its_comparison_budget(self):
