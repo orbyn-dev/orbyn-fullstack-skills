@@ -39,11 +39,12 @@ class ConsumerImpact(unittest.TestCase):
         git(self.library, 'commit', '-q', '-m', 'two')
         self.workspace = base/'repo'
         app = self.workspace/'app'
-        write(app/'AGENTS.md', '# App\nUse tdd for every change.\n')
-        write(app/'.claude/skills/local/SKILL.md', 'Ask why before reverting.\n')
-        write(app/'packages/api/AGENTS.md', 'tdd applies here too.\n')
+        write(app/'AGENTS.md', '# App\nUse the `tdd` skill for every change.\nAsk why before reverting.\n')
+        write(app/'.claude/skills/local/SKILL.md', 'Run /why before reverting.\n')
+        write(app/'packages/api/AGENTS.md', 'The tdd skill applies here too.\n')
         git(app, 'init', '-q')
-        write(self.workspace/'quiet/AGENTS.md', '# Nothing relevant\n')
+        write(self.workspace/'quiet/AGENTS.md', '# Show however you like; tdd-style is not tdd-ish\n')
+        write(app/'node_modules/pkg/AGENTS.md', 'tdd inside a dependency\n')
         git(self.workspace/'quiet', 'init', '-q')
         write(self.workspace/'app-wt/feature/AGENTS.md', 'tdd\n')
         (self.workspace/'app-wt/.git').mkdir(parents=True)

@@ -14,7 +14,7 @@ INACTIVE = {'archived', 'superseded'}
 
 def clean(token):
     token = token.strip().rstrip('.,;:)')
-    if not token or ' ' in token or token.startswith(('-', 'http', '~', '$')):
+    if not token or ' ' in token or token.startswith(('-', 'http', '~', '$', '/', '\\')) or ':' in token[:3]:
         return None
     if any(c in token for c in '*?<>{}()=|') or '..' in token.split('/'):
         return None
@@ -36,7 +36,13 @@ def named_paths(text):
 
 def missing_paths(record, target):
     text = f"{record['title']}\n{record['statement']}"
-    return [p for p in named_paths(text) if not (Path(target) / p).exists()]
+    root = Path(target).resolve()
+    missing = []
+    for name in named_paths(text):
+        path = (root / name).resolve()
+        if path.is_relative_to(root) and not path.exists():
+            missing.append(name)
+    return missing
 
 
 def word_set(record):

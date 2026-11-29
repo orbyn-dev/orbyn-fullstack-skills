@@ -784,6 +784,14 @@ class GardenTests(unittest.TestCase):
         self.assertIn('src/removed.py', revise[0]['reason'])
         self.assertNotIn('kept.py', revise[0]['reason'])
 
+    def test_paths_outside_the_target_are_never_probed(self):
+        target = self.base / 'target'
+        target.mkdir()
+        (self.base / 'outside.txt').write_text('x')
+        (target / 'link').symlink_to(self.base)
+        self.create(title='Escapes', statement='See `/etc/no-such-file.conf`, `link/outside.txt` and `link/gone.txt`.')
+        self.assertEqual(self.proposals(self.garden('--target', target), 'revise'), [])
+
     def test_near_duplicates_are_merge_proposals(self):
         a = self.create(title='Save race', statement='A late save response must preserve newer unsaved input always.')
         b = self.create(title='Save race', statement='A late save response must preserve newer unsaved input always!')

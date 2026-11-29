@@ -7,6 +7,8 @@ file. Standard library plus Git.
 """
 import argparse
 import json
+import os
+import re
 from pathlib import Path, PurePosixPath
 import subprocess
 import sys
@@ -16,6 +18,7 @@ INSTRUCTION_FILES = ('AGENTS.md', 'AGENT.md', 'CLAUDE.md', 'GEMINI.md', 'codex.m
 INSTRUCTION_DIRS = ('.claude', '.agents', '.orbyn')
 TEXT_SUFFIXES = {'.md', '.json', '.yaml', '.yml', '.toml', '.txt', ''}
 MAX_BYTES = 1_000_000
+SKIP_DIRS = {'.git', 'node_modules', '.venv', 'venv', 'dist', 'build', 'target', '__pycache__'}
 
 
 def git(root, *args):
@@ -42,17 +45,34 @@ def targets(workspace):
 def instruction_files(target):
     found = [target/name for name in INSTRUCTION_FILES if (target/name).is_file()]
     for folder in INSTRUCTION_DIRS:
-        if (target/folder).is_dir():
+        if (target/folder).is_dir() and not (target/folder).is_symlink():
             found += sorted(path for path in (target/folder).rglob('*')
                             if path.is_file() and path.suffix.lower() in TEXT_SUFFIXES
                             and path.stat().st_size <= MAX_BYTES)
-    nested = [path for path in target.rglob('AGENTS.md')
-              if '.git' not in path.parts and 'node_modules' not in path.parts and path.parent != target]
+    nested = []
+    for folder, dirs, files in os.walk(target):
+        dirs[:] = [name for name in dirs if name not in SKIP_DIRS and not name.startswith('.')]
+        if Path(folder) != target:
+            nested += [Path(folder)/name for name in INSTRUCTION_FILES if name in files]
     return found + sorted(nested)
+
+
+def pattern(name):
+    """How a line names a skill.
+
+    A hyphenated name such as `orbyn-workflow` counts as a whole word. A plain word such
+    as `how` or `why` counts only in a skill-shaped form (backticked, `/how`,
+    `skills/how` or "how skill"), so ordinary prose is not a mention.
+    """
+    word = re.escape(name)
+    if '-' in name:
+        return re.compile(rf'(?<![\w-]){word}(?![\w-])')
+    return re.compile(rf'`/?{word}`|(?<![\w-])(?:skills/|/){word}(?![\w-])|(?<![\w-]){word} skill\b', re.I)
 
 
 def mentions(target, skills):
     hits = {name: [] for name in skills}
+    patterns = {name: pattern(name) for name in skills}
     for path in instruction_files(target):
         try:
             lines = path.read_text(encoding='utf-8').splitlines()
@@ -60,7 +80,7 @@ def mentions(target, skills):
             continue
         for number, line in enumerate(lines, 1):
             for name in skills:
-                if name in line:
+                if patterns[name].search(line):
                     hits[name].append(f'{path.relative_to(target).as_posix()}:{number}')
     return hits
 
