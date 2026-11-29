@@ -85,6 +85,8 @@ local/committed delivery state.
 
 ## Read when the task needs it
 
+- Parallel branches editing `provenance.json` or `cases.json`: install the key-wise
+  merge driver (`scripts/merge_records.py --install`, see CONTRIBUTING.md).
 - Offering a demonstrated reusable gap back to the library:
   [contribution feedback](references/contribution-feedback.md).
 - A selected remembered lesson: [memory-to-skill handoff](references/memory-learning.md).
@@ -98,6 +100,7 @@ local/committed delivery state.
   [disposable pipeline method](references/pipeline-execution.md).
 - External skill freshness and source comparisons:
   [upstream review](../orbyn-upstream-review/SKILL.md).
-- A full sweep, `SOURCE.md` text, a rewritten derived skill, consolidation or the
-  public contract: [library maintenance](references/library-maintenance.md).
+- A full sweep, `SOURCE.md` text, a rewritten derived skill, consolidation, cutting a
+  heavy skill (`scripts/skill_diet.py`) or the public contract:
+  [library maintenance](references/library-maintenance.md).
 - A shared edit before release: [release handoff](../orbyn-upstream-review/references/release-handoff.md).

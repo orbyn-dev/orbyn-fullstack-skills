@@ -89,3 +89,19 @@ historical evidence. A declared catalog retirement maps an old reading-group
 selection to the maintained owner; remove only known owned discovery links,
 preflight both hosts and retain foreign/company content. Preserve incorporated
 source/license records when moving a derived reference into an original skill.
+
+## Cut a skill
+
+Find candidates with `python3 skills/orbyn-skill-creator/scripts/skill_diet.py` (`--skill NAME`
+for one, `--json` for tools). It ranks by entry words and unlinked references and shows how
+many eval cases name each skill. Read-only.
+
+- Cut by evidence: a long entry, an orphan reference, a broken link or a case that no longer
+  needs a paragraph. Size alone is not a reason.
+- Keep every eval case for the skill validating (`evaluate.py validate`). Move detail a case
+  depends on into a linked reference rather than deleting it.
+- Link each moved reference from the entry; fix or remove broken links; delete an orphan only
+  when nothing in the skill, a case or another skill needs it.
+- Add an `authoring` entry in `provenance.json` and keep source credit for text that stays.
+- Live evals before and after a cut need the owner's eval budget (`evals.max_runs_per_pr`).
+  Without it, report the cut as untested against live behavior.

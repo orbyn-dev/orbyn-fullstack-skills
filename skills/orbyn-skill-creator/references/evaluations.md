@@ -501,3 +501,15 @@ score absent answers as skill failures or silently retry under another model/tie
 A bounded retry needs a justified recovery window and the same frozen protocol;
 otherwise deliver the partial comparison with planned, attempted, completed and
 blocked counts. Host readiness passing once does not reserve capacity for a panel.
+
+## Replay a handoff
+
+`python3 skills/orbyn-skill-creator/scripts/handoff_replay.py draft --brief FILE --result FILE --role ROLE --tier TIER --id ID`
+turns a recorded child brief and its accepted result into a draft outcome case on stdout
+(`--out FILE` writes it; `--skill NAME` sets the expected skill). Each rubric line is a
+failure condition taken from what the accepted result got right. The script runs no model
+and never edits `cases.json`.
+
+A person checks and tightens the rubric before the draft joins the suite. Replaying the
+handoff on a cheaper tier or another host is an eval run and needs the owner's budget
+(`evals.max_runs_per_pr`); without it, keep the draft as a proposal.
