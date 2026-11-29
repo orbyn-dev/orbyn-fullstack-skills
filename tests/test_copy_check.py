@@ -1,3 +1,4 @@
+import os
 """copy_check.py flags copied and closely paraphrased text and passes independent writing."""
 import json
 from pathlib import Path
@@ -62,6 +63,26 @@ class CopyCheckTests(unittest.TestCase):
         self.assertEqual(result.returncode, 2)
         self.assertIn('may not start with', result.stderr + result.stdout)
 
+    def test_non_ascii_words_are_compared(self):
+        text = 'один два три четыре пять шесть семь восемь девять десять одиннадцать двенадцать'
+        ours, theirs = self.write('ours.md', text), self.write('theirs.md', text)
+        self.assertEqual(run(ours, theirs).returncode, 1)
+
+    def test_two_shorter_copies_from_different_places_are_not_one_run(self):
+        numbers = 'one two three four five six seven eight nine ten eleven twelve'.split()
+        padding = ' '.join(f'pad{n}' for n in range(100))
+        ours = self.write('ours.md', ' '.join(numbers) + ' ' + padding)
+        theirs = self.write('theirs.md', ' '.join(numbers[:10]) + ' separator ' + ' '.join(numbers[2:]))
+        result = run(ours, theirs, '--json')
+        data = json.loads(result.stdout)['results'][0]
+        self.assertLess(data['overlap'], 0.10)
+        self.assertEqual(data['runs'], [])
+        self.assertEqual(result.returncode, 0)
+
+    def test_a_run_shorter_than_the_window_is_refused(self):
+        ours = self.write('ours.md', 'seven words that match on both sides')
+        self.assertEqual(run(ours, ours, '--run', '7').returncode, 2)
+
     def test_independent_text_on_the_same_topic_passes(self):
         ours = self.write('ours.md', 'Before you plan, say what the user asked for in a sentence. If the request hides a '
                           'different underlying need, name it and check it with them. Plans built on a misread goal waste '
@@ -78,7 +99,8 @@ class CopyCheckTests(unittest.TestCase):
     def test_git_source_reads_a_revision_without_checkout(self):
         repo = self.dir/'repo'
         repo.mkdir()
-        git = lambda *a: subprocess.run(['git', '-C', str(repo), *a], check=True, capture_output=True, text=True)
+        env = {k: v for k, v in os.environ.items() if not k.startswith('GIT_')}
+        git = lambda *a: subprocess.run(['git', '-C', str(repo), *a], check=True, capture_output=True, text=True, env=env)
         git('init', '-q')
         git('config', 'user.email', 't@example.invalid')
         git('config', 'user.name', 't')

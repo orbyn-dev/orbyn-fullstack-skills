@@ -8,13 +8,16 @@ reaches --run words; exit 2 when a source cannot be read. Standard library only.
 """
 import argparse
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
 import sys
 
 GRAM = 8
-WORD = re.compile(r'[a-z0-9]+')
+WORD = re.compile(r'[^\W_]+')
+GIT_LOCATION = ('GIT_DIR', 'GIT_WORK_TREE', 'GIT_COMMON_DIR', 'GIT_INDEX_FILE',
+                'GIT_OBJECT_DIRECTORY', 'GIT_ALTERNATE_OBJECT_DIRECTORIES', 'GIT_NAMESPACE')
 LINK_TARGET = re.compile(r'\]\([^)]*\)')
 
 
@@ -28,7 +31,8 @@ def read_source(spec):
     _, repo, rev, path = parts
     if repo.startswith('-') or rev.startswith('-'):
         raise ValueError(f'a repository or revision may not start with "-": {spec}')
-    result = subprocess.run(['git', '-C', repo, 'show', f'{rev}:{path}'], capture_output=True, text=True)
+    env = {key: value for key, value in os.environ.items() if key not in GIT_LOCATION}
+    result = subprocess.run(['git', '-C', repo, 'show', f'{rev}:{path}'], capture_output=True, text=True, env=env)
     if result.returncode:
         raise ValueError(f'git show failed for {spec}: {result.stderr.strip()}')
     return result.stdout
@@ -46,29 +50,44 @@ def grams(tokens):
     return [tuple(word for word, _ in tokens[i:i + GRAM]) for i in range(len(tokens) - GRAM + 1)]
 
 
-def shared_runs(tokens, ours, upstream_grams, minimum):
-    """Maximal runs of consecutive shared 8-grams as (words, first line, last line, text)."""
-    runs, start = [], None
+def positions(upstream):
+    found = {}
+    for index, gram in enumerate(upstream):
+        found.setdefault(gram, set()).add(index)
+    return found
+
+
+def shared_runs(tokens, ours, upstream, minimum):
+    """Maximal runs where consecutive 8-grams of ours are also consecutive upstream.
+
+    Each live run is tracked by the upstream position it would continue at, so two
+    shorter copies from different places upstream never join into one long run.
+    """
+    where, runs, live = positions(upstream), [], {}
     for index, gram in enumerate([*ours, None]):
-        if gram is not None and gram in upstream_grams:
-            start = index if start is None else start
-            continue
-        if start is not None:
-            length = index - start + GRAM - 1
-            if length >= minimum:
-                span = tokens[start:index + GRAM - 1]
-                runs.append({'words': length, 'first_line': span[0][1], 'last_line': span[-1][1],
-                             'text': ' '.join(word for word, _ in span)})
-            start = None
-    return runs
+        spots = where.get(gram, set()) if gram is not None else set()
+        grown = {spot: live.get(spot - 1, index) for spot in spots}
+        for spot, start in live.items():
+            if spot + 1 not in grown:
+                length = index - start + GRAM - 1
+                if length >= minimum and not any(r['start'] <= start and r['end'] >= index for r in runs):
+                    runs.append({'start': start, 'end': index})
+        live = grown
+    out = []
+    for run in sorted(runs, key=lambda r: r['start']):
+        span = tokens[run['start']:run['end'] + GRAM - 1]
+        out.append({'words': len(span), 'first_line': span[0][1], 'last_line': span[-1][1],
+                    'text': ' '.join(word for word, _ in span)})
+    return out
 
 
 def compare(ours_text, upstream_text, minimum_run):
     tokens, theirs = words(ours_text), words(upstream_text)
-    ours, upstream_grams = grams(tokens), set(grams(theirs))
-    shared = sum(gram in upstream_grams for gram in ours)
+    ours, upstream = grams(tokens), grams(theirs)
+    upstream_set = set(upstream)
+    shared = sum(gram in upstream_set for gram in ours)
     return {'grams': len(ours), 'shared_grams': shared, 'overlap': shared / len(ours) if ours else 0.0,
-            'runs': shared_runs(tokens, ours, upstream_grams, minimum_run)}
+            'runs': shared_runs(tokens, ours, upstream, minimum_run)}
 
 
 def main(argv=None):
@@ -81,6 +100,8 @@ def main(argv=None):
     cmp.add_argument('--run', type=int, default=12, help='fail at a shared run of this many words')
     cmp.add_argument('--json', action='store_true')
     args = parser.parse_args(argv)
+    if args.run < GRAM:
+        parser.error(f'--run must be at least {GRAM}, the length of a compared word sequence')
     try:
         ours = read_source(args.ours)
         results = [{'source': spec, **compare(ours, read_source(spec), args.run)} for spec in args.upstream]
