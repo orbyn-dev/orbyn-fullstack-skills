@@ -26,6 +26,8 @@ def read_source(spec):
     if len(parts) != 4 or not all(parts[1:]):
         raise ValueError(f'expected git:<repo-dir>:<rev>:<path>, got {spec}')
     _, repo, rev, path = parts
+    if repo.startswith('-') or rev.startswith('-'):
+        raise ValueError(f'a repository or revision may not start with "-": {spec}')
     result = subprocess.run(['git', '-C', repo, 'show', f'{rev}:{path}'], capture_output=True, text=True)
     if result.returncode:
         raise ValueError(f'git show failed for {spec}: {result.stderr.strip()}')

@@ -80,5 +80,13 @@ class PinHealthTests(unittest.TestCase):
         self.assertEqual(result.stdout.splitlines()[-1], '5 sources: 2 re-review, 1 consider dropping, 2 keep')
 
 
+
+class ImpossibleDates(unittest.TestCase):
+    def test_an_impossible_date_is_skipped_not_fatal(self):
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'scripts'))
+        import pin_health
+        found = pin_health.dates_in({'relationship': 'reviewed 2026-02-30, then 2026-03-01'})
+        self.assertEqual(found, ['2026-03-01'])
+
 if __name__ == '__main__':
     unittest.main()

@@ -31,8 +31,16 @@ def dates_in(item):
     found = []
     for key, value in item.items():
         if key in ('relationship', 'changes') or any(part in key for part in DATE_KEYS):
-            found.extend(DATE.findall(str(value)))
+            found.extend(text for text in DATE.findall(str(value)) if real_date(text))
     return found
+
+
+def real_date(text):
+    try:
+        datetime.date.fromisoformat(text)
+    except ValueError:
+        return False
+    return True
 
 
 def collect(root):

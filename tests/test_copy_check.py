@@ -18,6 +18,9 @@ def run(*args):
     return subprocess.run([sys.executable, str(SCRIPT), 'compare', *map(str, args)], capture_output=True, text=True)
 
 
+
+PADDING = ' '.join(f'independent{n} words{n} of{n} our{n} own{n}' for n in range(40))
+
 class CopyCheckTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -43,7 +46,7 @@ class CopyCheckTests(unittest.TestCase):
     def test_paraphrase_with_a_twelve_word_run_fails_with_line_numbers(self):
         ours = self.write('ours.md', 'Short lead line of our own.\n'
                           'Our method: name the actual problem, the people it affects and the evidence that it exists, '
-                          'then decide what to do next.\nClosing line.')
+                          'then decide what to do next.\nClosing line.\n' + PADDING)
         result = run(ours, self.upstream, '--json')
         data = json.loads(result.stdout)
         self.assertEqual(result.returncode, 1)
@@ -51,7 +54,13 @@ class CopyCheckTests(unittest.TestCase):
         self.assertEqual(len(runs), 1)
         self.assertGreaterEqual(runs[0]['words'], 12)
         self.assertEqual((runs[0]['first_line'], runs[0]['last_line']), (2, 2))
-        self.assertLess(data['results'][0]['overlap'], data['threshold'] * 10)
+        self.assertLess(data['results'][0]['overlap'], data['threshold'])
+
+    def test_a_revision_that_looks_like_an_option_is_refused(self):
+        ours = self.write('ours.md', 'anything')
+        result = run(ours, 'git:/tmp:--output=/tmp/x:path')
+        self.assertEqual(result.returncode, 2)
+        self.assertIn('may not start with', result.stderr + result.stdout)
 
     def test_independent_text_on_the_same_topic_passes(self):
         ours = self.write('ours.md', 'Before you plan, say what the user asked for in a sentence. If the request hides a '
