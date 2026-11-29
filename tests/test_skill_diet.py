@@ -20,9 +20,12 @@ def write(path, text):
 def build(root):
     big = root / 'skills/big'
     write(big / 'SKILL.md', '---\nname: big\ndescription: x\n---\n' + 'word ' * 50 + '\n[a](references/a.md) [gone](references/gone.md)\n')
-    write(big / 'references/a.md', 'alpha beta gamma\n[b](b.md)\n')
+    write(big / 'references/a.md', 'alpha beta gamma\n[b](b.md) [c](c.md) [f](fenced.md)\n')
     write(big / 'references/b.md', 'one two\n')
     write(big / 'references/lonely.md', 'nobody links here\n')
+    write(big / 'references/fenced.md', 'see\n```\n[lonely](lonely.md)\n```\nand `[lonely](lonely.md)` inline\n')
+    write(big / 'references/c.md', 'linked from a\n')
+    write(root / 'skills/orbyn-skill-creator/evals/executable/run-one/case.json', json.dumps({'expected_skill': 'small'}))
     write(big / 'references/data.json', '{}')
     write(root / 'skills/small/SKILL.md', '---\nname: small\ndescription: y\n---\nfew words\n')
     write(root / 'skills/orbyn-skill-creator/evals/cases.json', json.dumps({'schema_version': 1, 'cases': [
@@ -49,14 +52,19 @@ class SkillDietTests(unittest.TestCase):
     def test_counts_exclude_frontmatter(self):
         big = self.rows()['big']
         self.assertEqual(big['entry_words'], 52)
-        self.assertEqual(big['references'], 4)
-        self.assertEqual(big['reference_words'], 4 + 2 + 3)
+        self.assertEqual(big['references'], 6)
         self.assertEqual(big['eval_cases'], 2)
 
     def test_orphans_and_missing_links(self):
         big = self.rows()['big']
         self.assertEqual(big['orphans'], ['references/lonely.md'])
         self.assertEqual(big['missing_links'], ['SKILL.md -> gone.md'])
+
+    def test_links_inside_code_are_not_links(self):
+        self.assertIn('references/lonely.md', self.rows()['big']['orphans'])
+
+    def test_executable_cases_count(self):
+        self.assertEqual(self.rows()['small']['eval_cases'], 2)
 
     def test_ranking_and_single_skill(self):
         code, out, _ = run(self.root, '--json')

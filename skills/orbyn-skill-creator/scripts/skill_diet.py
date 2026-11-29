@@ -11,7 +11,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[3]
 LINK = re.compile(r'\]\(([^)\s]+?)(?:\s+"[^"]*")?\)')
-FENCE = re.compile(r'```.*?```', re.S)
+FENCE = re.compile(r'(```|~~~).*?\1|`[^`\n]*`', re.S)
 
 
 def read(path):
@@ -41,11 +41,16 @@ def links(path):
 
 
 def eval_counts(cases_path):
+    """Cases naming each skill: routing and outcome cases, then executable cases beside them."""
     counts = {}
     if cases_path.is_file():
         for case in json.loads(read(cases_path)).get('cases', []):
             for name in case.get('expected_skills', []):
                 counts[name] = counts.get(name, 0) + 1
+    for path in sorted((cases_path.parent / 'executable').glob('*/case.json')):
+        name = json.loads(read(path)).get('expected_skill')
+        if name:
+            counts[name] = counts.get(name, 0) + 1
     return counts
 
 
