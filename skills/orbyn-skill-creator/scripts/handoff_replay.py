@@ -35,7 +35,10 @@ def claims(result):
 def draft(brief, result, role, tier, case_id, skills=(), actions=None):
     if not re.fullmatch('[a-z0-9-]+', case_id):
         raise ValueError('id may use lowercase letters, digits and hyphens only')
-    prompt = brief if len(brief) <= MAX_PROMPT else brief[:MAX_PROMPT].rstrip() + '\n[brief truncated]'
+    if len(brief) > MAX_PROMPT:
+        raise ValueError(f'the brief is {len(brief)} characters; shorten it to {MAX_PROMPT} or fewer, keeping its '
+                         'ownership, allowed effects and stopping condition')
+    prompt = brief
     prompt = 'Recorded brief from an earlier run, replayed as a task:\n\n' + prompt
     found = claims(result)[:MAX_CRITERIA]
     for text in found:
@@ -81,7 +84,12 @@ def main(argv=None):
         return 2
     text = json.dumps(case, indent=2, ensure_ascii=False) + '\n'
     if args.out:
-        args.out.write_text(text, encoding='utf-8')
+        try:
+            with args.out.open('x', encoding='utf-8') as handle:
+                handle.write(text)
+        except FileExistsError:
+            print(f'handoff_replay: {args.out} exists; drafts go to a new file and never replace one', file=sys.stderr)
+            return 2
         print(f'Wrote draft case {args.id} to {args.out}; check its rubric before adding it to cases.json.')
     else:
         sys.stdout.write(text)

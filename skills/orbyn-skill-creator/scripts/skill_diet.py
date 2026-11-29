@@ -10,7 +10,8 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[3]
-LINK = re.compile(r'\]\(([^)\s]+?)(?:\s+"[^"]*")?\)')
+LINK = re.compile(r'\]\((<[^>\n]+>|[^)\s]+?)(?:\s+"[^"]*")?\)')
+DEFINITION = re.compile(r'^ {0,3}\[[^\]]+\]:\s*(<[^>\n]+>|\S+)', re.M)
 FENCE = re.compile(r'(```|~~~).*?\1|`[^`\n]*`', re.S)
 
 
@@ -33,8 +34,9 @@ def words(text):
 def links(path):
     """Resolved local link targets in a Markdown file; code fences are ignored."""
     found = []
-    for target in LINK.findall(FENCE.sub('', read(path))):
-        target = target.split('#')[0]
+    text = FENCE.sub('', read(path))
+    for target in LINK.findall(text) + DEFINITION.findall(text):
+        target = target.strip('<>').split('#')[0]
         if target and not re.match(r'[a-z][a-z0-9+.-]*:', target, re.I) and not target.startswith('/'):
             found.append((path.parent / target).resolve())
     return found

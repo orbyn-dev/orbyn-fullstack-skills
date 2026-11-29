@@ -63,6 +63,19 @@ class HandoffReplayTests(unittest.TestCase):
         self.assertIn('reads like an instruction', done.stderr)
         self.assertTrue(json.loads(done.stdout)['prompt'].startswith('Recorded brief'))
 
+    def test_an_oversized_brief_is_refused_not_cut(self):
+        (self.dir / 'brief.md').write_text('x ' * 4000)
+        done = self.run_draft()
+        self.assertEqual(done.returncode, 2)
+        self.assertIn('shorten it', done.stderr)
+
+    def test_out_never_replaces_an_existing_file(self):
+        suite = self.dir / 'cases.json'
+        suite.write_text('{"schema_version": 1, "cases": []}\n')
+        done = self.run_draft('--out', str(suite))
+        self.assertEqual(done.returncode, 2)
+        self.assertEqual(suite.read_text(), '{"schema_version": 1, "cases": []}\n')
+
     def test_draft_validates_in_a_copy_of_the_suite(self):
         case = json.loads(self.run_draft('--skill', 'tdd').stdout)
         evaluate = load('evaluate')
