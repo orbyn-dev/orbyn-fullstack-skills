@@ -102,6 +102,8 @@ person's machine, so it needs install authority the same way as above.
    the signer must be the publisher. When only the executable inside is signed,
    unpack into the new, empty folder from step 2, reject any entry that would land
    outside it, and run nothing until that executable's signer matches.
+   If a check fails, stop and tell the person; if the publisher signs nothing,
+   say so in the report instead of skipping silently.
 5. **Keep it beside the default tool**, never over it. Do not change the global PATH.
 6. **Check the property the work needs** on the unpacked build, before any work uses
    it, not only the version. Two builds of the same version can differ. In one case
