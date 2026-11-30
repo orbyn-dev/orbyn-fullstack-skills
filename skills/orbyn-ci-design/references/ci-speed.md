@@ -105,7 +105,9 @@ tests for a module that has 12.
 - **Mirror the source tree.** A copy that only adds files leaves behind a file the
   worktree deleted, so a build can pass that the checkout cannot. Delete files
   missing from the worktree during the sync, limited to the source tree, never the
-  build output folder.
+  build output folder. Compare by content (for rsync, `--checksum`), since a changed
+  file with the same size and timestamp is otherwise skipped. Content comparison
+  alone is not enough; still touch the sources.
 - **One writer at a time.** If two worktrees sync to the same folder at once, B can
   replace the inputs or outputs mid-job, and A reports a pass for B's code. Hold an
   exclusive lock from the sync until the job has finished reading the outputs (build,
