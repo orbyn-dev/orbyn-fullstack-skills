@@ -98,9 +98,10 @@ person's machine, so it needs install authority the same way as above.
    even under a standing install rule.
 2. **Download the publisher's official release** into its own new, empty folder.
 3. **Verify the checksum** against the list the publisher publishes for that release.
-4. **Check the signature identity** where the platform supports it, and that the
-   signer is the publisher.
-5. **Unpack beside the default tool**, never over it. Do not change the global PATH.
+4. **Unpack beside the default tool**, never over it. Do not change the global PATH.
+5. **Check the signature identity** of the archive or, when the publisher signs the
+   executable inside it, of the unpacked executable, where the platform supports it.
+   The signer must be the publisher.
 6. **Check the property the work needs** on the unpacked build, before any work uses
    it, not only the version. Two builds of the same version can differ. In one case
    a package manager's build lacked a marker the build needed, which the official

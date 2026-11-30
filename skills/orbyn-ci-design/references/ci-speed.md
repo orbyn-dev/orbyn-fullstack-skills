@@ -100,12 +100,12 @@ tests for a module that has 12.
   timestamps of every source and build input on the build machine (in Rust:
   `.rs`, `Cargo.toml`, `Cargo.lock`, `build.rs`). Dependencies stay cached.
   Comparing file contents during the copy alone did not stop the stale reuse in
-  the observed case. An output dated after the touch (clock skew between machines)
-  still wins, so delete outputs with future timestamps before building.
+  the observed case. With clock skew between machines an output can still be newer
+  than the touched inputs, so delete any output not older than them before building.
 - **One writer at a time.** If two worktrees sync to the same folder at once, B can
-  replace the inputs after A touched them, and A reports a pass for B's code. Hold
-  an exclusive lock across the sync, the touch and the whole build, or give each
-  concurrent job its own folder.
+  replace the inputs or outputs mid-job, and A reports a pass for B's code. Hold an
+  exclusive lock from the sync until the job has finished reading the outputs (build,
+  tests, artifact upload), or give each concurrent job its own folder.
 - **Distrust results from the switch.** Rerun every result produced after sharing
   began, before treating it as evidence.
 - **Read zero as a warning.** A pass that ran 0 tests for a module with tests is
