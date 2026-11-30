@@ -81,6 +81,31 @@ after, not just the work per job, and drop the split if the critical path got lo
 - **Cache downloaded build tools** (installers, bundler helpers), keyed on the
   tool's version. This also removes a flaky download from the path.
 
+## Shared build folders
+
+A build machine that serves many worktrees can run out of disk with one build
+folder per worktree. Sharing one folder between worktrees fixes the disk but can
+pass code that does not compile. Cargo, make and similar tools skip work when an
+output is newer than its inputs. Output ids do not include the checkout path, and a
+copy that keeps the original timestamps (`rsync -a`) can land files that look
+older than the last build.
+
+Synthetic example: worktrees A and B sync to the same folder. A builds first.
+B's changed file arrives with an older timestamp than A's output, so the build
+reuses A's result. The check exits 0 on B's broken code, and a test run reports 0
+tests for a module that has 12.
+
+- **Prefer disk quotas and pruning** of old build folders over sharing.
+- **If you share, touch the sources first.** Before each build, update the
+  timestamps of every source and build input on the build machine (in Rust:
+  `.rs`, `Cargo.toml`, `Cargo.lock`, `build.rs`). Dependencies stay cached.
+  Comparing file contents during the copy alone did not stop the stale reuse in
+  the observed case.
+- **Distrust results from the switch.** Rerun every result produced after sharing
+  began, before treating it as evidence.
+- **Read zero as a warning.** A pass that ran 0 tests for a module with tests is
+  missing evidence, not a pass.
+
 ## Self-hosted runners
 
 Moving jobs to your own machine adds capacity, and speed only when it is measured.

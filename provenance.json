@@ -1176,6 +1176,13 @@
           "effort": "medium",
           "date": "2026-11-29",
           "scope": "Upstream corrections: mobile release gates, protected-branch builds, upload exclusions, credential ownership and private job JSON"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-5 (lead)",
+          "effort": "medium",
+          "date": "2026-11-30",
+          "scope": "Shared build folders: stale-output false greens and the touch-sources rule, from an observed Rust build box."
         }
       ]
     },
@@ -1545,6 +1552,13 @@
           "effort": "medium",
           "date": "2026-11-29",
           "scope": "Consumer impact report: which changed library skills each target's instruction files name"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-5 (lead)",
+          "effort": "medium",
+          "date": "2026-11-30",
+          "scope": "Install a pinned tool build: checksum, signer, needed property, beside the default, outside output/."
         }
       ],
       "reviewed_inspiration": [
@@ -3517,6 +3531,13 @@
           "effort": "medium",
           "date": "2026-11-29",
           "scope": "Bot review triage, claim-to-receipt check for child reports, and a local cost ledger for harness tier advice"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-5 (lead)",
+          "effort": "medium",
+          "date": "2026-11-30",
+          "scope": "Link the zero-tests worked example to shared build folders."
         }
       ]
     },

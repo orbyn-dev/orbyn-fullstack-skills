@@ -88,6 +88,29 @@ Command/update references: [ripgrep installation](https://github.com/BurntSushi/
 and [git grep](https://git-scm.com/docs/git-grep). These links are not required for
 offline detection or fallback, and an unexecuted platform command is not a tested install.
 
+## Install a pinned tool build
+
+Sometimes a task needs one exact build of a tool that the package manager does not
+provide, such as a toolchain version a project pins. That is an install on the
+person's machine, so it needs install authority the same way as above.
+
+1. **Tell the person first**, naming the tool, version, source and target folder,
+   even under a standing install rule.
+2. **Download the publisher's official release** into its own new, empty folder.
+3. **Verify the checksum** against the list the publisher publishes for that release.
+4. **Check the signature identity** where the platform supports it, and that the
+   signer is the publisher.
+5. **Check the property the work needs**, not only the version. Two builds of the
+   same version can differ. In one case a package manager's build lacked a marker
+   the build needed, which the official binary had.
+6. **Unpack beside the default tool**, never over it. Do not change the global PATH.
+   Give the exact path to put first on PATH for the commands that need it.
+7. **Report** the folder, version, checksum result and what was checked.
+
+Keep these tools out of the library's `output/` folder: closeout cleanup may move it
+to the Trash. A per-user folder outside the workspace survives cleanup; report its
+path so others can find it.
+
 ## Canonical source boundary
 
 The full library is the engineering workspace. Its asset inventory checks complete
