@@ -99,14 +99,16 @@ person's machine, so it needs install authority the same way as above.
 2. **Download the publisher's official release** into its own new, empty folder.
 3. **Verify the checksum** against the list the publisher publishes for that release,
    fetched from the publisher's own site. When the publisher signs that list, check
-   its signature first; a list from the same place as the archive proves only that
-   the download was not corrupted.
+   its signature first, against a key you confirmed belongs to the publisher (from
+   its documentation or an existing trusted keyring, not from the download). A list
+   from the same place as the archive proves only that the download was not
+   corrupted.
 4. **Check the signature before unpacking** when the publisher signs the archive;
    the signer must be the publisher. When only the executable inside is signed,
    unpack into the new, empty folder from step 2, reject any entry that would land
    outside it, and run nothing until that executable's signer matches.
-   If a check fails, stop and tell the person; if the publisher signs nothing,
-   say so in the report instead of skipping silently.
+   If a check fails, stop and tell the person. If the publisher signs nothing, ask
+   the person before using the build, and say so in the report.
 5. **Keep it beside the default tool**, never over it. Do not change the global PATH.
 6. **Check the property the work needs** on the unpacked build, before any work uses
    it, not only the version. Two builds of the same version can differ. In one case
