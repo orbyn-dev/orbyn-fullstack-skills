@@ -88,6 +88,39 @@ Command/update references: [ripgrep installation](https://github.com/BurntSushi/
 and [git grep](https://git-scm.com/docs/git-grep). These links are not required for
 offline detection or fallback, and an unexecuted platform command is not a tested install.
 
+## Install a pinned tool build
+
+Sometimes a task needs one exact build of a tool that the package manager does not
+provide, such as a toolchain version a project pins. That is an install on the
+person's machine, so it needs install authority the same way as above.
+
+1. **Tell the person first**, naming the tool, version, source and target folder,
+   even under a standing install rule.
+2. **Download the publisher's official release** into its own new, empty folder.
+3. **Verify the checksum** against the list the publisher publishes for that release,
+   fetched from the publisher's own site. When the publisher signs that list, check
+   its signature first, against a key you confirmed belongs to the publisher (from
+   its documentation or an existing trusted keyring, not from the download). A list
+   from the same place as the archive proves only that the download was not
+   corrupted.
+4. **Check the signature before unpacking** when the publisher signs the archive;
+   the signer must be the publisher. When only the executable inside is signed,
+   unpack into the new, empty folder from step 2, reject any entry that would land
+   outside it, and run nothing until that executable's signer matches.
+   If a check fails, stop and tell the person. If the publisher signs nothing, ask
+   the person before using the build, and say so in the report.
+5. **Keep it beside the default tool**, never over it. Do not change the global PATH.
+6. **Check the property the work needs** on the unpacked build, before any work uses
+   it, not only the version. Two builds of the same version can differ. In one case
+   a package manager's build lacked a marker the build needed, which the official
+   binary had. Then give the exact path to put first on PATH for the commands that
+   need it.
+7. **Report** the folder, version, checksum result and what was checked.
+
+Keep these tools out of the library's `output/` folder: closeout cleanup may move it
+to the Trash. A per-user folder outside the workspace survives cleanup; report its
+path so others can find it.
+
 ## Canonical source boundary
 
 The full library is the engineering workspace. Its asset inventory checks complete
