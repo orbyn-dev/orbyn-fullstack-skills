@@ -102,6 +102,10 @@ tests for a module that has 12.
   Comparing file contents during the copy alone did not stop the stale reuse in
   the observed case. With clock skew between machines an output can still be newer
   than the touched inputs, so delete any output not older than them before building.
+- **Mirror the source tree.** A copy that only adds files leaves behind a file the
+  worktree deleted, so a build can pass that the checkout cannot. Delete files
+  missing from the worktree during the sync, limited to the source tree, never the
+  build output folder.
 - **One writer at a time.** If two worktrees sync to the same folder at once, B can
   replace the inputs or outputs mid-job, and A reports a pass for B's code. Hold an
   exclusive lock from the sync until the job has finished reading the outputs (build,
