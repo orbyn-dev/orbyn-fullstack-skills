@@ -114,6 +114,10 @@ tests for a module that has 12.
   tests, artifact upload), or give each concurrent job its own folder.
 - **Distrust results from the switch.** Rerun every result produced after sharing
   began, before treating it as evidence.
+- **Gate on a clean build.** These steps narrow stale reuse; they do not remove it
+  (an output whose source a worktree deleted can still be linked). Treat a
+  shared-folder pass as fast feedback only. The result that gates a merge comes
+  from a clean build or the worktree's own folder.
 - **Read zero as a warning.** A pass that ran 0 tests for a module with tests is
   missing evidence, not a pass.
 

@@ -97,7 +97,10 @@ person's machine, so it needs install authority the same way as above.
 1. **Tell the person first**, naming the tool, version, source and target folder,
    even under a standing install rule.
 2. **Download the publisher's official release** into its own new, empty folder.
-3. **Verify the checksum** against the list the publisher publishes for that release.
+3. **Verify the checksum** against the list the publisher publishes for that release,
+   fetched from the publisher's own site. When the publisher signs that list, check
+   its signature first; a list from the same place as the archive proves only that
+   the download was not corrupted.
 4. **Check the signature before unpacking** when the publisher signs the archive;
    the signer must be the publisher. When only the executable inside is signed,
    unpack into the new, empty folder from step 2, reject any entry that would land
