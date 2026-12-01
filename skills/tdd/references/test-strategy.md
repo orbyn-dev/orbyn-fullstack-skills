@@ -51,7 +51,9 @@ result is valid. Contribution value and delivery boundaries remain with
 A status table, a checklist row or a doc that says a feature works is a claim. So
 is the configuration table that feeds a feature: a later override can change what
 the running program reports. Before you confirm a capability, run the real program
-at its edge and assert the value it reports. Write the record from that
+at its edge and assert the value it reports, by exact field name and value. A loose
+text or pattern match can also match a fixture key or another field, so the check
+passes while the program returns the raw fixture. Write the record from that
 observation. Synthetic example: a table lists two approval modes for an engine,
 but a per-engine flag disables approvals, and the running service offers one mode.
 
@@ -60,7 +62,20 @@ but a per-engine flag disables approvals, and the running service offers one mod
 Before you brief or write a new test, search the end-to-end and integration
 suites for the feature and run what you find. A record can say a test is missing
 when one already passes; then fixing the record is the whole deliverable, and a
-new test would be a duplicate. Write only the remaining gap.
+new test would be a duplicate. Write only the remaining gap. Before listing a
+behavior as not covered, or adding a new behavior switch to a fake, read what the
+code does at that boundary instead of assuming when it refuses or how it counts; the
+existing fake may already reach the case.
+
+## Seed state no route can create
+
+When a test needs state the product has no route to create, use the service's own
+storage, not a hand-made response. Start the real service, stop it, write the
+records through its storage layer, keeping them valid under the schema's rules,
+then restart it and read them back through real routes. To test a damaged store,
+damage the service's data file from outside, only in a throwaway data directory,
+and say so in the test's header. Mark seeded state as seeded in the PR, so nobody
+reads it as a product path that works.
 
 ## Find gaps with a measured coverage run
 
