@@ -551,6 +551,13 @@
           "effort": "medium",
           "date": "2026-11-29",
           "scope": "Rewrite parity: end state, side-effect and database comparison, port map, rules record and drift replay, from rust-anything f887e50 review"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-5 (lead)",
+          "effort": "medium",
+          "date": "2026-12-01",
+          "scope": "Port write paths from current code, not the commit that first added them."
         }
       ],
       "incorporated_material": [
@@ -968,6 +975,13 @@
           "effort": "medium",
           "date": "2026-11-11",
           "scope": "Slow-read caching reference: stale-while-revalidate rules, keys, invalidation, forced refresh, cold-miss single flight, generation fencing, staleness limit, failed-refresh and lock rules"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-5 (lead)",
+          "effort": "medium",
+          "date": "2026-12-01",
+          "scope": "Service contracts: refuse whole-set writes from a cut read, report partial failure inside a success."
         }
       ]
     },
@@ -1183,6 +1197,13 @@
           "effort": "medium",
           "date": "2026-11-30",
           "scope": "Shared build folders: stale-output false greens and the touch-sources rule, from an observed Rust build box."
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-5 (lead)",
+          "effort": "medium",
+          "date": "2026-12-01",
+          "scope": "Catch case-only path collisions across all tracked paths. Also: lint with empty stand-ins for staged build files."
         }
       ]
     },
@@ -2804,6 +2825,13 @@
           "effort": "medium",
           "date": "2026-11-29",
           "scope": "Upstream corrections: composite-only hide, drag-release momentum, app-screen density and schedule rules, live-region announcements; Swift baseline, caller-actor and access-level notes"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-5 (lead)",
+          "effort": "medium",
+          "date": "2026-12-01",
+          "scope": "Keep design records true to the build: retire strings everywhere, mark frames built from shipped strings. Also: settle async markers per key."
         }
       ]
     },
@@ -3538,6 +3566,13 @@
           "effort": "medium",
           "date": "2026-11-30",
           "scope": "Link the zero-tests worked example to shared build folders."
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-5 (lead)",
+          "effort": "medium",
+          "date": "2026-12-01",
+          "scope": "Field lessons: stage named paths after bulk edits, pushing to a peer PR branch, the newer owner source wins. Also: draft code claims need compile, test and lint receipts."
         }
       ]
     },
@@ -4259,6 +4294,13 @@
           "effort": "medium",
           "date": "2026-11-23",
           "scope": "Black-box tests first: unit tests only under three conditions; golden cases reference; suite audit moves behaviour to the edge before cutting"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-5 (lead)",
+          "effort": "medium",
+          "date": "2026-12-01",
+          "scope": "Field lessons: observe the claim, run existing tests first, measured coverage sweeps, terminal test traps. Also: failures under load, app-copy identity, negative tests pin the cause."
         }
       ]
     },
@@ -4649,6 +4691,13 @@
           "effort": "medium",
           "date": "2026-11-29",
           "scope": "Evidence, corroboration and variant-check reference adapted from Claude-BugHunter a72c728; licence record states code MIT and content CC-BY-4.0"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-5 (lead)",
+          "effort": "medium",
+          "date": "2026-12-01",
+          "scope": "Argument injection class: shape checks with a pinned first character, -- separator, leading-dash tests."
         }
       ]
     },
@@ -5081,6 +5130,13 @@
           "effort": "medium",
           "date": "2026-11-29",
           "scope": "Upstream corrections: composite-only hide, drag-release momentum, app-screen density and schedule rules, live-region announcements; Swift baseline, caller-actor and access-level notes"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-5 (lead)",
+          "effort": "medium",
+          "date": "2026-12-01",
+          "scope": "Field lessons: pipeline exit status and BSD sed in shell, argv option values in Rust."
         }
       ],
       "reviewed_inspiration": [
