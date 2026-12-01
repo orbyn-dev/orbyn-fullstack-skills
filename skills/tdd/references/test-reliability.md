@@ -83,9 +83,10 @@ Terminal and long-running-process tests add three traps:
 - **One session per test.** A shell or process thread reused across tests carries
   state; the second test's ready-wait can fail on what the first left behind.
 - **Wait on a unique token, not a long line.** A terminal wraps long lines, so a
-  wait on a full line can miss text that is present. Print a short unique marker
-  and wait for it, or match against output with the wraps removed. A plain prefix
-  can match the echoed command instead of its output.
+  wait on a full line can miss text that is present. Wait for a short unique marker
+  that the typed command cannot echo, for example one the program builds at run
+  time (`printf 'READY-%s\n' 42` prints `READY-42`, which the echoed input does not
+  contain), or match output with the echo and wraps removed.
 - **State a fixture's limits.** If a test double answers only some argument shapes,
   assert those shapes only, and say in the test header what it cannot cover.
 
@@ -107,8 +108,9 @@ first-failure traces, screenshots and timeout bodies when a retry passes.
 One loaded whole-suite run is weak evidence. Record the machine's load, rerun the
 failing test alone, then its module. A failure that reproduces alone is real. One
 that appears only under load is either a timing assumption in the test or a real
-race; decide which first. Fix a test's timing assumption with a wait that tolerates
-time, not a longer timeout; a race users can reach needs a product guard. Run large
+race; decide which first. Fix a test's timing assumption with a wait for the condition
+rather than a fixed delay; raise a deadline only for an operation that is
+legitimately slow, with its measured time; a race users can reach needs a product guard. Run large
 suites in parts, each with a hard timeout. A run stopped by its timeout (for
 example exit 124 from GNU `timeout`) is incomplete, not failed: report how many
 tests ran and name the test that hung, since a hang can be the bug. Report the runner's own test time beside

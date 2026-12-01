@@ -26,8 +26,8 @@ cached results according to the actual cache owner; a URL or component name alon
 is not a tenant-safe cache key. Current server-side authority remains required.
 
 When markers or badges come from many async answers, settle each key from its own
-answer, drop answers from a superseded pass, and clear the set when the feature
-turns off. Replacing the whole set on the first answer makes the other markers
+answer, drop answers from a superseded pass, and when the feature turns off, clear
+the set and invalidate the current pass so its late answers are dropped too. Replacing the whole set on the first answer makes the other markers
 flicker or vanish mid-pass.
 
 ## Preserve the person's work

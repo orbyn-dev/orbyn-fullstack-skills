@@ -38,8 +38,10 @@ dash being read as an option.
   `PIPESTATUS` on the very next command, or write the output to a file and read the
   real status.
 - BSD `sed -i` (macOS) takes the next argument as a backup suffix:
-  `sed -i -E 's/a/b/' f` leaves a file named `f-E`. `sed -i.bak ... f && rm f.bak`
-  works with both BSD and GNU sed; so does editing with a script.
+  `sed -i -E 's/a/b/' f` leaves a file named `f-E`. Editing with a script, or writing
+  `sed ... f > "$tmp" && mv "$tmp" f` with a temp file the script created, works the
+  same everywhere. `sed -i.bak` overwrites an existing `f.bak`, so use it only where
+  the script owns that name.
 
 ## Evidence to report
 

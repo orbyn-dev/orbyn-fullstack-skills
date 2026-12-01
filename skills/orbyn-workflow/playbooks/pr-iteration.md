@@ -71,9 +71,10 @@ email, review dismissal or reply on the user's behalf.
 For a branch in the same repository, push access decides whether you can push; a
 fork setting such as GitHub's "allow edits by maintainers" applies only to forks.
 Branch protection or rulesets can still refuse the push. Access is not consent: ask
-the PR's owner first. Fetch the branch, commit on its current tip, push one commit
-with an explicit refspec (`git push origin HEAD:refs/heads/<branch>`) so it
-fast-forwards, and leave a PR note saying what changed and why.
+the PR's owner first. Find the repository that holds the PR's head branch, which
+may not be `origin` when you work from a fork. Fetch the branch, commit on its
+current tip, and push one commit to that remote with an explicit refspec
+(`git push <head-remote> HEAD:refs/heads/<branch>`) so it fast-forwards, and leave a PR note saying what changed and why.
 
 ## Reassess the contribution premise
 

@@ -133,7 +133,8 @@ red on main for 11 pushes, about 20 hours, because nothing said so.
 A package left out of CI because its build script requires generated binaries or
 resource folders can still be linted. First confirm the build script only checks
 that those files exist. Then, in the lint job, create empty stand-ins with the expected names, then
-run the formatter and linter. Scope the job to changes that touch the package, and
+run the formatter and linter. Trigger the job on changes to the package and to the
+shared inputs it is linted against (root lint config, toolchain file, lockfile), and
 prove it on a fresh checkout with nothing staged. Stand-ins prove lint and types
 only, not a working build.
 
@@ -146,12 +147,14 @@ Check every tracked path and folder, not only the PR's diff, since a new file ca
 collide with an old one. This fails when it finds a collision:
 
 ```sh
-dupes=$(git ls-files | awk -F/ '{p=""; for (i=1;i<=NF;i++) {p=p (i>1?"/":"") $i; print p}}' \
+dupes=$(git -c core.quotePath=false ls-files | awk -F/ '{p=""; for (i=1;i<=NF;i++) {p=p (i>1?"/":"") $i; print p}}' \
   | sort -u | tr '[:upper:]' '[:lower:]' | sort | uniq -d)
 test -z "$dupes" || { printf 'Case-only collisions:\n%s\n' "$dupes"; exit 1; }
 ```
 
-Run it as a cheap required step when no macOS or Windows job builds the change.
+`tr` folds ASCII letters only; for names with accented or other non-ASCII letters,
+compare with a script that applies Unicode case folding. Run it as a cheap required
+step when no macOS or Windows job builds the change.
 Names that differ only by extension (`Banner.tsx` beside `banner.ts`) pass this
 check but can still break an extensionless import such as `./Banner` on those
 systems; give a logic file a name that differs from its component by more than case.
