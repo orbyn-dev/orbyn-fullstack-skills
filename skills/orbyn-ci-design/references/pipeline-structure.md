@@ -148,16 +148,20 @@ Check every tracked path and folder, not only the PR's diff, since a new file ca
 collide with an old one. This fails when it finds a collision:
 
 ```sh
-cd "$(git rev-parse --show-toplevel)"
-dupes=$(git -c core.quotePath=false ls-files | awk -F/ '{p=""; for (i=1;i<=NF;i++) {p=p (i>1?"/":"") $i; print p}}' \
+cd "$(git rev-parse --show-toplevel)" || exit 1
+list=$(mktemp) || exit 1
+git ls-files -z > "$list" || { rm -f "$list"; exit 1; }
+dupes=$(tr '\0' '\n' < "$list" \
+  | awk -F/ '{p=""; for (i=1;i<=NF;i++) {p=p (i>1?"/":"") $i; print p}}' \
   | sort -u | tr '[:upper:]' '[:lower:]' | sort | uniq -d)
+rm -f "$list"
 test -z "$dupes" || { printf 'Case-only collisions:\n%s\n' "$dupes"; exit 1; }
 ```
 
-`tr` folds ASCII letters only; for names with accented or other non-ASCII letters,
-compare with a script that applies Unicode case folding. Run it as a cheap required
-step when no macOS or Windows job builds the change.
-Names that differ only by extension (`Banner.tsx` beside `banner.ts`) pass this
+`-z` keeps paths unquoted, and a failed `git ls-files` stops the check. It does not
+handle paths that contain a newline, and `tr` folds ASCII letters only; for
+non-ASCII names, compare with a script that applies Unicode case folding. Run it as
+a cheap required step when no macOS or Windows job builds the change. Names that differ only by extension (`Banner.tsx` beside `banner.ts`) pass this
 check but can still break an extensionless import such as `./Banner` on those
 systems; give a logic file a name that differs from its component by more than case.
 
