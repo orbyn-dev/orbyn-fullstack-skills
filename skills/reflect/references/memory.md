@@ -189,6 +189,23 @@ does not refresh deadlines. No background retention task or reminder is created.
 Current user/project instructions and checked source outrank remembered context.
 Contradictions need evidence, not a timestamp/popularity vote.
 
+## Garden the store
+
+`garden [--target CHECKOUT] [--stale-days 180] [--threshold 0.8]` reads the selected
+scope and prints proposals; it never edits, archives or forgets. Archived and
+superseded records are skipped. It proposes:
+
+- **revise**: the record names a backticked or slash-containing path that no longer
+  exists in `--target`. Check the code, then correct or retire the lesson.
+- **merge**: two records have near-identical wording (word-set Jaccard at or above
+  the threshold). Keep the better one and archive or forget the other.
+- **forget**: not updated for more than `--stale-days`. Often better revised than
+  forgotten; reading never refreshes a record.
+
+Run it per scope and per target, then show the user the list. Apply an approved
+proposal only through `update`, `archive` or `forget` with its revision and a new
+`--op`. Proposals are hints, not findings: a missing path may live on another branch.
+
 ## Preview, export and recovery
 
 `export --selection selection.json --format json|markdown|html` creates a managed

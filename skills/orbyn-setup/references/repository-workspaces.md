@@ -76,6 +76,15 @@ Company or upstream skills stay with their owner in its existing paths. A same-n
 skill does not authorize replacement or renaming. Select the target-specific rule
 and compatible library method explicitly; name collisions remain visible.
 
+### Tell targets what changed
+
+After the library moves, run this skill's `scripts/consumer_impact.py --from <old
+library revision>` to see, per target under `repo/`, which changed skills its own
+instruction files name, with file and line. A skill a target never names may still
+apply through the library, so the report lists those too. It reads only: share the
+note with the target's owner or use it to check the target's rules still fit; it
+never edits a target.
+
 ## Project-owned instructions now and later
 
 Every target, including Orbyn, can own or later add `AGENT.md`, `AGENTS.md`,

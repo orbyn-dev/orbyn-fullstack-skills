@@ -37,6 +37,10 @@ change the test assertion or claim all framework modes passed. If the request ha
 only been to reproduce, the agent would stop at baseline evidence and the minimal
 fixture, before editing production code.
 
+A build that reuses stale output gives the same false green: a check passes on code
+that does not compile, or a module with tests reports 0. When several worktrees share
+one build folder, see [shared build folders](../../orbyn-ci-design/references/ci-speed.md#shared-build-folders).
+
 ## Intermittent failure with a useful limit
 
 A disposable worker fixture loses a callback in 3 of 12 runs with the same seed

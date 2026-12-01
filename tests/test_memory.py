@@ -761,5 +761,161 @@ class DefaultRootTests(unittest.TestCase):
         self.assertEqual(list(self.home.glob('.orbyn')), [])
 
 
+class GardenTests(unittest.TestCase):
+    setUp, create, command = MemoryTests.setUp, MemoryTests.create, MemoryTests.command
+
+    def garden(self, *args):
+        result = subprocess.run(self.command('garden', *args), text=True, capture_output=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        return json.loads(result.stdout)['result']
+
+    def proposals(self, result, action):
+        return [p for p in result['proposals'] if p['action'] == action]
+
+    def test_missing_path_is_flagged_and_existing_is_not(self):
+        target = self.base / 'target'
+        (target / 'src').mkdir(parents=True)
+        (target / 'src/kept.py').write_text('x')
+        gone = self.create(title='Gone', statement='Edit `src/removed.py` and src/kept.py first.')
+        self.create(title='Fine', statement='Only `src/kept.py` matters here.')
+        result = self.garden('--target', target)
+        revise = self.proposals(result, 'revise')
+        self.assertEqual([p['ids'] for p in revise], [[gone]])
+        self.assertIn('src/removed.py', revise[0]['reason'])
+        self.assertNotIn('kept.py', revise[0]['reason'])
+
+    def test_paths_outside_the_target_are_never_probed(self):
+        target = self.base / 'target'
+        target.mkdir()
+        (self.base / 'outside.txt').write_text('x')
+        (target / 'link').symlink_to(self.base)
+        self.create(title='Escapes', statement='See `/etc/no-such-file.conf`, `link/outside.txt` and `link/gone.txt`.')
+        self.assertEqual(self.proposals(self.garden('--target', target), 'revise'), [])
+
+    def test_a_symlink_inside_the_target_is_followed(self):
+        target = self.base / 'target'
+        (target / 'real').mkdir(parents=True)
+        (target / 'real/here.txt').write_text('x')
+        (target / 'alias').symlink_to('real')
+        gone = self.create(title='Inside', statement='Read `alias/here.txt` and `alias/missing.txt`.')
+        revise = self.proposals(self.garden('--target', target), 'revise')
+        self.assertEqual([p['ids'] for p in revise], [[gone]])
+        self.assertIn('alias/missing.txt', revise[0]['reason'])
+        self.assertNotIn('here.txt', revise[0]['reason'])
+
+    def test_a_link_inside_a_link_target_is_expanded_before_dot_dot(self):
+        target = self.base / 'target'
+        (target / 'real/sub').mkdir(parents=True)
+        (target / 'real/kept.txt').write_text('x')
+        (target / 'jump').symlink_to('real/sub')
+        (target / 'alias.txt').symlink_to('jump/../kept.txt')
+        self.create(title='Nested', statement='Read `alias.txt` first.')
+        self.assertEqual(self.proposals(self.garden('--target', target), 'revise'), [])
+
+    def test_a_link_loop_is_reported_as_unchecked(self):
+        target = self.base / 'target'
+        target.mkdir()
+        (target / 'a').symlink_to('b')
+        (target / 'b').symlink_to('a')
+        loop = self.create(title='Loop', statement='Open `a/file.txt`.')
+        result = self.garden('--target', target)
+        self.assertEqual(self.proposals(result, 'revise'), [])
+        notes = self.proposals(result, 'note')
+        self.assertEqual([p['ids'] for p in notes], [[loop]])
+        self.assertIn('a/file.txt', notes[0]['reason'])
+
+    def test_no_filesystem_query_leaves_the_target(self):
+        import importlib, os, sys
+        from unittest import mock
+        sys.path.insert(0, str(ROOT / 'skills/reflect/scripts'))
+        garden = importlib.import_module('learning.garden')
+        target = self.base / 'target'
+        target.mkdir()
+        (self.base / 'outside.txt').write_text('x')
+        (target / 'link').symlink_to(self.base)
+        (target / 'abs').symlink_to('/etc')
+        root = Path(os.path.realpath(target))
+        seen = []
+        real_lexists, real_islink, real_readlink = os.path.lexists, os.path.islink, os.readlink
+        def spy(real):
+            def wrapped(path, *a, **k):
+                seen.append(Path(path))
+                return real(path, *a, **k)
+            return wrapped
+        with mock.patch.object(garden.os.path, 'lexists', spy(real_lexists)), \
+             mock.patch.object(garden.os.path, 'islink', spy(real_islink)), \
+             mock.patch.object(garden.os, 'readlink', spy(real_readlink)):
+            for name in ('link/outside.txt', 'abs/passwd', '../outside.txt', 'link/../x'):
+                self.assertEqual(garden.check_inside(root, name), 'unchecked', name)
+        self.assertTrue(seen)
+        self.assertTrue(all(path.is_relative_to(root) for path in seen), seen)
+
+    def test_paths_starting_with_http_are_checked_but_urls_are_not(self):
+        target = self.base / 'target'
+        target.mkdir()
+        gone = self.create(title='Client', statement='Edit `http/client.py` and `http.py`; docs at `https://example.test/a/b`.')
+        revise = self.proposals(self.garden('--target', target), 'revise')
+        self.assertEqual([p['ids'] for p in revise], [[gone]])
+        self.assertIn('http/client.py', revise[0]['reason'])
+        self.assertIn('http.py', revise[0]['reason'].replace('http/client.py', ''))
+        self.assertNotIn('example.test', revise[0]['reason'])
+
+    def test_the_duplicate_scan_stops_at_its_comparison_budget(self):
+        import importlib, sys
+        sys.path.insert(0, str(ROOT / 'skills/reflect/scripts'))
+        garden = importlib.import_module('learning.garden')
+        live = [{'id': f'r{n}', 'title': f'unique{n}', 'statement': f'words{n} only'} for n in range(10)]
+        old = garden.MAX_COMPARISONS
+        garden.MAX_COMPARISONS = 5
+        try:
+            found = garden.merge_groups(live, 0.8)
+        finally:
+            garden.MAX_COMPARISONS = old
+        self.assertEqual([p['action'] for p in found], ['note'])
+        self.assertIn('not compared', found[0]['reason'])
+
+    def test_three_near_duplicates_are_one_merge_group(self):
+        ids = [self.create(title='Retry policy', statement='Retry the sync job three times with backoff before failing.')
+               for _ in range(3)]
+        merges = self.proposals(self.garden(), 'merge')
+        self.assertEqual([sorted(p['ids']) for p in merges], [sorted(ids)])
+
+    def test_near_duplicates_are_merge_proposals(self):
+        a = self.create(title='Save race', statement='A late save response must preserve newer unsaved input always.')
+        b = self.create(title='Save race', statement='A late save response must preserve newer unsaved input always!')
+        self.create(title='Unrelated', statement='Run the linter before every commit in this repository.')
+        merge = self.proposals(self.garden(), 'merge')
+        self.assertEqual([sorted(p['ids']) for p in merge], [sorted([a, b])])
+
+    def test_old_records_are_stale_only_past_the_limit(self):
+        rid = self.create()
+        self.assertEqual(self.proposals(self.garden(), 'forget'), [])
+        from orbyn_learning_tests import garden as g
+        record = self.memory.show(rid)
+        later = g.parse_time(record['updated_at']) + timedelta(days=200)
+        self.assertEqual(len(g.garden([record], today=later)), 1)
+        self.assertEqual(g.garden([record], today=later - timedelta(days=100)), [])
+
+    def test_garden_changes_nothing(self):
+        rid = self.create(statement='See `src/missing.py` for the hook.')
+        before = self.memory.show(rid)
+        generation = self.memory.conn.execute("SELECT value FROM data.meta WHERE key='generation'").fetchone()[0]
+        self.garden('--target', self.base)
+        self.assertEqual(self.memory.show(rid), before)
+        self.assertEqual(self.memory.conn.execute("SELECT value FROM data.meta WHERE key='generation'").fetchone()[0],
+                         generation)
+
+    def test_archived_records_are_skipped(self):
+        target = self.base / 'target'
+        target.mkdir()
+        rid = self.create(statement='See `src/missing.py` for the hook.')
+        self.memory.update_many({rid: 1}, {'status': 'archived'}, 'archive_one')
+        self.assertEqual(self.garden('--target', target)['proposals'], [])
+
+    def test_unknown_target_is_an_error(self):
+        result = subprocess.run(self.command('garden', '--target', self.base / 'nope'), text=True, capture_output=True)
+        self.assertEqual(result.returncode, 1)
+
+
 if __name__ == '__main__':
     unittest.main()

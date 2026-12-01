@@ -81,6 +81,46 @@ after, not just the work per job, and drop the split if the critical path got lo
 - **Cache downloaded build tools** (installers, bundler helpers), keyed on the
   tool's version. This also removes a flaky download from the path.
 
+## Shared build folders
+
+A build machine that serves many worktrees can run out of disk with one build
+folder per worktree. Sharing one folder between worktrees fixes the disk but can
+pass code that does not compile. Cargo, make and similar tools skip work when an
+output is newer than its inputs. Output ids do not include the checkout path, and a
+copy that keeps the original timestamps (`rsync -a`) can land files that look
+older than the last build.
+
+Synthetic example: worktrees A and B sync to the same folder. A builds first.
+B's changed file arrives with an older timestamp than A's output, so the build
+reuses A's result. The check exits 0 on B's broken code, and a test run reports 0
+tests for a module that has 12.
+
+- **Prefer disk quotas and pruning** of old build folders over sharing.
+- **If you share, touch the sources first.** Before each build, update the
+  timestamps of every source and build input on the build machine (in Rust:
+  `.rs`, `Cargo.toml`, `Cargo.lock`, `build.rs`). Dependencies stay cached.
+  Comparing file contents during the copy alone did not stop the stale reuse in
+  the observed case. With clock skew between machines an output can still be newer
+  than the touched inputs, so delete any output not older than them before building.
+- **Mirror the source tree.** A copy that only adds files leaves behind a file the
+  worktree deleted, so a build can pass that the checkout cannot. Delete files
+  missing from the worktree during the sync, limited to the source tree, never the
+  build output folder. Compare by content (for rsync, `--checksum`), since a changed
+  file with the same size and timestamp is otherwise skipped. Content comparison
+  alone is not enough; still touch the sources.
+- **One writer at a time.** If two worktrees sync to the same folder at once, B can
+  replace the inputs or outputs mid-job, and A reports a pass for B's code. Hold an
+  exclusive lock from the sync until the job has finished reading the outputs (build,
+  tests, artifact upload), or give each concurrent job its own folder.
+- **Distrust results from the switch.** Rerun every result produced after sharing
+  began, before treating it as evidence.
+- **Gate on a clean build.** These steps narrow stale reuse; they do not remove it
+  (an output whose source a worktree deleted can still be linked). Treat a
+  shared-folder pass as fast feedback only. The result that gates a merge comes
+  from a clean build, or from a folder only that worktree has ever used.
+- **Read zero as a warning.** A pass that ran 0 tests for a module with tests is
+  missing evidence, not a pass.
+
 ## Self-hosted runners
 
 Moving jobs to your own machine adds capacity, and speed only when it is measured.

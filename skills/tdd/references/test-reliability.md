@@ -53,6 +53,12 @@ registries, import caches, process globals, mock lifetime and build output paths
 a separate test file or port alone does not isolate these. Do not reuse a cache
 or output whose identity omits changed helpers, candidate or dependencies.
 
+A test that launches a copy of an installed app must not share its identity. A
+single-instance lock, socket or registration keyed on the app identifier can hand
+every launch to the installed app, so the copy exits 0 at once and every case
+passes. Give test builds a throwaway identifier, and check the process you started
+actually ran.
+
 A cold dependency optimizer may reload a browser and erase in-memory seeds. Test
 cold/warm paths and establish fixtures at the actual lifecycle boundary. Confirm
 stories import the production module rather than a copied stand-in. Distinguish
@@ -72,6 +78,18 @@ interception is not a deployed backend run. A race reachable by an ordinary user
 needs a product guard where appropriate, not only a test sleep or retry. Respect
 project rules against restarting an existing server or changing shared build state.
 
+Terminal and long-running-process tests add three traps:
+
+- **One session per test.** A shell or process thread reused across tests carries
+  state; the second test's ready-wait can fail on what the first left behind.
+- **Wait on a unique token, not a long line.** A terminal wraps long lines, so a
+  wait on a full line can miss text that is present. Wait for a short unique marker
+  that the typed command cannot echo, for example one the program builds at run
+  time (`printf 'READY-%s\n' 42` prints `READY-42`, which the echoed input does not
+  contain), or match output with the echo and wraps removed.
+- **State a fixture's limits.** If a test double answers only some argument shapes,
+  assert those shapes only, and say in the test header what it cannot cover.
+
 ## Prove the affected runner leg ran
 
 Read the real task/project/test-file/shard matching and discover the intended case.
@@ -84,6 +102,19 @@ cases. State both changes rather than call them equivalent coverage.
 Test Windows path/signal/PTY contracts on their actual surface or report them open;
 do not replace a semantic assertion with a timing-based platform skip. Preserve
 first-failure traces, screenshots and timeout bodies when a retry passes.
+
+## Judge a failure seen under load
+
+One loaded whole-suite run is weak evidence. Record the machine's load, rerun the
+failing test alone, then its module. A failure that reproduces alone is real. One
+that appears only under load is either a timing assumption in the test or a real
+race; decide which first. Fix a test's timing assumption with a wait for the condition
+rather than a fixed delay; raise a deadline only for an operation that is
+legitimately slow, with its measured time; a race users can reach needs a product guard. Run large
+suites in parts, each with a hard timeout. A run stopped by its timeout (for
+example exit 124 from GNU `timeout`) is incomplete, not failed: report how many
+tests ran and name the test that hung, since a hang can be the bug. Report the runner's own test time beside
+wall time, so rebuild and queue time are not counted as test time.
 
 ## Measure completed work
 
