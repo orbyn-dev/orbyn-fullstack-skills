@@ -66,6 +66,15 @@ contract, with actual verification. Do not invent a reply or mark a thread resol
 without authority. Publishing a code fix does not automatically authorize a chat,
 email, review dismissal or reply on the user's behalf.
 
+### Push to someone else's PR branch
+
+For a branch in the same repository, push access decides whether you can push; a
+fork setting such as GitHub's "allow edits by maintainers" applies only to forks.
+Branch protection or rulesets can still refuse the push. Access is not consent: ask
+the PR's owner first. Fetch the branch, commit on its current tip, push one commit
+with an explicit refspec (`git push origin HEAD:refs/heads/<branch>`) so it
+fast-forwards, and leave a PR note saying what changed and why.
+
 ## Reassess the contribution premise
 
 When review disputes the need for the patch, check the stated project benefit
