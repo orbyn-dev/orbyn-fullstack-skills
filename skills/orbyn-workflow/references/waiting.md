@@ -44,7 +44,7 @@ marker on each exit path, so the output says which one happened:
 ```sh
 log=/path/to/output.log
 deadline=$(( $(date +%s) + 300 ))
-until grep -q 'READY' "$log"; do
+until grep -qx 'READY' "$log"; do
   [ "$(date +%s)" -lt "$deadline" ] || { echo 'WAIT-TIMEOUT after 300s'; exit 1; }
   sleep 5
 done

@@ -180,9 +180,9 @@ git ls-files -z > "$dir/z" &&
   sort -u -o "$dir/uniq" "$dir/all" &&
   tr '[:upper:]' '[:lower:]' < "$dir/uniq" > "$dir/lower" &&
   sort -o "$dir/sorted" "$dir/lower" &&
-  uniq -d "$dir/sorted" > "$dir/dupes"
+  uniq -d "$dir/sorted" > "$dir/dupes" &&
+  dupes=$(cat "$dir/dupes")
 status=$?
-dupes=$(cat "$dir/dupes" 2>/dev/null)
 rm -rf "$dir"
 test "$status" -eq 0 || { echo 'collision check failed to run'; exit 1; }
 test -z "$dupes" || { printf 'Case-only collisions:\n%s\n' "$dupes"; exit 1; }
