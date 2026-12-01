@@ -125,7 +125,9 @@ check passed on the exact head you tested, and merge with that head pinned (for
 an ordinary non-stacked PR, for example `gh pr merge --squash --match-head-commit <sha>`). If a review rule blocks a
 PR the user authored and owns, and the repository lets its owner bypass that rule,
 use the bypass on the user's instruction (`--admin` on GitHub). Never use a bypass to
-skip a failing or missing check, or for someone else's PR.
+skip a failing or missing check, or for someone else's PR. A repository rule can
+block even an owner bypass while a review requests changes; see
+[stale automated reviews](../references/bot-review.md#keep-rounds-short).
 
 ### Changes an agent asked for (this skill library only)
 

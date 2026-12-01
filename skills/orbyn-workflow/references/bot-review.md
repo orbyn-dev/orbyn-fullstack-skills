@@ -41,6 +41,11 @@ review changes nothing and lists the comments with their kind.
 - When the owner says not to wait for a bot, open the PR on the required checks
   alone and handle the bot's comments afterwards, if at all. Merging still needs
   merge authority the owner already gave.
+- **A stale review that requested changes.** A repository rule can keep blocking the
+  merge, owner bypass included, after the comments are fixed or answered. Ask the PR's
+  owner to dismiss the stale automated review, and dismiss it yourself only when the
+  owner tells you to in chat. This never extends the rules for
+  [changes an agent asked for](../playbooks/opening-a-pr.md#changes-an-agent-asked-for-this-skill-library-only).
 
 ## Worked example
 
