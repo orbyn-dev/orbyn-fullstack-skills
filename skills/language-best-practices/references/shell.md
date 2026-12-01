@@ -40,7 +40,7 @@ dash being read as an option.
 - BSD `sed -i` (macOS) takes the next argument as a backup suffix:
   `sed -i -E 's/a/b/' f` leaves a file named `f-E`. Edit with a script that rewrites
   the file in place, which works the same everywhere. A temp file plus `mv` replaces
-  `f` itself: it drops `f`'s mode, owner and ACLs and replaces a symlink rather than
+  `f` itself: it drops `f`'s mode, owner, group and ACLs and replaces a symlink rather than
   its target. `sed -i.bak` overwrites an existing `f.bak`, so use it only where the
   script owns that name.
 
