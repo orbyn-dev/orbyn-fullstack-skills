@@ -84,7 +84,7 @@ Use during an explicitly requested local source audit ([audit protocol](../proto
   of a program's argument list: an app, bundle or package id, a device serial, a
   generated file path, a branch or ref name.
 - **Proof:** a value starting with `-` reaches the argument list at `path:line` with
-  no `--` separator and no shape check, and that program, at that position, parses
+  no `--` separator and no check that rejects a leading `-`, and that program, at that position, parses
   it as an option with an effect an attacker wants (read the program's docs or run
   it). A slot that takes the value as an option's argument, such as
   `grep -e "$pattern"`, is not injectable.

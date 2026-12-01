@@ -135,8 +135,9 @@ resource folders can still be linted. First confirm the build script only checks
 that those files exist. Then, in the lint job, create empty stand-ins with the expected names, then
 run the formatter and linter. Trigger the job on changes to the package and to the
 shared inputs it is linted against (root lint config, toolchain file, lockfile), and
-prove it on a fresh checkout with nothing staged. Stand-ins prove lint and types
-only, not a working build.
+prove it on a fresh checkout with nothing staged. Stand-ins prove lint
+only, not a working build; add the language's type check where the linter does not
+run one.
 
 ## Catch case-only path collisions
 
@@ -147,6 +148,7 @@ Check every tracked path and folder, not only the PR's diff, since a new file ca
 collide with an old one. This fails when it finds a collision:
 
 ```sh
+cd "$(git rev-parse --show-toplevel)"
 dupes=$(git -c core.quotePath=false ls-files | awk -F/ '{p=""; for (i=1;i<=NF;i++) {p=p (i>1?"/":"") $i; print p}}' \
   | sort -u | tr '[:upper:]' '[:lower:]' | sort | uniq -d)
 test -z "$dupes" || { printf 'Case-only collisions:\n%s\n' "$dupes"; exit 1; }

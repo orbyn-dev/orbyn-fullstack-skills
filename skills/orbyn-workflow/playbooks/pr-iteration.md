@@ -74,7 +74,8 @@ Branch protection or rulesets can still refuse the push. Access is not consent: 
 the PR's owner first. Find the repository that holds the PR's head branch, which
 may not be `origin` when you work from a fork. Fetch the branch, commit on its
 current tip, and push one commit to that remote with an explicit refspec
-(`git push <head-remote> HEAD:refs/heads/<branch>`) so it fast-forwards, and leave a PR note saying what changed and why.
+(`git push <head-remote> HEAD:refs/heads/<branch>`) so it fast-forwards. Then tell the owner what changed and why: in a PR note
+if replies are authorized, otherwise in your report to the user.
 
 ## Reassess the contribution premise
 
