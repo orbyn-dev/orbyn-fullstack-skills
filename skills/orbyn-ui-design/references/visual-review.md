@@ -48,6 +48,17 @@ transport, or indirect export. Integrate a scoped checkpoint only when its
 acceptance evidence supports it, and report it as a checkpoint rather than the whole
 task.
 
+## Keep design records true to the build
+
+- **Retire a string everywhere.** Screens in a design file that embed the same
+  block keep old text when one screen changes. Before a design change ships, search
+  the whole design file for each retired string and have the edit script assert it
+  now appears zero times.
+- **Mark a design as shipped from the build.** Before you change a screen's status
+  from planned to shipped, read the shipped user-visible strings and test names and
+  compare them with the screen. Redraw the differences in the same change. Leave
+  unbuilt screens planned, with a note that says why.
+
 ## Deliver a preview the human can use
 
 When presenting new or changed UI for human design review, offer or reuse the live
