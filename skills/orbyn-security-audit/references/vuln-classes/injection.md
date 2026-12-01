@@ -78,6 +78,22 @@ Use during an explicitly requested local source audit ([audit protocol](../proto
   - A file read or a reflected error is a different, smaller class.
 - **Fix:** call programs with argument arrays and fixed binaries, remove `eval` on input, and keep writable paths out of anything executed.
 
+## Argument injection
+
+- **Where it lives:** a value from a client, file or config that becomes one element
+  of a program's argument list: an app, bundle or package id, a device serial, a
+  generated file path, a branch or ref name.
+- **Proof:** a value starting with `-` reaches the argument list at `path:line` with
+  no `--` separator and no shape check, so the program reads it as an option.
+- **False-positive traps:**
+  - The validator pins the first character and the whole shape, not only a set of
+    allowed characters: `[A-Za-z0-9.-]+` still accepts `--help`.
+  - The program receives `--` before the value and honours it.
+  - The value comes only from a fixed list the code owns.
+- **Fix:** validate each value slot against its real shape (for a reverse-domain id,
+  dot-separated parts that each start with a letter or digit), pass `--` where the
+  program supports it, and test `-x`, `--foo`, `.hidden` and `a..b`.
+
 ## Source
 
 Adapted from Claude-BugHunter by elementalsouls (https://github.com/elementalsouls/Claude-BugHunter at 9ba66b1b3a7d84c501202a527cdc22b2051c5711; code MIT, content CC BY 4.0), rewritten for read-only source review. Licence: [claude-bughunter-LICENSE.txt](claude-bughunter-LICENSE.txt).

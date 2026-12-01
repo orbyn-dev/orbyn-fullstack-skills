@@ -52,6 +52,9 @@ against allocation.
 - `let _ = mutex.lock()` releases the guard immediately. Bind `let _guard` to hold it.
 - `Vec` capacity is not initialized length. Prefer push/extend/resize; unsafe `set_len(n)` requires n within capacity and every newly exposed element initialized.
 - Keep public types and dependency exposure intentional, and avoid generic layers without real callers. Debug output must not reveal secrets.
+- `Command::new(p).arg(v)` passes no shell, but a `v` starting with `-` is still an
+  option to `p`. Check each argument's shape, first character included, and add
+  `"--"` where the program supports it.
 
 ## Porting into Rust
 
