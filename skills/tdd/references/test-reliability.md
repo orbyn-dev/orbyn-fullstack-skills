@@ -103,6 +103,12 @@ Test Windows path/signal/PTY contracts on their actual surface or report them op
 do not replace a semantic assertion with a timing-based platform skip. Preserve
 first-failure traces, screenshots and timeout bodies when a retry passes.
 
+When the local machine differs from CI (OS, runner image, container), rerun the
+changed suite on one like CI before the PR. Before committing, search added test files
+for debug output and the test framework's focus markers (for example `console.log`,
+`.only` or `fit(` in JavaScript runners): a focus marker silently skips the rest of
+the suite.
+
 ## Judge a failure seen under load
 
 One loaded whole-suite run is weak evidence. Record the machine's load, rerun the
@@ -113,8 +119,14 @@ rather than a fixed delay; raise a deadline only for an operation that is
 legitimately slow, with its measured time; a race users can reach needs a product guard. Run large
 suites in parts, each with a hard timeout. A run stopped by its timeout (for
 example exit 124 from GNU `timeout`) is incomplete, not failed: report how many
-tests ran and name the test that hung, since a hang can be the bug. Report the runner's own test time beside
-wall time, so rebuild and queue time are not counted as test time.
+tests ran and name the test that hung, since a hang can be the bug.
+
+Split a part that hits its timeout into smaller parts and rerun them, until each part
+finishes or one test is named as the hang; do not report the run on a timeout alone.
+Keep a table per part: tests listed, passed, failed and seconds. Timing under load is
+a property of the host, so before fixing a test reported as slow, run it alone with
+per-test timing and count the processes it starts. Report the runner's own test time
+beside wall time, so rebuild and queue time are not counted as test time.
 
 ## Measure completed work
 

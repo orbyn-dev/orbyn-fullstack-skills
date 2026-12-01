@@ -90,12 +90,15 @@ Use during an explicitly requested local source audit ([audit protocol](../proto
     a leading `-`. A slot that takes the value as an option's argument, such as
     `grep -e "$pattern"`, is not injectable.
   - A leading `@` read as a response file (many compilers and build tools): the
-    program expands `@path` into more arguments, and the attacker controls or can
-    write the file at that path. `--` does not always stop this.
+    program expands `@path` into more arguments, and the attacker can write the file
+    at that path or choose an existing file whose options have an effect they want
+    (an output path, an extra input). `--` does not always stop this.
 - **False-positive traps:**
   - The validator pins the first character and the whole shape, not only a set of
     allowed characters: `[A-Za-z0-9.-]+` still accepts `--help`.
-  - The program receives `--` before the value and honours it.
+  - The program receives `--` before the value and honours it. This rules out
+    options only: some tools expand a later `@file` before parsing options, so
+    still assess response files.
   - The value comes only from a fixed list the code owns.
 - **Fix:** validate each value slot against its real shape (for a reverse-domain id,
   dot-separated parts that each start with a letter or digit), pass `--` where the

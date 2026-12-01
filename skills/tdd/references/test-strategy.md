@@ -96,6 +96,17 @@ test hardcodes that Arrow Down from row B lands on row C; a new fixture adds a r
 between them and the test fails. Derive the expectation from the drawn order or the
 fixture itself, or use data the test builds.
 
+A fixture's default output must pass the consumer's own validation, or every test
+that uses it starts from an invalid state. To vary a case, copy the fixture and edit
+the copy, or set per-test state; do not change a shared, pinned fixture file. A
+fixture's cost is mostly the processes it starts: count them, and share one fixture
+only across cases that do not change shared state.
+
+Before a test against a real service, read the route's limits (body size, item count,
+rate). When a case needs a response larger than the service accepts as a request,
+make the test double or the service's fixture return it, instead of sending an
+oversized request the service rejects before the code under test runs.
+
 ## Cover each behavior once
 
 Agents tend to add too many tests. A behavior needs one test that fails when it breaks,
