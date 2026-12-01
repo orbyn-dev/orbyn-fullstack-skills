@@ -83,12 +83,15 @@ Use during an explicitly requested local source audit ([audit protocol](../proto
 - **Where it lives:** a value from a client, file or config that becomes one element
   of a program's argument list: an app, bundle or package id, a device serial, a
   generated file path, a branch or ref name.
-- **Proof:** a value starting with `-` (or `@` for programs that expand response
-  files, such as many compilers) reaches the argument list at `path:line` with
-  no `--` separator and no check that rejects a leading `-`, and that program, at that position, parses
-  it as an option with an effect an attacker wants (read the program's docs or run
-  it). A slot that takes the value as an option's argument, such as
-  `grep -e "$pattern"`, is not injectable.
+- **Proof:** at `path:line`, a value reaches the argument list and the program, at
+  that position, reads it as something other than plain data, with an effect an
+  attacker wants (read the program's docs or run it). Two common forms:
+  - A leading `-` read as an option: no `--` separator and no check that rejects
+    a leading `-`. A slot that takes the value as an option's argument, such as
+    `grep -e "$pattern"`, is not injectable.
+  - A leading `@` read as a response file (many compilers and build tools): the
+    program expands `@path` into more arguments, and the attacker controls or can
+    write the file at that path. `--` does not always stop this.
 - **False-positive traps:**
   - The validator pins the first character and the whole shape, not only a set of
     allowed characters: `[A-Za-z0-9.-]+` still accepts `--help`.
