@@ -70,11 +70,12 @@ existing fake may already reach the case.
 ## Seed state no route can create
 
 When a test needs state the product has no route to create, use the service's own
-storage, not a hand-made response. Start the real service, stop it, write the
-records through its storage layer, keeping them valid under the schema's rules,
-then restart it and read them back through real routes. To test a damaged store,
-damage the service's data file from outside, only in a throwaway data directory,
-and say so in the test's header. Mark seeded state as seeded in the PR, so nobody
+storage, not a hand-made response. Point the service at a throwaway data directory,
+never a shared or personal store. Start the service, stop it, write the records
+through its storage layer, keeping them valid under the schema's rules, then
+restart it and read them back through real routes. To test a damaged store, damage
+the data file in that throwaway directory from outside, and say so in the test's
+header. Mark seeded state as seeded in the PR, so nobody
 reads it as a product path that works.
 
 ## Find gaps with a measured coverage run
