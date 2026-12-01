@@ -46,6 +46,32 @@ If the premise is already covered or intentional, report that evidence; a no-cha
 result is valid. Contribution value and delivery boundaries remain with
 [contribution intake](../../orbyn-workflow/playbooks/contribution-intake.md#establish-value-separately-from-correctness).
 
+## Observe the claim, not the record of it
+
+A status table, a checklist row or a doc that says a feature works is a claim. So
+is the configuration table that feeds a feature: a later override can change what
+the running program reports. Before you confirm a capability, run the real program
+at its edge and assert the value it reports. Write the record from that
+observation. Synthetic example: a table lists two approval modes for an engine,
+but a per-engine flag disables approvals, and the running service offers one mode.
+
+## Run what exists before writing more
+
+Before you brief or write a new test, search the end-to-end and integration
+suites for the feature and run what you find. A record can say a test is missing
+when one already passes; then fixing the record is the whole deliverable, and a
+new test would be a duplicate. Write only the remaining gap.
+
+## Find gaps with a measured coverage run
+
+When the task is to raise coverage, measure before assigning work. Run the
+project's runner with its coverage provider. Install that provider without
+editing the manifest or lockfile where the package manager allows it (for npm,
+`npm install --no-save`), at the version that matches the runner. Rank files by
+uncovered lines, give each test-only task one file group in its own worktree,
+and require each new test to assert an observable outcome. A coverage percentage
+says which lines ran, not that anything was checked.
+
 ## Keep fakes faithful
 
 A fake or mock is a claim about how its dependency behaves, and the test is only as
@@ -102,6 +128,12 @@ Keep fixtures isolated by test/worker and register cleanup as resources become
 owned. Partial setup failure needs cleanup too. Prefer deterministic clocks,
 identifiers and disposable storage when the contract allows them. Do not reset a
 shared user's database or delete evidence to make reruns convenient.
+
+A negative test pins the specific cause: the error code, message or phase, not
+"some failure"; prefer a stable code over message text where one exists. A "nothing happened" test also proves the action finished without
+error, or it passes when the check itself crashed. Read the real error texts from
+the source rather than guessing them, and run the strict version once: a wrong
+guess fails at once, which shows the test checks what it claims.
 
 Properties and fuzzing suit a stated invariant over many inputs. Pair an invariant
 with known examples or an independent oracle: an identity implementation can pass
