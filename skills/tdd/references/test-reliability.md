@@ -64,6 +64,25 @@ cold/warm paths and establish fixtures at the actual lifecycle boundary. Confirm
 stories import the production module rather than a copied stand-in. Distinguish
 an intentional source snapshot from the module the consuming application runs.
 
+Test code that reads a process environment variable (a debug-only override, for
+example) by passing the already-read value to an internal constructor or function
+that takes it as a parameter. Where tests run as threads of one process, setting the
+variable inside a test races with the tests running beside it.
+
+## Run lifecycle cases in sequence
+
+Window, process and device lifecycles can break between cases rather than inside
+one. Run the same cases in a loop, then in reversed pairs (A then B, B then A), both
+in automated suites and in a manual check of a native path. For example, a late
+teardown event from one case, keyed on a handle or address the system reuses, can
+close or hang the next case's window; a single case never shows it.
+
+For a manual check of an app that launches a helper program, where no UI driver
+exists, a stand-in can replace the helper: move the real one aside and put a small
+script under its name. Keep the script outside version control, restore the real
+helper even when the run fails, and record the command that reruns the check. This
+is a manual check, not a committed test.
+
 ## Wait for meaning and drive the right input
 
 Visibility, quiet frames and an HTTP response are partial signals. Establish
@@ -98,6 +117,10 @@ artifacts for each attempt. Check changed helpers are registered as cache inputs
 An aggregate green CI result does not prove an omitted leg ran. A forced single
 worker can hide concurrency; an accidental project/shard filter can silently omit
 cases. State both changes rather than call them equivalent coverage.
+
+Evidence is per commit. Run every changed or added test, and the suites it directly
+affects, at the exact final commit before the PR, even when the tests were written
+where they could not be run.
 
 Test Windows path/signal/PTY contracts on their actual surface or report them open;
 do not replace a semantic assertion with a timing-based platform skip. Preserve

@@ -982,6 +982,13 @@
           "effort": "medium",
           "date": "2026-12-01",
           "scope": "Service contracts: refuse whole-set writes from a cut read, report partial failure inside a success."
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-5 (lead)",
+          "effort": "medium",
+          "date": "2026-12-02",
+          "scope": "Field lessons: the server declares which optional fields it honoured, so old peers fail closed."
         }
       ]
     },
@@ -3587,6 +3594,13 @@
           "effort": "medium",
           "date": "2026-12-01",
           "scope": "Field lessons: wait loops with deadlines and exit markers, provider limits and a model-agnostic fallback, commit before scripted edits, check conflict resolutions."
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-5 (lead)",
+          "effort": "medium",
+          "date": "2026-12-02",
+          "scope": "Field lessons: a bypass may not lift a changes-requested review; ask its owner to dismiss a stale bot review."
         }
       ]
     },
@@ -4322,6 +4336,13 @@
           "effort": "medium",
           "date": "2026-12-01",
           "scope": "Field lessons: rerun on a CI-like machine, focus markers, re-split timed-out parts, measure slow tests alone, fixture validity and process cost, inputs past service limits."
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-5 (lead)",
+          "effort": "medium",
+          "date": "2026-12-02",
+          "scope": "Field lessons: native lifecycle runs in sequence, stand-in services for hand runs, env overrides via constructor, exact-field checks, read the boundary before 'not covered', seed through real storage, run at the final commit."
         }
       ]
     },
