@@ -128,6 +128,34 @@ red on main for 11 pushes, about 20 hours, because nothing said so.
   in one project). Decide it with the open-PR volume and the suite's flake rate in
   hand: a flaky shard blocks everyone.
 
+## Lint code whose build needs staged files
+
+A package left out of CI because its build script requires generated binaries or
+resource folders can still be linted. First confirm the build script only checks
+that those files exist. Then, in the lint job, create empty stand-ins with the expected names, then
+run the formatter and linter. Scope the job to changes that touch the package, and
+prove it on a fresh checkout with nothing staged. Stand-ins prove lint and types
+only, not a working build.
+
+## Catch case-only path collisions
+
+macOS and Windows file systems ignore letter case by default; Linux does not. Two
+tracked paths that differ only in case, such as `Banner.tsx` beside `banner.tsx` or
+folders `Foo/` beside `foo/`, build on a Linux runner and break a checkout elsewhere.
+Check every tracked path and folder, not only the PR's diff, since a new file can
+collide with an old one. This fails when it finds a collision:
+
+```sh
+dupes=$(git ls-files | awk -F/ '{p=""; for (i=1;i<=NF;i++) {p=p (i>1?"/":"") $i; print p}}' \
+  | sort -u | tr '[:upper:]' '[:lower:]' | sort | uniq -d)
+test -z "$dupes" || { printf 'Case-only collisions:\n%s\n' "$dupes"; exit 1; }
+```
+
+Run it as a cheap required step when no macOS or Windows job builds the change.
+Names that differ only by extension (`Banner.tsx` beside `banner.ts`) pass this
+check but can still break an extensionless import such as `./Banner` on those
+systems; give a logic file a name that differs from its component by more than case.
+
 ## Fewer runs per PR
 
 Every push is a full run, so the cheapest run is the one that never happens:
