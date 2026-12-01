@@ -38,10 +38,11 @@ dash being read as an option.
   `PIPESTATUS` on the very next command, or write the output to a file and read the
   real status.
 - BSD `sed -i` (macOS) takes the next argument as a backup suffix:
-  `sed -i -E 's/a/b/' f` leaves a file named `f-E`. Editing with a script works the same everywhere. A
-  temp file plus `mv` also does, but `mv` gives `f` the temp file's permissions, so
-  copy the mode back first where it matters (an executable script). `sed -i.bak` overwrites an existing `f.bak`, so use it only where
-  the script owns that name.
+  `sed -i -E 's/a/b/' f` leaves a file named `f-E`. Edit with a script that rewrites
+  the file in place, which works the same everywhere. A temp file plus `mv` replaces
+  `f` itself: it drops `f`'s mode, owner and ACLs and replaces a symlink rather than
+  its target. `sed -i.bak` overwrites an existing `f.bak`, so use it only where the
+  script owns that name.
 
 ## Evidence to report
 

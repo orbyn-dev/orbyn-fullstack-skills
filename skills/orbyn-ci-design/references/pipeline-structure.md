@@ -136,8 +136,9 @@ that those files exist. Then, in the lint job, create empty stand-ins with the e
 run the formatter and linter. Trigger the job on changes to the package and to the
 shared inputs it is linted against (root lint config, toolchain file, lockfile), and
 prove it on a fresh checkout with nothing staged. Stand-ins prove lint
-only, not a working build; add the language's type check where the linter does not
-run one.
+only, not a working build. Where the linter does not type-check, add the language's
+type check, with minimal valid stand-ins for any file it reads (for example JSON a
+module imports).
 
 ## Catch case-only path collisions
 
