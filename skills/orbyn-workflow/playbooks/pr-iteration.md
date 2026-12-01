@@ -169,6 +169,10 @@ moved, say in the report that a drift sweep is needed: trunk may have gained
 callers of code this change or stack deletes or moves, and whoever rebases has to
 reconcile them in the same wave. Never force-push a
 shared branch or rewrite others' commits as an incidental fix.
+
+After resolving conflicts, especially with a script, search the result for every
+heading and identifier the branch added and for leftover conflict markers before
+committing: a resolution can drop a whole section without an error.
 Apply the [commit and push gate](opening-a-pr.md#commit-and-push-gate): a failed
 stage/commit stops dependent push, PR and CI actions until its prerequisite is
 successfully verified. Keep failure receipts even if a later command succeeds.

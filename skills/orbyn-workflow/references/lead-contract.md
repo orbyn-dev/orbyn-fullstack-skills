@@ -98,7 +98,11 @@ worktree where its first copy may still be running.
   lock counts against that limit: a gate that takes one minute alone can take ten
   behind three siblings, and the call that waits on it is what times out.
 - **Commit before the long gate.** A work-in-progress commit on the task branch
-  survives a lost child; it can be squashed before the PR.
+  survives a lost child; it can be squashed before the PR. Commit a child's output
+  the same way before any scripted edit across it, so a bad script can be undone.
+- **Edit by anchor.** A scripted edit finds its place by a unique text anchor and
+  asserts it matches exactly once, never by line number or index slice, which shift
+  after any earlier edit.
 
 ### Carry the owner's standing rules into every brief
 
@@ -183,6 +187,12 @@ Cursor and more) can run children too. On every host, take these steps in order:
    host. On a host other than Claude or Codex, run `harness.py resolve` with either
    `--host` value: its delegation limits, work mode and cleanup apply, and step 2
    picks the model.
+
+Children and scripts that call the same model or API share its rate limit and quota.
+Cap how many run at once and stagger their starts, since a burst of rate-limit errors
+wastes every call in it. Before sending a batch to an outside model or account, check
+its remaining quota and cost; when it runs out, continue on the tier from step 2
+instead of waiting for it.
 
 For example, on a host running only `deepseek-v4.1-flash`:
 `Orbyn Scout 1 - DeepSeek V4.1 Flash - Default - Map settings panel` is announced as
