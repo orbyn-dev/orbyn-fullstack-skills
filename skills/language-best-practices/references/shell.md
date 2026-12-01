@@ -33,6 +33,13 @@ dash being read as an option.
 - Use `printf` for data: `echo` varies on backslashes and leading dashes.
 - Use `curl --fail` when a script depends on the response. By default an HTTP 500 exits 0.
 - Separate declarations from status-bearing substitutions: `local value=$(cmd)` and `export value=$(cmd)` report the builtin's status, not cmd's. Declare, assign and check, then export. `local` is not POSIX sh.
+- A pipeline returns the last command's status: `make check | tail -20` exits 0
+  when the check fails. Use `set -o pipefail` where the shell has it, read Bash's
+  `PIPESTATUS` on the very next command, or write the output to a file and read the
+  real status.
+- BSD `sed -i` (macOS) takes the next argument as a backup suffix:
+  `sed -i -E 's/a/b/' f` leaves a file named `f-E`. `sed -i.bak ... f && rm f.bak`
+  works with both BSD and GNU sed; so does editing with a script.
 
 ## Evidence to report
 
