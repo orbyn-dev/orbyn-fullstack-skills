@@ -25,6 +25,10 @@ A service or API extraction unit includes shared schema, consumers, routing, con
 A rewrite or port, in the same language or another, closes a unit only when it replays
 the original's recorded behaviour: follow [rewrite parity](references/rewrite-parity.md).
 
+Port a write path from the current code, not from the commit that first added it.
+Later commits often add the guards that matter, such as refusing to write back a
+truncated read.
+
 ## Delegation and records
 
 Follow the [workflow lead contract](../orbyn-workflow/SKILL.md). Keep coupled contract/caller edits with one owner, isolate genuinely independent output paths, and stay within the resolved harness `max_children`. Route corrections to the same owner. A child executes its owned unit directly without delegation.

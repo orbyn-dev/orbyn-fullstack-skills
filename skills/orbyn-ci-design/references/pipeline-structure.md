@@ -128,6 +128,44 @@ red on main for 11 pushes, about 20 hours, because nothing said so.
   in one project). Decide it with the open-PR volume and the suite's flake rate in
   hand: a flaky shard blocks everyone.
 
+## Lint code whose build needs staged files
+
+A package left out of CI because its build script requires generated binaries or
+resource folders can still be linted. First confirm the build script only checks
+that those files exist. Then, in the lint job, create empty stand-ins with the expected names, then
+run the formatter and linter. Trigger the job on changes to the package and to the
+shared inputs it is linted against (root lint config, toolchain file, lockfile), and
+prove it on a fresh checkout with nothing staged. Stand-ins prove lint
+only, not a working build. Where the linter does not type-check, add the language's
+type check, with minimal valid stand-ins for any file it reads (for example JSON a
+module imports).
+
+## Catch case-only path collisions
+
+macOS and Windows file systems ignore letter case by default; Linux does not. Two
+tracked paths that differ only in case, such as `Banner.tsx` beside `banner.tsx` or
+folders `Foo/` beside `foo/`, build on a Linux runner and break a checkout elsewhere.
+Check every tracked path and folder, not only the PR's diff, since a new file can
+collide with an old one. This fails when it finds a collision:
+
+```sh
+cd "$(git rev-parse --show-toplevel)" || exit 1
+list=$(mktemp) || exit 1
+git ls-files -z > "$list" || { rm -f "$list"; exit 1; }
+dupes=$(tr '\0' '\n' < "$list" \
+  | awk -F/ '{p=""; for (i=1;i<=NF;i++) {p=p (i>1?"/":"") $i; print p}}' \
+  | sort -u | tr '[:upper:]' '[:lower:]' | sort | uniq -d)
+rm -f "$list"
+test -z "$dupes" || { printf 'Case-only collisions:\n%s\n' "$dupes"; exit 1; }
+```
+
+`-z` keeps paths unquoted, and a failed `git ls-files` stops the check. It does not
+handle paths that contain a newline, and `tr` folds ASCII letters only; for
+non-ASCII names, compare with a script that applies Unicode case folding. Run it as
+a cheap required step when no macOS or Windows job builds the change. Names that differ only by extension (`Banner.tsx` beside `banner.ts`) pass this
+check but can still break an extensionless import such as `./Banner` on those
+systems; give a logic file a name that differs from its component by more than case.
+
 ## Fewer runs per PR
 
 Every push is a full run, so the cheapest run is the one that never happens:

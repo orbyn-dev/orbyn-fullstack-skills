@@ -78,6 +78,29 @@ Use during an explicitly requested local source audit ([audit protocol](../proto
   - A file read or a reflected error is a different, smaller class.
 - **Fix:** call programs with argument arrays and fixed binaries, remove `eval` on input, and keep writable paths out of anything executed.
 
+## Argument injection
+
+- **Where it lives:** a value from a client, file or config that becomes one element
+  of a program's argument list: an app, bundle or package id, a device serial, a
+  generated file path, a branch or ref name.
+- **Proof:** at `path:line`, a value reaches the argument list and the program, at
+  that position, reads it as something other than plain data, with an effect an
+  attacker wants (read the program's docs or run it). Two common forms:
+  - A leading `-` read as an option: no `--` separator and no check that rejects
+    a leading `-`. A slot that takes the value as an option's argument, such as
+    `grep -e "$pattern"`, is not injectable.
+  - A leading `@` read as a response file (many compilers and build tools): the
+    program expands `@path` into more arguments, and the attacker controls or can
+    write the file at that path. `--` does not always stop this.
+- **False-positive traps:**
+  - The validator pins the first character and the whole shape, not only a set of
+    allowed characters: `[A-Za-z0-9.-]+` still accepts `--help`.
+  - The program receives `--` before the value and honours it.
+  - The value comes only from a fixed list the code owns.
+- **Fix:** validate each value slot against its real shape (for a reverse-domain id,
+  dot-separated parts that each start with a letter or digit), pass `--` where the
+  program supports it, and test `-x`, `--foo`, `.hidden` and `a..b`.
+
 ## Source
 
 Adapted from Claude-BugHunter by elementalsouls (https://github.com/elementalsouls/Claude-BugHunter at 9ba66b1b3a7d84c501202a527cdc22b2051c5711; code MIT, content CC BY 4.0), rewritten for read-only source review. Licence: [claude-bughunter-LICENSE.txt](claude-bughunter-LICENSE.txt).

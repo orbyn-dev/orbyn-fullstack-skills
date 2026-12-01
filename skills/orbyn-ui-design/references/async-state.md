@@ -25,6 +25,11 @@ Account changes and permission revocation also change ownership. Clear or fence
 cached results according to the actual cache owner; a URL or component name alone
 is not a tenant-safe cache key. Current server-side authority remains required.
 
+When markers or badges come from many async answers, settle each key from its own
+answer, drop answers from a superseded pass, and when the feature turns off, clear
+the set and invalidate the current pass so its late answers are dropped too. Replacing the whole set on the first answer makes the other markers
+flicker or vanish mid-pass.
+
 ## Preserve the person's work
 
 For a failed save, retain the draft and original identity/version. Distinguish

@@ -56,6 +56,9 @@ never use broad staging or commit unrelated files to obtain a clean status.
 After pushing, verify the remote ref matches that intended commit before opening
 the PR or accepting CI evidence. A pushed baseline is not a delivered fix.
 
+Before pushing, read the commit's file list (`git show --stat HEAD`): a stray backup
+or scratch file from a bulk edit passes CI and lands in the PR.
+
 Every published commit builds and passes its own checks, so a bisect never lands on
 a broken tree. When work in progress was committed in steps that do not build alone,
 squash them before the PR (`git reset --soft <base>`, then one commit) and rerun the

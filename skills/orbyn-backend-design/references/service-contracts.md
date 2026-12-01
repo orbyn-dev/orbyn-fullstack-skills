@@ -37,6 +37,22 @@ For shared updates, make the freshness condition part of the actual write. Use
 constraints, conditional updates or the engine's isolation/locking contract as
 needed. Released consumers and multiple active writers need explicit compatibility.
 
+## Do not write back what a read cut
+
+When a read shortens a body or caps a list (labels, assignees, members) and a later
+write replaces the whole set, writing the shortened form back deletes data. Mark
+the read as cut and refuse a whole-set write built from it. Better, make the write
+conditional on the version the read saw (the freshness condition above), and refuse
+when the stored item holds more than the read showed.
+
+## Report partial failure inside a success
+
+A list endpoint that returns 200 with a field such as `failed: [...]` for a
+dependency that did not answer is a partial result. Clients render each such field
+and show "empty" only when it is empty too. Otherwise a failing dependency looks
+like no data. Test it with one run against the real service while the dependency
+fails, not only with mocks.
+
 ## Return a predictable collection
 
 Choose a stable ordering and tie-breaker. Bind pagination to the query/filter
