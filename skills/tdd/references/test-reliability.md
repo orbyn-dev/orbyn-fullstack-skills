@@ -69,11 +69,12 @@ example) by passing the already-read value to an internal constructor or functio
 that takes it as a parameter. Where tests run as threads of one process, setting the
 variable inside a test races with the tests running beside it.
 
-When a change gates a debug-only hook behind an environment variable, set that
-variable in every test that calls the hook, in the same change. Search the test code
-for the hook's name to find them, since a caller left out fails only when its test
-runs. Tell the hook's owner which tests call it, so a later rename or removal updates
-them too.
+When a change gates a debug-only hook behind an environment variable, give every
+test that calls the hook the gate in the same change: set it in the test run's
+environment before any test starts, or pass the already-read value as above. Search
+the test code for the hook's name to find every caller, since a caller left out fails
+only when its test runs. Keep the hook's name searchable, and list its callers in the
+change description so a later rename or removal finds them.
 
 ## Run lifecycle cases in sequence
 
@@ -145,20 +146,10 @@ failing test alone, then its module. A failure that reproduces alone is real. On
 that appears only under load is either a timing assumption in the test or a real
 race; decide which first. Fix a test's timing assumption with a wait for the condition
 rather than a fixed delay; raise a deadline only for an operation that is
-legitimately slow, with its measured time; a race users can reach needs a product guard.
-A test whose time alone sits near its default timeout fails under any extra load and
-looks like a product bug: time it alone with a much larger timeout, then give it an
-explicit per-test timeout with headroom over that measured time, citing the
-measurement. Run large
+legitimately slow, with its measured time; a race users can reach needs a product guard. Run large
 suites in parts, each with a hard timeout. A run stopped by its timeout (for
 example exit 124 from GNU `timeout`) is incomplete, not failed: report how many
 tests ran and name the test that hung, since a hang can be the bug.
-
-Shards or parallel workers on one machine are themselves load. To tell a regression
-from load noise after a merge, rerun each failing test alone, twice. One that fails
-alone at the merge and passes alone at the commit before it is a regression from that
-merge. One that passes alone was load; record it with the load measurement rather
-than changing code for it.
 
 Split a part that hits its timeout into smaller parts and rerun them, until each part
 finishes or one test is named as the hang; do not report the run on a timeout alone.
@@ -166,6 +157,18 @@ Keep a table per part: tests listed, passed, failed and seconds. Timing under lo
 a property of the host, so before fixing a test reported as slow, run it alone with
 per-test timing and count the processes it starts. Report the runner's own test time
 beside wall time, so rebuild and queue time are not counted as test time.
+
+If a test's time when run alone is close to its default timeout, extra load pushes it
+over and the failure looks like a product bug. Time it alone with a much larger
+timeout, then set an explicit per-test timeout with headroom over that measured time,
+and cite the measurement beside it.
+
+Shards or parallel workers on one machine are themselves load. To tell a regression
+from load noise after a merge, run each failing test alone, twice, at the merge and
+at the merge's first parent. A test that fails alone at the merge and passes alone at
+the parent is a regression from that merge. A test that passes alone at the merge
+failed only under load: record it with the load measurement, then decide whether it
+holds a timing assumption or a race, as above, before leaving it unchanged.
 
 ## Measure completed work
 

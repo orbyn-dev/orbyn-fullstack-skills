@@ -81,9 +81,9 @@ reads it as a product path that works.
 When the state can only come from a host application (a desktop shell, an editor, a
 device), drive the service through the same interface that host uses: start it in the
 mode where it talks to the host, for example over a pipe or socket, and write the
-host's messages to it in the documented format. Take expected values from the
-service's own status or counters route instead of computing them in the test, so the
-assertion and the service count the same things.
+host's messages to it in the documented format. Compute expected values from what
+the test sent; use the service's status or counter output only to read results back
+or to wait for processing, and compare it with the test's own count.
 
 ## Find gaps with a measured coverage run
 
