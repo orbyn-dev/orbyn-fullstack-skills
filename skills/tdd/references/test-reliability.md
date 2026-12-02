@@ -69,6 +69,12 @@ example) by passing the already-read value to an internal constructor or functio
 that takes it as a parameter. Where tests run as threads of one process, setting the
 variable inside a test races with the tests running beside it.
 
+When a change gates a debug-only hook behind an environment variable, set that
+variable in every test that calls the hook, in the same change. Search the test code
+for the hook's name to find them, since a caller left out fails only when its test
+runs. Tell the hook's owner which tests call it, so a later rename or removal updates
+them too.
+
 ## Run lifecycle cases in sequence
 
 Window, process and device lifecycles can break between cases rather than inside
@@ -139,10 +145,20 @@ failing test alone, then its module. A failure that reproduces alone is real. On
 that appears only under load is either a timing assumption in the test or a real
 race; decide which first. Fix a test's timing assumption with a wait for the condition
 rather than a fixed delay; raise a deadline only for an operation that is
-legitimately slow, with its measured time; a race users can reach needs a product guard. Run large
+legitimately slow, with its measured time; a race users can reach needs a product guard.
+A test whose time alone sits near its default timeout fails under any extra load and
+looks like a product bug: time it alone with a much larger timeout, then give it an
+explicit per-test timeout with headroom over that measured time, citing the
+measurement. Run large
 suites in parts, each with a hard timeout. A run stopped by its timeout (for
 example exit 124 from GNU `timeout`) is incomplete, not failed: report how many
 tests ran and name the test that hung, since a hang can be the bug.
+
+Shards or parallel workers on one machine are themselves load. To tell a regression
+from load noise after a merge, rerun each failing test alone, twice. One that fails
+alone at the merge and passes alone at the commit before it is a regression from that
+merge. One that passes alone was load; record it with the load measurement rather
+than changing code for it.
 
 Split a part that hits its timeout into smaller parts and rerun them, until each part
 finishes or one test is named as the hang; do not report the run on a timeout alone.

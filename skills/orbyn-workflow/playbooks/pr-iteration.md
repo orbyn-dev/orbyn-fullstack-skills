@@ -124,6 +124,11 @@ event (edit the PR again or push) instead of re-running. Synthetic example: a ti
 check fails on a 78-character title; the title is shortened, and a re-run fails again
 with the old title in its log; editing the title starts a new run, which passes.
 
+A required check can fail on a rule the branch did not touch because the branch was
+cut before the base fixed it. Before investigating such a failure, rebase onto the
+current base, rerun the repository's own check locally on the rebased tip, and push
+that tip. Evidence from the old tip does not carry over to the rebased one.
+
 ## Bound the loop and preserve progress
 
 When failures span many suites or instances, use

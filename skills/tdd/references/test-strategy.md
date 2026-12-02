@@ -78,6 +78,13 @@ the data file in that throwaway directory from outside, and say so in the test's
 header. Mark seeded state as seeded in the PR, so nobody
 reads it as a product path that works.
 
+When the state can only come from a host application (a desktop shell, an editor, a
+device), drive the service through the same interface that host uses: start it in the
+mode where it talks to the host, for example over a pipe or socket, and write the
+host's messages to it in the documented format. Take expected values from the
+service's own status or counters route instead of computing them in the test, so the
+assertion and the service count the same things.
+
 ## Find gaps with a measured coverage run
 
 When the task is to raise coverage, measure before assigning work. Run the
