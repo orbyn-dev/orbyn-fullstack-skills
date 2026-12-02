@@ -165,10 +165,13 @@ and cite the measurement beside it.
 
 Shards or parallel workers on one machine are themselves load. To tell a regression
 from load noise after a merge, run each failing test alone, twice, at the merge and
-at the merge's first parent. A test that fails alone at the merge and passes alone at
-the parent is a regression from that merge. A test that passes alone at the merge
-failed only under load: record it with the load measurement, then decide whether it
-holds a timing assumption or a race, as above, before leaving it unchanged.
+at the merge's first parent. Failing alone at the merge and passing alone at the parent
+points to a regression from that merge; passing alone at the merge points to load.
+Both are leads, not proof: a nondeterministic test can pass twice by chance, so keep
+the failure's record, and decide whether it holds a timing assumption or a race, as
+above, before leaving it unchanged. When the merge added the test, the parent has
+nothing to run; report the comparison as unavailable rather than counting an empty
+selection as a pass, and judge the test on the merge alone.
 
 ## Measure completed work
 
