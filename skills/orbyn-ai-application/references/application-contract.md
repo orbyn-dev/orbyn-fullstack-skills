@@ -42,6 +42,12 @@ retained. Do not solve overload by concatenating every memory, document and trac
 Reject oversized/untrusted fields at the real boundary and keep secrets out of
 prompts and diagnostic exports. No implicit cross-project memory access follows.
 
+Choose the point where history gets summarized from cost as well as the context
+limit. Some providers charge more per token once a request passes a size threshold,
+so set the summarizing point below that threshold, not near the window's end, and
+check the provider's current pricing before relying on it. Record the request size
+and cost the provider reports before and after, so the saving is measured.
+
 Treat generated structured output as untrusted. Schema validation checks shape,
 not factual support, correct resource IDs, business semantics or permission.
 Validate those independently before rendering consequential claims or committing
