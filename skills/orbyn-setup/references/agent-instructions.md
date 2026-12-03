@@ -25,7 +25,9 @@ how fixtures are kept. A single-package repository usually needs only the root.
   pointer to that check. To find out whether a section helps, run a few
   representative tasks with and without it, compare the outcomes, and keep it only
   if the result changes (for a repeatable harness, see
-  [skill evaluations](../../orbyn-skill-creator/references/evaluations.md)). Give
+  [skill evaluations](../../orbyn-skill-creator/references/evaluations.md)). This
+  test applies to guidance only: a permission, safety or legal rule stays until a
+  check enforces it, since sample tasks may never exercise it. Give
   delegated agents the few lines their task needs, not the whole file.
 - Name the command that verifies a change end to end, if the project has one, and
   when to run it (for example before opening a PR). If agents keep claiming a change
