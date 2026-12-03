@@ -28,7 +28,8 @@ configuration, or delete or weaken a test, to get green; a needed configuration
 change is a separate, user-approved decision. Review and fix loops stop after
 three unresolved rounds, with the open findings handed to the user.
 
-Small clear fixes stay direct; children implement their assigned fix directly.
+Only a [small clear edit](../references/lead-contract.md#small-clear-edit) stays direct; a fix that
+adds logic or tests goes to a child, which implements its assigned fix directly.
 Do not broaden runtime access, testing or delivery authority to obtain evidence.
 Reproduction-only requests stop at the evidence and limitations. For an upstream
 issue, use [contribution intake](contribution-intake.md) to establish availability,

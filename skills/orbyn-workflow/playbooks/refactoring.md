@@ -14,7 +14,8 @@ The lead owns the preserved contract and target shape. Use the parent
    references for renames. Route missed callers or regressions back to the owner.
 5. Perform authorized checks and report the actual equivalence evidence and gaps.
 
-Small clear moves stay direct. A child completes its owned changes directly.
+Only a [small clear edit](../references/lead-contract.md#small-clear-edit), such as a
+rename, stays direct. A child completes its owned changes directly.
 Avoid unrelated formatting and preserve useful contracts throughout delivery.
 
 For independently owned or released consumers, use the architect's

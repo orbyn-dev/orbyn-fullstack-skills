@@ -60,6 +60,12 @@ and keep rounds converging ([make review rounds converge](../references/engineer
 Keep unrelated suggestions out of the patch and continue independent work when
 one item needs a consequential human decision.
 
+Decide the fix for each item yourself, then hand the round to a worker when it
+changes logic or tests: the items, the decided fix for each, the files and the checks
+to run. Prefer the worker that wrote the code, or start a new one. Before any push, check its diff matches the decided fixes; the independent review stays with the reviewer child. Edit
+directly only for a [small clear edit](../references/lead-contract.md#small-clear-edit), such as a log
+prefix or a comment.
+
 Preserve an unresolved concern with the evidence needed to decide it. If replies
 are authorized, explain what changed or why the requested change would break the
 contract, with actual verification. Do not invent a reply or mark a thread resolved
