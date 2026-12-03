@@ -69,6 +69,13 @@ example) by passing the already-read value to an internal constructor or functio
 that takes it as a parameter. Where tests run as threads of one process, setting the
 variable inside a test races with the tests running beside it.
 
+When a change gates a debug-only hook behind an environment variable, give every
+test that calls the hook the gate in the same change: set it in the test run's
+environment before any test starts, or pass the already-read value as above. Search
+the test code for the hook's name to find every caller, since a caller left out fails
+only when its test runs. Keep the hook's name searchable, and list its callers in the
+change description so a later rename or removal finds them.
+
 ## Run lifecycle cases in sequence
 
 Window, process and device lifecycles can break between cases rather than inside
@@ -150,6 +157,21 @@ Keep a table per part: tests listed, passed, failed and seconds. Timing under lo
 a property of the host, so before fixing a test reported as slow, run it alone with
 per-test timing and count the processes it starts. Report the runner's own test time
 beside wall time, so rebuild and queue time are not counted as test time.
+
+If a test's time when run alone is close to its default timeout, extra load pushes it
+over and the failure looks like a product bug. Time it alone with a much larger
+timeout, then set an explicit per-test timeout with headroom over that measured time,
+and cite the measurement beside it.
+
+Shards or parallel workers on one machine are themselves load. To tell a regression
+from load noise after a merge, run each failing test alone, twice, at the merge and
+at the merge's first parent. Failing alone at the merge and passing alone at the parent
+points to a regression from that merge; passing alone at the merge points to load.
+Both are leads, not proof: a nondeterministic test can pass twice by chance, so keep
+the failure's record, and decide whether it holds a timing assumption or a race, as
+above, before leaving it unchanged. When the merge added the test, the parent has
+nothing to run; report the comparison as unavailable rather than counting an empty
+selection as a pass, and judge the test on the merge alone.
 
 ## Measure completed work
 
