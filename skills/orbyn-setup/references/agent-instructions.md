@@ -20,12 +20,13 @@ how fixtures are kept. A single-package repository usually needs only the root.
 - One rule per bullet, stated as an instruction, with a command or short snippet
   where a description would leave room to guess.
 - Link to the README, map or decision record that holds the detail.
-- Every line is read on every task, so each rule must earn its place. When a check,
-  type or hook already enforces a rule, replace the rule with a pointer to that check.
-  To find out whether a section helps, run a few representative tasks with and
-  without it ([skill evaluations](../../orbyn-skill-creator/references/evaluations.md))
-  and keep it only if the outcome changes. Give delegated agents the few lines their
-  task needs, not the whole file.
+- Instruction files load into context for most tasks, so each rule must earn its
+  place. When a check, type or hook already enforces a rule, replace the rule with a
+  pointer to that check. To find out whether a section helps, run a few
+  representative tasks with and without it, compare the outcomes, and keep it only
+  if the result changes (for a repeatable harness, see
+  [skill evaluations](../../orbyn-skill-creator/references/evaluations.md)). Give
+  delegated agents the few lines their task needs, not the whole file.
 - Name the command that verifies a change end to end, if the project has one, and
   when to run it (for example before opening a PR). If agents keep claiming a change
   works when it does not, consider one
