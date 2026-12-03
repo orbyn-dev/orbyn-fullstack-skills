@@ -1608,6 +1608,13 @@
           "effort": "medium",
           "date": "2026-12-04",
           "scope": "Optional host hooks a user or project installs stay theirs; the library installs none"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-5 (lead)",
+          "effort": "medium",
+          "date": "2026-12-04",
+          "scope": "AGENTS.md names the project's end-to-end verify command and when to run it"
         }
       ],
       "reviewed_inspiration": [
@@ -4378,6 +4385,13 @@
           "effort": "medium",
           "date": "2026-12-02",
           "scope": "Field lessons: per-test timeout from a measured alone run, regression vs load noise after a merge, debug-hook env gating across callers, driving host-only state through the host interface"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-5 (lead)",
+          "effort": "medium",
+          "date": "2026-12-04",
+          "scope": "Check the effect, not the acknowledgement (read writes back by another path; screenshots need their steps); one project-owned verify command per app"
         }
       ]
     },

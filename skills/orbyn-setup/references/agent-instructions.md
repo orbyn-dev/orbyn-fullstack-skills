@@ -20,6 +20,10 @@ how fixtures are kept. A single-package repository usually needs only the root.
 - One rule per bullet, stated as an instruction, with a command or short snippet
   where a description would leave room to guess.
 - Link to the README, map or decision record that holds the detail.
+- Name the command that verifies a change end to end, if the project has one, and
+  when to run it (for example before opening a PR). If agents keep claiming a change
+  works when it does not, consider one
+  ([verify command](../../tdd/references/test-strategy.md#give-the-app-one-verify-command)).
 
 Leave out, and say where it goes instead:
 
