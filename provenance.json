@@ -5438,6 +5438,13 @@
           "effort": "medium",
           "date": "2026-11-29",
           "scope": "Upstream corrections: production-path retrieval evaluation with per-topic recall and final-context source mix; C and C++ test and benchmark exclusion rules and secret-exclusion reason"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-5 (lead)",
+          "effort": "medium",
+          "date": "2026-12-04",
+          "scope": "Summarize history below a provider's long-request price threshold; controlled tool failures that name the model's next step"
         }
       ],
       "incorporated_material": [
