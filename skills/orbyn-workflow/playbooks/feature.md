@@ -25,7 +25,8 @@ reviews and verifies the result under the parent [workflow](../SKILL.md).
    the requested flow. New behaviour gets black-box cases at its edge, not tests of
    its helpers ([choose the test](../../tdd/SKILL.md#choose-the-test-black-box-first)). Report missing surface/runtime evidence explicitly.
 
-Small clear work stays direct. A child completes its owned implementation
+Only a [small clear edit](../references/lead-contract.md#small-clear-edit) stays
+direct; implementation goes to a worker once the design is chosen. A child completes its owned implementation
 without further delegation. Delivery remains within the user's requested scope.
 
 For user-facing work, deliver the actual review route/artifact and relevant

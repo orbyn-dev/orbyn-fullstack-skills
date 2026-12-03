@@ -3608,6 +3608,13 @@
           "effort": "medium",
           "date": "2026-12-02",
           "scope": "Field lesson: rerun the repository check on a rebased tip when a required check fails on a rule the branch did not touch"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-5 (lead)",
+          "effort": "medium",
+          "date": "2026-12-03",
+          "scope": "Make implementation and logic-changing review fixes a worker's job by default once the lead has chosen the design; define a small clear edit"
         }
       ]
     },
