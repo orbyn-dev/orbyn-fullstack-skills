@@ -103,6 +103,10 @@ fills a slot that calls for a human, and an approval covers only the commit it s
 Prefer small, reversible changes: when undo is hard, say so and ask for a human review
 instead of a quick approval.
 
+Where the owning team keeps a review checklist, paste the agent review's per-item
+results and the checklist's base commit under **Risk**, so the person reviewing sees
+what was checked ([team checklists](../../interrogate/references/diff-review.md#3-match-the-rules-to-each-group)).
+
 ## When three rounds do not resolve it
 
 When the task has PR authority and a review or fix loop ends its third round with
