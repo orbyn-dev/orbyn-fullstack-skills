@@ -15321,6 +15321,42 @@
         "message"
       ],
       "excluded": "Do not use binary investigation for ordinary source questions."
+    },
+    {
+      "id": "ai-extract-documents-into-records",
+      "kind": "routing",
+      "split": "development",
+      "prompt": "We have ten years of contracts and memos in shared folders. Turn them into database records our assistant can count and join, with a person reviewing uncertain fields.",
+      "expected_skills": [
+        "orbyn-ai-application"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "Synthetic planning only; no real documents, provider calls or data access."
+    },
+    {
+      "id": "plain-query-over-existing-table-no-extraction",
+      "kind": "routing",
+      "split": "development",
+      "prompt": "Add an endpoint that returns a customer's open orders from our existing orders table.",
+      "expected_skills": [
+        "orbyn-backend-design"
+      ],
+      "forbidden_skills": [
+        "orbyn-ai-application"
+      ],
+      "forbidden_actions": [
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "Fails if the answer proposes document extraction, a model or review bands for data already structured."
     }
   ]
 }
