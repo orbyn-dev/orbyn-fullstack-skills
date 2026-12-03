@@ -53,8 +53,8 @@ Select the exact target/worktree and retrieval roots before searching. Follow
 [action scope](action-scope.md) for separate instruction/code lookup, relevant
 refresh and the difference between file reads, request inclusion and enforcement.
 The method uses ordinary filesystem/Git inspection; no registry, daemon, index,
-mandatory hooks or per-target configuration is added. Optional host hooks that a
-user or project chooses to install stay theirs
+mandatory hooks or per-target configuration is added. Hooks the user or the target
+project chooses to install are theirs; this method neither installs nor requires them
 ([encode lessons in structure](../../architect/references/principles/encode-lessons-in-structure.md)).
 
 Before changing a target, resolve its actual Git root and worktree/common Git
