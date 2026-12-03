@@ -51,16 +51,71 @@ result is valid. Contribution value and delivery boundaries remain with
 A status table, a checklist row or a doc that says a feature works is a claim. So
 is the configuration table that feeds a feature: a later override can change what
 the running program reports. Before you confirm a capability, run the real program
-at its edge and assert the value it reports. Write the record from that
+at its edge and assert the value it reports, by exact field name and value. A loose
+text or pattern match can also match a fixture key or another field, so the check
+passes while the program returns the raw fixture. Write the record from that
 observation. Synthetic example: a table lists two approval modes for an engine,
 but a per-engine flag disables approvals, and the running service offers one mode.
+
+A success message, a 200 response or a "saved" line is the program's
+acknowledgement, not the effect. After a write, read the result back by another
+path: a restart or reload, a fresh session, an API read or the store itself.
+Synthetic examples: a sign-up form shows "You're on the list" but only updates page
+state, so after a reload the list is empty; a CLI prints "saved" and the file is
+unchanged. A screenshot is evidence only with the steps that produced it, run through
+the real interface at the current revision; a screenshot of a state the interface
+cannot reach is not evidence that a user can reach it.
 
 ## Run what exists before writing more
 
 Before you brief or write a new test, search the end-to-end and integration
 suites for the feature and run what you find. A record can say a test is missing
 when one already passes; then fixing the record is the whole deliverable, and a
-new test would be a duplicate. Write only the remaining gap.
+new test would be a duplicate. Write only the remaining gap. Before listing a
+behavior as not covered, or adding a new behavior switch to a fake, read what the
+code does at that boundary instead of assuming when it refuses or how it counts; the
+existing fake may already reach the case.
+
+## Give the app one verify command
+
+When agents change an app whose behavior they cannot observe from a terminal and no
+existing runner covers it, add a small project-owned command that wraps the project's
+existing test runner and cases where they exist, rather than a parallel harness.
+Agents, people and CI run it the same way. Grow it from the checks the project needs:
+start and stop the app, a `doctor` check of prerequisites (runtime, database, ports,
+and a browser or device if the app needs one), drive the actions under test, inspect
+state (storage and logs, plus console or network where relevant), and `prove`, which
+runs deterministic assertions. A failure names what failed, the steps that led there
+and the revision it ran on, so the agent has less to guess. Prefer it to a written
+list of manual checks where the check can be automated: a command that runs reports
+the same precise failure every time, and running it in CI catches the failure even
+when an agent skipped it locally. Keep what cannot be automated as a short,
+labelled manual step, and keep model-judged checks separate from deterministic ones
+([task evaluations](../../orbyn-ai-application/references/evaluations.md)). Run it
+against a throwaway local or test instance, never production data
+([seed state](#seed-state-no-route-can-create)); `doctor` reports whether a secret is
+set, not its value, and `inspect` redacts tokens and personal data. Name the command
+in the project's `AGENTS.md`. Synthetic example: `verify prove waitlist`
+joins with a test email, reloads, reads the store and fails with "email not
+persisted after reload (rev 3f2c1a9)".
+
+## Seed state no route can create
+
+When a test needs state the product has no route to create, use the service's own
+storage, not a hand-made response. Point the service at a throwaway data directory,
+never a shared or personal store. Start the service, stop it, write the records
+through its storage layer, keeping them valid under the schema's rules, then
+restart it and read them back through real routes. To test a damaged store, damage
+the data file in that throwaway directory from outside, and say so in the test's
+header. Mark seeded state as seeded in the PR, so nobody
+reads it as a product path that works.
+
+When the state can only come from a host application (a desktop shell, an editor, a
+device), drive the service through the same interface that host uses: start it in the
+mode where it talks to the host, for example over a pipe or socket, and write the
+host's messages to it in the documented format. Compute expected values from what
+the test sent; use the service's status or counter output only to read results back
+or to wait for processing, and compare it with the test's own count.
 
 ## Find gaps with a measured coverage run
 
@@ -95,6 +150,17 @@ someone adds a fixture, while the feature still works. Synthetic example: a keyb
 test hardcodes that Arrow Down from row B lands on row C; a new fixture adds a row
 between them and the test fails. Derive the expectation from the drawn order or the
 fixture itself, or use data the test builds.
+
+A fixture's default output must pass the consumer's own validation, or every test
+that uses it starts from an invalid state. To vary a case, copy the fixture and edit
+the copy, or set per-test state; do not change a shared, pinned fixture file. A
+fixture's cost is mostly the processes it starts: count them, and share one fixture
+only across cases that do not change shared state.
+
+Before a test against a real service, read the route's limits (body size, item count,
+rate). When a case needs a response larger than the service accepts as a request,
+make the test double or the service's fixture return it, instead of sending an
+oversized request the service rejects before the code under test runs.
 
 ## Cover each behavior once
 

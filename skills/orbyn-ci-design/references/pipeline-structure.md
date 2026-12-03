@@ -140,6 +140,28 @@ only, not a working build. Where the linter does not type-check, add the languag
 type check, with minimal valid stand-ins for any file it reads (for example JSON a
 module imports).
 
+## Gate formatting on the whole-workspace check
+
+Run the formatter's whole-project check in CI, such as `cargo fmt --all --check` or
+`prettier --check .`. Where the tool only lists unformatted files, keep its own exit
+status too: `out=$(gofmt -l .) && test -z "$out"`, since `test -z "$(gofmt -l .)"`
+passes when gofmt fails on a syntax error. A job that formats only the changed files
+depends on its file filter: a filter or glob that misses new paths or folders skips
+those files and still exits 0. Format locally with the same whole-project command
+before the commit.
+
+## Hold size and structure limits
+
+Where a repository caps file or module size, or dependency direction, against a
+checked-in baseline, run that check before every PR and again after the last review
+fix, since fixes grow files too. When a change pushes a file over its limit, move the
+growth into a sibling module in the same PR instead of raising the limit. Only lower
+a baseline yourself; raising one needs the repository owner or its documented
+process. To add tests to a file at its limit, put them in a new test module. If those
+tests need a private helper, widening its visibility on its existing line (in Rust,
+`fn` to `pub(crate) fn`) keeps the file within its limit but exposes the helper more
+widely; name that trade-off in the PR.
+
 ## Catch case-only path collisions
 
 macOS and Windows file systems ignore letter case by default; Linux does not. Two
@@ -150,17 +172,26 @@ collide with an old one. This fails when it finds a collision:
 
 ```sh
 cd "$(git rev-parse --show-toplevel)" || exit 1
-list=$(mktemp) || exit 1
-git ls-files -z > "$list" || { rm -f "$list"; exit 1; }
-dupes=$(tr '\0' '\n' < "$list" \
-  | awk -F/ '{p=""; for (i=1;i<=NF;i++) {p=p (i>1?"/":"") $i; print p}}' \
-  | sort -u | tr '[:upper:]' '[:lower:]' | sort | uniq -d)
-rm -f "$list"
+export LC_ALL=C
+dir=$(mktemp -d) || exit 1
+git ls-files -z > "$dir/z" &&
+  tr '\0' '\n' < "$dir/z" > "$dir/paths" &&
+  awk -F/ '{p=""; for (i=1;i<=NF;i++) {p=p (i>1?"/":"") $i; print p}}' "$dir/paths" > "$dir/all" &&
+  sort -u -o "$dir/uniq" "$dir/all" &&
+  tr '[:upper:]' '[:lower:]' < "$dir/uniq" > "$dir/lower" &&
+  sort -o "$dir/sorted" "$dir/lower" &&
+  uniq -d "$dir/sorted" > "$dir/dupes" &&
+  dupes=$(cat "$dir/dupes")
+status=$?
+rm -rf "$dir"
+test "$status" -eq 0 || { echo 'collision check failed to run'; exit 1; }
 test -z "$dupes" || { printf 'Case-only collisions:\n%s\n' "$dupes"; exit 1; }
 ```
 
-`-z` keeps paths unquoted, and a failed `git ls-files` stops the check. It does not
-handle paths that contain a newline, and `tr` folds ASCII letters only; for
+`-z` keeps paths unquoted. Each step writes a file, and the next runs only if it
+succeeded. No pipeline hides a failure, so a failed or missing tool fails the check
+instead of passing it. It does not
+handle paths that contain a newline, and with `LC_ALL=C` `tr` folds ASCII letters only; for
 non-ASCII names, compare with a script that applies Unicode case folding. Run it as
 a cheap required step when no macOS or Windows job builds the change. Names that differ only by extension (`Banner.tsx` beside `banner.ts`) pass this
 check but can still break an extensionless import such as `./Banner` on those

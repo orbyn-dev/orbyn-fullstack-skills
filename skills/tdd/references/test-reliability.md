@@ -64,6 +64,32 @@ cold/warm paths and establish fixtures at the actual lifecycle boundary. Confirm
 stories import the production module rather than a copied stand-in. Distinguish
 an intentional source snapshot from the module the consuming application runs.
 
+Test code that reads a process environment variable (a debug-only override, for
+example) by passing the already-read value to an internal constructor or function
+that takes it as a parameter. Where tests run as threads of one process, setting the
+variable inside a test races with the tests running beside it.
+
+When a change gates a debug-only hook behind an environment variable, give every
+test that calls the hook the gate in the same change: set it in the test run's
+environment before any test starts, or pass the already-read value as above. Search
+the test code for the hook's name to find every caller, since a caller left out fails
+only when its test runs. Keep the hook's name searchable, and list its callers in the
+change description so a later rename or removal finds them.
+
+## Run lifecycle cases in sequence
+
+Window, process and device lifecycles can break between cases rather than inside
+one. Run the same cases in a loop, then in reversed pairs (A then B, B then A), both
+in automated suites and in a manual check of a native path. For example, a late
+teardown event from one case, keyed on a handle or address the system reuses, can
+close or hang the next case's window; a single case never shows it.
+
+For a manual check of an app that launches a helper program, where no UI driver
+exists, a stand-in can replace the helper: move the real one aside and put a small
+script under its name. Keep the script outside version control, restore the real
+helper even when the run fails, and record the command that reruns the check. This
+is a manual check, not a committed test.
+
 ## Wait for meaning and drive the right input
 
 Visibility, quiet frames and an HTTP response are partial signals. Establish
@@ -99,9 +125,19 @@ An aggregate green CI result does not prove an omitted leg ran. A forced single
 worker can hide concurrency; an accidental project/shard filter can silently omit
 cases. State both changes rather than call them equivalent coverage.
 
+Evidence is per commit. Run every changed or added test, and the suites it directly
+affects, at the exact final commit before the PR, even when the tests were written
+where they could not be run.
+
 Test Windows path/signal/PTY contracts on their actual surface or report them open;
 do not replace a semantic assertion with a timing-based platform skip. Preserve
 first-failure traces, screenshots and timeout bodies when a retry passes.
+
+When the local machine differs from CI (OS, runner image, container), rerun the
+changed suite on one like CI before the PR. Before committing, search added test files
+for debug output and the test framework's focus markers (for example `console.log`,
+`.only` or `fit(` in JavaScript runners): a focus marker silently skips the rest of
+the suite.
 
 ## Judge a failure seen under load
 
@@ -113,8 +149,29 @@ rather than a fixed delay; raise a deadline only for an operation that is
 legitimately slow, with its measured time; a race users can reach needs a product guard. Run large
 suites in parts, each with a hard timeout. A run stopped by its timeout (for
 example exit 124 from GNU `timeout`) is incomplete, not failed: report how many
-tests ran and name the test that hung, since a hang can be the bug. Report the runner's own test time beside
-wall time, so rebuild and queue time are not counted as test time.
+tests ran and name the test that hung, since a hang can be the bug.
+
+Split a part that hits its timeout into smaller parts and rerun them, until each part
+finishes or one test is named as the hang; do not report the run on a timeout alone.
+Keep a table per part: tests listed, passed, failed and seconds. Timing under load is
+a property of the host, so before fixing a test reported as slow, run it alone with
+per-test timing and count the processes it starts. Report the runner's own test time
+beside wall time, so rebuild and queue time are not counted as test time.
+
+If a test's time when run alone is close to its default timeout, extra load pushes it
+over and the failure looks like a product bug. Time it alone with a much larger
+timeout, then set an explicit per-test timeout with headroom over that measured time,
+and cite the measurement beside it.
+
+Shards or parallel workers on one machine are themselves load. To tell a regression
+from load noise after a merge, run each failing test alone, twice, at the merge and
+at the merge's first parent. Failing alone at the merge and passing alone at the parent
+points to a regression from that merge; passing alone at the merge points to load.
+Both are leads, not proof: a nondeterministic test can pass twice by chance, so keep
+the failure's record, and decide whether it holds a timing assumption or a race, as
+above, before leaving it unchanged. When the merge added the test, the parent has
+nothing to run; report the comparison as unavailable rather than counting an empty
+selection as a pass, and judge the test on the merge alone.
 
 ## Measure completed work
 

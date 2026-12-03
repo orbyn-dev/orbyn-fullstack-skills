@@ -16,6 +16,10 @@ Count what the task will read:
 | About five or more independent sources (threads, issues, pages, logs, files) | Give the reading to scouts on the cheapest tier, a batch each, within `max_children` |
 | A finished draft or diff that matters | One reviewer child before it goes out ([when and how](../references/lead-contract.md#review-before-the-pr)); a reviewer session only when the user asks |
 
+This table counts reading. Code changes follow the
+[delegation defaults](../references/lead-contract.md#delegate-on-any-host):
+implementation goes to a worker once the design is chosen.
+
 The lead keeps the judgement: choosing what to read, deciding, writing the final
 answer and anything that is posted, sent or merged. Scouts read and check; they never
 post, send or decide.

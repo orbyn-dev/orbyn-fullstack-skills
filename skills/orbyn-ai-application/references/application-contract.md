@@ -42,6 +42,16 @@ retained. Do not solve overload by concatenating every memory, document and trac
 Reject oversized/untrusted fields at the real boundary and keep secrets out of
 prompts and diagnostic exports. No implicit cross-project memory access follows.
 
+Choose the point where history gets summarized from cost as well as the context
+window. Some providers charge more per token once a request passes a size threshold;
+if requests come near one, set the summarizing point below it rather than near the
+end of the context window, after checking the provider's current pricing. Weigh that
+against the extra summarizing call and the cache reuse lost when the prefix changes
+([prompt caching](operations.md#prompt-caching)). Compare provider-reported request
+size, cost and cache counters with and without the lowered point on a real workload,
+and keep it only if the total falls. Summarizing a request that would not otherwise
+fit the context window is outside this check.
+
 Treat generated structured output as untrusted. Schema validation checks shape,
 not factual support, correct resource IDs, business semantics or permission.
 Validate those independently before rendering consequential claims or committing

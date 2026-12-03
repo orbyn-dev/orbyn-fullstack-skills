@@ -18,7 +18,7 @@ access or authorize live calls. A security scan still needs its own explicit req
 2. **Compare the baseline.** Weigh the existing/manual or deterministic baseline before adding a model, retrieval pipeline or autonomous loop. Use the smallest design that can meet the task's quality, latency, cost and failure requirements.
 3. **Select the changed boundary** and read only its method:
    - [Application contract](references/application-contract.md): use-case baseline, model versus workflow/agent, prompt/context versions and structured outputs.
-   - [Grounded retrieval](references/retrieval.md): ingestion/query lineage, permission filtering, source quality and answer support.
+   - [Grounded retrieval](references/retrieval.md): ingestion/query lineage, permission filtering, source quality, answer support and extraction into reviewed records.
    - [Tool effects](references/tool-effects.md): proposals versus authorized effects, semantic validation, approval, unknown outcomes and bounded loops.
    - [Streaming interactions](references/streaming-interactions.md): typed progress, state convergence, terminal witnesses, passive history and supported pending resume.
    - [Assistant-chat UI](../orbyn-ui-design/references/assistant-chat.md): consuming-product components/tokens, composer/runtime ownership, safe parts and reading intent.

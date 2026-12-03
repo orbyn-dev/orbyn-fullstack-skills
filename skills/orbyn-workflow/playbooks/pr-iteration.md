@@ -60,6 +60,12 @@ and keep rounds converging ([make review rounds converge](../references/engineer
 Keep unrelated suggestions out of the patch and continue independent work when
 one item needs a consequential human decision.
 
+Decide the fix for each item yourself, then hand the round to a worker when it
+changes logic or tests: the items, the decided fix for each, the files and the checks
+to run. Prefer the worker that wrote the code, or start a new one. Before any push, check its diff matches the decided fixes; the independent review stays with the reviewer child. Edit
+directly only for a [small clear edit](../references/lead-contract.md#small-clear-edit), such as a log
+prefix or a comment.
+
 Preserve an unresolved concern with the evidence needed to decide it. If replies
 are authorized, explain what changed or why the requested change would break the
 contract, with actual verification. Do not invent a reply or mark a thread resolved
@@ -124,6 +130,12 @@ event (edit the PR again or push) instead of re-running. Synthetic example: a ti
 check fails on a 78-character title; the title is shortened, and a re-run fails again
 with the old title in its log; editing the title starts a new run, which passes.
 
+If a required check fails on a rule the branch did not touch, the base may have fixed
+it after the branch was cut. Test that first: rebase onto the current base and rerun
+the repository's own check locally on the rebased tip. If it passes, push the rebased
+tip as the target's rules and your authorization allow, and report which revision was
+tested ([rebase evidence](../references/contribution-publication.md)).
+
 ## Bound the loop and preserve progress
 
 When failures span many suites or instances, use
@@ -169,6 +181,10 @@ moved, say in the report that a drift sweep is needed: trunk may have gained
 callers of code this change or stack deletes or moves, and whoever rebases has to
 reconcile them in the same wave. Never force-push a
 shared branch or rewrite others' commits as an incidental fix.
+
+After resolving conflicts, especially with a script, search the result for every
+heading and identifier the branch added and for leftover conflict markers before
+committing: a resolution can drop a whole section without an error.
 Apply the [commit and push gate](opening-a-pr.md#commit-and-push-gate): a failed
 stage/commit stops dependent push, PR and CI actions until its prerequisite is
 successfully verified. Keep failure receipts even if a later command succeeds.

@@ -71,6 +71,18 @@ own visible progress, review, cancellation and recovery; [evaluations](evaluatio
 cover task success across variable model decisions. No write, live provider call
 or external message is authorized merely because this reference describes it.
 
+Write each controlled failure so the model can choose its next step. A result too
+large to return says that it was not returned, how large it was (only for a resource
+the caller may read) and how to ask for a smaller part (a range, a filter or a page).
+Never cut it silently: a cut result reads as complete. A declined approval says the
+user declined and that the model should ask the user what to do, or, with no user
+present, stop or escalate under the task's terminal rule. The message is guidance,
+not the control: the application keeps the same or an equivalent effect blocked for
+that approval's scope whatever the model does next.
+Synthetic example: a 4 MB file read returns "not returned: 4 MB exceeds the 200 KB
+limit; request a line range or search the file", and the next call asks for lines
+1–400.
+
 Research/update pointers reviewed 26 October 2026: [tool design](https://www.anthropic.com/research/writing-tools-for-agents),
 [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/),
 [OWASP LLM06:2025](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/).

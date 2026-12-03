@@ -53,6 +53,22 @@ and show "empty" only when it is empty too. Otherwise a failing dependency looks
 like no data. Test it with one run against the real service while the dependency
 fails, not only with mocks.
 
+## Declare what an answer served
+
+When a client starts sending an optional request field, an older server may ignore
+it and still answer successfully. Have the server state in its answer which optional
+request fields it honoured, and have the client rely on a field's effect only when
+the answer declares it. With an old server the client then treats the field as
+unhonoured and falls back or refuses, instead of trusting a result the server
+computed without it. This check comes after the answer, so it protects only what
+the client does with the result. For a field that limits an effect on a write, such
+as `dry_run=true`, an old server that ignores it has already written. During a
+rolling deployment, support confirmed by one instance says nothing about the instance
+that receives the write. Before sending such a field, make every instance that can
+receive the write either support it or reject unknown fields before acting. Test
+against a server that lacks the field, and with mixed old and new instances. For stored
+formats, see [orbyn-data-migration](../../orbyn-data-migration/SKILL.md).
+
 ## Return a predictable collection
 
 Choose a stable ordering and tie-breaker. Bind pagination to the query/filter

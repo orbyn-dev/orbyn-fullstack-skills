@@ -34,6 +34,28 @@ Start these in the background from the first call, with the host's background ru
 
 Run `bg.sh wait` itself in the foreground: it is the one blocking wait.
 
+## Write a wait loop
+
+Where no host-native watch fits and a script has to wait for a condition itself, put
+the loop in a script file, run it as one background command and read its result once,
+when the host reports it finished. Give the loop a deadline and print a distinct
+marker on each exit path, so the output says which one happened:
+
+```sh
+log=/path/to/output.log
+deadline=$(( $(date +%s) + 300 ))
+until grep -qx 'READY' "$log"; do
+  [ "$(date +%s)" -lt "$deadline" ] || { echo 'WAIT-TIMEOUT after 300s'; exit 1; }
+  sleep 5
+done
+echo 'WAIT-OK'
+```
+
+Wait on the condition's own evidence: an output line, a file or an exit status. A
+process search such as `pgrep -f <pattern>` can match the wrapper shell when the
+loop is passed inline (`sh -c '...'`), since that command line contains the pattern,
+and then the loop never ends.
+
 ## Pick the wait by what the host can do
 
 This works on every host: Claude, Codex, DeepSeek, Gemini, OpenCode or any other.

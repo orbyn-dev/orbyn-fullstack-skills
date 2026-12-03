@@ -4,6 +4,15 @@ Use for substantial work, before dispatching a child or reviewing returned work.
 A small clear edit or narrow explanation can proceed directly under the
 [workflow](../SKILL.md).
 
+## Small clear edit
+
+A small clear edit is a few lines in one or two files that adds no test and no new
+behavior, such as a rename, a log message, a doc comment, or a literal or typo fix.
+Anything larger is implementation, which goes to a worker once the design is chosen
+([delegate on any host](#delegate-on-any-host)). Every playbook rule that sends work
+to a child keeps that section's fallback: where the host cannot run children or
+`max_children` is full, the lead does it in order and says so.
+
 ## Who owns the design
 
 You are the owner and long-term maintainer of this codebase, and its design is up to you.
@@ -98,7 +107,11 @@ worktree where its first copy may still be running.
   lock counts against that limit: a gate that takes one minute alone can take ten
   behind three siblings, and the call that waits on it is what times out.
 - **Commit before the long gate.** A work-in-progress commit on the task branch
-  survives a lost child; it can be squashed before the PR.
+  survives a lost child; it can be squashed before the PR. Commit a child's output
+  the same way before any scripted edit across it, so a bad script can be undone.
+- **Edit by anchor.** A scripted edit finds its place by a unique text anchor and
+  asserts it matches exactly once, never by line number or index slice, which shift
+  after any earlier edit.
 
 ### Carry the owner's standing rules into every brief
 
@@ -161,10 +174,16 @@ Cursor and more) can run children too. On every host, take these steps in order:
    | Either, where the host has neither | Do it yourself, one task after another | Has neither |
 
    Delegate these by default: a read-only search across many files or folders (a
-   scout), and a review of the diff before its PR (a reviewer child; see
-   [review before the PR](#review-before-the-pr)). Otherwise
-   delegate a slice only when it does not block your next step. A small clear task
-   needs none. State the choice in one line and move on.
+   scout), implementation once you have chosen the design (a worker; its result gates
+   your push, so you check its diff matches the brief), and a review of the diff before its PR (a reviewer child; see
+   [review before the PR](#review-before-the-pr)). The same holds for fixes after a
+   review: a round that changes logic or tests goes to a worker, preferably the one
+   that wrote the code. Holding the context is not a reason to keep the edit: the
+   brief carries the design, the files and the checks. Other slices, such as side
+   research, go to a child only when they do not block your next step. A
+   [small clear edit](#small-clear-edit) needs no child. Where the host cannot run
+   children, or `max_children` is full, do the slice yourself in order. State the
+   choice in one line, with that reason when it applies, and move on.
 2. **Pick the model.** Use the resolved tier where the host offers that model. On
    Cursor, Copilot, OpenCode and Gemini CLI, the generated `orbyn-*` subagents run on
    the session's model (the library's `docs/installation.md` lists each host's folder). Where
@@ -183,6 +202,12 @@ Cursor and more) can run children too. On every host, take these steps in order:
    host. On a host other than Claude or Codex, run `harness.py resolve` with either
    `--host` value: its delegation limits, work mode and cleanup apply, and step 2
    picks the model.
+
+Children and scripts that call the same model or API share its rate limit and quota.
+Cap how many run at once and stagger their starts, since a burst of rate-limit errors
+wastes every call in it. Before sending a batch to an outside model or account, check
+its remaining quota and cost; when it runs out, continue on the tier from step 2
+instead of waiting for it.
 
 For example, on a host running only `deepseek-v4.1-flash`:
 `Orbyn Scout 1 - DeepSeek V4.1 Flash - Default - Map settings panel` is announced as
