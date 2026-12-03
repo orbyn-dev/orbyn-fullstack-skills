@@ -5444,7 +5444,7 @@
           "model": "claude-opus-5-5 (lead)",
           "effort": "medium",
           "date": "2026-12-04",
-          "scope": "Summarize history below a provider's long-request price threshold; controlled tool failures that name the model's next step. Reviewed inspiration only from a conference workshop transcript on building an agent harness; no text copied"
+          "scope": "Summarize history below a provider's long-request price threshold; controlled tool failures that name the model's next step"
         }
       ],
       "incorporated_material": [
