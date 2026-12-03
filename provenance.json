@@ -834,6 +834,13 @@
           "effort": "medium",
           "date": "2026-11-29",
           "scope": "Upstream corrections: production-path retrieval evaluation with per-topic recall and final-context source mix; C and C++ test and benchmark exclusion rules and secret-exclusion reason"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-5 (lead)",
+          "effort": "medium",
+          "date": "2026-12-04",
+          "scope": "Team-owned review checklists for owned paths: per-item results as evidence, not approval; escaped defects add an item"
         }
       ],
       "incorporated_material": [
@@ -3643,6 +3650,13 @@
           "effort": "medium",
           "date": "2026-12-03",
           "scope": "Make implementation and logic-changing review fixes a worker's job by default once the lead has chosen the design; define a small clear edit"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-5 (lead)",
+          "effort": "medium",
+          "date": "2026-12-04",
+          "scope": "Attach per-item results of a team's review checklist to the PR"
         }
       ]
     },
