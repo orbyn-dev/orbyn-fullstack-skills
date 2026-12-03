@@ -48,8 +48,9 @@ if requests come near one, set the summarizing point below it rather than near t
 end of the context window, after checking the provider's current pricing. Weigh that
 against the extra summarizing call and the cache reuse lost when the prefix changes
 ([prompt caching](operations.md#prompt-caching)). Compare provider-reported request
-size, cost and cache counters with and without summarizing on a real workload, and
-keep it only if the total falls.
+size, cost and cache counters with and without the lowered point on a real workload,
+and keep it only if the total falls. Summarizing a request that would not otherwise
+fit the context window is outside this check.
 
 Treat generated structured output as untrusted. Schema validation checks shape,
 not factual support, correct resource IDs, business semantics or permission.
