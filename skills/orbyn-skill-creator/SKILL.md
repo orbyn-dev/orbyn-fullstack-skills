@@ -54,8 +54,9 @@ one line for the repository catalog generator. Describe actual routing, not a
 catchall. Include only resources needed to perform the task. Add no placeholder
 folders, mandatory panels or new approval flow without a reason.
 
-Register the skill in `skills/catalog.json` with its category and maintainer-facing
-routing relationship. Update the owning task route in the workflow/system guide
+Keep one canonical skill folder in `skills/`; `skills/catalog.json` holds the category
+and maintainer-facing routing relationships, and the discovery links for both hosts are
+generated. Register the skill there. Update the owning task route in the workflow/system guide
 when needed. Use `python3 scripts/sync-agent-skills.py --write` to refresh the
 catalog index and host links; review its diff. Never overwrite unrelated host
 settings or install global skills/MCP providers as part of repository authoring.

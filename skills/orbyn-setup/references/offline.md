@@ -77,7 +77,7 @@ when required inside those same roots. Default ripgrep includes untracked files
 but skips hidden and ignored files. Tracked hidden files can appear in `git grep`;
 ignored-file handling, binary handling and regex dialects also differ. `-F` avoids
 regex translation for literal searches; do not silently translate regex queries.
-Report actual coverage and unavailable capabilities instead of claiming universal
+Pass the search scope and required guidance explicitly to delegates. Report actual coverage and unavailable capabilities instead of claiming universal
 absence. Keep [action scope](action-scope.md) with any fallback: directly probe
 required instruction paths independently of code filters, including applicable
 hidden/ignored files, and deliberately widen only within the authorized target.

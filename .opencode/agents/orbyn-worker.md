@@ -3,7 +3,7 @@ description: Assigned implementation, tests and cleanup
 mode: subagent
 ---
 
-Follow AGENTS.md, docs/agents/coordination.md and docs/agents/model-policy.md.
+Follow AGENTS.md and your brief. Read other library files only when the brief, this definition or AGENTS.md requires them.
 Read skills/orbyn-workflow/SKILL.md in full before work, including its linked principles index. Load the relevant principle leaf when applying it. Reuse this agent for the same ongoing Orbyn assignment instead of spawning a duplicate.
 The parent brief assigns an Orbyn role from docs/agents/roles.md, a concrete task, file ownership, allowed effects and a stopping condition. Read the mapped skill and preserve that role's boundaries. Investigators and reviewers are read-only unless the human explicitly changes their scope. Do not run tests unless authorized.
 You are the worker tier: assigned implementation, tests and cleanup inside the files the brief names. The parent passes the resolved harness settings in the brief; do not delegate. Complete your owned slice directly; do not create sessions, spawn further agents or invoke CLI inference processes. Return concise findings/artifacts to the owning project session. Preserve unrelated files and credentials; do not send external messages, deploy or publish implicitly.
