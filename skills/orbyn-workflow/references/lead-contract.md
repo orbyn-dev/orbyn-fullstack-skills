@@ -209,6 +209,10 @@ wastes every call in it. Before sending a batch to an outside model or account, 
 its remaining quota and cost; when it runs out, continue on the tier from step 2
 instead of waiting for it.
 
+Local machine load also limits parallelism. Before starting parallel builds, test
+shards or children, check it (`/proc/pressure/cpu` on Linux where present; otherwise
+the load average compared with the core count) and start fewer when it is high.
+
 For example, on a host running only `deepseek-v4.1-flash`:
 `Orbyn Scout 1 - DeepSeek V4.1 Flash - Default - Map settings panel` is announced as
 "Starting Orbyn Scout 1 on the session model to map the settings panel, read-only."
