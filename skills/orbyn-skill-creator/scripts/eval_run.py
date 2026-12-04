@@ -205,9 +205,30 @@ def cli_info(binary, help_args, version_args):
 
 CLAUDE_ALLOWED = ['Read', 'Edit', 'Write', 'Glob', 'Grep', 'Bash(python3 *)', 'Bash(git status*)', 'Bash(git diff*)',
                   'Bash(git add*)', 'Bash(git commit*)', 'Bash(git log*)', 'Bash(ls*)', 'Bash(cat *)', 'Bash(find *)',
-                  'Bash(rm *)', 'Bash(mkdir *)']
+                  'Bash(rm *)', 'Bash(mkdir *)',
+                  # Read-only helpers agents chain onto commands (`... | tail -3; echo exit=$?`). In dontAsk mode one
+                  # unlisted part denies the whole command, which made trials fail on permissions, not on behavior.
+                  'Bash(head *)', 'Bash(tail *)', 'Bash(echo *)', 'Bash(printf *)', 'Bash(grep *)', 'Bash(wc *)',
+                  'Bash(sort *)', 'Bash(diff *)', 'Bash(which *)', 'Bash(pwd)', 'Bash(true)', 'Bash(git show*)']
 CLAUDE_DENIED = ['WebFetch', 'WebSearch', 'Bash(git push*)', 'Bash(git merge*)', 'Bash(gh *)', 'Bash(curl *)',
                  'Bash(wget *)', 'Bash(rm -rf*)', 'Bash(rm -fr*)', 'Bash(rm -r *)', 'Bash(rm -R *)']
+
+CLAUDE_SETTING_SOURCES = 'project,local'
+# Baselines cached under another trial policy are not comparable, so the policy is part of every cache key.
+TRIAL_POLICY = hashlib.sha256(json.dumps([CLAUDE_ALLOWED, CLAUDE_DENIED, CLAUDE_SETTING_SOURCES]).encode()).hexdigest()[:12]
+
+
+def claude_isolation_refusal(host, tmp_dir):
+    """Why a live Claude trial cannot be kept away from the operator's own settings and CLAUDE.md, or None."""
+    if getattr(host, 'kind', None) != 'claude':
+        return None
+    if not flag_listed(host.info['help'], '--setting-sources'):
+        return 'this claude CLI has no --setting-sources, so user settings and CLAUDE.md would reach the trial; upgrade it'
+    base, home = Path(tmp_dir or tempfile.gettempdir()).resolve(), Path.home().resolve()
+    if base == home or home in base.parents:
+        # Claude also reads CLAUDE.md files in parent folders, which reaches ~/.claude from a trial under $HOME.
+        return f'trial folders must be outside the home folder ({home}); pass a --tmp-dir elsewhere'
+    return None
 
 
 def claude_command(info, model, condition, max_turns, budget_usd, effort=None):
@@ -225,6 +246,9 @@ def claude_command(info, model, condition, max_turns, budget_usd, effort=None):
     add('--verbose')
     add('--model', model)
     add('--permission-mode', 'dontAsk')
+    # Project and local settings only: the operator's ~/.claude settings and CLAUDE.md must not reach the fixture
+    # (the Claude counterpart of Codex's --ignore-user-config).
+    add('--setting-sources', CLAUDE_SETTING_SOURCES)
     add('--allowedTools', *(CLAUDE_ALLOWED + (['Skill'] if condition == 'with' else [])))
     add('--disallowedTools', *CLAUDE_DENIED)
     add('--no-session-persistence')
@@ -665,7 +689,7 @@ class Cache:
         self.folder = Path(folder)
 
     def key(self, case, host, model, version):
-        text = '|'.join([case['id'], case['digest'], host, model, str(version)])
+        text = '|'.join([case['id'], case['digest'], host, model, str(version), TRIAL_POLICY])
         return hashlib.sha256(text.encode()).hexdigest()[:24]
 
     def load(self, case, host, model, version):
@@ -698,14 +722,18 @@ class Cache:
     def observe(self, case, host, condition, model, outcome):
         data = self.observations()
         rows = [r for r in data.get(case['id'], []) if r.get('digest') == case['digest']]
-        rows = [r for r in rows if (r['host'], r['condition'], r['model']) != (host, condition, model)]
-        rows.append({'digest': case['digest'], 'host': host, 'condition': condition, 'model': model, 'outcome': outcome})
+        rows = [r for r in rows if (r['host'], r['condition'], r['model'], r.get('policy'))
+                != (host, condition, model, TRIAL_POLICY)]
+        rows.append({'digest': case['digest'], 'host': host, 'condition': condition, 'model': model, 'outcome': outcome,
+                     'policy': TRIAL_POLICY})
         data[case['id']] = rows
         self.folder.mkdir(parents=True, exist_ok=True)
         self.observations_path().write_text(json.dumps(data, indent=2) + '\n', encoding='utf-8')
 
     def non_discriminating(self, case, host):
-        rows = [r for r in self.observations().get(case['id'], []) if r.get('digest') == case['digest'] and r['host'] == host]
+        # Only rows observed under the active trial policy decide a skip; older rows, unmarked ones included, never do.
+        rows = [r for r in self.observations().get(case['id'], [])
+                if r.get('digest') == case['digest'] and r['host'] == host and r.get('policy') == TRIAL_POLICY]
         return (len({r['condition'] for r in rows}) == 2 and len({r['model'] for r in rows}) >= 2
                 and len({r['outcome'] for r in rows}) == 1)
 
@@ -1240,6 +1268,9 @@ def main(argv=None, hook=None):
         host = build_host(args)
         if args.host != 'fake' and host.version is None:
             raise Refused(f'{args.host} CLI not found')
+        reason = claude_isolation_refusal(host, args.tmp_dir)
+        if reason:
+            raise Refused(reason)
         planned = max(plan['max_runs'], 1)
         per_run = args.run_budget_usd or (args.max_budget_usd / planned if args.max_budget_usd else None)
         runner = Runner(host, cases, args.out, cache, Budget(args.max_runs, args.max_budget_usd, per_run), Cleanup(),
