@@ -100,8 +100,8 @@ def require(condition, message):
 
 FOLLOW = {
     'orbyn-lead': 'Follow AGENTS.md, docs/agents/coordination.md and your brief.\n',
-    'orbyn-worker': 'Follow AGENTS.md and your brief. Read other library files only when the brief names them.\n',
-    'orbyn-scout': 'Follow AGENTS.md and your brief. Read other library files only when the brief names them.\n',
+    'orbyn-worker': 'Follow AGENTS.md and your brief. Read other library files only when the brief or this definition requires them.\n',
+    'orbyn-scout': 'Follow AGENTS.md and your brief. Read other library files only when the brief or this definition requires them.\n',
 }
 SHARED_HEAD = (
     'Read skills/orbyn-workflow/SKILL.md in full before work, including its linked principles index. Load the relevant principle leaf when applying it. Reuse this agent for the same ongoing Orbyn assignment instead of spawning a duplicate.\n'
