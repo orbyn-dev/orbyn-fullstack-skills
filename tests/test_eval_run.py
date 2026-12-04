@@ -199,6 +199,7 @@ class PolicyTests(RunnerCase):
                         cache.observe(case, 'claude', condition, model, 'pass')
                 self.assertTrue(cache.non_discriminating(case, 'claude'))
             self.assertFalse(cache.non_discriminating(case, 'claude'))
+            self.assertFalse((Path(folder) / 'observations.json').exists())  # an older runner's file stays untouched
 
     def test_flags_come_from_installed_help(self):
         help_text = '  -p, --print\n  --output-format <f>\n  --verbose\n  --model <m>\n  --permission-mode <m>\n'

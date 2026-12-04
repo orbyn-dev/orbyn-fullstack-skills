@@ -711,7 +711,9 @@ class Cache:
         (entry_dir / 'entry.json').write_text(json.dumps({'results': results}, indent=2) + '\n', encoding='utf-8')
 
     def observations_path(self):
-        return self.folder / 'observations.json'
+        # Policy-tagged rows live in their own file: an older runner reads only `observations.json`, so after a
+        # rollback it neither skips cases on rows from another policy nor overwrites them.
+        return self.folder / 'observations-by-policy.json'
 
     def observations(self):
         try:
