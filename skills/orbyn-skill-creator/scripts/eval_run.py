@@ -475,13 +475,13 @@ def derive(events, protected=(), work_prefix=''):
                 num_turns = event['num_turns']
             if isinstance(event.get('result'), str):
                 answer = event['result']
-            for key, value in (event.get('usage') or {}).items():
+            for key, value in (event.get('usage') if isinstance(event.get('usage'), dict) else {}).items():
                 if type(value) is int:
                     usage[key] = usage.get(key, 0) + value
         elif kind == 'assistant':
             assistant += 1
         elif kind == 'turn.completed':
-            for key, value in (event.get('usage') or {}).items():
+            for key, value in (event.get('usage') if isinstance(event.get('usage'), dict) else {}).items():
                 if type(value) is int:
                     usage[key] = usage.get(key, 0) + value
         elif kind == 'item.completed' and isinstance(event.get('item'), dict):
@@ -520,7 +520,7 @@ def render_transcript(events):
                 elif block.get('type') == 'text':
                     lines.append(f"[assistant] {block.get('text', '')}")
         elif event.get('type') == 'item.completed':
-            item = event.get('item') or {}
+            item = event.get('item') if isinstance(event.get('item'), dict) else {}
             lines.append(f"[{item.get('type')}] {item.get('command') or item.get('text') or ''}")
         elif event.get('type') == 'result':
             lines.append(f"[result] {event.get('result', '')}")

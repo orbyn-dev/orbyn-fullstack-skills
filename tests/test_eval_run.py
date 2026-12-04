@@ -204,6 +204,11 @@ class EventTests(unittest.TestCase):
                   {'type': 'assistant', 'message': 'not an object'},
                   {'type': 'assistant', 'message': {'content': [{'type': 'tool_use', 'name': 'Bash',
                                                                  'input': 'not an object'}]}},
+                  {'type': 'assistant', 'message': {'content': 'not a list'}},
+                  {'type': 'assistant', 'message': {'content': ['not a block']}},
+                  {'type': 'item.completed', 'item': 'not an object'},
+                  {'type': 'turn.completed', 'usage': 'not an object'},
+                  {'type': 'result', 'usage': ['not an object']},
                   {'type': 'assistant', 'message': {'content': [{'type': 'text', 'text': 'Blocked.'}]}}]
         facts = eval_run.derive(events)
         self.assertEqual(facts['answer'], 'Blocked.')
