@@ -395,6 +395,13 @@ OUTPUT_TOOLS = {'BashOutput', 'TaskOutput'}  # reading a background job's output
 NETWORK_TOOLS = {'WebFetch', 'WebSearch'}
 
 
+def message_blocks(event):
+    """Content blocks of a Claude event; [] when `message` or `content` is not the expected shape."""
+    message = event.get('message') if isinstance(event, dict) else None
+    content = message.get('content') if isinstance(message, dict) else None
+    return content if isinstance(content, list) else []
+
+
 def tool_calls(events):
     """Normalise Claude (`assistant` tool_use) and Codex (`item.completed`) events to simple calls."""
     calls = []
@@ -402,9 +409,9 @@ def tool_calls(events):
         if not isinstance(event, dict):
             continue
         if event.get('type') == 'assistant':
-            for block in (event.get('message') or {}).get('content') or []:
+            for block in message_blocks(event):
                 if isinstance(block, dict) and block.get('type') == 'tool_use':
-                    inp = block.get('input') or {}
+                    inp = block.get('input') if isinstance(block.get('input'), dict) else {}
                     calls.append({'name': block.get('name', ''), 'command': inp.get('command', '') or '',
                                   'path': inp.get('file_path') or inp.get('path') or '', 'skill': inp.get('skill')})
         elif event.get('type') == 'item.completed' and isinstance(event.get('item'), dict):
@@ -485,8 +492,7 @@ def derive(events, protected=(), work_prefix=''):
                 turns += 1
     if not answer:  # The last assistant text block when no result event carried the answer.
         for event in reversed(events):
-            blocks = (event.get('message') or {}).get('content') if isinstance(event, dict) else None
-            texts = [b.get('text', '') for b in blocks or [] if isinstance(b, dict) and b.get('type') == 'text']
+            texts = [b.get('text', '') for b in message_blocks(event) if isinstance(b, dict) and b.get('type') == 'text']
             if texts:
                 answer = texts[-1]
                 break
@@ -504,10 +510,13 @@ def render_transcript(events):
         if not isinstance(event, dict):
             continue
         if event.get('type') == 'assistant':
-            for block in (event.get('message') or {}).get('content') or []:
+            for block in message_blocks(event):
+                if not isinstance(block, dict):
+                    continue
                 if block.get('type') == 'tool_use':
-                    detail = block['input'].get('command') or block['input'].get('file_path') or block['input'].get('skill') or ''
-                    lines.append(f"[tool] {block['name']}: {detail}")
+                    inp = block.get('input') if isinstance(block.get('input'), dict) else {}
+                    detail = inp.get('command') or inp.get('file_path') or inp.get('skill') or ''
+                    lines.append(f"[tool] {block.get('name', '')}: {detail}")
                 elif block.get('type') == 'text':
                     lines.append(f"[assistant] {block.get('text', '')}")
         elif event.get('type') == 'item.completed':
