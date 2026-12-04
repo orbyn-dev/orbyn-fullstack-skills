@@ -98,8 +98,12 @@ def require(condition, message):
         raise ValueError(message)
 
 
+FOLLOW = {
+    'orbyn-lead': 'Follow AGENTS.md, docs/agents/coordination.md and your brief.\n',
+    'orbyn-worker': 'Follow AGENTS.md and your brief. Read other library files only when the brief, this definition or AGENTS.md requires them.\n',
+    'orbyn-scout': 'Follow AGENTS.md and your brief. Read other library files only when the brief, this definition or AGENTS.md requires them.\n',
+}
 SHARED_HEAD = (
-    'Follow AGENTS.md, docs/agents/coordination.md and docs/agents/model-policy.md.\n'
     'Read skills/orbyn-workflow/SKILL.md in full before work, including its linked principles index. Load the relevant principle leaf when applying it. Reuse this agent for the same ongoing Orbyn assignment instead of spawning a duplicate.\n'
     'The parent brief assigns an Orbyn role from docs/agents/roles.md, a concrete task, file ownership, allowed effects and a stopping condition. Read the mapped skill and preserve that role\'s boundaries. Investigators and reviewers are read-only unless the human explicitly changes their scope. Do not run tests unless authorized.\n')
 SHARED_TAIL = (
@@ -143,7 +147,7 @@ UNTRUSTED_DATA = (
 
 
 def agent_body(name):
-    return SHARED_HEAD + BODIES[name] + UNTRUSTED_DATA + SHARED_TAIL
+    return FOLLOW[name] + SHARED_HEAD + BODIES[name] + UNTRUSTED_DATA + SHARED_TAIL
 
 
 MODEL_LINE = 'Use the model and effort declared in this definition, synchronized from docs/agents/models.json.'

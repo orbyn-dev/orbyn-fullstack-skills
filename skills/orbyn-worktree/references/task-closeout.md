@@ -50,8 +50,13 @@ retirement the last closeout step, in the task that merged it:
    not, as the outcome says) and that recovery depends on the Trash not being
    emptied. Never empty it for the user.
 
-Run this only with cleanup authority from the user or project policy; AGENTS.md
-gives it for finished trees in `repo/` unless the clone opts out with
+Run this only with cleanup authority from the user or project policy. Library
+maintainers give standing authority for finished worktrees under `repo/` and the
+library's sibling `<library>-wt/`, their rebuildable caches, and the library's
+`output/`, `output/worktree-archive/` and `orbyn-references/`, under the rules in
+[retire at delivery](#retire-at-delivery) and
+[retention](../../orbyn-workflow/references/artifact-lifecycle.md#retention-and-growth-decisions).
+Everything else in `repo/` stays report-only. A clone can opt out with
 `cleanup.enabled: false` in its `.orbyn/harness.json` (the checked-out file or the one
 on the pinned base; either opts out, and the library's opt-out stops every class). Without authority, report the
 exact command and leave the tree in place. Never use `git worktree remove --force`

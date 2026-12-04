@@ -67,6 +67,14 @@ monitors, mandatory task logs or a global opt-in as a side effect. Record only
 what an already-approved project record requires. Do not claim the library learns
 from all users automatically.
 
+Shared guidance is incomplete: the maintainer or agent may lack the consumer's stack,
+operational history or failure context. Ground a correction in observed evidence, name
+the existing owner and include a synthetic example or regression; never promote one
+project's practice into a universal rule. Contributions go through the normal review
+path, with source and licence attribution and the line between an adaptation and
+reviewed inspiration kept. Learning means explicit local lessons and evaluated
+proposals, never automatic capture or self-merging.
+
 ## Complete an approved contribution
 
 For a local-draft answer, prepare/review the local patch and checks within that
