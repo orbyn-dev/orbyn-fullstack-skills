@@ -22,7 +22,9 @@ not support installing them into projects.
 
 Prepare a focused library branch/diff for a reusable improvement, separate from
 any target PR. Preserve required notices and never publish project content merely
-because it is visible under repo/. Publication and merge need user/project scope.
+because it is visible under repo/. Publication and merge need user/project scope. Make public contributions from an
+explicit allowlist of files; never copy a consumer's history, environment files,
+private instructions or reports.
 After a checked merge, coordinate updating the single library workspace without
 resetting dirty work or silently switching active sessions to another candidate.
 Record actual library/target commits when reproducibility matters. Offline cached

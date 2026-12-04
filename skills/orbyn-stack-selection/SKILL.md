@@ -9,7 +9,9 @@ Use for an explicit technology recommendation, greenfield design, replacement
 proposal or a demonstrated mismatch in the current stack. Read the consuming
 project's instructions and [stack map](../orbyn-workflow/references/project-policy.md#stack-and-ownership), then use
 [how](../how/SKILL.md) to establish what already exists. Leave the stack alone for a
-routine feature or a popular new release.
+routine feature or a popular new release. Existing project decisions and a
+research-only boundary stay in force, and examples here do not mandate Orbyn's own
+TypeScript stack.
 
 ## Method
 

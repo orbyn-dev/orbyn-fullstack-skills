@@ -38,6 +38,8 @@ enough; no new tracker or configuration file is mandatory. Record:
 - Named commands/jobs for the current stage, prerequisites and the reason each
   check is selected. A gate must test a meaningful outcome, not merely exit green.
 - Explicit exclusions and coverage limits, plus conditions that broaden the set.
+  Library CI and helper checks are normal contribution evidence; they do not qualify a
+  consumer application or live agent behavior.
 - Actual results for the tested revision; required, selected, intentionally
   unselected, blocked and not-run are distinct states.
 - Every end-to-end spec against a real service that the change edits. Where running

@@ -1239,6 +1239,13 @@
           "effort": "medium",
           "date": "2026-12-01",
           "scope": "Field lessons: whole-workspace format gate, size and structure limits held against a baseline, collision check with no masking pipeline."
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-5 (lead); claude-sonnet-5-5 (worker)",
+          "effort": "medium",
+          "date": "2026-12-04",
+          "scope": "Receives lead-only rules moved out of the library AGENTS.md so the always-loaded core stays short"
         }
       ]
     },
@@ -1636,6 +1643,13 @@
           "effort": "medium",
           "date": "2026-12-04",
           "scope": "Instruction lines must earn their place: point to enforcing checks, measure sections with and without, give delegates only what they need"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-5 (lead); claude-sonnet-5-5 (worker)",
+          "effort": "medium",
+          "date": "2026-12-04",
+          "scope": "Receives lead-only rules moved out of the library AGENTS.md so the always-loaded core stays short"
         }
       ],
       "reviewed_inspiration": [
@@ -2100,6 +2114,13 @@
           "effort": "medium",
           "date": "2026-12-04",
           "scope": "eval_run.py: skip stream events whose message, content or tool input is not the expected shape, instead of crashing the run; regression test"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-5 (lead); claude-sonnet-5-5 (worker)",
+          "effort": "medium",
+          "date": "2026-12-04",
+          "scope": "Receives lead-only rules moved out of the library AGENTS.md so the always-loaded core stays short"
         }
       ],
       "reviewed_inspiration": [
@@ -4973,6 +4994,13 @@
           "effort": "default",
           "date": "2026-11-26",
           "scope": "scan() no longer treats a folder name as a secret file: only the dedicated SECRET_FOLDERS count for folders, files keep every rule; regression test a source folder named credentials no longer holds while a credentials.json file still does"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-5 (lead); claude-sonnet-5-5 (worker)",
+          "effort": "medium",
+          "date": "2026-12-04",
+          "scope": "Receives lead-only rules moved out of the library AGENTS.md so the always-loaded core stays short"
         }
       ],
       "reviewed_inspiration": [
@@ -5361,6 +5389,13 @@
           "model": "unrecorded",
           "date": "2026-11-02",
           "scope": "Work before this record existed"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-5 (lead); claude-sonnet-5-5 (worker)",
+          "effort": "medium",
+          "date": "2026-12-04",
+          "scope": "Receives lead-only rules moved out of the library AGENTS.md so the always-loaded core stays short"
         }
       ]
     },
