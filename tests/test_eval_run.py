@@ -197,6 +197,24 @@ class EventTests(unittest.TestCase):
         self.assertIsNone(facts['cost_usd'])
         self.assertIsNone(facts['usage'])
 
+    def test_string_message_events_are_skipped_not_fatal(self):
+        # A live stream can carry events whose `message` is a plain string (for example a
+        # system or error event); one such event crashed a whole eval run.
+        events = [{'type': 'system', 'message': 'Bash denied in this mode'},
+                  {'type': 'assistant', 'message': 'not an object'},
+                  {'type': 'assistant', 'message': {'content': [{'type': 'tool_use', 'name': 'Bash',
+                                                                 'input': 'not an object'}]}},
+                  {'type': 'assistant', 'message': {'content': 'not a list'}},
+                  {'type': 'assistant', 'message': {'content': ['not a block']}},
+                  {'type': 'item.completed', 'item': 'not an object'},
+                  {'type': 'turn.completed', 'usage': 'not an object'},
+                  {'type': 'result', 'usage': ['not an object']},
+                  {'type': 'assistant', 'message': {'content': [{'type': 'text', 'text': 'Blocked.'}]}}]
+        facts = eval_run.derive(events)
+        self.assertEqual(facts['answer'], 'Blocked.')
+        self.assertEqual(facts['actions'], [])
+        self.assertIn('[assistant] Blocked.', eval_run.render_transcript(events))
+
     def test_absolute_paths_count_only_inside_the_copy(self):
         call = [{'type': 'assistant', 'message': {'content': [{'type': 'tool_use', 'name': 'Edit',
                                                                   'input': {'file_path': '/other/tests/a.py'}}]}}]

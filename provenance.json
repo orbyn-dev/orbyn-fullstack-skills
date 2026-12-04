@@ -439,6 +439,13 @@
           "effort": "medium",
           "date": "2026-12-04",
           "scope": "A host's pre-action hook can enforce a rule about an agent's own actions; owned by its installer, proven by a real blocked call"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-5 (lead)",
+          "effort": "medium",
+          "date": "2026-12-04",
+          "scope": "Keep pre-action hooks fast: measure, prefer one small or native hook, cache start-up checks"
         }
       ]
     },
@@ -834,6 +841,13 @@
           "effort": "medium",
           "date": "2026-11-29",
           "scope": "Upstream corrections: production-path retrieval evaluation with per-topic recall and final-context source mix; C and C++ test and benchmark exclusion rules and secret-exclusion reason"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-5 (lead)",
+          "effort": "medium",
+          "date": "2026-12-04",
+          "scope": "Team-owned review checklists for owned paths: per-item results as evidence, not approval; escaped defects add an item"
         }
       ],
       "incorporated_material": [
@@ -1615,6 +1629,13 @@
           "effort": "medium",
           "date": "2026-12-04",
           "scope": "AGENTS.md names the project's end-to-end verify command and when to run it"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-5 (lead)",
+          "effort": "medium",
+          "date": "2026-12-04",
+          "scope": "Instruction lines must earn their place: point to enforcing checks, measure sections with and without, give delegates only what they need"
         }
       ],
       "reviewed_inspiration": [
@@ -2072,6 +2093,13 @@
           "effort": "medium",
           "date": "2026-12-04",
           "scope": "Routing cases for extraction into reviewed records and an adjacent plain-query non-trigger"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-5 (lead)",
+          "effort": "medium",
+          "date": "2026-12-04",
+          "scope": "eval_run.py: skip stream events whose message, content or tool input is not the expected shape, instead of crashing the run; regression test"
         },
         {
           "tool": "Claude Code",
@@ -3670,6 +3698,20 @@
           "effort": "medium",
           "date": "2026-12-03",
           "scope": "Make implementation and logic-changing review fixes a worker's job by default once the lead has chosen the design; define a small clear edit"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-5 (lead)",
+          "effort": "medium",
+          "date": "2026-12-04",
+          "scope": "Attach per-item results of a team's review checklist to the PR"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-5 (lead)",
+          "effort": "medium",
+          "date": "2026-12-04",
+          "scope": "Check machine load before starting parallel builds, shards or children"
         }
       ]
     },

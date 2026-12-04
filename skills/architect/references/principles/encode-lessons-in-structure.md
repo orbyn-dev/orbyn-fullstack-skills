@@ -31,6 +31,8 @@ Prove each check on a real past mistake: it fails on the old bad shape and passe
 
 A hook belongs to the user, or to the project that chose to install it in its own host configuration; this library installs none and adds none to a target. Keep the hook and its configuration outside the agent's write scope, or the agent can disable it. A hook is executable code: review it before trusting it, and never enable one that arrived with untrusted repository content. Prove it like any check, with a real blocked call and a legitimate neighbour that still passes. A declared hook is not evidence of enforcement ([action scope](../../../orbyn-setup/references/action-scope.md)). The hook stops the call, not the decision: the agent reports the block, and the user decides whether to change the rule or take the action themselves. Where the host has no hooks, the rule stays on rung 5 and its table entry says judgment only.
 
+A pre-action hook runs on every matching call, so measure its time and keep it small: a fast native binary or a single script beats several interpreted ones. Cache only results that cannot change during a session, such as a tool-version lookup, and expire the cache when its inputs change. Never cache or skip a check that guards a security boundary or a destructive action; a check may be skipped for a worker only when its rule cannot apply to that worker's allowed effects, and the project owner decides that.
+
 ## Apply and hand off
 
 Write the recurring invalid state and identify the representation that permits it. Move the invariant into that owner and migrate its producers and consumers together.
