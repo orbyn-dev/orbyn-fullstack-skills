@@ -2079,6 +2079,13 @@
           "effort": "medium",
           "date": "2026-12-04",
           "scope": "Routing cases for extraction into reviewed records and an adjacent plain-query non-trigger"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-5 (lead)",
+          "effort": "medium",
+          "date": "2026-12-04",
+          "scope": "eval_run.py: skip stream events whose message, content or tool input is not the expected shape, instead of crashing the run; regression test"
         }
       ],
       "reviewed_inspiration": [
