@@ -57,9 +57,9 @@ changes, user data and configuration.
   technology choice goes through [stack selection](skills/orbyn-stack-selection/SKILL.md) first.
 - Never poll a background job or child with `sleep`, `ps`, `pgrep` or `top`
   ([wait without polling](skills/orbyn-workflow/references/waiting.md)).
-- At task closeout, and when `harness.py resolve` prints `LOW DISK`, run the cleanup
-  `report`; read [retire at delivery](skills/orbyn-worktree/references/task-closeout.md#retire-at-delivery)
-  before any `apply`.
+- At task closeout, and when `harness.py resolve` prints `LOW DISK`, read
+  [retire at delivery](skills/orbyn-worktree/references/task-closeout.md#retire-at-delivery),
+  mark what must survive as it says, then run the cleanup `report` (and `apply` only under its rules).
 - Keep replies, PR descriptions and issues short
   ([short by default](skills/unslop/references/short-by-default.md)).
 - Before delivery, run the relevant checks in [CONTRIBUTING.md](CONTRIBUTING.md),
