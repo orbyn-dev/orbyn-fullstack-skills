@@ -201,6 +201,18 @@ class PolicyTests(RunnerCase):
             self.assertFalse(cache.non_discriminating(case, 'claude'))
             self.assertFalse((Path(folder) / 'observations.json').exists())  # an older runner's file stays untouched
 
+    def test_policy_scoping_leaves_codex_history_alone(self):
+        with tempfile.TemporaryDirectory() as folder:
+            case, cache = {'id': 'c', 'digest': 'd'}, eval_run.Cache(Path(folder))
+            codex_key = cache.key(case, 'codex', 'gpt', '1')
+            with mock.patch.object(eval_run, 'TRIAL_POLICY', 'other'):
+                self.assertEqual(codex_key, cache.key(case, 'codex', 'gpt', '1'))
+            for condition in ('with', 'without'):
+                for model in ('luna', 'terra'):
+                    cache.observe(case, 'codex', condition, model, 'pass')
+            self.assertTrue((Path(folder) / 'observations.json').exists())
+            self.assertTrue(cache.non_discriminating(case, 'codex'))
+
     def test_flags_come_from_installed_help(self):
         help_text = '  -p, --print\n  --output-format <f>\n  --verbose\n  --model <m>\n  --permission-mode <m>\n'
         info = {'binary': 'claude', 'version': '2.1.150', 'help': help_text}

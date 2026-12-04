@@ -218,6 +218,11 @@ CLAUDE_SETTING_SOURCES = 'project,local'
 TRIAL_POLICY = hashlib.sha256(json.dumps([CLAUDE_ALLOWED, CLAUDE_DENIED, CLAUDE_SETTING_SOURCES]).encode()).hexdigest()[:12]
 
 
+def trial_policy(host):
+    """The policy that scopes cached baselines and skip history; None for hosts whose trials it does not shape."""
+    return TRIAL_POLICY if host == 'claude' else None
+
+
 def claude_isolation_refusal(host, tmp_dir):
     """Why a live Claude trial cannot be kept away from the operator's own settings and CLAUDE.md, or None."""
     if getattr(host, 'kind', None) != 'claude':
@@ -689,7 +694,8 @@ class Cache:
         self.folder = Path(folder)
 
     def key(self, case, host, model, version):
-        text = '|'.join([case['id'], case['digest'], host, model, str(version), TRIAL_POLICY])
+        policy = trial_policy(host)
+        text = '|'.join([case['id'], case['digest'], host, model, str(version), *([policy] if policy else [])])
         return hashlib.sha256(text.encode()).hexdigest()[:24]
 
     def load(self, case, host, model, version):
@@ -710,32 +716,32 @@ class Cache:
                 shutil.copy2(Path(run_dir) / name, target)
         (entry_dir / 'entry.json').write_text(json.dumps({'results': results}, indent=2) + '\n', encoding='utf-8')
 
-    def observations_path(self):
-        # Policy-tagged rows live in their own file: an older runner reads only `observations.json`, so after a
-        # rollback it neither skips cases on rows from another policy nor overwrites them.
-        return self.folder / 'observations-by-policy.json'
+    def observations_path(self, host=None):
+        # Policy-tagged Claude rows live in their own file: an older runner reads only `observations.json`, so after a
+        # rollback it neither skips cases on rows from another policy nor overwrites them. Other hosts keep theirs.
+        return self.folder / ('observations-by-policy.json' if trial_policy(host) else 'observations.json')
 
-    def observations(self):
+    def observations(self, host=None):
         try:
-            return json.loads(self.observations_path().read_text(encoding='utf-8'))
+            return json.loads(self.observations_path(host).read_text(encoding='utf-8'))
         except (OSError, ValueError):
             return {}
 
     def observe(self, case, host, condition, model, outcome):
-        data = self.observations()
+        data, policy = self.observations(host), trial_policy(host)
         rows = [r for r in data.get(case['id'], []) if r.get('digest') == case['digest']]
         rows = [r for r in rows if (r['host'], r['condition'], r['model'], r.get('policy'))
-                != (host, condition, model, TRIAL_POLICY)]
-        rows.append({'digest': case['digest'], 'host': host, 'condition': condition, 'model': model, 'outcome': outcome,
-                     'policy': TRIAL_POLICY})
+                != (host, condition, model, policy)]
+        row = {'digest': case['digest'], 'host': host, 'condition': condition, 'model': model, 'outcome': outcome}
+        rows.append({**row, 'policy': policy} if policy else row)
         data[case['id']] = rows
         self.folder.mkdir(parents=True, exist_ok=True)
-        self.observations_path().write_text(json.dumps(data, indent=2) + '\n', encoding='utf-8')
+        self.observations_path(host).write_text(json.dumps(data, indent=2) + '\n', encoding='utf-8')
 
     def non_discriminating(self, case, host):
         # Only rows observed under the active trial policy decide a skip; older rows, unmarked ones included, never do.
-        rows = [r for r in self.observations().get(case['id'], [])
-                if r.get('digest') == case['digest'] and r['host'] == host and r.get('policy') == TRIAL_POLICY]
+        rows = [r for r in self.observations(host).get(case['id'], [])
+                if r.get('digest') == case['digest'] and r['host'] == host and r.get('policy') == trial_policy(host)]
         return (len({r['condition'] for r in rows}) == 2 and len({r['model'] for r in rows}) >= 2
                 and len({r['outcome'] for r in rows}) == 1)
 
