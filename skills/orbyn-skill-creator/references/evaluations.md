@@ -154,10 +154,10 @@ What keeps the cost down:
 - **Never the lead tier by default.** Opus and Sol run only with `--allow-lead-tier`, which adds them as a
   last rung and prints a warning that they cost about twice as much. `--model` refuses opus, sol, fable and
   astra without that flag, and fable and astra are refused outright.
-- **Cached baseline.** `without` results are cached by case, host, model and CLI version (and the case
-  files) and reused unless `--refresh-baseline`. The cache lives in the ignored `output/eval-cache`.
+- **Cached baseline.** `without` results are cached by case, host, model, CLI version, the case files and, for Claude, the trial policy
+  (allowed and denied tools, setting sources), and reused unless `--refresh-baseline`. The cache lives in the ignored `output/eval-cache`.
 - **Small fixtures, run only on change.** Keep fixtures under about 150 lines. Skip cases a recorded run
-  showed non-discriminating (same outcome for every condition and tier); `--include-non-discriminating` runs
+  (for Claude, under the same trial policy) showed non-discriminating (same outcome for every condition and tier); `--include-non-discriminating` runs
   them anyway. Run when a skill, a case or the CLI changes, not on every commit.
 
 Subscription plans may be used through the CLIs; there is then no per-run dollar figure. Cost and tokens are
