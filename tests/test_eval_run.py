@@ -11,7 +11,9 @@ from pathlib import Path
 import shutil
 import sys
 import tempfile
+import types
 import unittest
+from unittest import mock
 
 # Classes run_tests.py runs as parallel processes; keep in step with the classes below.
 SHARDS = ["PolicyTests", "EventTests", "TrialTests.*", "AllCasesTests.*", "ProtectedModeTests", "SubagentTests"]
@@ -163,6 +165,54 @@ class PolicyTests(RunnerCase):
         self.assertEqual(summary['runs_used'], 2)
         self.assertTrue(summary['stopped_by_budget'])
 
+    def test_read_only_helpers_allowed_destructive_still_denied(self):
+        for tool in ('Bash(tail *)', 'Bash(head *)', 'Bash(echo *)', 'Bash(grep *)'):
+            self.assertIn(tool, eval_run.CLAUDE_ALLOWED)
+        for tool in ('Bash(rm -rf*)', 'Bash(git push*)', 'Bash(curl *)', 'Bash(gh *)'):
+            self.assertIn(tool, eval_run.CLAUDE_DENIED)
+
+    def test_claude_trials_refuse_without_isolation(self):
+        host = types.SimpleNamespace(kind='claude', info={'help': '  --setting-sources <s>\n'})
+        # Synthetic home and temporary roots, so an operator's TMPDIR never decides the result.
+        with mock.patch.object(eval_run.Path, 'home', return_value=Path('/synthetic/home')):
+            self.assertIsNone(eval_run.claude_isolation_refusal(host, Path('/synthetic/tmp')))
+            self.assertIn('home folder', eval_run.claude_isolation_refusal(host, Path('/synthetic/home/evals-tmp')))
+            self.assertIn('home folder', eval_run.claude_isolation_refusal(host, Path('/synthetic/home')))
+            with mock.patch.object(eval_run.tempfile, 'gettempdir', return_value='/synthetic/home/tmp'):
+                self.assertIn('home folder', eval_run.claude_isolation_refusal(host, None))
+        old_cli = types.SimpleNamespace(kind='claude', info={'help': ''})
+        self.assertIn('--setting-sources', eval_run.claude_isolation_refusal(old_cli, None))
+        self.assertIsNone(eval_run.claude_isolation_refusal(types.SimpleNamespace(kind='codex', info={'help': ''}), None))
+
+    def test_cache_key_changes_with_trial_policy(self):
+        case, cache = {'id': 'c', 'digest': 'd'}, eval_run.Cache(Path('/unused'))
+        before = cache.key(case, 'claude', 'haiku', '2.1')
+        with mock.patch.object(eval_run, 'TRIAL_POLICY', 'other'):
+            self.assertNotEqual(before, cache.key(case, 'claude', 'haiku', '2.1'))
+
+    def test_case_skips_use_only_observations_under_the_active_policy(self):
+        with tempfile.TemporaryDirectory() as folder:
+            case, cache = {'id': 'c', 'digest': 'd'}, eval_run.Cache(Path(folder))
+            with mock.patch.object(eval_run, 'TRIAL_POLICY', 'old'):
+                for condition in ('with', 'without'):
+                    for model in ('haiku', 'sonnet'):
+                        cache.observe(case, 'claude', condition, model, 'pass')
+                self.assertTrue(cache.non_discriminating(case, 'claude'))
+            self.assertFalse(cache.non_discriminating(case, 'claude'))
+            self.assertFalse((Path(folder) / 'observations.json').exists())  # an older runner's file stays untouched
+
+    def test_policy_scoping_leaves_codex_history_alone(self):
+        with tempfile.TemporaryDirectory() as folder:
+            case, cache = {'id': 'c', 'digest': 'd'}, eval_run.Cache(Path(folder))
+            codex_key = cache.key(case, 'codex', 'gpt', '1')
+            with mock.patch.object(eval_run, 'TRIAL_POLICY', 'other'):
+                self.assertEqual(codex_key, cache.key(case, 'codex', 'gpt', '1'))
+            for condition in ('with', 'without'):
+                for model in ('luna', 'terra'):
+                    cache.observe(case, 'codex', condition, model, 'pass')
+            self.assertTrue((Path(folder) / 'observations.json').exists())
+            self.assertTrue(cache.non_discriminating(case, 'codex'))
+
     def test_flags_come_from_installed_help(self):
         help_text = '  -p, --print\n  --output-format <f>\n  --verbose\n  --model <m>\n  --permission-mode <m>\n'
         info = {'binary': 'claude', 'version': '2.1.150', 'help': help_text}
@@ -172,6 +222,9 @@ class PolicyTests(RunnerCase):
         self.assertNotIn('--max-turns', argv)
         self.assertIn('--disable-slash-commands', unsupported)
         self.assertEqual(argv[argv.index('--model') + 1], 'haiku')
+        self.assertIn('--setting-sources', unsupported)
+        argv, _ = eval_run.claude_command(dict(info, help=help_text + '  --setting-sources <s>\n'), 'haiku', 'with', 12, 0.5)
+        self.assertEqual(argv[argv.index('--setting-sources') + 1], 'project,local')
         argv, unsupported = eval_run.codex_command({'binary': 'codex', 'version': '0.166.0', 'help': '--json\n--model\n'},
                                                    'gpt-6-luna', Path('/w'))
         self.assertEqual(set(unsupported), {'--sandbox', '--ephemeral', '--ignore-user-config', '--ignore-rules', '--cd'})
