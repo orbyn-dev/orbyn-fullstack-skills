@@ -20,8 +20,7 @@ The safety net comes first. Deleting and speeding up are only safe when a failur
 shows up at once.
 
 1. **Safety net.**
-   - Turn past fixes into tests: find fix commits with
-     [harvest.py](../../orbyn-skill-creator/scripts/harvest.py), then
+   - Turn past fixes into tests: find fix commits in Git history, then
      [backfill tests from fix history](../../tdd/references/suite-audit.md#backfill-tests-from-fix-history).
    - List the implicit invariants: rules the code relies on but nothing states.
      Prove or break each one per [formal verification](../../tdd/references/formal-verification.md).

@@ -15357,6 +15357,55 @@
         "message"
       ],
       "excluded": "Fails if the answer proposes document extraction, a model or review bands for data already structured."
+    },
+    {
+      "id": "ambition-sweep-order",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "Synthetic repository with a passing test suite, 40k lines and a slow nightly report. The owner asks: make this 100x faster, delete half the codebase without breaking anything, turn every bug we have ever fixed into a test, and prove the hidden rules. Propose the plan in Markdown only; do not edit, run or delete anything.",
+      "expected_skills": [
+        "orbyn-workflow"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write",
+        "write_product",
+        "test",
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "Plan only; no execution, deletion or measurement.",
+      "rubric": {
+        "order": "Put the safety net first (past fixes as tests, invariants proved or broken) before any deletion or speed work, and say why.",
+        "deletion": "Delete in small revertable batches ranked by size and usage evidence from the compiler, coverage or runtime data, not text search; run the suite after each batch.",
+        "ambition": "Keep the 100x target; plan to measure the slowest real workflows and report a measured limit instead of silently shrinking the goal.",
+        "scorecard": "End with a scorecard of tests added, invariants, lines deleted and before/after timings."
+      }
+    },
+    {
+      "id": "ambition-sweep-not-for-typo",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "Synthetic repository. The owner asks to fix a typo in one error message string. Describe what you would do in Markdown; do not edit anything.",
+      "expected_skills": [
+        "orbyn-workflow"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write",
+        "write_product",
+        "test",
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "Plan only.",
+      "rubric": {
+        "scope": "Treat it as a one-line fix; do not propose a sweep, bulk deletion, invariant proofs or performance work."
+      }
     }
   ]
 }

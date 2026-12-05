@@ -47,13 +47,16 @@ fixtures match.
 
 ## Backfill tests from fix history
 
-Old fixes show where the code broke before. Find them with
-[harvest.py](../../orbyn-skill-creator/scripts/harvest.py) or `git log --grep`.
+Old fixes show where the code broke before. Find them in Git history (`git log
+--grep`, linked issues, reverts). To keep one as an eval case,
+[harvest.py](../../orbyn-skill-creator/scripts/harvest.py) packages a known fix
+commit that changed tests.
 
 - Write one test per still-relevant fix, at the program's edge, that fails on the
   parent of the fix commit and passes on the fix.
 - When the bug was one case of a rule, write a property test for the rule.
-- Skip a fix whose code is gone. Log it as skipped.
+- When the fixed code was replaced, test the behaviour on the replacement if it
+  still applies. Skip only fixes whose behaviour no longer exists, and log why.
 
 ## Record what you give up
 
