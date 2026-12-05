@@ -50,5 +50,6 @@ After migration, a failed working directory or a runtime mismatch, reconcile the
 ## Read when needed
 
 - Writing, splitting or tidying a project's root and nested `AGENTS.md` files, as that project's own task: [agent instructions](references/agent-instructions.md).
+- Shrinking a project's agent text, turning rules and comments into checks, and proving what stays: [prune instructions](references/prune-instructions.md).
 - Shared memory is on by default and manual-only; `prepare` and `check --target` register it idempotently, and `--no-memory` or `ORBYN_MEMORY=off` skips it. The store is local and unencrypted, outside Git. Report the root and state from the setup output ([reflect's memory contract](../reflect/references/memory.md)).
 - Isolation: [orbyn-worktree](../orbyn-worktree/SKILL.md) and sibling `repo/<project-slug>-wt/<purpose>/`; assign ports, databases and output separately.

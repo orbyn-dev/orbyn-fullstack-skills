@@ -24,6 +24,15 @@ operation.
 - Comments are claims, not enforcement. Critical behavior still needs the
   appropriate code structure, assertion or regression.
 
+## Comment or check
+
+- A comment that bans something ("don't call X here") or restates a type should
+  become a lint rule, type or test. With authorized edits, make it fail on a
+  planted violation first, then delete the comment. In review-only work, report
+  the missing check as a finding instead.
+- A review note that keeps coming back is a missing check.
+- Keep comments that explain a why no check can express.
+
 ## Comment pass on a diff
 
 Run this only when a review is asked for or the project's rules call for it. It is a
