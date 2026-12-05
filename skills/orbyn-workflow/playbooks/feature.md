@@ -9,6 +9,11 @@ reviews and verifies the result under the parent [workflow](../SKILL.md).
    use [comparative research](../../orbyn-research/references/comparable-implementations.md)
    before fixing the contract. Reuse sufficient local precedent; routine known work
    does not require browsing.
+   Before writing code, name the folder it belongs in: a feature or capability folder,
+   never a catch-all. Split a file before it crosses the project's size cap, not
+   after. A new project starts with capability folders and a front door per folder
+   ([target rules](../../architect/references/folder-refactor.md#2-write-the-target-rules),
+   [vertical codebase](../../architect/references/vertical-codebase.md)).
 2. Write the throughput checkpoint before dispatch. Resolve blocking facts and
    choose disjoint owned paths or one owner for coupled code. Designate the
    [worktree’s gates](../../orbyn-ci-design/references/change-scope.md#designate-gates-for-the-feature-worktree):

@@ -5,6 +5,31 @@ features, deep imports into other features' internals, duplicated helpers, or
 business logic in the transport layer. It turns [capability ownership](vertical-codebase.md)
 into a delivery plan. A single misplaced module needs a move, not this.
 
+## Find what to fix first
+
+Agents add code to the nearest file and one flat folder until a person asks for a
+refactor. Run the audit before choosing units, and again when a task touches a
+large file:
+
+```sh
+python3 skills/architect/scripts/structure-audit.py --root <repo> --exclude 'vendor/*'
+```
+
+It lists files over the cap, folders with too many source files directly inside,
+and hotspots (commits in the last 180 days times lines). Refactor the highest
+hotspots first, not the whole tree: a large file nobody edits costs nothing.
+Exclude vendored or generated code you do not own.
+
+- When the current task touches a flagged file, propose the split and ask before
+  doing it. Do the split as behaviour-neutral units in their own commits, apart
+  from the feature change.
+- Record `--write-baseline FILE` and run `--check FILE` in CI. A new oversized
+  file, a growing listed file or a folder gaining files fails. Shrinking also fails
+  until you rewrite the baseline, so it can only shrink.
+- Evidence: no controlled study ties file length or layout to agent edit accuracy.
+  Where it matters, measure agent navigation cost (tool calls, files read, tokens)
+  on the same tasks before and after.
+
 ## 1. Map before you move
 
 Measure with the compiler and real tools, never by matching names. A scout can run
