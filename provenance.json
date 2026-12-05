@@ -2135,6 +2135,13 @@
           "effort": "medium",
           "date": "2026-12-04",
           "scope": "eval_run.py: Claude trials load project and local settings only, and allow read-only shell helpers so chained commands are not denied; tests"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-5",
+          "effort": "medium",
+          "date": "2026-12-05",
+          "scope": "Paired navigation eval cases (flat vs foldered layout) and navigation_cost.py to measure agent navigation before and after a refactor"
         }
       ],
       "reviewed_inspiration": [
