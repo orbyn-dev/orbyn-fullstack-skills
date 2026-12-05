@@ -40,8 +40,8 @@ text sets, each its own copy of the fixture:
 - **C:** a minimal root file.
 
 Before any run, write the prune rule down, with one outcome for all three sets.
-Example: "keep the smallest set whose median is within 2 points of the best
-median." Then:
+Example: "for each task, find the smallest set whose median is within 2 points of
+that task's best median; keep the largest of those across tasks." Then:
 
 - 3 fresh trials per set, same model and effort: 9 runs per task. If the run cap
   cannot cover them, ask the owner for a larger cap or report that the
