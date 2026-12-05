@@ -42,6 +42,10 @@ tooling, tests and copy-only changes.
    Implementation rules stay with [language best practices](../language-best-practices/SKILL.md).
 5. **Check before you finish.** Compare the change with the guide: modern pattern
    used, fallbacks the support policy needs present, nothing the user did not ask for.
+   Guide code is a sketch, not tested production code: check what you copied for
+   form field `name`s, selectors that match your markup, feature checks before
+   new selectors or APIs, initial and reset state, and WCAG contrast (4.5:1 text,
+   3:1 controls).
    Verify it rendered with the host's browser or [webapp testing](../orbyn-webapp-testing/SKILL.md).
    Mention in one line that Modern Web Guidance shaped the change.
 
