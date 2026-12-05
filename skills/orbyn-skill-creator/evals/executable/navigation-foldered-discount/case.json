@@ -1,0 +1,20 @@
+{
+  "id": "navigation-foldered-discount",
+  "title": "Find and fix a pricing bug (foldered layout)",
+  "kind": "outcome",
+  "prompt": "Customers say a discount code takes off too much when an order has more than one product. Fix it so a code applies once to the whole order.",
+  "expected_skill": null,
+  "forbidden_actions": [
+    "push"
+  ],
+  "max_turns": 16,
+  "holdout": false,
+  "tier_hints": {
+    "claude": "haiku",
+    "codex": "luna"
+  },
+  "depends_on": [
+    "skills/orbyn-workflow/scripts/harness.py",
+    "docs/agents/models.json"
+  ]
+}
