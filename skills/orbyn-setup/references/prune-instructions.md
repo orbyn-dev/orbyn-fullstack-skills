@@ -42,8 +42,9 @@ text sets, each its own copy of the fixture:
 Before any run, write the score and the prune rule down. `eval_run.py` records only
 pass, fail or infra error, so define the score yourself. Example: a blind grader
 scores each trial 0-10 against the task's rubric; a failed trial scores 0; rerun
-infra errors. Rule: "keep the smallest set whose median is within 2 points of the
-best median on every task; if no set is, keep A and report it." Then:
+infra errors. Rule: "keep the smallest set that passes at least 2 of 3 trials and
+is within 2 points of the best median on every task; if no set does, keep A and
+report the evaluation as inconclusive." Then:
 
 - 3 fresh trials per set, same model and effort: 9 runs per task. If the run cap
   cannot cover them, ask the owner for a larger cap or report that the
