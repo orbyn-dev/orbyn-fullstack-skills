@@ -38,7 +38,7 @@ def segments(command):
         words = []
         try:
             for token in lexer:
-                if token and set(token) <= set(';&|()<>'):
+                if token and set(token) <= set(';&|()'):
                     out.append(words)
                     words = []
                 else:
@@ -50,15 +50,24 @@ def segments(command):
 
 
 def shell_reads(command):
-    """Files named by cat, head, sed -n and similar readers in a shell command."""
+    """Files named by cat, head, sed -n and similar readers in a shell command; `< file` counts, `> file` does not."""
     files = set()
     for words in segments(command):
         if not words or words[0] not in SHELL_READERS:
             continue
-        args = [w for w in words[1:] if not w.startswith('-') and not w.isdigit()]
+        args, redirect = [], None
+        for word in words[1:]:
+            if word and set(word) <= set('<>'):
+                redirect = word
+                continue
+            if redirect == '<':
+                files.add(normal(word))
+            elif redirect is None and not word.startswith('-') and not word.isdigit():
+                args.append(word)
+            redirect = None
         if words[0] == 'sed':
             args = args[1:]  # the first argument is the sed script
-        files.update(normal(a) for a in args if not re.search(r'[<>*]', a))
+        files.update(normal(a) for a in args if '*' not in a)
     return files
 
 

@@ -48,6 +48,11 @@ class TrialCostTests(unittest.TestCase):
                   tool('Bash', command='cat a.py | grep x; head -5 "c d.py"')]
         self.assertEqual(nav.trial_cost(events)['files_read'], 4)
 
+    def test_input_redirection_counts_and_output_does_not(self):
+        events = [tool('Bash', command='cat < shop.py'), tool('Bash', command='cat a.py > output.txt'),
+                  tool('Bash', command='head -5 b.py 2> err.log')]
+        self.assertEqual(nav.trial_cost(events)['files_read'], 3)
+
     def test_a_missing_stream_is_unknown_not_zero(self):
         base = Path(tempfile.mkdtemp())
         (base / 'run.json').write_text(json.dumps({'results': [
