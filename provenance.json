@@ -3790,6 +3790,13 @@
           "effort": "medium",
           "date": "2026-12-05",
           "scope": "Ambition sweep playbook: safety net first, delete in measured batches, then speed, scorecard and measured-limit rule; routed from the playbook table"
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead)",
+          "effort": "xhigh",
+          "date": "2026-12-06",
+          "scope": "Add Google/Gemini provider (gemini-4-neon lead at xhigh, gemini-4-neon worker at medium, gemini-4-hydrogen scout at medium, gemini-4-carbon human-only) and xhigh effort support to harness.py and workflow references"
         }
       ]
     },

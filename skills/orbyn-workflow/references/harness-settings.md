@@ -4,7 +4,7 @@ The harness is the set of tiers, delegation limits and routing an agent follows 
 one repository. It differs per repository, so resolve it before anything else:
 
 ```sh
-python3 <orbyn-workflow skill directory>/scripts/harness.py resolve --target <target path> --host <claude|codex> --explain
+python3 <orbyn-workflow skill directory>/scripts/harness.py resolve --target <target path> --host <claude|codex|gemini> --explain
 ```
 
 Run the `harness.py` in the directory of the loaded `orbyn-workflow` skill, by
@@ -78,7 +78,7 @@ repository text" label and must be one line without control characters.
 }
 ```
 
-- `tiers.<claude|codex>.<worker|scout>`: `model` and `effort` (low, medium, high).
+- `tiers.<claude|codex|gemini>.<worker|scout>`: `model` and `effort` (low, medium, high, xhigh).
   A model must come from the registry's allowlist for that tier and the tiers below
   it (names and full ids such as `claude-sonnet-5-5`); `inherit`, `best`, `default`,
   `opusplan`, `-latest` names and anything unknown are rejected.
@@ -87,7 +87,7 @@ repository text" label and must be one line without control characters.
   `reviewer_children` 0..1, a reviewer child above `max_children` (a target file may
   set 0 to drop it). The host limit is the sum of all three, at most 8; the host
   cannot hold the reviewer's slot free, so keeping it for the reviewer is policy only.
-- `routing.<role>`: a tier, or `{claude, codex}` tiers. Roles are lead, architect,
+- `routing.<role>`: a tier, or `{claude, codex, gemini}` tiers. Roles are lead, architect,
   reviewer, security, security_verifier, security_engineer, engineer,
   engineer_complex, designer, investigator, verifier, mechanical, tiny_edit.
 - `verification.required_checks`: up to 32 one-line strings.
@@ -187,9 +187,12 @@ closeout, before creating a worktree and on `LOW DISK`, following
 Limits in a repository file are policy for the lead. A host enforces them only when
 its own settings carry the same numbers; `max_children` 0 has no host equivalent
 (the tool prints "policy only" instead of values): Claude Code reads
-`CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` and `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH`
-(Opus 5.5 needs v2.1.280, Sonnet 5.5 v2.1.284, Haiku 5.5 v2.1.293; the tool warns
-below those). Codex reads `agents.max_concurrent_threads_per_session` from a trusted
-project's `.codex/config.toml`; spawn depth is policy only on Codex. `--explain`
-prints the values that would enforce the resolved settings; apply them only with
-authority over that host configuration.
+`CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` and `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` (Opus 5.5 needs v2.1.280, Sonnet 5.5 v2.1.284,
+Haiku 5.5 v2.1.293; the tool warns below those). Codex reads
+`agents.max_concurrent_threads_per_session` from a trusted project's
+`.codex/config.toml`; spawn depth is policy only on Codex. Gemini CLI reads the
+model pin from `.gemini/agents/*.md`, while thinking effort, concurrency and spawn
+depth are policy only; Antigravity `invoke_subagent` selects from `inherit`, `pro`,
+`flash` and `flash_lite`, so the resolved Gemini model and effort are session and
+policy level there. `--explain` prints the values that would enforce the resolved
+settings; apply them only with authority over that host configuration.

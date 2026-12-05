@@ -9,7 +9,8 @@
   },
   "defaults": {
     "codex": "orbyn-lead",
-    "claude": "orbyn-lead"
+    "claude": "orbyn-lead",
+    "gemini": "orbyn-lead"
   },
   "agents": {
     "orbyn-lead": {
@@ -22,6 +23,10 @@
       "claude": {
         "model": "opus",
         "effort": "medium"
+      },
+      "gemini": {
+        "model": "gemini-4-neon",
+        "effort": "xhigh"
       }
     },
     "orbyn-worker": {
@@ -34,6 +39,10 @@
       "claude": {
         "model": "sonnet",
         "effort": "medium"
+      },
+      "gemini": {
+        "model": "gemini-4-neon",
+        "effort": "medium"
       }
     },
     "orbyn-scout": {
@@ -45,6 +54,10 @@
       },
       "claude": {
         "model": "haiku",
+        "effort": "medium"
+      },
+      "gemini": {
+        "model": "gemini-4-hydrogen",
         "effort": "medium"
       }
     }
@@ -80,11 +93,13 @@
     "engineer": "worker",
     "engineer_complex": {
       "claude": "worker",
-      "codex": "lead"
+      "codex": "lead",
+      "gemini": "worker"
     },
     "designer": {
       "claude": "worker",
-      "codex": "lead"
+      "codex": "lead",
+      "gemini": "worker"
     },
     "investigator": "worker",
     "verifier": "worker",
@@ -120,6 +135,17 @@
       "scout": [
         "gpt-6-luna"
       ]
+    },
+    "gemini": {
+      "lead": [
+        "gemini-4-neon"
+      ],
+      "worker": [
+        "gemini-4-neon"
+      ],
+      "scout": [
+        "gemini-4-hydrogen"
+      ]
     }
   },
   "effort_caps": {
@@ -140,6 +166,9 @@
     "claude": {
       "model": "fable",
       "effort_cap": "medium"
+    },
+    "gemini": {
+      "model": "gemini-4-carbon"
     }
   }
 }

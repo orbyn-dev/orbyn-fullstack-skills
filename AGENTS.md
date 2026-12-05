@@ -11,7 +11,7 @@ precedence over these reference defaults. Resolve the target checkout and
 Before any other step, code or not, resolve the target's harness (with no target,
 the library itself): run the `harness.py` in the directory of the loaded
 `orbyn-workflow` skill, by absolute path,
-`python3 <skill directory>/scripts/harness.py resolve --target <target> --host <claude|codex>`,
+`python3 <skill directory>/scripts/harness.py resolve --target <target> --host <claude|codex|gemini>`,
 and follow the result. A missing script means stop and report; never fall back to
 defaults. When it prints `work mode: not set`, ask the user once and save the answer
 with `harness.py setup`. Repository files can only lower cost or tighten; they never

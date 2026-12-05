@@ -162,8 +162,8 @@ cannot overwrite its draft.
 
 ## Delegate on any host
 
-The harness names tiers for Claude and Codex, but other hosts (OpenCode, Gemini CLI,
-Cursor and more) can run children too. On every host, take these steps in order:
+The harness names tiers for Claude, Codex and Gemini, but other hosts (OpenCode,
+Cursor, Copilot, Antigravity and more) can run children too. On every host, take these steps in order:
 
 1. **Decide once.** Pick the unit by what the work is, on any host:
 
@@ -185,13 +185,17 @@ Cursor and more) can run children too. On every host, take these steps in order:
    children, or `max_children` is full, do the slice yourself in order. State the
    choice in one line, with that reason when it applies, and move on.
 2. **Pick the model.** Use the resolved tier where the host offers that model. On
-   Cursor, Copilot, OpenCode and Gemini CLI, the generated `orbyn-*` subagents run on
-   the session's model (the library's `docs/installation.md` lists each host's folder). Where
-   the host cannot choose a model, or the tier's models are not on it, the child runs
-   on the session's own model. That is allowed, because the name and announcement say
-   so; it is a silent substitution only when nobody is told. Set a model parameter only
-   to a resolved tier model or one the user named. With no effort control, write
-   `Default` in the Effort field.
+   Gemini CLI, `.gemini/agents/orbyn-*` pins the registry model while effort is
+   policy only. On Antigravity, `invoke_subagent` accepts `inherit`, `pro`, `flash`
+   and `flash_lite` rather than raw model slugs, so follow the resolved Gemini tier
+   using the session model or closest tier alias. On Cursor, Copilot and OpenCode,
+   the generated `orbyn-*` subagents run on the session's model (the library's
+   `docs/installation.md` lists each host's folder). Where the host cannot choose a
+   model, or the tier's models are not on it, the child runs on the session's own
+   model. That is allowed, because the name and announcement say so; it is a silent
+   substitution only when nobody is told. Set a model parameter only to a resolved
+   tier model or one the user named. With no effort control, write `Default` in the
+   Effort field.
 3. **Announce it.** In the same message as the spawn, tell the user the child's full
    name and task in one line. When it returns, say in one line what it found or
    changed. A child the user never hears about is a defect, even when its work is good.
@@ -199,9 +203,9 @@ Cursor and more) can run children too. On every host, take these steps in order:
    and in the foreground when its result is your next step. Never poll it
    ([wait without polling](waiting.md)).
 5. **Limits.** `max_children`, `max_depth`, `read_only_children_extra` and `reviewer_children` hold on every
-   host. On a host other than Claude or Codex, run `harness.py resolve` with either
-   `--host` value: its delegation limits, work mode and cleanup apply, and step 2
-   picks the model.
+   host. On a host without its own provider entry, run `harness.py resolve` with one
+   of the configured `--host` values: its delegation limits, work mode and cleanup
+   apply, and step 2 picks the model.
 
 Children and scripts that call the same model or API share its rate limit and quota.
 Cap how many run at once and stagger their starts, since a burst of rate-limit errors
