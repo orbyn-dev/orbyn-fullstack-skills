@@ -44,7 +44,8 @@ pass, fail or infra error, so define the score yourself. Example: a blind grader
 scores each trial 0-10 against the task's rubric; a failed trial scores 0; rerun
 infra errors. Rule: "if A passes at least 2 of 3 trials on every task, keep the
 smallest set that does the same and is within 2 points of the best median on every
-task; otherwise keep A and report the evaluation as inconclusive." Then:
+task. If A fails that baseline or no set qualifies, keep A and report the
+evaluation as inconclusive." Then:
 
 - 3 fresh trials per set, same model and effort: 9 runs per task. If the run cap
   cannot cover them, ask the owner for a larger cap or report that the
