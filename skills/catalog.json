@@ -487,6 +487,25 @@
       ]
     },
     {
+      "name": "orbyn-modern-web",
+      "category": "Product design",
+      "related": [
+        "orbyn-ui-design",
+        "language-best-practices",
+        "orbyn-webapp-testing",
+        "orbyn-chrome-extensions"
+      ]
+    },
+    {
+      "name": "orbyn-chrome-extensions",
+      "category": "Fullstack contracts and delivery",
+      "related": [
+        "orbyn-modern-web",
+        "orbyn-security-audit",
+        "orbyn-content-design"
+      ]
+    },
+    {
       "name": "orbyn-affectui",
       "category": "Product design",
       "related": [

@@ -24,6 +24,7 @@ bundled, and they may carry other licences. Generated from `provenance.json` by
 | [expo/skills](https://github.com/expo/skills) | 2025-present 650 Industries, Inc. (aka Expo) | MIT | architect, language-best-practices, orbyn-backend-design, orbyn-ci-design, orbyn-ui-design, orbyn-workflow, tdd |
 | [flohoeller/affectui](https://github.com/flohoeller/affectui) | flohoeller | MIT | orbyn-affectui |
 | [github/gh-stack](https://github.com/github/gh-stack) | github | MIT | orbyn-workflow |
+| [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) | GoogleChrome | Apache-2.0 | orbyn-chrome-extensions, orbyn-modern-web |
 | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | 2026 GreenSock | MIT | orbyn-scripted-motion |
 | [ibelick/ui-skills](https://github.com/ibelick/ui-skills) | 2026 Julien Thibeaut | MIT | orbyn-ui-design |
 | [jmanico/grim-prompter](https://github.com/jmanico/grim-prompter) | 2026 Manicode Security | MIT | orbyn-security-audit |

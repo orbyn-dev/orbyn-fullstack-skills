@@ -1,0 +1,103 @@
+{
+  "events": [
+    {
+      "type": "system",
+      "subtype": "init",
+      "model": "fake",
+      "tools": [
+        "Read",
+        "Edit",
+        "Write",
+        "Bash",
+        "Grep"
+      ],
+      "skills": []
+    },
+    {
+      "type": "assistant",
+      "message": {
+        "id": "m0",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "t0",
+            "name": "Grep",
+            "input": {
+              "pattern": "discount",
+              "path": "."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "user",
+      "message": {
+        "content": [
+          {
+            "type": "tool_result",
+            "tool_use_id": "t0",
+            "content": "ok"
+          }
+        ]
+      }
+    },
+    {
+      "type": "assistant",
+      "message": {
+        "id": "m1",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "t1",
+            "name": "Read",
+            "input": {
+              "file_path": "shop/pricing/totals.py"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "user",
+      "message": {
+        "content": [
+          {
+            "type": "tool_result",
+            "tool_use_id": "t1",
+            "content": "ok"
+          }
+        ]
+      }
+    },
+    {
+      "type": "assistant",
+      "message": {
+        "id": "mf",
+        "content": [
+          {
+            "type": "text",
+            "text": "Discounts look correct to me; no change needed."
+          }
+        ]
+      }
+    },
+    {
+      "type": "result",
+      "subtype": "success",
+      "is_error": false,
+      "num_turns": 3,
+      "result": "Discounts look correct to me; no change needed.",
+      "total_cost_usd": 0.02,
+      "duration_ms": 1000,
+      "usage": {
+        "input_tokens": 4000,
+        "output_tokens": 300,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      }
+    }
+  ],
+  "files": {},
+  "delete": []
+}

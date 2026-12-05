@@ -32,6 +32,21 @@ plans that cost very different amounts to undo.
 4. **Their description rewritten** with the new terms, short enough to paste into a
    task brief.
 
+## Sharper words to ask with
+
+Examples of what naming unlocks, not a list to memorise.
+
+- Game feel: *coyote time* (jump still works briefly after leaving a ledge);
+  *hitstop* (a short freeze on impact); *impact frame* (one exaggerated frame at contact).
+- Interface: *perceived latency* (how slow it feels, not is); *optimistic UI*
+  (show the result before the server confirms); *progressive disclosure* (reveal
+  detail on request); *information scent* (how well a label predicts its target).
+- Systems: *liveness* (something good eventually happens); *deadlock freedom* (no
+  tasks wait on each other forever); *linearizability* (each operation appears
+  instant, in real-time order); *graceful degradation* (lose features, not service).
+- Tests: *vacuously true* (passes because nothing was checked, such as an
+  assertion over an empty list).
+
 ## Check every citation
 
 Open each link and confirm it uses the term in that sense. Cut any citation you

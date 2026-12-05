@@ -156,7 +156,7 @@ What keeps the cost down:
   astra without that flag, and fable and astra are refused outright.
 - **Cached baseline.** `without` results are cached by case, host, model, CLI version, the case files and, for Claude, the trial policy
   (allowed and denied tools, setting sources), and reused unless `--refresh-baseline`. The cache lives in the ignored `output/eval-cache`.
-- **Small fixtures, run only on change.** Keep fixtures under about 150 lines. Skip cases a recorded run
+- **Small fixtures, run only on change.** Keep fixtures under about 150 lines (the navigation pair is the exception). Skip cases a recorded run
   (for Claude, under the same trial policy) showed non-discriminating (same outcome for every condition and tier); `--include-non-discriminating` runs
   them anyway. Run when a skill, a case or the CLI changes, not on every commit.
 
@@ -184,6 +184,34 @@ against real CLI output; a first live pilot is the check.
 A judge model is for subjective cases only, taken from the other vendor, and used only after calibration
 against the user's own labels. The default judge is the cheapest calibrated model: haiku or luna, then
 sonnet or terra only if the cheaper one fails calibration.
+
+## Measure navigation before and after a refactor
+
+No controlled study ties file length or folder layout to how well agents edit code, so a refactor done for agents
+should show its effect instead of assuming it. Measure navigation cost: tool calls, distinct files read, searches,
+turns and tokens on the same task, with the pass rate beside them. Cheaper navigation that fails the task is no gain.
+
+The paired cases `navigation-flat-discount` and `navigation-foldered-discount` hold the same code, prompt and hidden
+tests in two layouts: one flat file and capability folders with a front door. One search for the symptom finds that
+bug. `navigation-flat-region` and `navigation-foldered-region` are larger (about 450 lines) and need a trace: the
+prompt names countries and VAT, and the cause is an EU country list two modules away that names neither. Both pairs
+are above the usual fixture cap, because a layout effect cannot show in a tiny file.
+[`navigation_cost.py`](../scripts/navigation_cost.py) reads the run and compares the two:
+
+```sh
+python3 skills/orbyn-skill-creator/scripts/eval_run.py --host claude --model haiku --condition with --trials 3 --case navigation-flat-region --case navigation-foldered-region --live --max-runs 6 --out output/evals/navigation
+python3 skills/orbyn-skill-creator/scripts/navigation_cost.py compare --before output/evals/navigation/with/haiku/run.json --before-case navigation-flat-region --after output/evals/navigation/with/haiku/run.json --after-case navigation-foldered-region
+```
+
+For a real codebase, turn three to five past fixes into cases with [`harvest.py`](../scripts/harvest.py). Then make a
+second copy of each whose fixture is the refactored tree with the same bug put back and the same hidden tests, and
+compare each pair. Use at least three
+trials per side; the tool warns when there are fewer, when pass rates differ or when stopped runs left tokens
+unknown. One case pair is a lead, not proof. A first Haiku pilot (3 trials each) passed every trial in both layouts
+and showed no navigation gain: one search found the bug either way, and the foldered runs read more small files. The
+region pair (also 3 Haiku trials each) passed every trial too. Foldered runs read 9 files to the flat runs' 2 and
+used about 4% fewer tokens, inside the trial-to-trial spread. At a few hundred lines an agent reads a flat file whole
+in one call, so expect a layout effect only once files outgrow a single read.
 
 ## Evals on a pull request
 

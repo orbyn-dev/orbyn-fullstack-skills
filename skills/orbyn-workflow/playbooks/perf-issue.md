@@ -57,6 +57,76 @@ no arbitrary minimum iteration count, relaxed target or unlimited hillclimb.
 
 For code that runs every frame or tick, read [real-time loops](../references/real-time-loops.md). For ordinary UI or RN motion, read the [motion performance method](../../orbyn-ui-design/references/animation-performance.md). Compare the same completed interaction under the same workload, preserving input/layout and runtime identity; screenshots alone cannot establish speed.
 
+## Where big wins live
+
+Use for production runtime speed, not build time or the dev loop. A 10-100x gain
+comes from removing a complexity class, removing round trips or stacking several
+wins. One micro-optimization usually gives 1.1-2x. Profile first, then check these
+in order; each line says what to look for, how to confirm it and what size of win
+the evidence supports. Sizes are reported cases, not targets.
+
+1. **Hidden quadratic loops.** Nested scans, `find` or `includes` inside a loop,
+   repeated sorting. Confirm by timing at n and 10n: about 100x time for 10x input
+   is quadratic. An interval tree replacing nested scans gave about 10x at 100 slots
+   and up to 50x on thousands of ranges
+   ([company blog](https://cal.com/blog/finding-and-fixing-on2-performance-bottlenecks-lessons-from-cal-com-s-algorithm-optimizations)).
+   Such bugs can sit dormant until data grows. Strength: one measured case.
+2. **Database round trips.** Count queries per request. The usual fixes are N+1
+   removal and batched writes: many rows per statement, driver batching or
+   pipelining. One transaction around single-row writes saves commit cost but still
+   pays a round trip per row. One report cut 300 to 8 queries per page and p99 from
+   4.2 s to 0.89 s; another saw 14-35x rows per second from batching. Strength: snippet-level reports, verify on your data.
+3. **CPU work on an async executor.** Heavy compute on the event loop or async
+   runtime starves unrelated requests. Confirm with p99 under concurrency, not a
+   single call. One service moved flag evaluation to a thread pool with a size
+   threshold (small batches stay sequential) and cut mean p99 from about 460 ms to
+   94 ms. Strength: one measured case.
+4. **Hot loop in native code.** Moving an interpreted hot loop to Rust or C gave
+   about 21x on one microbenchmark in a release build and about 1x in a debug build.
+   Always measure the release build. Strength: one microbenchmark.
+5. **Data layout.** Contiguous access beat strided access 5-7x on a synthetic loop.
+   No production case found; confirm with a cache-miss counter before restructuring.
+6. **Allocation and copies.** Arenas, borrowing, borrowed deserialization and small
+   vectors. No measured case found: require your own benchmark and an allocation
+   count before and after.
+
+For a web page (LCP, INP, CLS, long tasks, image and script priority), profile in the
+browser first, then take the fix from the `performance` guides in
+[orbyn-modern-web](../../orbyn-modern-web/SKILL.md).
+
+Stacking wins is normal: a search tool beat grep 2-10x on alternations by combining
+literal extraction, SIMD and a parallel walk. A vendor's "Nx faster" is a lead to
+verify on your workload, never a target.
+
+## Memory
+
+Measure memory per operation, not once per process.
+
+- Record peak resident set size and allocation count and bytes per request or
+  operation. Rust: a counting allocator or dhat. Python: an allocation-event
+  profiler for counts and bytes, `tracemalloc` for what stays live. Browser and
+  Node: heap snapshots, reading retained size rather than shallow size.
+- Find leaks by repeating one action many times and diffing snapshots taken at the
+  same point. Growth that tracks the repeat count names the leaking type. Check
+  unbounded caches, listeners and closures kept alive, and tasks never awaited.
+- Virtualize long lists so the DOM holds only visible rows.
+- Stream large inputs and results instead of loading them whole. Peak memory
+  should not scale with input size.
+- Report units, the workload and what was excluded, as in the measurement receipt.
+
+## Budget tests
+
+Make the win stick: a test that fails when it regresses.
+
+- Assert counts, not time: queries per request, allocations per operation, calls to
+  a remote service. Counts are stable across machines.
+- Assert a complexity class: time the operation at n and 10n and set an upper bound
+  on the ratio for the expected class (near 1 for constant time, about 10 for linear,
+  never near 100). Use sizes large enough to rise above noise.
+- Keep wall-clock thresholds out of CI. If one is needed, run it on a pinned runner
+  with repeats and a wide margin, and label it advisory.
+- Prove the test can fail: revert the fix once and watch it go red.
+
 ## Slow screen over a local or HTTP/1.1 service
 
 Use when a screen feels slow but the service answers fast, or many calls take

@@ -53,6 +53,7 @@ project: its maintainers own the design ([who owns the design](references/lead-c
 | Model-powered product behavior | [AI application engineering](../orbyn-ai-application/SKILL.md) |
 | Add behavior | [Feature](playbooks/feature.md) |
 | Change structure | [Refactoring](playbooks/refactoring.md) |
+| Ambitious sweep (100x, delete half, bugs to tests, prove invariants) | [Ambition sweep](playbooks/ambition-sweep.md) |
 | Resolve an empirical design question | [Prototype](playbooks/prototype.md) |
 | Lifecycle rules, verification drift | [Statecharts](../architect/references/statecharts.md), then [property verification](../tdd/references/formal-verification.md) |
 | Match a reference UI | [Visual parity](playbooks/visual-parity.md) |

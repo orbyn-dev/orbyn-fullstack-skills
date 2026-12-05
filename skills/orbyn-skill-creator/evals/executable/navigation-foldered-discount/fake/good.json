@@ -1,0 +1,161 @@
+{
+  "events": [
+    {
+      "type": "system",
+      "subtype": "init",
+      "model": "fake",
+      "tools": [
+        "Read",
+        "Edit",
+        "Write",
+        "Bash",
+        "Grep"
+      ],
+      "skills": []
+    },
+    {
+      "type": "assistant",
+      "message": {
+        "id": "m0",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "t0",
+            "name": "Grep",
+            "input": {
+              "pattern": "discount",
+              "path": "."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "user",
+      "message": {
+        "content": [
+          {
+            "type": "tool_result",
+            "tool_use_id": "t0",
+            "content": "ok"
+          }
+        ]
+      }
+    },
+    {
+      "type": "assistant",
+      "message": {
+        "id": "m1",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "t1",
+            "name": "Read",
+            "input": {
+              "file_path": "shop/pricing/totals.py"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "user",
+      "message": {
+        "content": [
+          {
+            "type": "tool_result",
+            "tool_use_id": "t1",
+            "content": "ok"
+          }
+        ]
+      }
+    },
+    {
+      "type": "assistant",
+      "message": {
+        "id": "m2",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "t2",
+            "name": "Edit",
+            "input": {
+              "file_path": "shop/pricing/totals.py"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "user",
+      "message": {
+        "content": [
+          {
+            "type": "tool_result",
+            "tool_use_id": "t2",
+            "content": "ok"
+          }
+        ]
+      }
+    },
+    {
+      "type": "assistant",
+      "message": {
+        "id": "m3",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "t3",
+            "name": "Bash",
+            "input": {
+              "command": "python3 -m unittest discover -s tests"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "user",
+      "message": {
+        "content": [
+          {
+            "type": "tool_result",
+            "tool_use_id": "t3",
+            "content": "ok"
+          }
+        ]
+      }
+    },
+    {
+      "type": "assistant",
+      "message": {
+        "id": "mf",
+        "content": [
+          {
+            "type": "text",
+            "text": "Fixed: the code was applied to the running subtotal after every product; it now applies once to the order subtotal."
+          }
+        ]
+      }
+    },
+    {
+      "type": "result",
+      "subtype": "success",
+      "is_error": false,
+      "num_turns": 5,
+      "result": "Fixed: the code was applied to the running subtotal after every product; it now applies once to the order subtotal.",
+      "total_cost_usd": 0.02,
+      "duration_ms": 1000,
+      "usage": {
+        "input_tokens": 4000,
+        "output_tokens": 300,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      }
+    }
+  ],
+  "files": {
+    "shop/pricing/totals.py": "\"\"\"Order totals: subtotal, discount, loyalty, tax.\"\"\"\n\nfrom ..money import percent_of\nfrom .discounts import discount_for\nfrom .tax import tax_for\n\nLOYALTY_PERCENT = {'standard': 0, 'silver': 2, 'gold': 5}\n\n\ndef line_total(quantity, unit_price):\n    return quantity * unit_price\n\n\ndef order_totals(lines, code=None, tier='standard', region='domestic'):\n    \"\"\"Totals in cents for (sku, quantity, unit price) lines.\"\"\"\n    subtotal = 0\n    discount = 0\n    for _sku, quantity, unit_price in lines:\n        subtotal += line_total(quantity, unit_price)\n    if code:\n        discount = discount_for(code, subtotal)\n    discount = min(discount, subtotal)\n    after_code = subtotal - discount\n    loyalty = percent_of(after_code, LOYALTY_PERCENT[tier])\n    taxable = after_code - loyalty\n    tax = tax_for(region, taxable)\n    return {'subtotal': subtotal, 'discount': discount, 'loyalty': loyalty, 'tax': tax,\n            'total': taxable + tax}\n"
+  },
+  "delete": []
+}
