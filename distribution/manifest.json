@@ -677,7 +677,7 @@
     "skills/orbyn-setup/references/offline.md": "c92283eb7155e3e39816fea7a1ddde6cf81eb3d0f3ceaf1216ffa33523b80fb3",
     "skills/orbyn-setup/references/project-context.md": "ae0b92896c039bf004e296ad64f92fde3620f9fff53806b47a630ca55b18f3fe",
     "skills/orbyn-setup/references/project-skills.md": "c5b1b5f89eacbddd884f0f46735d0d35e93cf641b5b7a2d00bc81c4259354bb5",
-    "skills/orbyn-setup/references/prune-instructions.md": "2b29beeaae238217bc97c3d3408790b959b6c502ddbe151a3eef25a576e62488",
+    "skills/orbyn-setup/references/prune-instructions.md": "3e34f1a15c305013d4ff200ff28a79e53dccb857726a092c2f917efa2b568030",
     "skills/orbyn-setup/references/repository-workspaces.md": "8a1cad00a55ae6756b694223413e6f4e240beef514c4c1b953390748fb7b8077",
     "skills/orbyn-setup/references/setup-method.md": "0ac349471db5d0137b3112a7a5a0476ecaca67559504be5fad76e730ca866af6",
     "skills/orbyn-setup/scripts/consumer_impact.py": "f72d55d5c85bb87a5b3abdf0a0cfac8cefa3fdde6977ac83be6ee006bfb80f40",
@@ -1697,7 +1697,7 @@
     "skills/unslop/SKILL.md": "1ff8c83ecfec48cedc42bf5ea0bda7dc083b84cc478079f53c000f1306f090bf",
     "skills/unslop/references/sentence-patterns.md": "b0eb5318d24dbea31f7b6a92252ab758111904aba71c8dbd18abf9c60456494d",
     "skills/unslop/references/short-by-default.md": "1599d8070c1cd61aa4d0642e2c7894386fda4c06a9232636686c33397bbb49f6",
-    "skills/unslop/references/source-comments.md": "138fa45e7b6a59b30e5e8f9cd909729dad1bc15e5bcbe1ec41f5a6c4a0fc419b",
+    "skills/unslop/references/source-comments.md": "6bbdd6963d1b29221237aaee07eac7b6cc8c849c30e3eac1dc280af6b16d8b59",
     "skills/why/LICENSE": "9c31ea886ff0fdc36aab948579bbb74a2e44bcb5a9c8a165cabc1b38e24175d4",
     "skills/why/SKILL.md": "56cf1aef0d624a2568c5f999bdca459a5194ed92f82688e9b65257b505bca6ac"
   },
