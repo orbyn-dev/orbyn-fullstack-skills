@@ -9,6 +9,7 @@ unknown and is never estimated.
 import argparse
 import json
 import re
+import shlex
 import statistics
 import sys
 from pathlib import Path
@@ -18,8 +19,31 @@ from eval_run import tool_calls  # noqa: E402
 
 READ_TOOLS = {'Read', 'View', 'NotebookRead'}
 SEARCH_TOOLS = {'Grep', 'Glob', 'LS'}
-SHELL_READ = re.compile(r'(?:^|[;&|]\s*)(?:cat|head|tail|less|more|sed -n|nl|bat)\s+(?:-\S+\s+)*([^\s;&|<>]+)')
-SHELL_SEARCH = re.compile(r'(?:^|[;&|]\s*)(?:grep|rg|find|ls|tree|fd|git grep)\b')
+SHELL_READERS = {'cat', 'head', 'tail', 'less', 'more', 'nl', 'bat', 'sed'}
+SHELL_SEARCH = re.compile(r'(?:^|[;&|]\s*)(?:grep|rg|find|ls|tree|fd|git grep|git ls-files)\b')
+WORK_COPY = re.compile(r'^.*?/orbyn-eval-work-[^/]+/repo/')
+
+
+def normal(path):
+    """One name per file: the runner's absolute work-copy prefix and a leading ./ are dropped."""
+    return WORK_COPY.sub('', path).removeprefix('./')
+
+
+def shell_reads(command):
+    """Files named by cat, head, sed -n and similar readers in a shell command."""
+    files = set()
+    for segment in re.split(r'&&|\|\||[;|\n]', command):
+        try:
+            words = shlex.split(segment)
+        except ValueError:
+            continue
+        if not words or words[0] not in SHELL_READERS:
+            continue
+        args = [w for w in words[1:] if not w.startswith('-') and not w.isdigit()]
+        if words[0] == 'sed':
+            args = args[1:]  # the first argument is the sed script
+        files.update(normal(a) for a in args if not re.search(r'[<>*]', a))
+    return files
 
 
 def trial_cost(events):
@@ -27,12 +51,12 @@ def trial_cost(events):
     files, searches = set(), 0
     for call in calls:
         if call['name'] in READ_TOOLS and call['path']:
-            files.add(call['path'])
+            files.add(normal(call['path']))
         elif call['name'] in SEARCH_TOOLS:
             searches += 1
         elif call['name'] == 'Bash':
             command = call['command']
-            files.update(SHELL_READ.findall(command))
+            files.update(shell_reads(command))
             searches += len(SHELL_SEARCH.findall(command))
     return {'tool_calls': len(calls), 'files_read': len(files), 'searches': searches}
 
@@ -75,6 +99,7 @@ def summarize(records):
     rows = {}
     for case, items in sorted(by_case.items()):
         rows[case] = {'trials': len(items), 'passed': sum(r['passed'] for r in items),
+                      'tokens_known': sum(isinstance(r['tokens'], int) for r in items),
                       **{k: median(r[k] for r in items) for k in ('tool_calls', 'files_read', 'searches', 'turns', 'tokens')}}
     return rows
 
@@ -97,6 +122,10 @@ def compare(before, after):
     warnings = []
     if min(before['trials'], after['trials']) < 3:
         warnings.append('fewer than 3 trials on a side: treat the change as a lead, not a result')
+    for side, row in (('before', before), ('after', after)):
+        if row.get('tokens_known', row['trials']) < row['trials']:
+            warnings.append(f"{side}: tokens known for {row.get('tokens_known')} of {row['trials']} trials "
+                            '(a run stopped early reports none)')
     if before['passed'] / before['trials'] != after['passed'] / after['trials']:
         warnings.append('pass rates differ: cheaper navigation that fails the task is not a gain')
     return {'before': before, 'after': after, 'change': change, 'warnings': warnings}

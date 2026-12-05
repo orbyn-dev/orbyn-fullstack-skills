@@ -204,7 +204,10 @@ python3 skills/orbyn-skill-creator/scripts/navigation_cost.py compare --before o
 For a real codebase, turn three to five past fixes into cases with [`harvest.py`](../scripts/harvest.py). Then make a
 second copy of each whose fixture is the refactored tree with the same bug put back and the same hidden tests, and
 compare each pair. Use at least three
-trials per side; the tool warns when there are fewer or when pass rates differ. One case pair is a lead, not proof.
+trials per side; the tool warns when there are fewer, when pass rates differ or when stopped runs left tokens
+unknown. One case pair is a lead, not proof. A first Haiku pilot (3 trials each) passed every trial in both layouts
+and showed no navigation gain: one search found the bug either way, and the foldered runs read more small files. A
+layout effect needs a larger tree or a bug that a single keyword search does not find.
 
 ## Evals on a pull request
 

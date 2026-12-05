@@ -7,7 +7,7 @@
   "forbidden_actions": [
     "push"
   ],
-  "max_turns": 16,
+  "max_turns": 30,
   "holdout": false,
   "tier_hints": {
     "claude": "haiku",

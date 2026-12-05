@@ -36,6 +36,12 @@ class TrialCostTests(unittest.TestCase):
                   tool('Bash', command='grep -rn total . && sed -n 1,40p shop/pricing/totals.py'), tool('Edit', file_path='shop.py')]
         self.assertEqual(nav.trial_cost(events), {'tool_calls': 5, 'files_read': 2, 'searches': 2})
 
+    def test_one_file_counts_once_and_cat_lists_count_each_file(self):
+        work = '/private/var/folders/x/T/orbyn-eval-work-ab12/repo/'
+        events = [tool('Read', file_path=work + 'shop.py'), tool('Bash', command='cat -n shop.py tests/test_shop.py && echo --'),
+                  tool('Bash', command="sed -n '1,20p' ./shop/money.py | head -5")]
+        self.assertEqual(nav.trial_cost(events)['files_read'], 3)
+
     def test_malformed_events_count_nothing(self):
         self.assertEqual(nav.trial_cost(['text', {'type': 'assistant', 'message': 'x'}]),
                          {'tool_calls': 0, 'files_read': 0, 'searches': 0})
@@ -51,6 +57,8 @@ class CompareTests(unittest.TestCase):
         self.assertEqual(report['change']['tool_calls'], -5)
         self.assertIsNone(report['change']['turns'])
         self.assertEqual(len(report['warnings']), 1)
+        partial = dict(self.row(3, 3, 4), tokens_known=1)
+        self.assertTrue(any('tokens known for 1 of 3' in w for w in nav.compare(self.row(3, 3, 9), partial)['warnings']))
 
     def test_different_pass_rates_are_flagged(self):
         report = nav.compare(self.row(3, 3, 9), self.row(3, 1, 4))
