@@ -13,6 +13,11 @@ Inspect package.json, lockfile, module type, engines and the actual browser/Node
 - Validate network/storage input before domain use. Keep authorization at the effect, avoid executable HTML or string evaluation, and preserve URL and origin policy: check redirect targets and outbound hosts against an allowlist.
 - Separate missing values from valid falsy values: `count ?? 10` keeps 0, `count || 10` does not. Send integers above 2^53 - 1 as strings, because JSON.parse rounds them.
 
+In browser code, look up the current platform API for the pattern (dialogs, popovers,
+forms, Temporal dates, Sanitizer, scheduling long tasks) with
+[orbyn-modern-web](../../orbyn-modern-web/SKILL.md) before writing a hand-rolled version
+or adding a dependency.
+
 ## Worked failure and correction
 
 A resource scope closes before an unreturned request completes:
