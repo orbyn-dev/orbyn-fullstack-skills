@@ -3741,6 +3741,13 @@
           "effort": "medium",
           "date": "2026-12-05",
           "scope": "Structure audit script and rules: find oversized files, flat folders and churn hotspots first, raise splits unasked, baseline can only shrink"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-sonnet-5-5 (worker, written under claude-opus-5-5 lead brief)",
+          "effort": "medium",
+          "date": "2026-12-05",
+          "scope": "Ambition sweep playbook: safety net first, delete in measured batches, then speed, scorecard and measured-limit rule; routed from the playbook table"
         }
       ]
     },
@@ -4497,6 +4504,13 @@
           "effort": "medium",
           "date": "2026-12-04",
           "scope": "Check the effect, not the acknowledgement (read writes back by another path; screenshots need their steps); one project-owned verify command per app"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-sonnet-5-5 (worker, written under claude-opus-5-5 lead brief)",
+          "effort": "medium",
+          "date": "2026-12-05",
+          "scope": "Backfill tests from fix history section in the suite audit"
         }
       ]
     },

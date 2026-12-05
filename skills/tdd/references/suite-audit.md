@@ -45,6 +45,16 @@ a listed risk, and every test that caught a real bug in recent history (look in 
 memory). Justify a deletion per group, not per file. Merge files only where layer and
 fixtures match.
 
+## Backfill tests from fix history
+
+Old fixes show where the code broke before. Find them with
+[harvest.py](../../orbyn-skill-creator/scripts/harvest.py) or `git log --grep`.
+
+- Write one test per still-relevant fix, at the program's edge, that fails on the
+  parent of the fix commit and passes on the fix.
+- When the bug was one case of a rule, write a property test for the rule.
+- Skip a fix whose code is gone. Log it as skipped.
+
 ## Record what you give up
 
 Keep a short ledger: group removed, why, the risk it touched, what still covers it and
