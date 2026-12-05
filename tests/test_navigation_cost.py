@@ -23,7 +23,8 @@ def load(name):
 nav = load('navigation_cost')
 eval_run = load('eval_run')
 evaluate = load('evaluate')
-CASES = ('navigation-flat-discount', 'navigation-foldered-discount')
+PAIRS = (('navigation-flat-discount', 'navigation-foldered-discount'), ('navigation-flat-region', 'navigation-foldered-region'))
+CASES = tuple(case for pair in PAIRS for case in pair)
 
 
 def tool(name, **inp):
@@ -84,10 +85,18 @@ class PairedCaseTests(unittest.TestCase):
         return self.base / agent / 'with/fake/run.json'
 
     def test_both_layouts_share_the_task_and_hidden_tests(self):
-        flat, foldered = (self.cases[i] for i in CASES)
-        self.assertEqual(flat['prompt'], foldered['prompt'])
-        hidden = [(c['dir'] / 'key/hidden/hidden_tests/test_shop_hidden.py').read_text() for c in (flat, foldered)]
-        self.assertEqual(hidden[0], hidden[1])
+        for pair in PAIRS:
+            flat, foldered = (self.cases[i] for i in pair)
+            self.assertEqual(flat['prompt'], foldered['prompt'])
+            hidden = [(c['dir'] / 'key/hidden/hidden_tests/test_shop_hidden.py').read_text() for c in (flat, foldered)]
+            self.assertEqual(hidden[0], hidden[1])
+
+    def test_the_region_symptom_does_not_name_its_cause(self):
+        prompt = self.cases['navigation-flat-region']['prompt'].lower()
+        source = (self.cases['navigation-foldered-region']['dir'] / 'fixture/shop/customers/addresses.py').read_text().lower()
+        for word in ('france', 'germany', 'vat'):
+            self.assertIn(word, prompt)
+            self.assertNotIn(word, source)
 
     def test_fix_passes_and_no_change_fails_in_both_layouts(self):
         good = nav.summarize(nav.trials(self.run_cases('good')))

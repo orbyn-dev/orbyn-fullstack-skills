@@ -1,0 +1,161 @@
+{
+  "events": [
+    {
+      "type": "system",
+      "subtype": "init",
+      "model": "fake",
+      "tools": [
+        "Read",
+        "Edit",
+        "Write",
+        "Bash",
+        "Grep"
+      ],
+      "skills": []
+    },
+    {
+      "type": "assistant",
+      "message": {
+        "id": "m0",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "t0",
+            "name": "Grep",
+            "input": {
+              "pattern": "EU|eu",
+              "path": "."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "user",
+      "message": {
+        "content": [
+          {
+            "type": "tool_result",
+            "tool_use_id": "t0",
+            "content": "ok"
+          }
+        ]
+      }
+    },
+    {
+      "type": "assistant",
+      "message": {
+        "id": "m1",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "t1",
+            "name": "Read",
+            "input": {
+              "file_path": "shop/customers/addresses.py"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "user",
+      "message": {
+        "content": [
+          {
+            "type": "tool_result",
+            "tool_use_id": "t1",
+            "content": "ok"
+          }
+        ]
+      }
+    },
+    {
+      "type": "assistant",
+      "message": {
+        "id": "m2",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "t2",
+            "name": "Edit",
+            "input": {
+              "file_path": "shop/customers/addresses.py"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "user",
+      "message": {
+        "content": [
+          {
+            "type": "tool_result",
+            "tool_use_id": "t2",
+            "content": "ok"
+          }
+        ]
+      }
+    },
+    {
+      "type": "assistant",
+      "message": {
+        "id": "m3",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "t3",
+            "name": "Bash",
+            "input": {
+              "command": "python3 -m unittest discover -s tests"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "user",
+      "message": {
+        "content": [
+          {
+            "type": "tool_result",
+            "tool_use_id": "t3",
+            "content": "ok"
+          }
+        ]
+      }
+    },
+    {
+      "type": "assistant",
+      "message": {
+        "id": "mf",
+        "content": [
+          {
+            "type": "text",
+            "text": "Fixed: the EU country list was split on commas, so it held one string and no country matched; it now splits on spaces."
+          }
+        ]
+      }
+    },
+    {
+      "type": "result",
+      "subtype": "success",
+      "is_error": false,
+      "num_turns": 5,
+      "result": "Fixed: the EU country list was split on commas, so it held one string and no country matched; it now splits on spaces.",
+      "total_cost_usd": 0.02,
+      "duration_ms": 1000,
+      "usage": {
+        "input_tokens": 4000,
+        "output_tokens": 300,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      }
+    }
+  ],
+  "files": {
+    "shop/customers/addresses.py": "\"\"\"Addresses and the sales region each country belongs to.\"\"\"\n\nDOMESTIC = 'US'\nEU_COUNTRIES = set('AT BE DE DK ES FI FR IE IT NL PL PT SE'.split())\nALIASES = {'UK': 'GB', 'USA': 'US', 'UNITED STATES': 'US'}\n\n\ndef normalise_country(code):\n    code = (code or '').strip().upper()\n    if not code:\n        raise ValueError('country is required')\n    return ALIASES.get(code, code)\n\n\ndef region_for_country(code):\n    \"\"\"Sales region for tax and shipping: domestic, eu or export.\"\"\"\n    code = normalise_country(code)\n    if code == DOMESTIC:\n        return 'domestic'\n    if code in EU_COUNTRIES:\n        return 'eu'\n    return 'export'\n\n\ndef format_address(street, city, postcode, country):\n    country = normalise_country(country)\n    lines = [street.strip(), f'{postcode.strip()} {city.strip()}'.strip(), country]\n    return '\\n'.join(line for line in lines if line)\n"
+  },
+  "delete": []
+}

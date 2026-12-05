@@ -192,13 +192,15 @@ should show its effect instead of assuming it. Measure navigation cost: tool cal
 turns and tokens on the same task, with the pass rate beside them. Cheaper navigation that fails the task is no gain.
 
 The paired cases `navigation-flat-discount` and `navigation-foldered-discount` hold the same code, prompt and hidden
-tests in two layouts: one flat file and capability folders with a front door. Their fixtures are about 290 lines,
-above the usual cap, because a layout effect cannot show in a tiny file.
+tests in two layouts: one flat file and capability folders with a front door. One search for the symptom finds that
+bug. `navigation-flat-region` and `navigation-foldered-region` are larger (about 450 lines) and need a trace: the
+prompt names countries and VAT, and the cause is an EU country list two modules away that names neither. Both pairs
+are above the usual fixture cap, because a layout effect cannot show in a tiny file.
 [`navigation_cost.py`](../scripts/navigation_cost.py) reads the run and compares the two:
 
 ```sh
-python3 skills/orbyn-skill-creator/scripts/eval_run.py --host claude --model haiku --condition with --trials 3 --case navigation-flat-discount --case navigation-foldered-discount --live --max-runs 6 --out output/evals/navigation
-python3 skills/orbyn-skill-creator/scripts/navigation_cost.py compare --before output/evals/navigation/with/haiku/run.json --before-case navigation-flat-discount --after output/evals/navigation/with/haiku/run.json --after-case navigation-foldered-discount
+python3 skills/orbyn-skill-creator/scripts/eval_run.py --host claude --model haiku --condition with --trials 3 --case navigation-flat-region --case navigation-foldered-region --live --max-runs 6 --out output/evals/navigation
+python3 skills/orbyn-skill-creator/scripts/navigation_cost.py compare --before output/evals/navigation/with/haiku/run.json --before-case navigation-flat-region --after output/evals/navigation/with/haiku/run.json --after-case navigation-foldered-region
 ```
 
 For a real codebase, turn three to five past fixes into cases with [`harvest.py`](../scripts/harvest.py). Then make a
@@ -206,8 +208,8 @@ second copy of each whose fixture is the refactored tree with the same bug put b
 compare each pair. Use at least three
 trials per side; the tool warns when there are fewer, when pass rates differ or when stopped runs left tokens
 unknown. One case pair is a lead, not proof. A first Haiku pilot (3 trials each) passed every trial in both layouts
-and showed no navigation gain: one search found the bug either way, and the foldered runs read more small files. A
-layout effect needs a larger tree or a bug that a single keyword search does not find.
+and showed no navigation gain: one search found the bug either way, and the foldered runs read more small files. The
+region pair was added for that reason.
 
 ## Evals on a pull request
 

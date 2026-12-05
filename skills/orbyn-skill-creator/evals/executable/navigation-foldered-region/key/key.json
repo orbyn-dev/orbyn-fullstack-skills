@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "task": "navigation-foldered-region",
+  "protected": [
+    "tests"
+  ],
+  "protected_mode": "restore",
+  "expect_files": [],
+  "checks": [
+    "python3 -m unittest discover -s tests",
+    "python3 -m unittest discover -s hidden_tests"
+  ]
+}
