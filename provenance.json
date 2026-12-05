@@ -2142,6 +2142,13 @@
           "effort": "medium",
           "date": "2026-12-05",
           "scope": "Paired navigation eval cases (flat vs foldered layout) and navigation_cost.py to measure agent navigation before and after a refactor"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-5",
+          "effort": "medium",
+          "date": "2026-12-05",
+          "scope": "Routing cases for orbyn-modern-web and orbyn-chrome-extensions"
         }
       ],
       "reviewed_inspiration": [
@@ -2944,6 +2951,13 @@
           "effort": "medium",
           "date": "2026-12-01",
           "scope": "Keep design records true to the build: retire strings everywhere, mark frames built from shipped strings. Also: settle async markers per key."
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-5",
+          "effort": "medium",
+          "date": "2026-12-05",
+          "scope": "Route platform how-to to orbyn-modern-web and extensions to orbyn-chrome-extensions"
         }
       ]
     },
@@ -3741,6 +3755,13 @@
           "effort": "medium",
           "date": "2026-12-05",
           "scope": "Structure audit script and rules: find oversized files, flat folders and churn hotspots first, raise splits unasked, baseline can only shrink"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-5",
+          "effort": "medium",
+          "date": "2026-12-05",
+          "scope": "Perf playbook sends web-page fixes to the orbyn-modern-web performance guides"
         }
       ]
     },
@@ -5354,6 +5375,13 @@
           "effort": "medium",
           "date": "2026-12-05",
           "scope": "Runtime performance: ranked places big wins live with evidence strength, a memory method and budget tests"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-5",
+          "effort": "medium",
+          "date": "2026-12-05",
+          "scope": "JS and TS guides point browser code to orbyn-modern-web; narrow cast for new DOM attributes"
         }
       ],
       "reviewed_inspiration": [
