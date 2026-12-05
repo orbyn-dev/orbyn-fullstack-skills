@@ -1,0 +1,67 @@
+# Prune a project's agent text
+
+Use when a project asks to shrink, audit or justify its agent-facing text, as its
+own authorized task. More text is not free. One study found a bloated `AGENTS.md`
+raised cost by over 20% with no gain
+([Gloaguen et al.](https://arxiv.org/abs/2602.11988)). Idea observed
+2026-12-05 from a third-party field note; wording is ours. Layout of the files
+themselves is in [agent instructions](agent-instructions.md).
+
+## 1. Inventory
+
+List every agent-facing file with its byte size: `AGENTS.md` at any depth,
+`CLAUDE.md`, rules folders, skills, architecture and spec docs. Sort by size.
+Count source comments that give orders ("do not call X here").
+
+## 2. Classify each claim
+
+| Claim | Action |
+| --- | --- |
+| Restates the code or its types | Delete it. |
+| A lint, type, test or hook could enforce it | Build the check. Plant a violation and see it fail. Then delete the prose. |
+| A judgment call no check can express | Keep it, short. |
+
+A comment that bans something follows
+[comment or check](../../unslop/references/source-comments.md#comment-or-check).
+Permission, safety and legal rules stay until a check enforces them; sample tasks
+may never exercise them ([why](agent-instructions.md#write-each-file)). Do not
+restate that rule here.
+
+## 3. Prove what remains earns its place
+
+Choose 1-2 real tasks from the project's history. Build each as an executable case
+with [`harvest.py`](../../orbyn-skill-creator/scripts/harvest.py) and run them with
+`eval_run.py`; commands and caps are in
+[evaluations](../../orbyn-skill-creator/references/evaluations.md). Use three
+text sets, each its own copy of the fixture:
+
+- **A:** the full current text.
+- **B:** domain-only text (nested files and docs for the touched area).
+- **C:** a minimal root file.
+
+Before any run, write the prune rule down. Example: "drop the larger set unless its
+median beats the smaller by at least 2 points." Then:
+
+- 3 fresh trials per set, same model and effort.
+- Open each transcript and note which files were actually read.
+- Grade blind: strip the set name before grading.
+- Apply the rule as written. Do not adjust it after seeing scores.
+
+## 4. Report
+
+One scorecard, in the PR or the task reply:
+
+- Docs never opened in any trial.
+- Where extra text helped, where it hurt, by median score and cost.
+- What was deleted under the rule, with the sizes before and after.
+- Failures that recurred: turn each into a check, not new prose.
+
+Scores from 1-2 tasks are a lead, not proof
+([explain the number](../../orbyn-workflow/references/principles/explain-the-number.md)).
+Keep what the rule keeps. Revisit when the project or model changes.
+
+## 5. Budget
+
+Live runs cost money. Read `evals.max_runs_per_pr` from `harness.py resolve`. With
+no cap set, ask the owner before spending anything. Three sets x 3 trials x 2 tasks
+is 18 runs; plan the count first.
