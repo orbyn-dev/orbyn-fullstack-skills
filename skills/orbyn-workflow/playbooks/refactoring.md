@@ -3,7 +3,9 @@
 The lead owns the preserved contract and target shape. Use the parent
 [workflow](../SKILL.md) to delegate substantial structural changes.
 
-1. Trace behavior and callers; define compatibility and evidence to preserve.
+1. For a structural cleanup, find the worst places first with the
+   [structure audit](../../architect/references/folder-refactor.md#find-what-to-fix-first),
+   then trace behavior and callers; define compatibility and evidence to preserve.
    Capture a baseline when practical. An implementation request normally includes
    proportional local tests; respect explicit exclusions and external-effect limits.
 2. Design the target ownership and interfaces. Write the throughput checkpoint,
