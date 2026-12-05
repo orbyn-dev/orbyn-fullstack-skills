@@ -39,10 +39,13 @@ text sets, each its own copy of the fixture:
 - **B:** domain-only text (nested files and docs for the touched area).
 - **C:** a minimal root file.
 
-Before any run, write the prune rule down. Example: "drop the larger set unless its
-median beats the smaller by at least 2 points." Then:
+Before any run, write the prune rule down, with one outcome for all three sets.
+Example: "keep the smallest set whose median is within 2 points of the best
+median." Then:
 
-- 3 fresh trials per set, same model and effort.
+- 3 fresh trials per set, same model and effort: 9 runs per task. If the run cap
+  cannot cover them, ask the owner for a larger cap or report that the
+  evaluation could not be completed. Never cut trials to fit.
 - Open each transcript and note which files were actually read.
 - Grade blind: strip the set name before grading.
 - Apply the rule as written. Do not adjust it after seeing scores.

@@ -27,8 +27,9 @@ operation.
 ## Comment or check
 
 - A comment that bans something ("don't call X here") or restates a type should
-  become a lint rule, type or test. Make it fail on a planted violation first,
-  then delete the comment.
+  become a lint rule, type or test. With authorized edits, make it fail on a
+  planted violation first, then delete the comment. In review-only work, report
+  the missing check as a finding instead.
 - A review note that keeps coming back is a missing check.
 - Keep comments that explain a why no check can express.
 
