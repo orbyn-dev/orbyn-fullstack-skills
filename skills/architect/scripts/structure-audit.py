@@ -72,8 +72,9 @@ def tracked_sources(root, exclude=()):
 
 
 def churn(root, since):
-    out = git(root, 'log', f'--since={since} days ago', '--name-only', '--pretty=format:', '--no-renames')
-    return Counter(line for line in out.splitlines() if line)
+    out = git(root, 'log', f'--since={since} days ago', '--name-only', '--pretty=format:', '--no-renames', '-z')
+    # -z keeps unusual names (non-ASCII, newlines) byte-identical to `ls-files -z`; commits are joined by newlines.
+    return Counter(name.lstrip('\n') for name in out.split('\0') if name.lstrip('\n'))
 
 
 def flat_folders(sizes, max_flat):
@@ -141,11 +142,20 @@ def compare(baseline, current):
     return bad, good
 
 
+def counts(value):
+    return isinstance(value, dict) and all(isinstance(k, str) and type(v) is int and v >= 0 for k, v in value.items())
+
+
 def load_baseline(path):
     try:
         data = json.loads(Path(path).read_text())
-        if not isinstance(data.get('files'), dict) or not isinstance(data.get('folders'), dict):
-            raise ValueError('missing "files" or "folders"')
+        if not isinstance(data, dict) or not counts(data.get('files')) or not counts(data.get('folders')):
+            raise ValueError('"files" and "folders" must map paths to counts')
+        if any(key in data and (type(data[key]) is not int or data[key] < 1) for key in ('cap', 'max_flat')):
+            raise ValueError('"cap" and "max_flat" must be positive integers')
+        exclude = data.get('exclude', [])
+        if not isinstance(exclude, list) or not all(isinstance(g, str) for g in exclude):
+            raise ValueError('"exclude" must be a list of globs')
         return data
     except (OSError, ValueError) as error:
         raise UsageError(f'cannot read baseline {path}: {error}')
@@ -161,35 +171,48 @@ def parse_args(argv):
     parser.add_argument('--exclude', action='append', default=[], metavar='GLOB',
                         help='skip matching paths, e.g. vendored code (repeatable; recorded in the baseline)')
     parser.add_argument('--json', action='store_true', help='print JSON')
-    parser.add_argument('--write-baseline', metavar='FILE', help='record oversized files and flat folders')
+    parser.add_argument('--write-baseline', metavar='FILE',
+                        help='record oversized files and flat folders; refuses to record regressions over an existing file')
+    parser.add_argument('--accept-regressions', action='store_true',
+                        help='with --write-baseline, record new or grown entries after a reviewer agreed to them')
     parser.add_argument('--check', metavar='FILE', help='exit 1 when the baseline is exceeded or stale')
     return parser.parse_args(argv)
 
 
 def run(args):
-    root = Path(args.root).resolve()
-    git(root, 'rev-parse', '--show-toplevel')
+    root = Path(git(Path(args.root).resolve(), 'rev-parse', '--show-toplevel').strip())
     if min(args.cap, args.max_flat, args.since, args.top) < 1:
         raise UsageError('--cap, --max-flat, --since and --top must be at least 1')
     baseline = load_baseline(args.check) if args.check else None
-    if baseline:  # a check uses the limits the baseline was recorded with
-        args.cap, args.max_flat = baseline.get('cap', args.cap), baseline.get('max_flat', args.max_flat)
-        args.exclude = baseline.get('exclude', args.exclude)
+    previous = baseline
+    if previous is None and args.write_baseline and Path(args.write_baseline).exists():
+        previous = load_baseline(args.write_baseline)
+    if previous:  # compare with the limits the baseline was recorded with
+        args.cap, args.max_flat = previous.get('cap', args.cap), previous.get('max_flat', args.max_flat)
+        args.exclude = previous.get('exclude', args.exclude)
     report = build_report(root, args.cap, args.max_flat, args.since, args.top, args.exclude)
+    bad, good = compare(previous, report) if previous else ([], [])
     if args.write_baseline:
+        if bad and not args.accept_regressions:
+            print('\n'.join(['Regressions:', *bad, f'Baseline {args.write_baseline} left unchanged. Fix them, or pass '
+                              '--accept-regressions once a reviewer agreed to record them.']))
+            return 1
         Path(args.write_baseline).write_text(json.dumps(baseline_of(report), indent=2, sort_keys=True) + '\n')
+        print(f'Baseline written to {args.write_baseline}: {len(report["oversized"])} oversized files, '
+              f'{len(report["flat"])} flat folders.')
+        return 0
     if baseline is None:
         print(json.dumps(report, indent=2) if args.json else render(report))
         return 0
-    bad, good = compare(baseline, report)
     if args.json:
         print(json.dumps({'regressions': bad, 'improvements': good}, indent=2))
     else:
         if bad:
             print('\n'.join(['Regressions:', *bad]))
         if good:
-            print('\n'.join(['Improved, so the baseline is stale:', *good,
-                              f'Lock in the gain: rerun with --write-baseline {args.check} and commit it.']))
+            print('\n'.join(['Improved:', *good]))
+        if good and not bad:
+            print(f'The baseline is stale. Lock in the gain: rerun with --write-baseline {args.check} and commit it.')
         if not bad and not good:
             print('Structure check passed.')
     # An improvement also fails until the baseline is rewritten, so a fixed problem cannot come back unseen.

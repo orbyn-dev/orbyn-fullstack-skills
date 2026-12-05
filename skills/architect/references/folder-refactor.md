@@ -25,7 +25,8 @@ Exclude vendored or generated code you do not own.
   from the feature change.
 - Record `--write-baseline FILE` and run `--check FILE` in CI. A new oversized
   file, a growing listed file or a folder gaining files fails. Shrinking also fails
-  until you rewrite the baseline, so it can only shrink.
+  until you rewrite the baseline, so it can only shrink. A rewrite refuses to record
+  a regression unless a reviewer agreed and you pass `--accept-regressions`.
 - Evidence: no controlled study ties file length or layout to agent edit accuracy.
   Where it matters, measure agent navigation cost (tool calls, files read, tokens)
   on the same tasks before and after.

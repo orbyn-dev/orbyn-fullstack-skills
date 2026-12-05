@@ -92,6 +92,16 @@ class Findings(AuditCase):
         self.assertEqual(json.loads(base.read_text())['exclude'], ['vendor'])
         self.audit('--check', str(base))
 
+    def test_hotspots_keep_unusual_names_and_work_from_a_subfolder(self):
+        self.write('src/café.py', 5)
+        self.write('src/a.py', 5)
+        self.commit()
+        self.write('src/café.py', 6)
+        self.commit()
+        result = subprocess.run([sys.executable, str(TOOL), '--json'], cwd=self.repo / 'src', capture_output=True, text=True)
+        hot = {r['path']: r['commits'] for r in json.loads(result.stdout)['hotspots']}
+        self.assertEqual(hot, {'src/café.py': 2, 'src/a.py': 1})
+
     def test_default_output_is_a_table(self):
         self.write('big.py', 20)
         self.commit()
@@ -148,14 +158,34 @@ class Baseline(AuditCase):
         self.assertIn('file shrank or fixed: big.py 20 -> 12', out)
         self.assertIn('folder shrank or fixed: flat 4 -> under limit', out)
         self.assertIn('--write-baseline', out)
-        self.audit('--check', str(self.base), '--write-baseline', str(self.base), ok=1)
+        self.audit('--check', str(self.base), '--write-baseline', str(self.base))
         self.assertIn('passed', self.check(0).stdout)
+
+    def test_a_rewrite_never_records_a_regression_without_acceptance(self):
+        self.write('big.py', 12)  # an improvement ...
+        self.write('other.py', 30)  # ... next to a new violation
+        self.commit()
+        before = self.base.read_text()
+        out = self.audit('--check', str(self.base), '--write-baseline', str(self.base), ok=1).stdout
+        self.assertIn('left unchanged', out)
+        self.assertNotIn('Lock in the gain', self.check(1).stdout)
+        self.audit('--write-baseline', str(self.base), ok=1)
+        self.assertEqual(self.base.read_text(), before)
+        self.audit('--write-baseline', str(self.base), '--accept-regressions')
+        self.assertIn('other.py', json.loads(self.base.read_text())['files'])
 
 
 class Usage(AuditCase):
     def test_not_a_git_repo_exits_2(self):
         result = subprocess.run([sys.executable, str(TOOL), '--root', self.temp.name], capture_output=True, text=True)
         self.assertEqual(result.returncode, 2)
+
+    def test_malformed_baselines_exit_2(self):
+        bad = Path(self.temp.name) / 'bad.json'
+        for text in ('[]', '{"files": {"a.py": "20"}, "folders": {}}', '{"files": {}, "folders": {}, "cap": 0}',
+                     '{"files": {}, "folders": {}, "exclude": "vendor"}', 'not json'):
+            bad.write_text(text)
+            self.audit('--check', str(bad), ok=2)
 
     def test_missing_baseline_and_bad_option_exit_2(self):
         self.audit('--check', str(self.repo / 'nope.json'), ok=2)
