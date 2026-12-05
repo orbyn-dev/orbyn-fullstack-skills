@@ -3726,6 +3726,13 @@
           "model": "claude-sonnet-5-5 (worker, written under claude-opus-5-5 lead brief)",
           "effort": "medium",
           "date": "2026-12-05",
+          "scope": "Runtime performance: ranked places big wins live with evidence strength, a memory method and budget tests"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-sonnet-5-5 (worker, written under claude-opus-5-5 lead brief)",
+          "effort": "medium",
+          "date": "2026-12-05",
           "scope": "Structure audit script and rules: find oversized files, flat folders and churn hotspots first, raise splits unasked, baseline can only shrink"
         }
       ]
@@ -5333,6 +5340,13 @@
           "effort": "medium",
           "date": "2026-12-01",
           "scope": "Field lessons: pipeline exit status and BSD sed in shell, argv option values in Rust."
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-sonnet-5-5 (worker, written under claude-opus-5-5 lead brief)",
+          "effort": "medium",
+          "date": "2026-12-05",
+          "scope": "Runtime performance: ranked places big wins live with evidence strength, a memory method and budget tests"
         }
       ],
       "reviewed_inspiration": [

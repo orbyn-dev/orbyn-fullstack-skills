@@ -40,6 +40,7 @@ LIMIT 50;
 - A function or cast on an indexed column, such as `lower(email) = $1`, usually cannot use a plain index. Add a matching expression index or change the predicate.
 - Escape `%` and `_` in user input bound into LIKE patterns.
 - Fetch related rows in one query or batch; avoid one query per row from application loops.
+- Batch writes (multi-row statements, COPY, driver batching or pipelining) instead of one round trip per row; one transaction around single-row inserts saves commit cost but not round trips, and check the plan with EXPLAIN on representative data. Assert queries per request in a test so an N+1 cannot return.
 - Store money in exact numeric types, not floating point.
 - Take row locks in one consistent order to avoid deadlocks, and keep transactions free of network calls.
 - Plain PostgreSQL `CREATE INDEX` blocks writes. `CONCURRENTLY` cannot run in a transaction block and can leave an INVALID index after failure; check before retrying.

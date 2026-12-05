@@ -10,6 +10,7 @@ Inspect Cargo.toml edition/rust-version, rust-toolchain, Cargo.lock, enabled fea
 - Use Result and meaningful error propagation for expected failures. Keep unwrap/expect at documented invariants, not on untrusted input or routine I/O. Use `.get()` where an index comes from input.
 - An async future can be dropped at any suspension point. Cancellation does not roll back a committed effect; design retry identity and cleanup at the effect owner, and check cancel safety for each `select!` branch.
 - Do not hold a blocking mutex guard across await, and move blocking work to the runtime's blocking pool.
+- CPU-heavy work on an async runtime starves other tasks. Move it to `spawn_blocking` or a rayon pool, and keep small batches inline behind a size threshold. In hot paths, borrow instead of clone, and prove the gain with a counting allocator and a release build.
 - Keep unsafe/FFI small with explicit allocation, aliasing, alignment and lifetime invariants. Safe wrappers must uphold them for every caller.
 
 ## Module structure
