@@ -71,10 +71,11 @@ the evidence supports. Sizes are reported cases, not targets.
    and up to 50x on thousands of ranges
    ([company blog](https://cal.com/blog/finding-and-fixing-on2-performance-bottlenecks-lessons-from-cal-com-s-algorithm-optimizations)).
    Such bugs can sit dormant until data grows. Strength: one measured case.
-2. **Database round trips.** Count queries per request. N+1 removal and batched
-   writes (many rows per transaction) are the usual fixes; one report cut 300 to 8
-   queries per page and p99 from 4.2 s to 0.89 s, another saw 14-35x rows per second
-   from batching. Strength: snippet-level reports, verify on your data.
+2. **Database round trips.** Count queries per request. The usual fixes are N+1
+   removal and batched writes: many rows per statement, driver batching or
+   pipelining. One transaction around single-row writes saves commit cost but still
+   pays a round trip per row. One report cut 300 to 8 queries per page and p99 from
+   4.2 s to 0.89 s; another saw 14-35x rows per second from batching. Strength: snippet-level reports, verify on your data.
 3. **CPU work on an async executor.** Heavy compute on the event loop or async
    runtime starves unrelated requests. Confirm with p99 under concurrency, not a
    single call. One service moved flag evaluation to a thread pool with a size
@@ -98,7 +99,8 @@ verify on your workload, never a target.
 Measure memory per operation, not once per process.
 
 - Record peak resident set size and allocation count and bytes per request or
-  operation. Rust: a counting allocator or dhat. Python: `tracemalloc`. Browser and
+  operation. Rust: a counting allocator or dhat. Python: an allocation-event
+  profiler for counts and bytes, `tracemalloc` for what stays live. Browser and
   Node: heap snapshots, reading retained size rather than shallow size.
 - Find leaks by repeating one action many times and diffing snapshots taken at the
   same point. Growth that tracks the repeat count names the leaking type. Check
@@ -114,8 +116,9 @@ Make the win stick: a test that fails when it regresses.
 
 - Assert counts, not time: queries per request, allocations per operation, calls to
   a remote service. Counts are stable across machines.
-- Assert a complexity class: time the operation at n and 10n and require the ratio
-  to stay near 10, not 100. Use sizes large enough to rise above noise.
+- Assert a complexity class: time the operation at n and 10n and set an upper bound
+  on the ratio for the expected class (near 1 for constant time, about 10 for linear,
+  never near 100). Use sizes large enough to rise above noise.
 - Keep wall-clock thresholds out of CI. If one is needed, run it on a pinned runner
   with repeats and a wide margin, and label it advisory.
 - Prove the test can fail: revert the fix once and watch it go red.
