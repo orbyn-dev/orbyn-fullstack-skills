@@ -88,6 +88,10 @@ import. Do not import application code into shared types to repair a cycle.
 
 When changing a run's result shape, update the owning runtime schema, derived shared types, transport and web/mobile consumers together. Keep platform-only presentation state separate. Exhaustive handling should expose an unhandled lifecycle variant without forcing the domain layer to import application components.
 
+## Runtime cost
+
+Virtualize long lists. Do not keep closures or listeners alive past their owner; remove them on teardown. Compare heap snapshots by retained size after repeating one action to find leaks, and stream large payloads rather than buffering them.
+
 ## Runtime and polyglot boundaries
 
 Use the [JavaScript reference](javascript.md) for runtime, cancellation and resource

@@ -10,6 +10,7 @@ Inspect pyproject.toml or packaging metadata, lockfile, interpreter floor and th
 - Keep a reference to every `create_task` result: the event loop holds tasks weakly, so an unreferenced task can be collected mid-run. Prefer `asyncio.TaskGroup` (3.11+ only), which holds, awaits and raises for its children.
 - Propagate asyncio cancellation after cleanup. Do not swallow `CancelledError` or `BaseException` to make a job look successful.
 - Catch the narrowest exception that you can act on, and keep the cause: `raise SyncError(invoice_id) from err`.
+- For hot loops, vectorize or move the loop to native code, and measure the production build. Find memory growth with `tracemalloc` snapshot diffs after repeated calls, and stream large inputs instead of reading them whole.
 - Type hints and dataclasses do not validate external values. Parse at the boundary.
 - Distinguish bytes from text. Pass `encoding="utf-8"` explicitly: Python uses UTF-8 by default only from 3.15, and earlier versions follow the locale.
 - Use aware timestamps: `datetime.now(UTC)` (3.11+). `datetime.utcnow()` is deprecated and returns a naive value.
