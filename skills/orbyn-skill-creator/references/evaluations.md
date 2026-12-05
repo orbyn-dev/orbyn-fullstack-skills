@@ -209,7 +209,9 @@ compare each pair. Use at least three
 trials per side; the tool warns when there are fewer, when pass rates differ or when stopped runs left tokens
 unknown. One case pair is a lead, not proof. A first Haiku pilot (3 trials each) passed every trial in both layouts
 and showed no navigation gain: one search found the bug either way, and the foldered runs read more small files. The
-region pair was added for that reason.
+region pair (also 3 Haiku trials each) passed every trial too. Foldered runs read 9 files to the flat runs' 2 and
+used about 4% fewer tokens, inside the trial-to-trial spread. At a few hundred lines an agent reads a flat file whole
+in one call, so expect a layout effect only once files outgrow a single read.
 
 ## Evals on a pull request
 
