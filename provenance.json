@@ -1416,6 +1416,13 @@
           "effort": "medium",
           "date": "2026-11-29",
           "scope": "Name the problem in expert terms, reviewed from pstack reframe"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-sonnet-5-5 (worker, written under claude-opus-5-5 lead brief)",
+          "effort": "medium",
+          "date": "2026-12-05",
+          "scope": "Sharper words to ask with: example domain terms for naming a problem"
         }
       ]
     },
@@ -1657,6 +1664,13 @@
           "effort": "medium",
           "date": "2026-12-04",
           "scope": "Receives lead-only rules moved out of the library AGENTS.md so the always-loaded core stays short"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-sonnet-5-5 (worker, written under claude-opus-5-5 lead brief)",
+          "effort": "medium",
+          "date": "2026-12-05",
+          "scope": "Method to prune a project's agent text, turn rules into checks and prove what stays with a blinded eval"
         }
       ],
       "reviewed_inspiration": [
@@ -4619,6 +4633,13 @@
           "effort": "medium",
           "date": "2026-11-29",
           "scope": "Sentence patterns reference, reviewed from pstack unslop and technical-writing"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-sonnet-5-5 (worker, written under claude-opus-5-5 lead brief)",
+          "effort": "medium",
+          "date": "2026-12-05",
+          "scope": "Comment-or-check rule: turn banning comments into checks"
         }
       ]
     },
