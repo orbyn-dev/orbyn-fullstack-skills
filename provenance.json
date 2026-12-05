@@ -2142,6 +2142,13 @@
           "effort": "medium",
           "date": "2026-12-05",
           "scope": "Paired navigation eval cases (flat vs foldered layout) and navigation_cost.py to measure agent navigation before and after a refactor"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-5",
+          "effort": "medium",
+          "date": "2026-12-05",
+          "scope": "Routing eval cases for the ambition sweep playbook: a trigger and an adjacent non-trigger"
         }
       ],
       "reviewed_inspiration": [
