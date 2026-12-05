@@ -28,12 +28,15 @@ follow [orbyn-modern-web](../orbyn-modern-web/SKILL.md).
 3. **Ask for the narrowest permissions.** Each permission and host pattern needs a
    reason a reviewer would accept. Prefer `activeTab` and optional permissions where
    the flow allows.
-4. **Load it and test it.** Load the unpacked build in a Chrome profile the user
-   chose, exercise every entry point (action, side panel, context menu, content
+4. **Load it and test it.** Run the output checklist's permission items first, then
+   load the unpacked build in a separate test profile the user chose, never their
+   everyday one. Exercise every entry point (action, side panel, context menu, content
    script) and read the service worker's console. Worked failure: the popup works
    once, then loses its data after a minute; the service worker was stopped and its
    global variable went with it. Move the state into `chrome.storage` and test again
-   after stopping the worker from `chrome://extensions`.
+   after stopping the worker from `chrome://extensions`. When testing ends, pass or
+   fail, remove the unpacked build from that profile, or tell the user it is still
+   installed.
 5. **Run the guide's output checklist** and report each item as checked or not.
 
 ## Web Store work
