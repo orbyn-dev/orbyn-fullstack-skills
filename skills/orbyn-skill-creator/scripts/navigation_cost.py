@@ -29,14 +29,30 @@ def normal(path):
     return WORK_COPY.sub('', path).removeprefix('./')
 
 
+def segments(command):
+    """Simple commands of a shell line, split on operators outside quotes (`sed -n '1p;5p' f` stays whole)."""
+    out = []
+    for line in command.splitlines() or ['']:
+        lexer = shlex.shlex(line, posix=True, punctuation_chars=True)
+        lexer.whitespace_split = True
+        words = []
+        try:
+            for token in lexer:
+                if token and set(token) <= set(';&|()<>'):
+                    out.append(words)
+                    words = []
+                else:
+                    words.append(token)
+        except ValueError:  # an unclosed quote: the line continues a multi-line string
+            continue
+        out.append(words)
+    return out
+
+
 def shell_reads(command):
     """Files named by cat, head, sed -n and similar readers in a shell command."""
     files = set()
-    for segment in re.split(r'&&|\|\||[;|\n]', command):
-        try:
-            words = shlex.split(segment)
-        except ValueError:
-            continue
+    for words in segments(command):
         if not words or words[0] not in SHELL_READERS:
             continue
         args = [w for w in words[1:] if not w.startswith('-') and not w.isdigit()]
@@ -62,13 +78,15 @@ def trial_cost(events):
 
 
 def load_events(path):
+    """Events of a stream, or None when the file is missing (unknown is not zero)."""
+    if not path.is_file():
+        return None
     events = []
-    if path.is_file():
-        for line in path.read_text(encoding='utf-8').splitlines():
-            try:
-                events.append(json.loads(line))
-            except json.JSONDecodeError:
-                continue
+    for line in path.read_text(encoding='utf-8').splitlines():
+        try:
+            events.append(json.loads(line))
+        except json.JSONDecodeError:
+            continue
     return events
 
 
@@ -80,8 +98,9 @@ def trials(run_path):
     for result in run.get('results', []):
         if result.get('status') != 'completed' or not result.get('event_stream'):
             continue
-        cost = trial_cost(load_events(run_path.parent / result['event_stream']))
-        cost.update(case=result.get('case_id'), passed=result.get('outcome') == 'pass',
+        events = load_events(run_path.parent / result['event_stream'])
+        cost = trial_cost(events) if events is not None else dict.fromkeys(('tool_calls', 'files_read', 'searches'))
+        cost.update(stream_missing=events is None, case=result.get('case_id'), passed=result.get('outcome') == 'pass',
                     turns=result.get('turns'), tokens=result.get('total_tokens'))
         out.append(cost)
     return out
@@ -100,6 +119,7 @@ def summarize(records):
     for case, items in sorted(by_case.items()):
         rows[case] = {'trials': len(items), 'passed': sum(r['passed'] for r in items),
                       'tokens_known': sum(isinstance(r['tokens'], int) for r in items),
+                      'streams_missing': sum(r['stream_missing'] for r in items),
                       **{k: median(r[k] for r in items) for k in ('tool_calls', 'files_read', 'searches', 'turns', 'tokens')}}
     return rows
 
@@ -123,6 +143,8 @@ def compare(before, after):
     if min(before['trials'], after['trials']) < 3:
         warnings.append('fewer than 3 trials on a side: treat the change as a lead, not a result')
     for side, row in (('before', before), ('after', after)):
+        if row.get('streams_missing'):
+            warnings.append(f"{side}: {row['streams_missing']} trial event streams are missing; their navigation is unknown")
         if row.get('tokens_known', row['trials']) < row['trials']:
             warnings.append(f"{side}: tokens known for {row.get('tokens_known')} of {row['trials']} trials "
                             '(a run stopped early reports none)')

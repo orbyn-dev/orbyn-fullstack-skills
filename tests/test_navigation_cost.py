@@ -43,6 +43,19 @@ class TrialCostTests(unittest.TestCase):
                   tool('Bash', command="sed -n '1,20p' ./shop/money.py | head -5")]
         self.assertEqual(nav.trial_cost(events)['files_read'], 3)
 
+    def test_quoted_separators_and_two_sed_reads(self):
+        events = [tool('Bash', command="sed -n '1,20p;30,40p' shop.py"), tool('Bash', command='sed -n 1,40p a.py && sed -n 1,40p b.py'),
+                  tool('Bash', command='cat a.py | grep x; head -5 "c d.py"')]
+        self.assertEqual(nav.trial_cost(events)['files_read'], 4)
+
+    def test_a_missing_stream_is_unknown_not_zero(self):
+        base = Path(tempfile.mkdtemp())
+        (base / 'run.json').write_text(json.dumps({'results': [
+            {'case_id': 'c', 'status': 'completed', 'outcome': 'pass', 'event_stream': 'events/gone.jsonl', 'turns': 3, 'total_tokens': 9}]}))
+        rows = nav.summarize(nav.trials(base / 'run.json'))
+        self.assertEqual((rows['c']['tool_calls'], rows['c']['streams_missing']), (None, 1))
+        self.assertTrue(any('missing' in w for w in nav.compare(rows['c'], rows['c'])['warnings']))
+
     def test_malformed_events_count_nothing(self):
         self.assertEqual(nav.trial_cost(['text', {'type': 'assistant', 'message': 'x'}]),
                          {'tool_calls': 0, 'files_read': 0, 'searches': 0})
