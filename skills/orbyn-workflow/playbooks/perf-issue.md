@@ -90,6 +90,10 @@ the evidence supports. Sizes are reported cases, not targets.
    vectors. No measured case found: require your own benchmark and an allocation
    count before and after.
 
+For a web page (LCP, INP, CLS, long tasks, image and script priority), profile in the
+browser first, then take the fix from the `performance` guides in
+[orbyn-modern-web](../../orbyn-modern-web/SKILL.md).
+
 Stacking wins is normal: a search tool beat grep 2-10x on alternations by combining
 literal extraction, SIMD and a parallel walk. A vendor's "Nx faster" is a lead to
 verify on your workload, never a target.

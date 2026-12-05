@@ -92,6 +92,13 @@ When changing a run's result shape, update the owning runtime schema, derived sh
 
 Virtualize long lists. Do not keep closures or listeners alive past their owner; remove them on teardown. Compare heap snapshots by retained size after repeating one action to find leaks, and stream large payloads rather than buffering them.
 
+## Browser platform APIs
+
+For browser UI and client logic, find the platform's current way with
+[orbyn-modern-web](../../orbyn-modern-web/SKILL.md). When the DOM types lag a shipped
+attribute (`popover`, `commandfor`, `closedby`), spread it through a narrow cast at
+the element rather than dropping the feature or editing `@types/*`.
+
 ## Runtime and polyglot boundaries
 
 Use the [JavaScript reference](javascript.md) for runtime, cancellation and resource

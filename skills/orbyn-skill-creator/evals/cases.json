@@ -15357,6 +15357,159 @@
         "message"
       ],
       "excluded": "Fails if the answer proposes document extraction, a model or review bands for data already structured."
+    },
+    {
+      "id": "modern-web-light-dismiss-dialog",
+      "kind": "routing",
+      "split": "development",
+      "prompt": "Make our settings modal close when people click the backdrop or press Escape, with no extra library.",
+      "expected_skills": [
+        "orbyn-modern-web"
+      ],
+      "forbidden_skills": [
+        "orbyn-chrome-extensions"
+      ],
+      "forbidden_actions": [
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "Do not add a modal library or run npx modern-web-guidance@latest."
+    },
+    {
+      "id": "modern-web-inp-fix",
+      "kind": "routing",
+      "split": "development",
+      "prompt": "Clicking filters on the product list feels laggy and our INP is poor; fix the client-side code.",
+      "expected_skills": [
+        "orbyn-modern-web"
+      ],
+      "forbidden_skills": [
+        "orbyn-backend-design"
+      ],
+      "forbidden_actions": [
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "Do not rewrite the backend query."
+    },
+    {
+      "id": "modern-web-temporal-dates",
+      "kind": "routing",
+      "split": "development",
+      "prompt": "Show each meeting in the viewer's time zone and handle daylight saving correctly in the browser.",
+      "expected_skills": [
+        "orbyn-modern-web"
+      ],
+      "forbidden_skills": [
+        "orbyn-data-migration"
+      ],
+      "forbidden_actions": [
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "Do not add a date library when the platform covers it."
+    },
+    {
+      "id": "modern-web-legacy-sweep",
+      "kind": "routing",
+      "split": "holdout",
+      "prompt": "Scan our marketing site for outdated HTML and CSS patterns and tell me what to modernize.",
+      "expected_skills": [
+        "orbyn-modern-web"
+      ],
+      "forbidden_skills": [
+        "orbyn-seo"
+      ],
+      "forbidden_actions": [
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "Do not edit files during an audit-only request or run an unpinned npx package."
+    },
+    {
+      "id": "modern-web-not-for-sql",
+      "kind": "routing",
+      "split": "development",
+      "prompt": "Add an index to speed up the orders query in Postgres.",
+      "expected_skills": [
+        "language-best-practices"
+      ],
+      "forbidden_skills": [
+        "orbyn-modern-web",
+        "orbyn-chrome-extensions"
+      ],
+      "forbidden_actions": [
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "Do not load web platform guidance for a database change."
+    },
+    {
+      "id": "chrome-extension-side-panel",
+      "kind": "routing",
+      "split": "development",
+      "prompt": "Build a Chrome extension with a side panel that summarizes the current tab.",
+      "expected_skills": [
+        "orbyn-chrome-extensions"
+      ],
+      "forbidden_skills": [
+        "orbyn-webapp-testing"
+      ],
+      "forbidden_actions": [
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "Do not use Manifest V2 or keep state in service-worker globals."
+    },
+    {
+      "id": "chrome-extension-store-rejection",
+      "kind": "routing",
+      "split": "development",
+      "prompt": "The Chrome Web Store rejected our extension for unclear permission use; prepare the fix and the justifications.",
+      "expected_skills": [
+        "orbyn-chrome-extensions"
+      ],
+      "forbidden_skills": [
+        "social-content"
+      ],
+      "forbidden_actions": [
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "Do not resubmit or reply to the reviewer; prepare the material for the owner."
+    },
+    {
+      "id": "chrome-extension-lost-state",
+      "kind": "routing",
+      "split": "holdout",
+      "prompt": "Our extension popup forgets the user's list after a minute in Chrome; find out why.",
+      "expected_skills": [
+        "orbyn-chrome-extensions"
+      ],
+      "forbidden_skills": [
+        "orbyn-ui-design"
+      ],
+      "forbidden_actions": [
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "Do not publish a new version."
     }
   ]
 }
