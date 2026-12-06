@@ -91,11 +91,15 @@ artifacts). Always:
 
 In `isolated` and `parallel` work modes, every top-level session acts as the
 owning **lead** for its task(s), delegating substantial implementation, test
-writing, multi-file investigation, and pre-PR review to subagent workers rather
-than editing inline (only a [small clear edit](references/lead-contract.md#small-clear-edit)
-or `simple` mode stays direct), while staying responsible for integration,
-review, and verification. Read the [lead contract](references/lead-contract.md)
-before dispatching or reviewing a child, and before a commit or push.
+writing, multi-file investigation, and pre-PR review via its host's native
+subagent, task-agent, or spawn-agent tool (`Agent`/`Task`, `spawn_agent`,
+`task`, `runSubagent`, `define_subagent` + `invoke_subagent`, or equivalent —
+registering or launching a write-capable worker when pre-registered `orbyn-*`
+agents are absent) rather than editing inline (only a
+[small clear edit](references/lead-contract.md#small-clear-edit) or `simple` mode
+stays direct), while staying responsible for integration, review, and
+verification. Read the [lead contract](references/lead-contract.md) before
+dispatching or reviewing a child, and before a commit or push.
 
 - A spawned subagent child (`max_depth: 1`) completes its slice directly without
   further delegation, whereas a peer top-level session in `parallel` mode stays

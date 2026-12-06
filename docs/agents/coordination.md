@@ -4,9 +4,12 @@ In `isolated` and `parallel` modes, every top-level session acts as the owning
 lead and owns outcome, design, integration, review and actual delivery. Resolve
 the [harness](harness.md) before dispatch: it sets the tiers, `max_children`,
 `max_depth`, `read_only_children_extra` and `reviewer_children` for this
-repository. Whenever `max_children > 0` and the host supports subagents,
-delegate substantial implementation, test writing, multi-file investigation, and
-pre-PR review to bounded native subagents by default. A small clear edit stays
+repository. Whenever `max_children > 0` and the host supports subagents, delegate
+substantial implementation, test writing, multi-file investigation, and pre-PR
+review by default using the host's native subagent, task-agent, or spawn-agent
+tool (`Agent`/`Task`, `spawn_agent`, `task`, `runSubagent`, `define_subagent` +
+`invoke_subagent`, or equivalent — registering or launching a write-capable
+worker when pre-registered `orbyn-*` agents are absent). A small clear edit stays
 direct. Start with one child when slices are coupled or share files, launch
 parallel workers across independent slices or worktrees up to `max_children`
 when `max_children > 1`, and never exceed the resolved limits (defaults in the

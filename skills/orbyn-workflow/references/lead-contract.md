@@ -179,7 +179,7 @@ Cursor, Copilot, Antigravity and more) can run children too. On every host, take
 
    | The work | Use | On a host that |
    | --- | --- | --- |
-   | A piece of the current task whose result you need before you finish | A subagent (child) | Can run children in this turn (Claude's agent tool, Codex `spawn_agent`, OpenCode's task tool, Antigravity `define_subagent` + `invoke_subagent`) |
+   | A piece of the current task whose result you need before you finish | A subagent (child) | Any host with a subagent or custom-agent dispatch primitive (for example Claude's Agent tool, Codex `spawn_agent`, Gemini CLI subagents, Cursor/Copilot/OpenCode subagent or task tools, or dynamic registration such as Antigravity `define_subagent` + `invoke_subagent`) |
    | A task of its own that ends in its own branch or PR | A separate session | Can start sessions (linked or side sessions, cloud tasks), only in `parallel` mode or when the user asks |
    | Either, where the host has neither | Do it yourself, one task after another | Has neither |
 
@@ -194,28 +194,31 @@ Cursor, Copilot, Antigravity and more) can run children too. On every host, take
    [small clear edit](#small-clear-edit) needs no child. Only fall back to doing
    substantial work inline if `max_children` is `0`, all slots are full and the
    work cannot wait, or the host genuinely lacks any subagent primitive — state
-   that exact reason in one line and move on.
-2. **Pick the model.** Use the resolved tier where the host offers that model. On
-   Gemini CLI, `.gemini/agents/orbyn-*` pins the registry model while effort is
-   policy only. On Antigravity, there is no pre-registered write-capable
-   `orbyn-worker` subagent type out of the box (built-in types are read-only or
-   general, such as `research`, `browser`, and `self`): sessions must call
-   `define_subagent` once per session to register a worktree-scoped worker
-   (`Name: "orbyn-worker"`, `EnableWriteTools: true`,
-   `EnableSubagentTools: false`), then dispatch parallel slices via
-   `invoke_subagent` (`TypeName: "orbyn-worker"`, `Model: "inherit"` or closest
-   tier alias from `inherit`, `pro`, `flash`, `flash_lite`). Use
-   `TypeName: "research"` (`Model: "flash"`) for read-only scouts and a read-only
-   reviewer child (`TypeName: "research"`, `Model: "inherit"`) for pre-PR diff
-   review, and never silently fall back to inline coding just because
-   `orbyn-worker` is absent before `define_subagent` is called. On Cursor, Copilot and OpenCode,
-   the generated `orbyn-*` subagents run on the session's model (the library's
-   `docs/installation.md` lists each host's folder). Where the host cannot choose a
-   model, or the tier's models are not on it, the child runs on the session's own
-   model. That is allowed, because the name and announcement say so; it is a silent
-   substitution only when nobody is told. Set a model parameter only to a resolved
-   tier model or one the user named. With no effort control, write `Default` in the
-   Effort field.
+   that exact reason in one line and move on. Never treat a different tool name
+   or a missing pre-registered `orbyn-worker` label as "host cannot run
+   children": inspect the active tool list, map the role (`worker`, `scout`,
+   `reviewer`) to the host's native subagent/task/spawn tool, and delegate.
+2. **Pick the subagent and model.**
+
+   **Host delegation primitives:**
+
+   | Host | Native tool(s) | Worker / Scout / Reviewer dispatch |
+   | --- | --- | --- |
+   | Claude Code | `Agent` / `Task` | `.claude/agents/orbyn-worker`, `orbyn-scout`, `orbyn-lead` (or built-in write-capable / read-only subagent if project agents aren't loaded) |
+   | Codex | `spawn_agent` (`send_input`, `wait`, `close_agent`) | `.codex/agents/orbyn-worker.toml`, `orbyn-scout.toml`, `orbyn-lead.toml` (or role-scoped spawned agent) |
+   | Gemini CLI | Subagent dispatch (`@orbyn-*`) | `.gemini/agents/orbyn-worker.md`, `orbyn-scout.md`, `orbyn-lead.md` |
+   | Cursor | `Task` / subagent tool | `.cursor/agents/orbyn-worker.md`, `orbyn-scout.md`, `orbyn-lead.md` (or general subagent) |
+   | GitHub Copilot | Custom agent / subagent tool (`runSubagent` / `@orbyn-*`) | `.github/agents/orbyn-worker.agent.md`, `orbyn-scout.agent.md`, `orbyn-lead.agent.md` |
+   | OpenCode | `task` tool | `.opencode/agents/orbyn-worker.md`, `orbyn-scout.md`, `orbyn-lead.md` (`mode: subagent`) |
+   | Antigravity | `define_subagent` + `invoke_subagent` | Register `orbyn-worker` once (`EnableWriteTools: true`, `EnableSubagentTools: false`) and dispatch via `invoke_subagent`; `research` (`flash` scout / `inherit` reviewer) |
+   | Any other host | Inspect the session's active tool list for any subagent, task-agent, or spawn-agent primitive (`Task`, `Agent`, `spawn_agent`, `invoke_subagent`, `runSubagent`, `delegate`, or equivalent) | Use pre-registered `orbyn-*` when present, else register or invoke a write-capable worker (no recursive delegation) and read-only scout/reviewer directly |
+
+   **Never treat a different tool name or a missing pre-registered `orbyn-worker` label as "host cannot run children"** — inspect the active tool list, map the role (`worker`, `scout`, `reviewer`) to the host's native subagent/task/spawn tool, and delegate. Dispatch according to how the host provides subagents:
+   - **Hosts with registry-pinned project subagents** (Claude Code `.claude/agents/orbyn-*.md`, Codex `.codex/agents/orbyn-*.toml`, Gemini CLI `.gemini/agents/orbyn-*.md`): dispatch the generated `orbyn-worker`, `orbyn-scout`, and `orbyn-lead` directly (Gemini CLI pins `model` in frontmatter while effort is policy only).
+   - **Hosts with session-model project subagents** (Cursor `.cursor/agents/orbyn-*.md`, GitHub Copilot `.github/agents/orbyn-*.agent.md`, OpenCode `.opencode/agents/orbyn-*.md`): dispatch the generated `orbyn-*` subagents directly on the session's model (`docs/installation.md` lists every folder).
+   - **Hosts with dynamic or generic subagent primitives (no pre-registered project `orbyn-worker` file)** (such as Antigravity or any similar IDE/agent runtime): never treat the absence of a pre-registered `orbyn-worker` type as a reason to code inline; register or launch a worktree-scoped worker with write tools and no recursive delegation using the host's subagent primitive, plus read-only scouts and reviewers. For example, on Antigravity (whose built-in types such as `research`, `browser`, and `self` are read-only or general), call `define_subagent` once per session to register a worktree-scoped worker (`Name: "orbyn-worker"`, `EnableWriteTools: true`, `EnableSubagentTools: false`), then dispatch parallel slices via `invoke_subagent` (`TypeName: "orbyn-worker"`, `Model: "inherit"` or closest tier alias from `inherit`, `pro`, `flash`, `flash_lite`), using `TypeName: "research"` (`Model: "flash"`) for read-only scouts and `TypeName: "research"` (`Model: "inherit"`) for pre-PR diff review.
+
+   Where the host cannot choose a model, or the tier's models are not on it, the child runs on the session's own model. That is allowed, because the name and announcement say so; it is a silent substitution only when nobody is told. Set a model parameter only to a resolved tier model or one the user named. With no effort control, write `Default` in the Effort field.
 3. **Announce it.** In the same message as the spawn, tell the user the child's full
    name and task in one line. When it returns, say in one line what it found or
    changed. A child the user never hears about is a defect, even when its work is good.

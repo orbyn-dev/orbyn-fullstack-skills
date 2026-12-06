@@ -52,10 +52,13 @@ changes, user data and configuration.
   [workflow](skills/orbyn-workflow/SKILL.md) and
   [lead contract](skills/orbyn-workflow/references/lead-contract.md), delegating
   substantial implementation, test writing, multi-file investigation, and pre-PR
-  review to subagent workers rather than editing inline (only a small clear edit
-  — a few lines in 1–2 files with no new test or behavior — or `simple` mode stays
-  direct); a spawned child completes its assigned slice directly and follows its
-  brief.
+  review via its host's native subagent, task-agent, or spawn-agent tool
+  (`Agent`/`Task`, `spawn_agent`, `task`, `runSubagent`, `define_subagent` +
+  `invoke_subagent`, or equivalent — registering or launching a write-capable
+  worker when pre-registered `orbyn-*` agents are not present) rather than
+  editing inline (only a small clear edit — a few lines in 1–2 files with no new
+  test or behavior — or `simple` mode stays direct); a spawned child completes
+  its assigned slice directly and follows its brief.
 - Read only the skills relevant to the task; never load every skill or install a
   runtime provider merely because a skill mentions it. Implementation goes through
   [language guidance](skills/language-best-practices/SKILL.md); a requested
