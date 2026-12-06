@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 PORTABLE = [f'{folder}/orbyn-{name}{suffix}' for folder, suffix in
-            [('.cursor/agents', '.md'), ('.github/agents', '.agent.md'), ('.opencode/agents', '.md'), ('.gemini/agents', '.md')]
+            [('.cursor/agents', '.md'), ('.github/agents', '.agent.md'), ('.opencode/agents', '.md')]
             for name in ('lead', 'worker', 'scout')]
 
 class ModelRegistryTests(unittest.TestCase):
@@ -26,6 +26,8 @@ class ModelRegistryTests(unittest.TestCase):
                          '.codex/agents/orbyn-scout.toml', '.codex/agents/orbyn-worker.toml',
                          '.claude/agents/orbyn-lead.md', '.claude/agents/orbyn-scout.md',
                          '.claude/agents/orbyn-worker.md',
+                         '.gemini/agents/orbyn-lead.md', '.gemini/agents/orbyn-scout.md',
+                         '.gemini/agents/orbyn-worker.md',
                          'skills/orbyn-workflow/scripts/harness.py',
                          'skills/orbyn-workflow/references/harness-defaults.json'] + PORTABLE:
             dest = self.root/relative
@@ -73,6 +75,11 @@ class ModelRegistryTests(unittest.TestCase):
             text = (self.root/f'.claude/agents/orbyn-{name}.md').read_text()
             self.assertIn(f'model: {model}\n',text)
             self.assertIn('disallowedTools: Agent, Task',text)
+        for name,model,effort in [('lead','gemini-4-neon','high'),('worker','gemini-4-hydrogen','medium'),
+                                  ('scout','gemini-4-hydrogen','low')]:
+            text = (self.root/f'.gemini/agents/orbyn-{name}.md').read_text()
+            self.assertIn(f'model: {model}\n',text)
+            self.assertIn(f'follow the resolved effort ({effort}) as policy',text)
         after = json.loads(settings_path.read_text())
         self.assertEqual(after['permissions'],{'allow':['Bash(ls)']})
         self.assertEqual(after['env']['FOREIGN'],'kept')
@@ -129,9 +136,9 @@ class ModelRegistryTests(unittest.TestCase):
         self.assertIn('model = "gpt-fixture" # reviewed "pin"\n', config.read_text())
         self.assertEqual(tomllib.loads(config.read_text())['model'], 'gpt-fixture')
 
-    def test_parent_default_must_be_the_lead_tier_for_either_host(self):
+    def test_parent_default_must_be_the_lead_tier_for_every_host(self):
         original=self.source.read_bytes()
-        for host in ['codex','claude']:
+        for host in ['codex','claude','gemini']:
             for name in ['orbyn-worker','orbyn-scout']:
                 with self.subTest(host=host,name=name):
                     self.source.write_bytes(original)
@@ -171,10 +178,10 @@ class ModelRegistryTests(unittest.TestCase):
         self.run_sync('--write')
         self.run_sync('--check')
 
-    def test_every_agent_requires_both_providers_before_any_writes(self):
+    def test_every_agent_requires_all_providers_before_any_writes(self):
         original=self.source.read_bytes()
         for name in ['orbyn-lead','orbyn-worker','orbyn-scout']:
-            for host in ['codex','claude']:
+            for host in ['codex','claude','gemini']:
                 with self.subTest(name=name,host=host):
                     self.source.write_bytes(original)
                     self.change(lambda d:d['agents'][name].pop(host))
@@ -185,20 +192,22 @@ class ModelRegistryTests(unittest.TestCase):
     def test_accelerated_or_human_only_model_in_any_tier_is_rejected_atomically(self):
         original=self.source.read_bytes()
         for name in ['orbyn-lead','orbyn-worker','orbyn-scout']:
-            for model in ['gpt-6-astra','gpt-6.1-terra-fast','priority-model']:
-                with self.subTest(name=name,model=model):
+            for provider,model in [('codex','gpt-6-astra'),('codex','gpt-6.1-terra-fast'),
+                                   ('codex','priority-model'),('gemini','gemini-4-carbon')]:
+                with self.subTest(name=name,provider=provider,model=model):
                     self.source.write_bytes(original)
-                    self.change(lambda d:d['agents'][name]['codex'].update(model=model))
+                    self.change(lambda d:d['agents'][name][provider].update(model=model))
                     before=self.snapshot()
                     self.run_sync('--write',ok=False)
                     self.assertEqual(before,self.snapshot())
 
     def test_effort_above_a_models_cap_is_rejected_atomically(self):
         original=self.source.read_bytes()
-        for name,host in [('orbyn-lead','codex'),('orbyn-worker','codex'),('orbyn-worker','claude')]:
-            with self.subTest(name=name,host=host):
+        for name,host,effort in [('orbyn-lead','codex','high'),('orbyn-worker','codex','high'),
+                                 ('orbyn-worker','claude','high'),('orbyn-lead','gemini','xhigh')]:
+            with self.subTest(name=name,host=host,effort=effort):
                 self.source.write_bytes(original)
-                self.change(lambda d:d['agents'][name][host].update(effort='high'))
+                self.change(lambda d:d['agents'][name][host].update(effort=effort))
                 before=self.snapshot()
                 result=self.run_sync('--write',ok=False)
                 self.assertIn('cap',result.stderr)
@@ -261,8 +270,7 @@ class ModelRegistryTests(unittest.TestCase):
     def test_portable_hosts_get_subagents_on_the_session_model(self):
         for relative, head in [('.cursor/agents/orbyn-scout.md', 'model: inherit\n'),
                                ('.github/agents/orbyn-scout.agent.md', 'name: orbyn-scout\n'),
-                               ('.opencode/agents/orbyn-scout.md', 'mode: subagent\n'),
-                               ('.gemini/agents/orbyn-scout.md', 'name: orbyn-scout\n')]:
+                               ('.opencode/agents/orbyn-scout.md', 'mode: subagent\n')]:
             with self.subTest(relative=relative):
                 path = self.root/relative
                 path.unlink()
@@ -273,6 +281,13 @@ class ModelRegistryTests(unittest.TestCase):
                 self.assertIn("session's model", text)
                 self.assertNotIn('Use the model and effort declared', text)
                 self.assertNotIn('model: haiku', text)
+        gemini_scout = self.root/'.gemini/agents/orbyn-scout.md'
+        gemini_scout.unlink()
+        self.assertIn('.gemini/agents/orbyn-scout.md', self.run_sync('--check', ok=False).stderr)
+        self.run_sync('--write')
+        gemini_text = gemini_scout.read_text()
+        self.assertIn('model: gemini-4-hydrogen\n', gemini_text)
+        self.assertIn('follow the resolved effort (low) as policy', gemini_text)
         self.run_sync('--check')
 
     def test_a_users_own_agents_in_shared_host_folders_are_left_alone(self):

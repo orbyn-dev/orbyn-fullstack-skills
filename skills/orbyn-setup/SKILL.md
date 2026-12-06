@@ -1,6 +1,6 @@
 ---
 name: orbyn-setup
-description: "Prepare the nested Orbyn Engineering workspace, inspect target instructions and skills in place, and verify isolation without installing shared skills into target repositories. Also lays out a project's root and nested AGENTS.md files."
+description: "Prepare the nested Orbyn Engineering workspace, inspect target instructions and skills in place, verify isolation without installing shared skills, and lay out or prune a project's agent-facing instructions into checks and blinded ablation."
 ---
 
 # Nested workspace setup

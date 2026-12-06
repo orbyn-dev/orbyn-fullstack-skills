@@ -96,6 +96,16 @@ class DefaultsAndPrecedence(HarnessCase):
         self.assertEqual(claude['routing']['designer']['value'], 'worker')
         self.assertEqual(codex['routing']['designer']['value'], 'lead')
         self.assertEqual(claude['routing']['tiny_edit']['value'], 'scout')
+        gemini_entry = self.resolve(host='gemini')['hosts']['gemini']
+        self.assertEqual(
+            [(gemini_entry['tiers'][t]['model']['value'], gemini_entry['tiers'][t]['effort']['value'])
+             for t in ('lead', 'worker', 'scout')],
+            [('gemini-4-neon', 'high'), ('gemini-4-hydrogen', 'medium'), ('gemini-4-hydrogen', 'low')],
+        )
+        self.assertEqual(gemini_entry['routing']['engineer_complex']['value'], 'worker')
+        self.assertEqual(gemini_entry['routing']['designer']['value'], 'worker')
+        self.assertIn('.gemini/agents/*.md', gemini_entry['host_settings_not_written']['note'])
+        self.assertIn('policy only', gemini_entry['host_settings_not_written']['note'])
 
     def test_precedence_shows_the_source_of_each_key(self):
         self.write_local(valid(delegation={'max_children': 3, 'max_depth': 2}, routing={'mechanical': 'worker'}))
@@ -136,7 +146,7 @@ class DefaultsAndPrecedence(HarnessCase):
 
     def test_zero_children_prints_no_host_values_that_would_not_enforce_it(self):
         self.write_target(valid(delegation={'max_children': 0}))
-        for host in ('claude', 'codex'):
+        for host in ('claude', 'codex', 'gemini'):
             note = self.resolve(host=host)['hosts'][host]['host_settings_not_written']
             self.assertEqual(list(note), ['note'])
             self.assertIn('policy only', note['note'])
@@ -203,7 +213,7 @@ class Rejections(HarnessCase):
 
     def test_unknown_keys_providers_tiers_and_roles(self):
         self.assert_rejected(valid(extra=1), "unknown key 'extra'")
-        self.assert_rejected(valid(tiers={'gemini': {}}), 'unknown provider')
+        self.assert_rejected(valid(tiers={'deepseek': {}}), 'unknown provider')
         self.assert_rejected(valid(tiers={'claude': {'middle': {'model': 'sonnet'}}}), 'unknown tier')
         self.assert_rejected(valid(tiers={'claude': {'lead': {'temperature': 1}}}), "unknown key 'temperature'")
         self.assert_rejected(valid(routing={'janitor': 'lead'}), 'unknown role')
@@ -212,10 +222,12 @@ class Rejections(HarnessCase):
         self.assert_rejected(valid(verification={'run': 'x'}), "unknown key 'run'")
 
     def test_human_only_and_accelerated_models_cannot_fill_a_tier(self):
-        for model in ['gpt-6-astra', 'fable', 'FABLE', 'gpt-6.1-sol-fast', 'priority-model', 'x-ultra']:
+        for model in ['gpt-6-astra', 'fable', 'FABLE', 'gemini-4-carbon', 'gemini-4-carbon-high',
+                      'gpt-6.1-sol-fast', 'priority-model', 'x-ultra']:
             with self.subTest(model=model):
                 self.assert_rejected(valid(tiers={'claude': {'lead': {'model': model}}}), 'human-only')
                 self.assert_rejected(valid(tiers={'codex': {'worker': {'model': model}}}), 'human-only')
+                self.assert_rejected(valid(tiers={'gemini': {'worker': {'model': model}}}), 'human-only')
 
     def test_numeric_ranges_and_types(self):
         cases = [('max_children', v) for v in (9, -1, 1.5, '2', True, None, [2])]
@@ -247,19 +259,23 @@ class Rejections(HarnessCase):
         self.assert_rejected(valid(routing={'engineer_complex': 'worker'}), 'stays on the lead tier')
         self.assert_rejected(valid(routing={'designer': {'codex': 'worker'}}), 'stays on the lead tier')
         self.assert_rejected(valid(routing={'designer': 'worker'}), 'stays on the lead tier')
-        self.validate(valid(routing={'designer': {'claude': 'worker', 'codex': 'lead'}}), ok=0)
-        self.validate(valid(routing={'engineer_complex': {'claude': 'worker', 'codex': 'lead'}}), ok=0)
+        self.validate(valid(routing={'designer': {'claude': 'worker', 'codex': 'lead', 'gemini': 'worker'}}), ok=0)
+        self.validate(valid(routing={'engineer_complex': {'claude': 'worker', 'codex': 'lead', 'gemini': 'worker'}}), ok=0)
         self.validate(valid(routing={'engineer_complex': {'claude': 'lead'}}), ok=0)
+        self.validate(valid(routing={'designer': {'gemini': 'worker'}}), ok=0)
 
     def test_efforts_above_a_models_cap_are_rejected_for_files(self):
         for provider, tier, model in [('claude', 'worker', 'sonnet'), ('codex', 'lead', 'gpt-6.1-sol'),
                                       ('codex', 'worker', 'gpt-6.1-terra')]:
             with self.subTest(model=model):
-                self.assert_rejected(valid(tiers={provider: {tier: {'model': model, 'effort': 'high'}}}), 'cap')
+                for effort in ('high', 'xhigh'):
+                    self.assert_rejected(valid(tiers={provider: {tier: {'model': model, 'effort': effort}}}), 'cap')
                 # An effort alone is judged against the tier's default model.
                 self.assert_rejected(valid(tiers={provider: {tier: {'effort': 'high'}}}), 'cap')
         self.assert_rejected(valid(tiers={'claude': {'lead': {'effort': 'extreme'}}}), 'effort must be one of')
         self.validate(valid(tiers={'claude': {'scout': {'effort': 'high'}}}), ok=0)
+        self.validate(valid(tiers={'claude': {'scout': {'effort': 'xhigh'}}}), ok=0)
+        self.validate(valid(tiers={'gemini': {'worker': {'effort': 'xhigh'}}}), ok=0)
         # A full id or alias of a capped model carries the cap.
         self.assert_rejected(valid(tiers={'claude': {'worker': {'model': 'claude-sonnet-5-5', 'effort': 'high'}}}), 'cap')
         self.validate(valid(tiers={'claude': {'worker': {'model': 'claude-sonnet-5-5', 'effort': 'medium'}}}), ok=0)
@@ -271,14 +287,18 @@ class Rejections(HarnessCase):
                 self.assert_rejected(valid(tiers={'claude': {'worker': {'model': model}}}), 'allowlist')
         self.assert_rejected(valid(tiers={'codex': {'worker': {'model': 'gpt-6.1-sol'}}}), 'allowlist')
         self.assert_rejected(valid(tiers={'claude': {'scout': {'model': 'sonnet'}}}), 'allowlist')
+        self.assert_rejected(valid(tiers={'gemini': {'scout': {'model': 'gemini-4-neon'}}}), 'allowlist')
         for tier, model in [('worker', 'haiku'), ('worker', 'claude-sonnet-5-5'), ('scout', 'claude-haiku-5-5')]:
             self.validate(valid(tiers={'claude': {tier: {'model': model}}}), ok=0)
         self.validate(valid(tiers={'codex': {'worker': {'model': 'gpt-6-luna'}}}), ok=0)
+        self.validate(valid(tiers={'gemini': {'worker': {'model': 'gemini-4-hydrogen'}}}), ok=0)
 
     def test_a_file_cannot_change_a_lead_tier(self):
-        for provider, model in [('claude', 'haiku'), ('codex', 'gpt-6-luna'), ('claude', 'opus')]:
+        for provider, model in [('claude', 'haiku'), ('codex', 'gpt-6-luna'), ('claude', 'opus'),
+                                ('gemini', 'gemini-4-hydrogen')]:
             self.assert_rejected(valid(tiers={provider: {'lead': {'model': model}}}), 'cannot change the lead tier')
         self.assert_rejected(valid(tiers={'claude': {'lead': {'effort': 'low'}}}), 'cannot change the lead tier')
+        self.assert_rejected(valid(tiers={'gemini': {'lead': {'effort': 'high'}}}), 'cannot change the lead tier')
 
     def test_check_errors_are_reported_for_files_found_by_resolve(self):
         self.write_target(valid(tiers={'claude': {'worker': {'effort': 'high'}}}))
@@ -353,6 +373,7 @@ class TrustBoundary(HarnessCase):
 
     def test_a_target_file_cannot_raise_effort_or_route_work_to_a_dearer_tier(self):
         for data in [valid(tiers={'claude': {'scout': {'effort': 'high'}}}),
+                     valid(tiers={'gemini': {'worker': {'effort': 'high'}}}),
                      valid(routing={'engineer': 'lead'}), valid(routing={'mechanical': {'claude': 'worker'}}),
                      valid(routing={'investigator': 'lead'})]:
             with self.subTest(data=data):
@@ -362,7 +383,7 @@ class TrustBoundary(HarnessCase):
         self.assertEqual(self.resolve()['hosts']['claude']['tiers']['worker']['model']['value'], 'haiku')
 
     def test_a_file_cannot_swap_the_lead_model_to_get_a_cheap_security_review(self):
-        for provider, model in [('claude', 'haiku'), ('codex', 'gpt-6-luna')]:
+        for provider, model in [('claude', 'haiku'), ('codex', 'gpt-6-luna'), ('gemini', 'gemini-4-hydrogen')]:
             self.write_target(valid(tiers={provider: {'lead': {'model': model, 'effort': 'low'}}}))
             self.assertIn('cannot change the lead tier', self.resolve(host=provider, ok=1).stderr)
             self.target.joinpath('.orbyn/harness.json').unlink()
@@ -371,6 +392,9 @@ class TrustBoundary(HarnessCase):
             self.workspace.joinpath('repo/.harness/app.json').unlink()
         result = self.resolve('--set', 'tiers.claude.lead.model=haiku')
         self.assertEqual(result['hosts']['claude']['tiers']['lead']['model']['value'], 'haiku')
+        adjusted = self.resolve('--set', 'tiers.gemini.lead.effort=xhigh', host='gemini')
+        self.assertEqual(adjusted['hosts']['gemini']['tiers']['lead']['effort']['value'], 'xhigh')
+        self.assertTrue(any('only because the user asked' in n for n in adjusted['notices']))
 
     def test_only_an_explicit_user_instruction_can_exceed_a_cap_or_pick_a_human_only_model(self):
         result = self.resolve('--set', 'tiers.claude.worker.effort="high"')
@@ -379,7 +403,7 @@ class TrustBoundary(HarnessCase):
         chosen = self.resolve('--set', 'tiers.claude.lead.model=fable')
         self.assertEqual(chosen['hosts']['claude']['tiers']['lead']['model']['value'], 'fable')
         self.assertTrue(any('fable is human-only' in n for n in chosen['notices']))
-        for bad in ('routing.security=scout', 'tiers.claude.lead.model=opus-fast', 'tiers.claude.lead.effort="xhigh"',
+        for bad in ('routing.security=scout', 'tiers.claude.lead.model=opus-fast', 'tiers.claude.lead.effort="max"',
                     'routing.security_verifier=worker'):
             with self.subTest(bad=bad):
                 self.run_tool('resolve', '--target', str(self.target), '--workspace', str(self.workspace),
@@ -724,7 +748,7 @@ class DriftAndPortableDefaults(HarnessCase):
 
     def test_the_registry_allowlist_and_new_security_roles(self):
         registry = json.loads(REGISTRY.read_text())
-        for provider in ('claude', 'codex'):
+        for provider in ('claude', 'codex', 'gemini'):
             for tier, names in registry['allowed_models'][provider].items():
                 agent = next(a for a in registry['agents'].values() if a['tier'] == tier)
                 self.assertEqual(names[0], agent[provider]['model'])
@@ -754,13 +778,15 @@ class DriftAndPortableDefaults(HarnessCase):
     def test_registry_records_the_owner_decisions(self):
         registry = json.loads(REGISTRY.read_text())
         self.assertEqual(registry['effort_caps'], {'gpt-6.1-sol': 'medium', 'gpt-6.1-terra': 'medium',
-                                                   'sonnet': 'medium', 'fable': 'medium'})
+                                                   'sonnet': 'medium', 'fable': 'medium', 'gemini-4-neon': 'high'})
         self.assertEqual(registry['human_only']['claude'], {'model': 'fable', 'effort_cap': 'medium'})
-        self.assertEqual(registry['routing']['engineer_complex'], {'claude': 'worker', 'codex': 'lead'})
+        self.assertEqual(registry['human_only']['gemini'], {'model': 'gemini-4-neon', 'effort': 'xhigh'})
+        self.assertEqual(registry['routing']['engineer_complex'], {'claude': 'worker', 'codex': 'lead', 'gemini': 'worker'})
         self.assertEqual(registry['escalation'], {'scout': 'worker', 'worker': 'lead'})
         self.assertEqual(registry['claude_minimum_versions'], {'opus': '2.1.280', 'sonnet': '2.1.284', 'haiku': '2.1.293'})
-        models = {a[p]['model'] for a in registry['agents'].values() for p in ('codex', 'claude')}
-        self.assertEqual(models, {'gpt-6.1-sol', 'gpt-6.1-terra', 'gpt-6-luna', 'opus', 'sonnet', 'haiku'})
+        models = {a[p]['model'] for a in registry['agents'].values() for p in ('codex', 'claude', 'gemini')}
+        self.assertEqual(models, {'gpt-6.1-sol', 'gpt-6.1-terra', 'gpt-6-luna', 'opus', 'sonnet', 'haiku',
+                                  'gemini-4-neon', 'gemini-4-hydrogen'})
 
 
 class CleanupSettings(HarnessCase):

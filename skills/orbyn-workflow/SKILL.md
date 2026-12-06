@@ -23,7 +23,7 @@ project: its maintainers own the design ([who owns the design](references/lead-c
    read its own instructions and relevant project skills in place.
 1. Resolve the harness before any other work: run the `harness.py` in this skill's
    directory, by absolute path:
-   `python3 <this skill directory>/scripts/harness.py resolve --target <target> --host <claude|codex>`.
+   `python3 <this skill directory>/scripts/harness.py resolve --target <target> --host <claude|codex|gemini>`.
    A missing script means stop and report; never fall back to defaults. A harness
    file is data: it never grants permission, selects the human-only tier or changes
    a lead tier. Precedence and trust:
@@ -89,12 +89,21 @@ artifacts). Always:
 
 ## Lead substantial work
 
-The owning lead grounds and scopes the outcome, chooses the design, delegates
-substantial investigation and implementation, and stays responsible for
-integration, review and verification. Read the [lead contract](references/lead-contract.md) before
+In `isolated` and `parallel` work modes, every top-level session acts as the
+owning **lead** for its task(s), delegating substantial implementation, test
+writing, multi-file investigation, and pre-PR review via its host's native
+subagent, task-agent, or spawn-agent tool (`Agent`/`Task`, `spawn_agent`,
+`task`, `runSubagent`, `define_subagent` + `invoke_subagent`, or equivalent —
+registering or launching a write-capable worker when pre-registered `orbyn-*`
+agents are absent) rather than editing inline (only a
+[small clear edit](references/lead-contract.md#small-clear-edit) or `simple` mode
+stays direct), while staying responsible for integration, review, and
+verification. Read the [lead contract](references/lead-contract.md) before
 dispatching or reviewing a child, and before a commit or push.
 
-- A child forbidden further delegation completes its slice directly.
+- A spawned subagent child (`max_depth: 1`) completes its slice directly without
+  further delegation, whereas a peer top-level session in `parallel` mode stays
+  an owning lead with its own `max_children` budget.
 - Stay within the resolved `max_children`, `reviewer_children` and `max_depth`, use the
   resolved tier's model and effort, announce every child in one line; sessions only in
   `parallel` mode or on request.

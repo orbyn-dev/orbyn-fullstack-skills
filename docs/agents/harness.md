@@ -13,14 +13,18 @@ How any request flows. Each step has one owner; this page only links them.
    answer with `harness.py setup`, and use `isolated` for the task if nobody can
    answer.
 2. **Classify size.** A small clear edit stays direct in every work mode. Substantial work follows
-   the [workflow](../../skills/orbyn-workflow/SKILL.md).
+   the [workflow](../../skills/orbyn-workflow/SKILL.md), where in `isolated` and
+   `parallel` modes every top-level session acts as an owning lead.
 3. **Pick the playbook.** The workflow's playbook table owns the choice.
 4. **Assign tiers.** Use the resolved routing: lead for decisions, worker for
    assigned implementation, scout for bounded mechanical work. The tier cards are
    in [roles](roles.md) and [model policy](model-policy.md#which-tier-does-what).
-5. **Delegate within limits.** Never exceed the resolved `max_children`,
-   `max_depth`, `read_only_children_extra` and `reviewer_children`. See [coordination](coordination.md)
-   and the [lead contract](../../skills/orbyn-workflow/references/lead-contract.md).
+5. **Delegate within limits.** In `isolated` and `parallel` modes, top-level leads
+   delegate substantial work by default across every host with a subagent primitive.
+   Never exceed the resolved `max_children`, `max_depth`,
+   `read_only_children_extra` and `reviewer_children`. See
+   [coordination](coordination.md) and the
+   [lead contract](../../skills/orbyn-workflow/references/lead-contract.md).
 6. **Integrate and review.** The lead reads the actual diffs. Escalate a failed or
    ambiguous worker one tier to lead and record why.
 7. **Verify.** Proportional checks, plus any `required_checks` the user authorises.

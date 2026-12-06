@@ -1565,6 +1565,20 @@
           "source": "https://github.com/cursor/plugins/tree/b7b93c36be9bcc36a74db438e0fd385d660bc559",
           "revision": "b7b93c36be9bcc36a74db438e0fd385d660bc559",
           "relationship": "reviewed 2026-11-29 (pstack 0.15.48); worker-rule briefs, multi-phase plan and statechart fixes were already covered, model routing is not applicable; no source text or code imported; not an advance of original import pins"
+        },
+        {
+          "credit": "Lauren Tan (pstack); Copyright (c) 2026 Lauren Tan",
+          "source": "https://github.com/cursor/plugins/blob/ab87fbc2134ca71833bfb23e44ac4cb398960053/pstack/skills/no-prose/SKILL.md",
+          "revision": "ab87fbc2134ca71833bfb23e44ac4cb398960053",
+          "license": "MIT",
+          "relationship": "reviewed-inspiration (observed 2026-12-06); independently authored discoverability description, guardrail enforcement protection, always-on root vs on-demand routing, stop-early audit rules, active-read vs system-prompt transcript checks, and scorecard defect reporting in SKILL.md and references/prune-instructions.md; no upstream text imported and original import pin unchanged"
+        },
+        {
+          "credit": "Lauren Tan (pstack); Copyright (c) 2026 Lauren Tan",
+          "source": "https://github.com/cursor/plugins/blob/ab87fbc2134ca71833bfb23e44ac4cb398960053/pstack/skills/poteto-mode/playbooks/eval.md",
+          "revision": "ab87fbc2134ca71833bfb23e44ac4cb398960053",
+          "license": "MIT",
+          "relationship": "reviewed-inspiration (observed 2026-12-06); independently authored pairwise A/B order-swapping, verbosity-bias, and intention-to-treat controls in references/prune-instructions.md; no upstream text imported and original import pin unchanged"
         }
       ],
       "authoring": [
@@ -1671,6 +1685,13 @@
           "effort": "medium",
           "date": "2026-12-05",
           "scope": "Method to prune a project's agent text, turn rules into checks and prove what stays with a blinded eval"
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead)",
+          "effort": "high",
+          "date": "2026-12-06",
+          "scope": "Update SKILL.md description for instruction pruning/ablation discoverability and strengthen references/prune-instructions.md with guardrail protection, root-vs-on-demand routing, stop-early audit rules, active-read vs system-prompt transcript checks, pairwise order-swapping/verbosity/intention-to-treat controls, and scorecard defect reporting"
         }
       ],
       "reviewed_inspiration": [
@@ -1728,6 +1749,20 @@
           "source": "https://github.com/cursor/plugins/tree/b7b93c36be9bcc36a74db438e0fd385d660bc559",
           "revision": "b7b93c36be9bcc36a74db438e0fd385d660bc559",
           "relationship": "reviewed 2026-11-29 (pstack 0.15.48); worker-rule briefs, multi-phase plan and statechart fixes were already covered, model routing is not applicable; no source text or code imported; not an advance of original import pins"
+        },
+        {
+          "credit": "Lauren Tan (pstack); Copyright (c) 2026 Lauren Tan",
+          "source": "https://github.com/cursor/plugins/blob/ab87fbc2134ca71833bfb23e44ac4cb398960053/pstack/skills/no-prose/SKILL.md",
+          "revision": "ab87fbc2134ca71833bfb23e44ac4cb398960053",
+          "license": "MIT",
+          "relationship": "reviewed-inspiration (observed 2026-12-06); independently authored active-read vs system-prompt transcript distinction and branch/SHA/note stripping in references/evaluations.md; no upstream text imported"
+        },
+        {
+          "credit": "Lauren Tan (pstack); Copyright (c) 2026 Lauren Tan",
+          "source": "https://github.com/cursor/plugins/blob/ab87fbc2134ca71833bfb23e44ac4cb398960053/pstack/skills/poteto-mode/playbooks/eval.md",
+          "revision": "ab87fbc2134ca71833bfb23e44ac4cb398960053",
+          "license": "MIT",
+          "relationship": "reviewed-inspiration (observed 2026-12-06); independently authored cross-condition transcript contamination checks, pairwise A/B order-swapping, verbosity-bias checks, and intention-to-treat reporting in references/evaluations.md; no upstream text imported"
         }
       ],
       "authoring": [
@@ -2170,6 +2205,13 @@
           "effort": "medium",
           "date": "2026-12-05",
           "scope": "Routing eval cases for the ambition sweep playbook: a trigger and an adjacent non-trigger"
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead)",
+          "effort": "high",
+          "date": "2026-12-06",
+          "scope": "Strengthen Candidate context and judge leakage in references/evaluations.md with active-read vs system-prompt transcript distinction, cross-condition contamination checks, branch/SHA/note stripping, pairwise order-swapping/verbosity checks, and intention-to-treat reporting"
         },
         {
           "tool": "Claude Code",
@@ -3817,6 +3859,34 @@
           "effort": "medium",
           "date": "2026-12-05",
           "scope": "Ambition sweep playbook: safety net first, delete in measured batches, then speed, scorecard and measured-limit rule; routed from the playbook table"
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead)",
+          "effort": "xhigh",
+          "date": "2026-12-06",
+          "scope": "Add Google/Gemini provider (gemini-4-neon lead at xhigh, gemini-4-neon worker at medium, gemini-4-hydrogen scout at medium, gemini-4-carbon human-only) and xhigh effort support to harness.py and workflow references"
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead)",
+          "effort": "high",
+          "date": "2026-12-06",
+          "scope": "Downgrade default Gemini lead effort in harness-defaults.json from xhigh to high"
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead)",
+          "effort": "high",
+          "date": "2026-12-06",
+          "scope": "Establish universal cross-host/harness default lead delegation for top-level sessions (including peer lead budgets in parallel mode), generated orbyn-lead definitions across all 6 host directories, dynamic-subagent hosts (e.g. Antigravity), and strict inline fallback rules"
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead)",
+          "effort": "high",
+          "date": "2026-12-06",
+          "scope": "Lower Gemini worker to gemini-4-hydrogen (medium) and Antigravity worker alias to flash, lower Gemini scout effort to low, and replace gemini-4-carbon human-only tier with gemini-4-neon (xhigh) under a high effort cap"
         }
       ]
     },
@@ -4617,6 +4687,13 @@
           "source": "https://github.com/cursor/plugins/tree/b7b93c36be9bcc36a74db438e0fd385d660bc559",
           "revision": "b7b93c36be9bcc36a74db438e0fd385d660bc559",
           "relationship": "adapted 2026-11-29 (pstack 0.15.48); sentence-patterns reference adapted from the unslop and technical-writing skills under MIT with the existing notice; not an advance of original import pins"
+        },
+        {
+          "credit": "Lauren Tan (pstack); Copyright (c) 2026 Lauren Tan",
+          "source": "https://github.com/cursor/plugins/blob/ab87fbc2134ca71833bfb23e44ac4cb398960053/pstack/skills/no-prose/SKILL.md",
+          "revision": "ab87fbc2134ca71833bfb23e44ac4cb398960053",
+          "license": "MIT",
+          "relationship": "reviewed-inspiration (observed 2026-12-06); cross-link in Scope and owners to orbyn-setup references/prune-instructions.md for agent-facing instruction pruning and blinded ablation; independently authored, no upstream text imported and original import pin unchanged"
         }
       ],
       "authoring": [
@@ -4667,6 +4744,13 @@
           "effort": "medium",
           "date": "2026-12-05",
           "scope": "Comment-or-check rule: turn banning comments into checks"
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead)",
+          "effort": "high",
+          "date": "2026-12-06",
+          "scope": "Add Scope and owners cross-link from unslop to orbyn-setup/references/prune-instructions.md for agent-facing instruction pruning and blinded ablation"
         }
       ]
     },

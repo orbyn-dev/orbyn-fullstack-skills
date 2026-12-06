@@ -24,8 +24,23 @@ Count source comments that give orders ("do not call X here").
 A comment that bans something follows
 [comment or check](../../unslop/references/source-comments.md#comment-or-check).
 Permission, safety and legal rules stay until a check enforces them; sample tasks
-may never exercise them ([why](agent-instructions.md#write-each-file)). Do not
-restate that rule here.
+may never exercise them ([why](agent-instructions.md#write-each-file)).
+
+- Guardrails require real enforcement first: never drop a security, runtime, or
+  operations safeguard based on an unverified sketch or unedited files you only
+  skimmed. Leave it intact until actual checks live in the repository and catch a
+  planted breach.
+- Keep always-loaded root instructions (`AGENTS.md`, `CLAUDE.md`) brief, holding
+  only irreducible rules checks cannot express. Route specialized, task-bound
+  judgment into path-scoped rules or skills loaded on demand rather than
+  swelling root context.
+
+Exit early when ablation adds no signal: if nothing remains after pruning, or a
+single brief file keeps only terse safety or policy constraints that no check
+can verify, finish with a tight summary and skip byte tables or ablation blocks.
+For audit-only requests spanning several documents, finish with a short link to
+Step 3 covering whatever prose stayed instead of drafting an unexecuted eval
+plan.
 
 ## 3. Prove what remains earns its place
 
@@ -50,17 +65,28 @@ evaluation as inconclusive." Then:
 - 3 fresh trials per set, same model and effort: 9 runs per task. If the run cap
   cannot cover them, ask the owner for a larger cap or report that the
   evaluation could not be completed. Never cut trials to fit.
-- Open each transcript and note which files were actually read.
-- Grade blind: strip the set name before grading.
+- Audit each raw transcript for real file reads and leaks: separate documents
+  the candidate explicitly opened from files injected passively via the system
+  prompt, and flag any cross-arm contamination (inspecting Git history,
+  sibling branches, or another condition's workspace or run outputs).
+- Grade blind: remove set labels, branch names, commit hashes, and candidate
+  notes before scoring diffs or artifacts. When a judge from another vendor
+  compares two arms head-to-head, run two passes with swapped order and score
+  flip-flops as ties to remove order effects, and verify winners are not just
+  longer (verbosity bias). If trials abort or ignore the condition, publish
+  intention-to-treat totals across every assigned run ahead of any per-protocol
+  breakdown.
 - Apply the rule as written. Do not adjust it after seeing scores.
 
 ## 4. Report
 
 One scorecard, in the PR or the task reply:
 
-- Docs never opened in any trial.
-- Where extra text helped, where it hurt, by median score and cost.
-- What was deleted under the rule, with the sizes before and after.
+- Docs never opened in any trial, plus any transcript leaks, blinding flaws, or
+  non-adherent runs.
+- Where extra text helped, where it hurt, by median score, replicate spread, and
+  cost.
+- What was deleted under the rule, with byte sizes before and after.
 - Failures that recurred: turn each into a check, not new prose.
 
 Scores from 1-2 tasks are a lead, not proof

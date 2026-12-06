@@ -10,8 +10,10 @@ A small clear edit is a few lines in one or two files that adds no test and no n
 behavior, such as a rename, a log message, a doc comment, or a literal or typo fix.
 Anything larger is implementation, which goes to a worker once the design is chosen
 ([delegate on any host](#delegate-on-any-host)). Every playbook rule that sends work
-to a child keeps that section's fallback: where the host cannot run children or
-`max_children` is full, the lead does it in order and says so.
+to a child keeps that section's fallback: inline fallback is strictly allowed
+only when `max_children` is `0`, all slots are full and the work cannot wait, or
+the host genuinely lacks a subagent primitive — state that exact reason in one
+line.
 
 ## Who owns the design
 
@@ -27,11 +29,17 @@ their decisions and conventions, and propose a redesign instead of making one.
 
 ## Lead contract
 
-The owning lead grounds and scopes the outcome, chooses the design and delegates
-substantial investigation and implementation as applicable. The lead stays
-responsible for integration, review and verification. A child forbidden further
-delegation completes its assigned task directly and returns the artifact to its
-owner; it never waits for a nested worker.
+In `isolated` and `parallel` modes, every top-level session is the owning lead
+for its task(s): it grounds and scopes the outcome, chooses the design, and
+delegates substantial implementation, test writing, multi-file investigation, and
+pre-PR review by default whenever `max_children > 0` and the host supports
+subagents. The lead stays responsible for integration, review, and verification.
+Peer top-level sessions receiving assignments from a coordinator in `parallel`
+mode remain owning task leads with their own `max_children` subagent budget
+([harness settings](harness-settings.md#the-work-mode)), not non-delegating
+children (`max_depth: 1` applies only to subagents they spawn). A spawned child
+forbidden further delegation completes its assigned task directly and returns the
+artifact to its owner; it never waits for a nested worker.
 
 Before dispatch, establish the requested end state, exclusions, current checkout
 and candidate, owning data/contracts, failure behavior and authorized evidence.
@@ -79,10 +87,12 @@ a batch, and when the model the user named is gone, ask before using another.
 
 Give each child its role, outcome, source/candidate, owned files, allowed effects,
 exclusions, relevant pointers and stopping condition. Reuse matching children;
-tell writers they share the checkout and must preserve others' work. Start with
-one child and stay within the resolved `max_children` and `max_depth` (a read-only
-child may use `read_only_children_extra` more, and one reviewer child the
-`reviewer_children` slot), without recursive delegation.
+tell writers they share the checkout and must preserve others' work. Start with one child when slices are coupled or share files, and launch parallel
+workers across independent slices or worktrees up to the resolved `max_children`
+when work mode is `isolated` or `parallel` and `max_children > 1`, staying
+within `max_depth` (a read-only child may use `read_only_children_extra` more,
+and one reviewer child the `reviewer_children` slot), without recursive
+delegation.
 Choose each child's tier from the resolved routing and pass the resolved settings
 in its brief: assigned implementation goes to the worker, bounded mechanical work
 to a scout, decisions and security to the lead. Escalate a failed or ambiguous
@@ -162,14 +172,14 @@ cannot overwrite its draft.
 
 ## Delegate on any host
 
-The harness names tiers for Claude and Codex, but other hosts (OpenCode, Gemini CLI,
-Cursor and more) can run children too. On every host, take these steps in order:
+The harness names tiers for Claude, Codex and Gemini, but other hosts (OpenCode,
+Cursor, Copilot, Antigravity and more) can run children too. On every host, take these steps in order:
 
 1. **Decide once.** Pick the unit by what the work is, on any host:
 
    | The work | Use | On a host that |
    | --- | --- | --- |
-   | A piece of the current task whose result you need before you finish | A subagent (child) | Can run children in this turn (Claude's agent tool, Codex `spawn_agent`, OpenCode's task tool) |
+   | A piece of the current task whose result you need before you finish | A subagent (child) | Any host with a subagent or custom-agent dispatch primitive (for example Claude's Agent tool, Codex `spawn_agent`, Gemini CLI subagents, Cursor/Copilot/OpenCode subagent or task tools, or dynamic registration such as Antigravity `define_subagent` + `invoke_subagent`) |
    | A task of its own that ends in its own branch or PR | A separate session | Can start sessions (linked or side sessions, cloud tasks), only in `parallel` mode or when the user asks |
    | Either, where the host has neither | Do it yourself, one task after another | Has neither |
 
@@ -181,17 +191,34 @@ Cursor and more) can run children too. On every host, take these steps in order:
    that wrote the code. Holding the context is not a reason to keep the edit: the
    brief carries the design, the files and the checks. Other slices, such as side
    research, go to a child only when they do not block your next step. A
-   [small clear edit](#small-clear-edit) needs no child. Where the host cannot run
-   children, or `max_children` is full, do the slice yourself in order. State the
-   choice in one line, with that reason when it applies, and move on.
-2. **Pick the model.** Use the resolved tier where the host offers that model. On
-   Cursor, Copilot, OpenCode and Gemini CLI, the generated `orbyn-*` subagents run on
-   the session's model (the library's `docs/installation.md` lists each host's folder). Where
-   the host cannot choose a model, or the tier's models are not on it, the child runs
-   on the session's own model. That is allowed, because the name and announcement say
-   so; it is a silent substitution only when nobody is told. Set a model parameter only
-   to a resolved tier model or one the user named. With no effort control, write
-   `Default` in the Effort field.
+   [small clear edit](#small-clear-edit) needs no child. Only fall back to doing
+   substantial work inline if `max_children` is `0`, all slots are full and the
+   work cannot wait, or the host genuinely lacks any subagent primitive — state
+   that exact reason in one line and move on. Never treat a different tool name
+   or a missing pre-registered `orbyn-worker` label as "host cannot run
+   children": inspect the active tool list, map the role (`worker`, `scout`,
+   `reviewer`) to the host's native subagent/task/spawn tool, and delegate.
+2. **Pick the subagent and model.**
+
+   **Host delegation primitives:**
+
+   | Host | Native tool(s) | Worker / Scout / Reviewer dispatch |
+   | --- | --- | --- |
+   | Claude Code | `Agent` / `Task` | `.claude/agents/orbyn-worker`, `orbyn-scout`, `orbyn-lead` (or built-in write-capable / read-only subagent if project agents aren't loaded) |
+   | Codex | `spawn_agent` (`send_input`, `wait`, `close_agent`) | `.codex/agents/orbyn-worker.toml`, `orbyn-scout.toml`, `orbyn-lead.toml` (or role-scoped spawned agent) |
+   | Gemini CLI | Subagent dispatch (`@orbyn-*`) | `.gemini/agents/orbyn-worker.md`, `orbyn-scout.md`, `orbyn-lead.md` |
+   | Cursor | `Task` / subagent tool | `.cursor/agents/orbyn-worker.md`, `orbyn-scout.md`, `orbyn-lead.md` (or general subagent) |
+   | GitHub Copilot | Custom agent / subagent tool (`runSubagent` / `@orbyn-*`) | `.github/agents/orbyn-worker.agent.md`, `orbyn-scout.agent.md`, `orbyn-lead.agent.md` |
+   | OpenCode | `task` tool | `.opencode/agents/orbyn-worker.md`, `orbyn-scout.md`, `orbyn-lead.md` (`mode: subagent`) |
+   | Antigravity | `define_subagent` + `invoke_subagent` | Register `orbyn-worker` once (`EnableWriteTools: true`, `EnableSubagentTools: false`) and dispatch via `invoke_subagent` with `Model: "flash"` (`inherit` only on escalation to lead); `research` (`flash_lite` or `flash` scout / `inherit` reviewer) |
+   | Any other host | Inspect the session's active tool list for any subagent, task-agent, or spawn-agent primitive (`Task`, `Agent`, `spawn_agent`, `invoke_subagent`, `runSubagent`, `delegate`, or equivalent) | Use pre-registered `orbyn-*` when present, else register or invoke a write-capable worker (no recursive delegation) and read-only scout/reviewer directly |
+
+   **Never treat a different tool name or a missing pre-registered `orbyn-worker` label as "host cannot run children"** — inspect the active tool list, map the role (`worker`, `scout`, `reviewer`) to the host's native subagent/task/spawn tool, and delegate. Dispatch according to how the host provides subagents:
+   - **Hosts with registry-pinned project subagents** (Claude Code `.claude/agents/orbyn-*.md`, Codex `.codex/agents/orbyn-*.toml`, Gemini CLI `.gemini/agents/orbyn-*.md`): dispatch the generated `orbyn-worker`, `orbyn-scout`, and `orbyn-lead` directly (Gemini CLI pins `model` in frontmatter while effort is policy only).
+   - **Hosts with session-model project subagents** (Cursor `.cursor/agents/orbyn-*.md`, GitHub Copilot `.github/agents/orbyn-*.agent.md`, OpenCode `.opencode/agents/orbyn-*.md`): dispatch the generated `orbyn-*` subagents directly on the session's model (`docs/installation.md` lists every folder).
+   - **Hosts with dynamic or generic subagent primitives (no pre-registered project `orbyn-worker` file)** (such as Antigravity or any similar IDE/agent runtime): never treat the absence of a pre-registered `orbyn-worker` type as a reason to code inline; register or launch a worktree-scoped worker with write tools and no recursive delegation using the host's subagent primitive, plus read-only scouts and reviewers. For example, on Antigravity (whose built-in types such as `research`, `browser`, and `self` are read-only or general), call `define_subagent` once per session to register a worktree-scoped worker (`Name: "orbyn-worker"`, `EnableWriteTools: true`, `EnableSubagentTools: false`), then dispatch parallel slices via `invoke_subagent` (`TypeName: "orbyn-worker"`, `Model: "flash"`, which maps to `gemini-4-hydrogen` / `medium`, escalating to `Model: "inherit"` only on escalation to lead), using `TypeName: "research"` (`Model: "flash_lite"` or `"flash"`, mapping to `gemini-4-hydrogen` / `low`) for read-only scouts and `TypeName: "research"` (`Model: "inherit"`, mapping to `gemini-4-neon` / `high`) for pre-PR diff review.
+
+   Where the host cannot choose a model, or the tier's models are not on it, the child runs on the session's own model. That is allowed, because the name and announcement say so; it is a silent substitution only when nobody is told. Set a model parameter only to a resolved tier model or one the user named. With no effort control, write `Default` in the Effort field.
 3. **Announce it.** In the same message as the spawn, tell the user the child's full
    name and task in one line. When it returns, say in one line what it found or
    changed. A child the user never hears about is a defect, even when its work is good.
@@ -199,9 +226,9 @@ Cursor and more) can run children too. On every host, take these steps in order:
    and in the foreground when its result is your next step. Never poll it
    ([wait without polling](waiting.md)).
 5. **Limits.** `max_children`, `max_depth`, `read_only_children_extra` and `reviewer_children` hold on every
-   host. On a host other than Claude or Codex, run `harness.py resolve` with either
-   `--host` value: its delegation limits, work mode and cleanup apply, and step 2
-   picks the model.
+   host. On a host without its own provider entry, run `harness.py resolve` with one
+   of the configured `--host` values: its delegation limits, work mode and cleanup
+   apply, and step 2 picks the model.
 
 Children and scripts that call the same model or API share its rate limit and quota.
 Cap how many run at once and stagger their starts, since a burst of rate-limit errors
