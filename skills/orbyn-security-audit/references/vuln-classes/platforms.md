@@ -81,13 +81,13 @@ Exposed debug endpoints, actuators and client-bundled environment variables belo
 
 ## TLS and network config
 
-- **Where it lives:** HTTP clients, TLS server config, reverse proxy and ingress settings, cookie flags, HSTS headers, mTLS and internal service settings.
-- **Proof:** show a client that turns off certificate or hostname checks (`verify=False`, `rejectUnauthorized: false`, an accept-all trust manager) on a path carrying credentials or data, or a service that terminates mTLS and trusts a client-cert header the edge does not strip.
+- **Where it lives:** HTTP clients, TLS server config, reverse proxy and ingress settings, cookie flags, HSTS headers, mTLS, internal service settings, and custom or relayed ephemeral DH/X25519 handshakes.
+- **Proof:** show a client that turns off certificate or hostname checks (`verify=False`, `rejectUnauthorized: false`, an accept-all trust manager) on a path carrying credentials or data, a service that terminates mTLS and trusts a client-cert header the edge does not strip, or an ephemeral DH/X25519 key exchange lacking mutual authentication (allowing active MITM interception).
 - **False-positive traps:**
   - A missing header or older cipher with no reachable attacker position is hardening, not a finding.
   - Disabled verification only in tests or a local tool.
   - TLS terminated by a managed load balancer configured elsewhere; mark it unknown.
-- **Fix:** keep verification on in shared client setup, set HSTS and secure cookies at the edge, and strip identity headers from clients.
+- **Fix:** keep verification on in shared client setup, set HSTS and secure cookies at the edge, strip identity headers from clients, and prefer standard authenticated protocols (TLS, Noise) over custom key exchange — or mutually sign the full handshake transcript (domain separator, both ephemeral keys, peer identities, and fresh nonce or bounded clock skew) with pinned long-term identity keys (e.g., Ed25519).
 
 ## Source
 

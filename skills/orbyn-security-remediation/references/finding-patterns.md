@@ -18,7 +18,7 @@ filters; and add the regression at the boundary the attacker crosses.
 - When verification is authorized, verify live revocation through the authenticated route with an initial payload, committed revocation, later payload rejection and an authorized reader control. Control OAuth race tests at the real SQL completion boundary; pool callback queries require a pool-level barrier, not just a client promise wrapper.
 - Recheck authorization for live events and file reads after revocation; possession of an old URL or subscription is not continuing permission.
 - Publishing must exclude private Memory and unauthorized labels/content. API-key access must have explicit publication authority.
-- Never log bearer URLs, query tokens, raw document content or credentials. Backups need restrictive permissions before writing.
+- Never log bearer URLs, query tokens, raw document content or credentials. Secret, credential, and backup files must be created exclusively with restrictive permissions at open time (`0600` on Unix or equivalent ACLs on Windows) on a unique sibling temp filename before atomic rename — never write to a predictable `.tmp` path and `chmod` afterward.
 - Emergency agent shutdown must cover every external-agent recipient. Proxy exemptions must be opt-in, not a default public subnet bypass.
 - Inventory encrypted JSON fields as well as credential columns before retiring a legacy key. Upgrade fixtures must include cached job results. Verify every service keeps its required least-privilege secret references.
 - Normalize alternate IP forms (mapped IPv6, translation and tunneling) before metadata checks. Transport changes require fixture updates and legitimate upload/recording/public-media controls.

@@ -9,7 +9,7 @@ Inspect Cargo.toml edition/rust-version, rust-toolchain, Cargo.lock, enabled fea
 - Express owned versus borrowed data deliberately. Trace lifetime and concurrency ownership before adding clone, Arc or a mutex to silence the borrow checker. `Arc` shares ownership, not synchronization of mutable contents.
 - Use Result and meaningful error propagation for expected failures. Keep unwrap/expect at documented invariants, not on untrusted input or routine I/O. Use `.get()` where an index comes from input.
 - An async future can be dropped at any suspension point. Cancellation does not roll back a committed effect; design retry identity and cleanup at the effect owner, and check cancel safety for each `select!` branch.
-- Do not hold a blocking mutex guard across await, and move blocking work to the runtime's blocking pool.
+- Do not hold a blocking mutex guard across await, and move blocking work (such as blocking OS probes or filesystem walks) to the runtime's blocking pool.
 - CPU-heavy work on an async runtime starves other tasks. Move it to `spawn_blocking` or a rayon pool, and keep small batches inline behind a size threshold. In hot paths, borrow instead of clone, and prove the gain with a counting allocator and a release build.
 - Keep unsafe/FFI small with explicit allocation, aliasing, alignment and lifetime invariants. Safe wrappers must uphold them for every caller.
 
@@ -49,13 +49,25 @@ against allocation.
 ## Traps to check
 
 - Arithmetic overflow panics in debug and wraps in the default release profile. Use `checked_add` and friends on sizes and values from input.
-- `as` truncates integers silently: `1234u16 as u8` is 210. Use `u8::try_from(value)`.
+- `as` truncates integers silently: `1234u16 as u8` is 210. Use `u8::try_from(value)`. Casting `char as u8` also truncates upper scalar bits silently (e.g., `'\u{0141}' as u8 == b'A'`), bypassing ASCII allowlists; check `char::is_ascii()` or convert with `u8::try_from(ch)`.
 - `let _ = mutex.lock()` releases the guard immediately. Bind `let _guard` to hold it.
 - `Vec` capacity is not initialized length. Prefer push/extend/resize; unsafe `set_len(n)` requires n within capacity and every newly exposed element initialized.
 - Keep public types and dependency exposure intentional, and avoid generic layers without real callers. Debug output must not reveal secrets.
 - `Command::new(p).arg(v)` passes no shell, but a `v` starting with `-` is still an
   option to `p`. Check each argument's shape, first character included, and add
   `"--"` where the program supports it.
+- Drain piped child `stdout`/`stderr` concurrently on bounded readers before
+  `wait()` or `try_wait()` so output exceeding the OS pipe buffer cannot deadlock
+  (never hardcode OS-version-dependent byte counts), and do not cache transient or
+  empty probe failures into `OnceLock`.
+- `#[serde(default)]` on request or wrapper DTOs without
+  `#[serde(deny_unknown_fields)]` silently drops flat or mismatched client fields
+  into `Default::default()`; assert exact wire JSON shapes in tests.
+- Create secret and credential files exclusively with restrictive permissions at
+  open time on a unique sibling temp filename before atomic rename (on Unix,
+  `OpenOptions::create_new(true)` with `mode(0o600)`; never write to a predictable
+  `.tmp` path and `chmod` later, which leaves a readable race window and
+  symlink-overwrite vector; apply equivalent ACL restrictions on Windows).
 
 ## Porting into Rust
 

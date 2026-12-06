@@ -19,8 +19,11 @@ zoom, and screenshot provenance before diagnosing a cropped or scaled image.
 
 Inspect usability directly: review density, discoverability, and task completion as
 well as containment, because passing builds, DOM dimensions and screenshot metadata
-miss these. Check installed-native behavior on the native surface; browser review
-does not cover it.
+miss these. Before packaging a native desktop build, verify live rendered browser
+views at desktop and minimum window widths to catch CSS grid header drift, action-bar
+misalignment, horizontal table overflow, and unstyled controls that typechecks and
+unit tests miss. Browser checks remain distinct from installed-native verification,
+which must run on the native surface because browser review does not cover it.
 
 Example: a desktop build showed the native macOS title bar (traffic lights and the
 app name) above the app's own toolbar, so the window had two title bars. Every
