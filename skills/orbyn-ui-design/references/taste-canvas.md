@@ -64,9 +64,12 @@ nothing):
 - `image <file> <tmp>`: computes palette shares and `grid.png`; inspect detail with
   `crop <file> x,y,w,h <out.png> [--zoom N]` and `pick <file> x,y …`; capture single
   views via `shot <url|file[?query]> <out.png>`.
-- **URL guard:** `site` and `shot` allow `http:`/`https:` only and block loopback,
-  private, and cloud-metadata IPs unless `--allow-local` is passed explicitly for a
-  local dev server.
+- **URL guard:** `site` and URL-targeted `shot` (local `file[?query]` paths are
+  permitted) validate only the literal initial URL before launching unmodified
+  Chromium/`measure.mjs`—with no DNS resolution, redirect interception, or
+  subresource filtering. They require `http:`/`https:` and reject loopback,
+  private, link-local, multicast, non-public IPv6 transition, and cloud-metadata
+  literals unless `--allow-local` is passed explicitly for a local dev server.
 - **Video, source code, and scaling:** Extract video frames via `ffmpeg` at `10 fps`
   (1 frame = 100 ms); read existing source files directly over pixel sampling. Divide
   measured pixels by the capture scale factor; estimate sans cap height ÷ `0.7`
@@ -83,10 +86,11 @@ nothing):
 
 Declare 4–12 role-named `--taste-*` properties in `:root` (`ground`, `ink`,
 `ink-soft`, `line`, `accent`, `sans`, `radius`, `ease`—named by role, never the
-source). Place a compact header above the cards with `Feels`, 3–6 single-line numeric
-`Rules` (≤ 130 chars each, using proportional layout relations rather than fixed
-pixel coordinates), `Swaps`, and `Avoid`. Note any deliberate scale factor in the
-header.
+source). Place a direct-child HTML comment (`<!-- ... -->` inside `<body>`, not a
+`<header>` element) holding `Feels:`, 3–6 single-line numeric `Rules:` (≤ 130
+chars each, using proportional layout relations rather than fixed pixel
+coordinates), `Swaps:`, and `Avoid:`. Note any deliberate scale factor inside
+that comment.
 
 ### 4. Curate 6–14 medium-appropriate pieces
 
@@ -136,8 +140,8 @@ Copy `upstream/extract-taste/canvas/canvas.js` unmodified and adapt starter
 Run `taste_measure.mjs check <canvas>/index.html <tmp-dir>` (catches placeholders,
 rule/piece counts, non-numeric or coordinate rules, missing mandatory cards,
 oversized cards, duplicate ids/headlines, stray images or missing `.gitignore`,
-unloaded fonts, missing reduced-motion/focus styles, and console errors) and run
-`colour_contrast.py` on key text and UI pairs.
+unloaded fonts, missing reduced-motion/focus styles, and console errors or
+warnings) and run `colour_contrast.py` on key text and UI pairs.
 
 Inspect 1:1 per-card captures in order—largest type size/weight, line height and
 tracking, ink steps, hairlines and radii, spacing, states/timing—against the

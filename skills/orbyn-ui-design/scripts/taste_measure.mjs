@@ -10,11 +10,14 @@
  * Checks before spawning `measure.mjs`:
  * - SHA-256 integrity of `measure.mjs` matches `snapshot.json`
  * - Subcommand is in the allowlist: `site`, `image`, `grid`, `crop`, `pick`, `check`, `shot`
- * - `site` and URL-targeted `shot` enforce `http:`/`https:` and block loopback, private,
- *   link-local, unspecified, and cloud metadata addresses unless `--allow-local` is passed
+ * - `site` and URL-targeted `shot` check the literal initial URL only (no DNS lookup, redirect
+ *   interception, or in-page subresource filtering inside Chromium/`measure.mjs`): they enforce
+ *   `http:`/`https:` and block loopback, private, link-local, unspecified, multicast, non-public
+ *   IPv6 transition/NAT64 literals, and cloud metadata addresses unless `--allow-local` is passed
  * - `check` verifies `<index.html>` is a regular file, rejects unsafe `<template id>` values
  *   to prevent screenshot path traversal, and creates a unique temp dir when `<dir>` is omitted
- * - `crop` validates `x,y,w,h` (`w > 0`, `h > 0`) and optional `--zoom` (`0 < zoom <= 32`)
+ * - `image`, `grid`, `crop`, and `pick` verify the input file is a regular file; `crop` validates
+ *   `x,y,w,h` (`w > 0`, `h > 0`) and optional `--zoom` (`0 < zoom <= 32`)
  *
  * Spawns:
  * - `process.execPath` (`node`) executing `measure.mjs` with `shell: false`, `stdio: 'inherit'`,
@@ -32,7 +35,7 @@
  */
 import { spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, mkdtempSync, readFileSync, statSync } from 'node:fs';
+import { mkdtempSync, readFileSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -98,14 +101,17 @@ function parseIpv4(host) {
   return octets;
 }
 
-function isRestrictedIpv4([a, b]) {
+function isRestrictedIpv4([a, b, c]) {
   if (a === 0) return true; // 0.0.0.0/8 unspecified
   if (a === 10) return true; // 10.0.0.0/8 private
   if (a === 100 && b >= 64 && b <= 127) return true; // 100.64.0.0/10 CGNAT
   if (a === 127) return true; // 127.0.0.0/8 loopback
   if (a === 169 && b === 254) return true; // 169.254.0.0/16 link-local / metadata
   if (a === 172 && b >= 16 && b <= 31) return true; // 172.16.0.0/12 private
+  if (a === 192 && b === 0 && c === 0) return true; // 192.0.0.0/24 IETF protocol assignments
   if (a === 192 && b === 168) return true; // 192.168.0.0/16 private
+  if (a === 198 && (b === 18 || b === 19)) return true; // 198.18.0.0/15 benchmarking
+  if (a >= 224) return true; // 224.0.0.0/4 multicast + 240.0.0.0/4 reserved + 255.255.255.255
   return false;
 }
 
@@ -144,11 +150,13 @@ function parseIpv6(host) {
 }
 
 function isRestrictedIpv6(groups) {
-  const allZeroPrefix = groups.slice(0, 7).every((g) => g === 0);
-  if (allZeroPrefix && (groups[7] === 0 || groups[7] === 1)) return true; // :: and ::1
+  if (groups.slice(0, 6).every((g) => g === 0)) return true; // ::/96 (::, ::1, ::a.b.c.d)
   if ((groups[0] & 0xffc0) === 0xfe80) return true; // fe80::/10 link-local
+  if ((groups[0] & 0xffc0) === 0xfec0) return true; // fec0::/10 deprecated site-local
   if ((groups[0] & 0xfe00) === 0xfc00) return true; // fc00::/7 unique local (fc*, fd*)
+  if ((groups[0] & 0xff00) === 0xff00) return true; // ff00::/8 multicast
   if (groups.slice(0, 5).every((g) => g === 0) && groups[5] === 0xffff) {
+    // ::ffff:0:0/96 IPv4-mapped IPv6
     const mappedV4 = [
       (groups[6] >> 8) & 0xff,
       groups[6] & 0xff,
@@ -156,6 +164,25 @@ function isRestrictedIpv6(groups) {
       groups[7] & 0xff,
     ];
     return isRestrictedIpv4(mappedV4);
+  }
+  if (groups.slice(0, 4).every((g) => g === 0) && groups[4] === 0xffff && groups[5] === 0) {
+    return true; // ::ffff:0:0:0/96 IPv4-translated
+  }
+  if (groups[0] === 0x0064 && groups[1] === 0xff9b && groups.slice(2, 6).every((g) => g === 0)) {
+    return true; // 64:ff9b::/96 NAT64 well-known prefix
+  }
+  if (groups[0] === 0x0064 && groups[1] === 0xff9b && groups[2] === 0x0001) {
+    return true; // 64:ff9b:1::/48 NAT64 local-use prefix
+  }
+  if (groups[0] === 0x2002) {
+    // 2002::/16 6to4
+    const embeddedV4 = [
+      (groups[1] >> 8) & 0xff,
+      groups[1] & 0xff,
+      (groups[2] >> 8) & 0xff,
+      groups[2] & 0xff,
+    ];
+    return isRestrictedIpv4(embeddedV4);
   }
   return false;
 }
@@ -184,7 +211,11 @@ function validateRemoteUrl(rawUrl, allowLocal) {
     host === 'localhost' ||
     host.endsWith('.localhost') ||
     host === 'metadata' ||
-    host === 'metadata.google.internal'
+    host === 'metadata.goog' ||
+    host === 'metadata.google.internal' ||
+    host === 'instance-data' ||
+    host.endsWith('.local') ||
+    host.endsWith('.internal')
   ) {
     fail(`blocked local/metadata host "${host}" (pass --allow-local to permit local targets)`);
   }
@@ -214,13 +245,19 @@ function validateTemplateIds(html) {
   while ((match = tagRe.exec(html)) !== null) {
     let i = match.index + match[0].length;
     while (i < html.length) {
+      const loopStart = i;
       while (i < html.length && /\s/.test(html[i])) i++;
       if (i >= html.length || html[i] === '>') break;
-      if (html[i] === '/' && html[i + 1] === '>') {
-        i += 2;
-        break;
+      if (html[i] === '/') {
+        if (html[i + 1] === '>') {
+          i += 2;
+          break;
+        }
+        i++;
+        continue;
       }
       const nameStart = i;
+      if (html[i] === '=') i++;
       while (i < html.length && !/[\s=/>]/.test(html[i])) i++;
       const attrName = html.slice(nameStart, i).toLowerCase();
       while (i < html.length && /\s/.test(html[i])) i++;
@@ -250,7 +287,22 @@ function validateTemplateIds(html) {
           );
         }
       }
+      if (i <= loopStart) {
+        fail('malformed <template> tag during id validation');
+      }
     }
+  }
+}
+
+function assertRegularFile(filePath, label) {
+  let st;
+  try {
+    st = statSync(filePath);
+  } catch (err) {
+    fail(`${label} is not accessible (${filePath}): ${err.message}`);
+  }
+  if (!st.isFile()) {
+    fail(`${label} is not a regular file: ${filePath}`);
   }
 }
 
@@ -265,11 +317,19 @@ function parseFiniteNumber(raw, label) {
   return value;
 }
 
+const VALUE_OPTIONS = new Set(['--w', '--h', '--zoom']);
+
 function validateAndBuildArgs(rawArgs) {
   let allowLocal = false;
   const cleaned = [];
-  for (const arg of rawArgs) {
-    if (arg === '--allow-local') {
+  for (let i = 0; i < rawArgs.length; i++) {
+    const arg = rawArgs[i];
+    if (VALUE_OPTIONS.has(arg)) {
+      cleaned.push(arg);
+      if (i + 1 < rawArgs.length) {
+        cleaned.push(rawArgs[++i]);
+      }
+    } else if (arg === '--allow-local') {
       allowLocal = true;
     } else {
       cleaned.push(arg);
@@ -297,14 +357,15 @@ function validateAndBuildArgs(rawArgs) {
       fail('usage: shot <url|file[?query]> <out.png> [--w N] [--h N] [--full] [--allow-local]');
     }
     const target = rest[0];
-    if (target.includes('://') || /^(data|javascript|file|chrome|about|blob|view-source):/i.test(target)) {
-      validateRemoteUrl(target, allowLocal);
+    const beforeQuery = target.split('?')[0].trimStart();
+    if (
+      /^[a-z][a-z0-9+.-]*:\/\//i.test(beforeQuery) ||
+      /^(data|javascript|file|chrome|about|blob|view-source):/i.test(beforeQuery)
+    ) {
+      validateRemoteUrl(target.trimStart(), allowLocal);
     } else {
       const [filePart] = target.split('?');
-      const resolvedFile = resolve(filePart);
-      if (!existsSync(resolvedFile) || !statSync(resolvedFile).isFile()) {
-        fail(`shot target file not found: ${filePart}`);
-      }
+      assertRegularFile(resolve(filePart), 'shot target');
     }
     const extra = rest.slice(2);
     for (let i = 0; i < extra.length; i++) {
@@ -327,15 +388,23 @@ function validateAndBuildArgs(rawArgs) {
       fail('usage: check <index.html> [<dir>]');
     }
     const indexPath = resolve(rest[0]);
-    if (!existsSync(indexPath) || !statSync(indexPath).isFile()) {
-      fail(`check target is not an existing regular file: ${rest[0]}`);
+    assertRegularFile(indexPath, 'check target');
+    let html;
+    try {
+      html = readFileSync(indexPath, 'utf8');
+    } catch (err) {
+      fail(`cannot read check target (${rest[0]}): ${err.message}`);
     }
-    const html = readFileSync(indexPath, 'utf8');
     validateTemplateIds(html);
     if (rest[1] !== undefined) {
       return ['check', rest[0], rest[1]];
     }
-    const outDir = mkdtempSync(join(tmpdir(), 'orbyn-taste-check-'));
+    let outDir;
+    try {
+      outDir = mkdtempSync(join(tmpdir(), 'orbyn-taste-check-'));
+    } catch (err) {
+      fail(`cannot create temporary check output dir: ${err.message}`);
+    }
     process.stderr.write(`orbyn-taste: check output dir: ${outDir}\n`);
     return ['check', rest[0], outDir];
   }
@@ -364,6 +433,7 @@ function validateAndBuildArgs(rawArgs) {
         fail(`unsupported option for crop: ${extra[i]}`);
       }
     }
+    assertRegularFile(resolve(rest[0]), 'crop input file');
     return ['crop', ...rest];
   }
 
@@ -371,6 +441,7 @@ function validateAndBuildArgs(rawArgs) {
     if (rest.length !== 2 || !rest[0] || !rest[1]) {
       fail('usage: image <file> <dir>');
     }
+    assertRegularFile(resolve(rest[0]), 'image input file');
     return ['image', ...rest];
   }
 
@@ -378,6 +449,7 @@ function validateAndBuildArgs(rawArgs) {
     if (rest.length !== 2 || !rest[0] || !rest[1]) {
       fail('usage: grid <file> <out.png>');
     }
+    assertRegularFile(resolve(rest[0]), 'grid input file');
     return ['grid', ...rest];
   }
 
@@ -393,6 +465,7 @@ function validateAndBuildArgs(rawArgs) {
       parseFiniteNumber(parts[0], 'x');
       parseFiniteNumber(parts[1], 'y');
     }
+    assertRegularFile(resolve(rest[0]), 'pick input file');
     return ['pick', ...rest];
   }
 
@@ -401,7 +474,12 @@ function validateAndBuildArgs(rawArgs) {
 
 function main() {
   const args = process.argv.slice(2);
-  if (args.length === 0 || args.includes('--help') || args.includes('-h')) {
+  const isHelp =
+    args.length === 0 ||
+    args[0] === '--help' ||
+    args[0] === '-h' ||
+    (args.length === 2 && (args[1] === '--help' || args[1] === '-h'));
+  if (isHelp) {
     process.stdout.write(`${usage()}\n`);
     process.exit(0);
   }
