@@ -100,7 +100,7 @@ class DefaultsAndPrecedence(HarnessCase):
         self.assertEqual(
             [(gemini_entry['tiers'][t]['model']['value'], gemini_entry['tiers'][t]['effort']['value'])
              for t in ('lead', 'worker', 'scout')],
-            [('gemini-4-neon', 'xhigh'), ('gemini-4-neon', 'medium'), ('gemini-4-hydrogen', 'medium')],
+            [('gemini-4-neon', 'high'), ('gemini-4-neon', 'medium'), ('gemini-4-hydrogen', 'medium')],
         )
         self.assertEqual(gemini_entry['routing']['engineer_complex']['value'], 'worker')
         self.assertEqual(gemini_entry['routing']['designer']['value'], 'worker')
@@ -392,8 +392,8 @@ class TrustBoundary(HarnessCase):
             self.workspace.joinpath('repo/.harness/app.json').unlink()
         result = self.resolve('--set', 'tiers.claude.lead.model=haiku')
         self.assertEqual(result['hosts']['claude']['tiers']['lead']['model']['value'], 'haiku')
-        adjusted = self.resolve('--set', 'tiers.gemini.lead.effort=high', host='gemini')
-        self.assertEqual(adjusted['hosts']['gemini']['tiers']['lead']['effort']['value'], 'high')
+        adjusted = self.resolve('--set', 'tiers.gemini.lead.effort=xhigh', host='gemini')
+        self.assertEqual(adjusted['hosts']['gemini']['tiers']['lead']['effort']['value'], 'xhigh')
 
     def test_only_an_explicit_user_instruction_can_exceed_a_cap_or_pick_a_human_only_model(self):
         result = self.resolve('--set', 'tiers.claude.worker.effort="high"')

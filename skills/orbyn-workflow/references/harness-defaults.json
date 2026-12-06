@@ -33,7 +33,7 @@
     "gemini": {
       "lead": {
         "model": "gemini-4-neon",
-        "effort": "xhigh"
+        "effort": "high"
       },
       "worker": {
         "model": "gemini-4-neon",
