@@ -58,7 +58,7 @@ Round 1 of three cards fails: every row is late by +300 ms, while the easing cur
 
 ## Boundaries
 
-Use [orbyn-ui-design](../orbyn-ui-design/SKILL.md) to decide what motion a product should have, [technical-illustration](../technical-illustration/SKILL.md) for films, and [product-illustration](../product-illustration/SKILL.md) for faux UI. A video follows the [code-only rule](../technical-illustration/references/code-only.md): study a reference for technique, and never copy its frames.
+Use [orbyn-ui-design](../orbyn-ui-design/SKILL.md) to decide what motion a product should have, [technical-illustration](../technical-illustration/SKILL.md) for films, and [product-illustration](../product-illustration/SKILL.md) for faux UI. A video follows the [code-only rule](../technical-illustration/references/code-only.md): study a reference for technique, and never copy its frames. For static or visual style extraction into a live reference canvas (`taste/`, respecting the same third-party boundary), use [taste canvas](../orbyn-ui-design/references/taste-canvas.md).
 
 ## Read when needed
 

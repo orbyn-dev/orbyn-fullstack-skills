@@ -2212,6 +2212,13 @@
           "effort": "high",
           "date": "2026-12-06",
           "scope": "Strengthen Candidate context and judge leakage in references/evaluations.md with active-read vs system-prompt transcript distinction, cross-condition contamination checks, branch/SHA/note stripping, pairwise order-swapping/verbosity checks, and intention-to-treat reporting"
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead)",
+          "effort": "xhigh",
+          "date": "2026-12-07",
+          "scope": "Two development routing eval cases for taste canvas extraction and building from an existing taste/ canvas"
         }
       ],
       "reviewed_inspiration": [
@@ -2582,6 +2589,17 @@
           "license_sha256": "0da495ced97ec87d10505ed4fc334ad8114d327242abbd8f4c08c0143442a8be",
           "relationship": "selected-method-adaptation",
           "changes": "Close adaptation, reworded in places, of the surface, control, motion and phone values and the never-ship list; values kept as defaults behind project tokens. The unmodified source is pinned under references/upstream/tactile-design."
+        },
+        {
+          "source": "https://github.com/ibelick/skills/tree/aa3806d9817883d1c9d7a0a31d14d22d2da06571/skills/extract-taste",
+          "revision": "aa3806d9817883d1c9d7a0a31d14d22d2da06571",
+          "copyright": "Copyright (c) 2026 Julien Thibeaut",
+          "license": "MIT",
+          "local_path": "skills/orbyn-ui-design/references/taste-canvas.md",
+          "license_file": "skills/orbyn-ui-design/references/upstream/extract-taste/LICENSE",
+          "license_sha256": "c615621c4cc1676ccde194e7a01b6469ba477780251bd71e007fc473a49c2c2b",
+          "relationship": "selected-method-adaptation; Orbyn-reworded",
+          "changes": "Orbyn-authored taste canvas reference reconciling ibelick/skills extract-taste with Orbyn third-party rights boundaries, contrast checks, and workspace ownership, paired with guarded wrapper scripts/taste_measure.mjs. Unmodified MIT source (SKILL.md as SOURCE.md, measure.mjs, canvas/canvas.js, canvas/index.html, LICENSE) is pinned under references/upstream/extract-taste."
         }
       ],
       "reviewed_sources": [
@@ -3021,6 +3039,13 @@
           "effort": "medium",
           "date": "2026-12-05",
           "scope": "Route platform how-to to orbyn-modern-web and extensions to orbyn-chrome-extensions"
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead)",
+          "effort": "xhigh",
+          "date": "2026-12-07",
+          "scope": "Integrate extract-taste (ibelick/skills aa3806d): pinned MIT snapshot under references/upstream/extract-taste, Orbyn-reworded taste canvas method in references/taste-canvas.md with third-party rights boundary, guarded wrapper scripts/taste_measure.mjs with offline unit tests, and cross-references in SKILL.md, design-md.md, and visual-direction.md"
         }
       ]
     },
@@ -3860,6 +3885,13 @@
           "effort": "high",
           "date": "2026-12-06",
           "scope": "Lower Gemini worker to gemini-4-hydrogen (medium) and Antigravity worker alias to flash, lower Gemini scout effort to low, and replace gemini-4-carbon human-only tier with gemini-4-neon (xhigh) under a high effort cap"
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead)",
+          "effort": "xhigh",
+          "date": "2026-12-07",
+          "scope": "Link taste canvas reference from SKILL.md task routing and playbooks/visual-parity.md with own/licensed vs third-party boundary"
         }
       ]
     },
@@ -6073,6 +6105,13 @@
           "effort": "medium",
           "date": "2026-11-12",
           "scope": "Slimmed SKILL.md entry: detail moved to references, no rule changed"
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead)",
+          "effort": "xhigh",
+          "date": "2026-12-07",
+          "scope": "Clarify boundary in SKILL.md routing static or visual style canvas extraction to orbyn-ui-design/references/taste-canvas.md"
         }
       ]
     },

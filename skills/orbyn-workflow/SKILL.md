@@ -56,7 +56,7 @@ project: its maintainers own the design ([who owns the design](references/lead-c
 | Ambitious sweep (100x, delete half, bugs to tests, prove invariants) | [Ambition sweep](playbooks/ambition-sweep.md) |
 | Resolve an empirical design question | [Prototype](playbooks/prototype.md) |
 | Lifecycle rules, verification drift | [Statecharts](../architect/references/statecharts.md), then [property verification](../tdd/references/formal-verification.md) |
-| Match a reference UI | [Visual parity](playbooks/visual-parity.md) |
+| Match a reference UI or extract a style canvas | [Visual parity](playbooks/visual-parity.md), [taste canvas](../orbyn-ui-design/references/taste-canvas.md) |
 | Author reusable instructions | [Skill authoring](playbooks/authoring-a-skill.md) |
 | Compare prompt/skill behavior | [Evaluation](playbooks/eval.md) |
 | Autonomous task, PR queue, no-merge handoff, dependent stack, standing program | [Autonomous run](playbooks/autonomous-run.md) |
