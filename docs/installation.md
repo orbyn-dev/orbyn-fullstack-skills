@@ -90,9 +90,13 @@ say so, as [delegate on any host](../skills/orbyn-workflow/references/lead-contr
 | GitHub Copilot (CLI, VS Code, coding agent) | `.github/agents/orbyn-*.agent.md` | session model | docs only |
 | OpenCode | `.opencode/agents/*.md` (`mode: subagent`) | session model | OpenCode 2.2.5 lists all three |
 | Gemini CLI | `.gemini/agents/*.md` | registry tier (`model` pin; effort policy only) | docs only |
-| Antigravity | none (`invoke_subagent` uses `inherit` / `pro` / `flash` / `flash_lite`) | session / closest tier alias | docs only |
+| Antigravity | runtime via `define_subagent` (`orbyn-worker`) + `invoke_subagent`; `research` for scouts/review | session / closest tier alias | docs only |
 
-Concurrency and depth limits are enforced only on Claude and Codex; elsewhere the
+Every host with a subagent or custom-agent primitive delegates substantial work
+by default under [delegate on any host](../skills/orbyn-workflow/references/lead-contract.md#delegate-on-any-host)
+— whether via generated `orbyn-*` project subagents or dynamic/runtime
+registration when a host has no project subagent folder, rather than falling back
+to coding inline. Concurrency and depth limits are enforced only on Claude and Codex; elsewhere the
 lead follows them as policy (Cursor's and Gemini CLI's docs say a subagent cannot
 start another). On Cursor, Copilot and OpenCode a scout runs on the session's
 model, so it no longer saves cost; Gemini CLI pins `gemini-4-hydrogen` in

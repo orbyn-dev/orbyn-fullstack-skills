@@ -138,12 +138,16 @@ its own is older, so an old branch never runs an old harness.
 | Mode | Checkouts | Subagents |
 | --- | --- | --- |
 | `simple` | Edit in the current checkout; no worktrees. | None unless the user asks in chat. |
-| `isolated` | A worktree per task. Today's behaviour. | The resolved default limits. |
-| `parallel` | Many worktrees; a task of its own (its own branch or PR) may get its own session where the host can start one, at most `max_active` (default 10) at once; the rest queue. | The resolved limits per task, for pieces of each task. |
+| `isolated` | A worktree per task. Today's behaviour. | Owning lead delegates substantial work within the resolved default limits on any host with a subagent primitive. |
+| `parallel` | Many worktrees; a task of its own (its own branch or PR) may get its own session where the host can start one, at most `max_active` (default 10) at once; the rest queue. | Each peer top-level session stays an owning lead with its own `max_children` subagent budget; `max_depth` applies only to spawned subagents. |
 
-A small clear edit stays in the current checkout in every mode, and a chat
-instruction such as "just do it here" overrides the mode for that task. `parallel`
-creates more trees, so closeout cleanup matters: `resolve` repeats that in one line.
+In `isolated` and `parallel` modes, every top-level session (including peer task
+sessions in `parallel` mode) acts as the owning lead delegating substantial work
+within its own `max_children` subagent budget on any host with a subagent
+primitive, and `max_depth` applies only to spawned subagents. A small clear edit
+stays in the current checkout in every mode, and a chat instruction such as
+"just do it here" overrides the mode for that task. `parallel` creates more
+trees, so closeout cleanup matters: `resolve` repeats that in one line.
 
 - **Where it lives.** `work.mode` (and `work.max_active`) in the owner's local
   `repo/.harness/<slug>.json`, which Git ignores and a clone's worktrees share through
