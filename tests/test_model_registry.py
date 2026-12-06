@@ -75,7 +75,7 @@ class ModelRegistryTests(unittest.TestCase):
             text = (self.root/f'.claude/agents/orbyn-{name}.md').read_text()
             self.assertIn(f'model: {model}\n',text)
             self.assertIn('disallowedTools: Agent, Task',text)
-        for name,model,effort in [('lead','gemini-4-neon','xhigh'),('worker','gemini-4-neon','medium'),
+        for name,model,effort in [('lead','gemini-4-neon','high'),('worker','gemini-4-neon','medium'),
                                   ('scout','gemini-4-hydrogen','medium')]:
             text = (self.root/f'.gemini/agents/orbyn-{name}.md').read_text()
             self.assertIn(f'model: {model}\n',text)

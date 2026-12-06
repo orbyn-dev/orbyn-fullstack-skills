@@ -26,7 +26,7 @@
       },
       "gemini": {
         "model": "gemini-4-neon",
-        "effort": "xhigh"
+        "effort": "high"
       }
     },
     "orbyn-worker": {
