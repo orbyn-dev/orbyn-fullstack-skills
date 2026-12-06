@@ -32,3 +32,6 @@ both a real mismatch and nondeterministic noise control; a rewritten reference o
 blanket animation/font mask cannot make the candidate pass. Inspect localized image
 differences as well as aggregate metrics. Baseline corrections are separate reviewed
 changes. For a Figma reference, use [design intake](../../orbyn-ui-design/references/design-intake.md).
+To capture a visual reference as a live code specimen canvas (`taste/<slug>/`,
+own/licensed full fidelity or third-party abstract token/material study with
+original design), use [taste canvas](../../orbyn-ui-design/references/taste-canvas.md).

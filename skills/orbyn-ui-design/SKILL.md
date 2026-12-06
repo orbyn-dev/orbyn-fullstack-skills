@@ -1,6 +1,6 @@
 ---
 name: orbyn-ui-design
-description: "Design, implement, review or audit product UI and UX across web, desktop, and mobile: task flows, concise copy, responsive layouts, overlays, and AI interactions. Use for visible product flows; not backend-only work."
+description: "Design, implement, review or audit product UI and UX across web, desktop, and mobile: task flows, concise copy, responsive layouts, overlays, AI interactions, and reference taste canvases. Use for visible product flows; not backend-only work."
 ---
 
 # Orbyn UI and UX Design
@@ -102,6 +102,7 @@ inspector or handing a preview to a person.
   [page metadata](references/page-metadata.md).
 - Documenting a product's design language for agents:
   [DESIGN.md](references/design-md.md).
+- Capturing a visual reference as a live editable code canvas (`taste/<slug>/`) or building from one (rights-bounded): [taste canvas](references/taste-canvas.md).
 - Read-only audit of an existing UI with plans for another agent:
   [evidence-backed audit](references/visual-review.md#audit-an-existing-surface-from-evidence).
 - Building, restyling or reviewing a screen's hierarchy, amount of data and placement:

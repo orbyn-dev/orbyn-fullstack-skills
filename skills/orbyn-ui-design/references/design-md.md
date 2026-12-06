@@ -3,7 +3,9 @@
 Use when asked to document a product's design language for people and coding
 agents. The file records the system that governs the product, not every value in
 the code. Edit only the design document: no product source, dependencies or
-config.
+config. For a live HTML specimen canvas showing palette shares, font cards,
+interactive states and an application study rather than a Markdown token spec,
+see [taste canvas](taste-canvas.md).
 
 ## Where it lives
 

@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/ibelick/skills",
+  "revision": "aa3806d9817883d1c9d7a0a31d14d22d2da06571",
+  "retrieved_on": "2026-12-07",
+  "license": "MIT",
+  "scope": "Unmodified extract-taste skill (SKILL.md stored as SOURCE.md), measurement runner (measure.mjs), canvas template (canvas/index.html, canvas/canvas.js), and MIT license. Never routed as an active skill; invoked through taste_measure.mjs.",
+  "files": {
+    "SOURCE.md": {
+      "source_path": "skills/extract-taste/SKILL.md",
+      "sha256": "dc71887f3c984484c58afb837cb88342955edf34ba50f198cb2c2a31b347c138"
+    },
+    "measure.mjs": {
+      "source_path": "skills/extract-taste/measure.mjs",
+      "sha256": "0d617d2fae0cc6b90240570309a71ad29d388aa1d21daee62b52bb908b3c8ed5"
+    },
+    "canvas/canvas.js": {
+      "source_path": "skills/extract-taste/canvas/canvas.js",
+      "sha256": "35759c6b900507021b887378082907c8a26b688e304df74776ad770574a80278"
+    },
+    "canvas/index.html": {
+      "source_path": "skills/extract-taste/canvas/index.html",
+      "sha256": "85113ffd9e9e281ec53b96eb473244199e0762ad9c8772e2c3354a0f6d32aa89"
+    },
+    "LICENSE": {
+      "source_path": "LICENSE",
+      "sha256": "c615621c4cc1676ccde194e7a01b6469ba477780251bd71e007fc473a49c2c2b"
+    }
+  },
+  "license_files": [
+    "LICENSE"
+  ]
+}

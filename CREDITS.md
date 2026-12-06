@@ -26,6 +26,7 @@ bundled, and they may carry other licences. Generated from `provenance.json` by
 | [github/gh-stack](https://github.com/github/gh-stack) | github | MIT | orbyn-workflow |
 | [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) | GoogleChrome | Apache-2.0 | orbyn-chrome-extensions, orbyn-modern-web |
 | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | 2026 GreenSock | MIT | orbyn-scripted-motion |
+| [ibelick/skills](https://github.com/ibelick/skills) | 2026 Julien Thibeaut | MIT | orbyn-ui-design |
 | [ibelick/ui-skills](https://github.com/ibelick/ui-skills) | 2026 Julien Thibeaut | MIT | orbyn-ui-design |
 | [jmanico/grim-prompter](https://github.com/jmanico/grim-prompter) | 2026 Manicode Security | MIT | orbyn-security-audit |
 | [kosta4a/tactile-design](https://github.com/kosta4a/tactile-design) | 2026 the tactile-design authors | MIT | orbyn-ui-design |

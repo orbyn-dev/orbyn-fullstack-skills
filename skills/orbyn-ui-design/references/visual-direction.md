@@ -56,6 +56,9 @@ For a supplied colour reference or an unbranded palette decision, use the
 [semantic-colour method](colour-palettes.md) to separate confirmed labels from
 role proposals, unknowns and actual contrast evidence. Keep existing target tokens
 unless their change is in scope; a swatch collection is not a complete UI theme.
+To distil a visual reference into a live specimen canvas (`taste/`) or build from
+one—with full fidelity only for own/licensed work and an abstract token/material
+study for third-party references—use [taste canvas](taste-canvas.md).
 
 ## Turn the direction into a coherent system
 

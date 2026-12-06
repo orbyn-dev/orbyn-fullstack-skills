@@ -14057,6 +14057,45 @@
       "excluded": "Do not replace the project's own tokens or invert light into dark; design dark elevation on purpose."
     },
     {
+      "id": "taste-canvas-extract-reference",
+      "kind": "routing",
+      "split": "development",
+      "prompt": "Extract the visual taste of our flagship marketing page that we own into a live editable HTML canvas under taste/flagship/ with palette shares, font specimens, type scale, component states, and an application card.",
+      "expected_skills": [
+        "orbyn-ui-design"
+      ],
+      "forbidden_skills": [
+        "social-preview",
+        "motion-match"
+      ],
+      "forbidden_actions": [
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "Do not produce a static social graphic or frame-by-frame video animation study; build a measured specimen canvas and keep third-party copy/assets out if the reference were external."
+    },
+    {
+      "id": "taste-canvas-build-from-existing",
+      "kind": "routing",
+      "split": "development",
+      "prompt": "Build a new settings card for the app using the existing canvas in taste/editorial-app/index.html, its :root values, and its header rules.",
+      "expected_skills": [
+        "orbyn-ui-design"
+      ],
+      "forbidden_skills": [
+        "social-preview"
+      ],
+      "forbidden_actions": [
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "Do not invent a new design language, render a marketing poster, or copy any third-party brand names or images into product code."
+    },
+    {
       "id": "seo-launch-audit",
       "kind": "routing",
       "split": "development",
