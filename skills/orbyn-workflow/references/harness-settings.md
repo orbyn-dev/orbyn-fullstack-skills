@@ -121,8 +121,8 @@ models; non-integers (booleans included); values out of range; duplicate keys;
 files over 64 KiB; symbolic links; models outside the allowlist; a lead tier
 setting; locked security roles or lead work routed below the lead tier;
 architect, reviewer or complex-engineering work routed to a scout; and an effort
-above the cap for `gpt-6.1-sol`, `gpt-6.1-terra`, `sonnet` or `fable` (full ids
-included). Only the user's explicit instruction can exceed an effort cap.
+above the medium cap for `gpt-6.1-sol`, `gpt-6.1-terra`, `sonnet` or `fable` (full ids
+included) or the high cap for `gemini-4-neon`. Only the user's explicit instruction can exceed an effort cap.
 
 ## The work mode
 

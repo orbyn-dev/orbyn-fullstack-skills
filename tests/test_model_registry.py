@@ -75,8 +75,8 @@ class ModelRegistryTests(unittest.TestCase):
             text = (self.root/f'.claude/agents/orbyn-{name}.md').read_text()
             self.assertIn(f'model: {model}\n',text)
             self.assertIn('disallowedTools: Agent, Task',text)
-        for name,model,effort in [('lead','gemini-4-neon','high'),('worker','gemini-4-neon','medium'),
-                                  ('scout','gemini-4-hydrogen','medium')]:
+        for name,model,effort in [('lead','gemini-4-neon','high'),('worker','gemini-4-hydrogen','medium'),
+                                  ('scout','gemini-4-hydrogen','low')]:
             text = (self.root/f'.gemini/agents/orbyn-{name}.md').read_text()
             self.assertIn(f'model: {model}\n',text)
             self.assertIn(f'follow the resolved effort ({effort}) as policy',text)
@@ -203,10 +203,11 @@ class ModelRegistryTests(unittest.TestCase):
 
     def test_effort_above_a_models_cap_is_rejected_atomically(self):
         original=self.source.read_bytes()
-        for name,host in [('orbyn-lead','codex'),('orbyn-worker','codex'),('orbyn-worker','claude')]:
-            with self.subTest(name=name,host=host):
+        for name,host,effort in [('orbyn-lead','codex','high'),('orbyn-worker','codex','high'),
+                                 ('orbyn-worker','claude','high'),('orbyn-lead','gemini','xhigh')]:
+            with self.subTest(name=name,host=host,effort=effort):
                 self.source.write_bytes(original)
-                self.change(lambda d:d['agents'][name][host].update(effort='high'))
+                self.change(lambda d:d['agents'][name][host].update(effort=effort))
                 before=self.snapshot()
                 result=self.run_sync('--write',ok=False)
                 self.assertIn('cap',result.stderr)
@@ -286,7 +287,7 @@ class ModelRegistryTests(unittest.TestCase):
         self.run_sync('--write')
         gemini_text = gemini_scout.read_text()
         self.assertIn('model: gemini-4-hydrogen\n', gemini_text)
-        self.assertIn('follow the resolved effort (medium) as policy', gemini_text)
+        self.assertIn('follow the resolved effort (low) as policy', gemini_text)
         self.run_sync('--check')
 
     def test_a_users_own_agents_in_shared_host_folders_are_left_alone(self):

@@ -41,7 +41,7 @@
         "effort": "medium"
       },
       "gemini": {
-        "model": "gemini-4-neon",
+        "model": "gemini-4-hydrogen",
         "effort": "medium"
       }
     },
@@ -58,7 +58,7 @@
       },
       "gemini": {
         "model": "gemini-4-hydrogen",
-        "effort": "medium"
+        "effort": "low"
       }
     }
   },
@@ -141,7 +141,7 @@
         "gemini-4-neon"
       ],
       "worker": [
-        "gemini-4-neon"
+        "gemini-4-hydrogen"
       ],
       "scout": [
         "gemini-4-hydrogen"
@@ -152,7 +152,8 @@
     "gpt-6.1-sol": "medium",
     "gpt-6.1-terra": "medium",
     "sonnet": "medium",
-    "fable": "medium"
+    "fable": "medium",
+    "gemini-4-neon": "high"
   },
   "claude_minimum_versions": {
     "opus": "2.1.280",
@@ -168,7 +169,8 @@
       "effort_cap": "medium"
     },
     "gemini": {
-      "model": "gemini-4-carbon"
+      "model": "gemini-4-neon",
+      "effort": "xhigh"
     }
   }
 }

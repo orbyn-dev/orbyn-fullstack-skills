@@ -90,7 +90,7 @@ say so, as [delegate on any host](../skills/orbyn-workflow/references/lead-contr
 | GitHub Copilot (CLI, VS Code, coding agent) | `.github/agents/orbyn-*.agent.md` | session model | docs only |
 | OpenCode | `.opencode/agents/*.md` (`mode: subagent`) | session model | OpenCode 2.2.5 lists all three |
 | Gemini CLI | `.gemini/agents/*.md` | registry tier (`model` pin; effort policy only) | docs only |
-| Antigravity | runtime via `define_subagent` (`orbyn-worker`) + `invoke_subagent`; `research` for scouts/review | session / closest tier alias | docs only |
+| Antigravity | runtime via `define_subagent` (`orbyn-worker`, `Model: "flash"`) + `invoke_subagent`; `research` (`flash_lite`/`flash` scout, `inherit` reviewer) | session / closest tier alias | docs only |
 
 Every host with a subagent or custom-agent primitive delegates substantial work
 by default under [delegate on any host](../skills/orbyn-workflow/references/lead-contract.md#delegate-on-any-host)
