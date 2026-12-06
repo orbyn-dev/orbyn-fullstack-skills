@@ -57,3 +57,6 @@ guidance is missing.
 - Source comments: they explain non-obvious constraints and leave the next line to
   the code. When writing or reviewing them, read
   [source comments](references/source-comments.md).
+- Agent-facing instructions (`AGENTS.md`, rules, skill docs): to replace enforceable
+  rules with checks and prune surviving prose by blinded ablation, use
+  [prune instructions](../orbyn-setup/references/prune-instructions.md).
