@@ -2,7 +2,7 @@
 """Resolve per-repository agent harness settings (read-only; standard library only).
 
 Commands
-  resolve --target PATH [--host claude|codex] [--json] [--explain]
+  resolve --target PATH [--host claude|codex|gemini] [--json] [--explain]
   setup --target PATH --mode simple|isolated|parallel [--max-active N]
   validate FILE
   check [--root DIR]
@@ -45,9 +45,9 @@ from pathlib import Path
 SCRIPT = Path(__file__).resolve()
 DEFAULTS_PATH = SCRIPT.parent.parent / 'references' / 'harness-defaults.json'
 MAX_BYTES = 65536
-PROVIDERS = ('claude', 'codex')
+PROVIDERS = ('claude', 'codex', 'gemini')
 TIERS = ('lead', 'worker', 'scout')
-EFFORTS = ('low', 'medium', 'high')
+EFFORTS = ('low', 'medium', 'high', 'xhigh')
 ROLE_KEYS = ('lead', 'architect', 'reviewer', 'security', 'security_verifier', 'security_engineer', 'engineer',
              'engineer_complex', 'designer', 'investigator', 'verifier', 'mechanical', 'tiny_edit')
 LOCKED_ROLES = ('lead', 'security', 'security_verifier', 'security_engineer')
@@ -74,9 +74,9 @@ WORK_MAX_ACTIVE = (1, 32)
 CLEANUP_HIGHER_IS_SOONER = ('low_disk_free_percent',)
 MODEL_PATTERN = re.compile(r'[A-Za-z0-9][A-Za-z0-9._:-]{0,63}')
 SLUG_PATTERN = re.compile(r'[A-Za-z0-9][A-Za-z0-9._-]{0,127}')
-HUMAN_ONLY_TOKENS = ('astra', 'fable')
+HUMAN_ONLY_TOKENS = ('astra', 'fable', 'gemini-4-carbon')
 ACCELERATED_TOKENS = ('fast', 'priority', 'ultra')
-HOST_BINARIES = {'claude': 'claude', 'codex': 'codex'}
+HOST_BINARIES = {'claude': 'claude', 'codex': 'codex', 'gemini': 'gemini'}
 RULES = {
     'cleanup': 'Limits for the worktree_retire.py report and apply; a repository file may only keep things longer, never act sooner.',
     'evals.max_runs_per_pr': 'Most live eval runs an agent may spend on one PR; unset means ask the user first. Only the owner\'s local file or --set may set it, never a target file.',
@@ -203,7 +203,7 @@ def expanded_caps(defaults):
 def allowed_model_errors(allowed, tier_models, human_only):
     """Errors for the registry's allowed_models: each tier lists its own model first, then ids."""
     if not isinstance(allowed, dict) or set(allowed) != set(PROVIDERS):
-        return ['allowed_models must list claude and codex']
+        return [f'allowed_models must list {", ".join(PROVIDERS)}']
     errors = []
     for provider in PROVIDERS:
         by_tier = allowed[provider]
@@ -409,7 +409,7 @@ def validate_layer(data, human_only=(), complete=False, allowed=None, is_file=Fa
                             errors.append(f'routing.{role}: unknown provider {provider!r}')
                     pairs = [(p, t) for p, t in pairs if p in PROVIDERS]
                     if complete and {p for p, _ in pairs} != set(PROVIDERS):
-                        errors.append(f'routing.{role} needs claude and codex')
+                        errors.append(f'routing.{role} needs {", ".join(PROVIDERS)}')
                 else:
                     pairs = [(None, value)]
                 for provider, tier in pairs:
@@ -420,7 +420,7 @@ def validate_layer(data, human_only=(), complete=False, allowed=None, is_file=Fa
                         errors.append(f'{where}: {role} work cannot be routed below the lead tier')
                     elif role in ('architect', 'reviewer', 'engineer_complex', 'designer') and tier == 'scout':
                         errors.append(f'{where}: a scout never designs, reviews or builds complex changes')
-                    elif is_file and role in ('engineer_complex', 'designer') and provider != 'claude' and tier != 'lead':
+                    elif is_file and role in ('engineer_complex', 'designer') and provider in (None, 'codex') and tier != 'lead':
                         errors.append(f'{where}: Codex {role} work stays on the lead tier in a file')
             if complete:
                 for role in ROLE_KEYS:
@@ -935,10 +935,13 @@ def resolve(target, hosts, sets=(), workspace=None, slug=None, defaults_path=DEF
             entry['host_settings_not_written'] = {'env': {
                 'CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS': str(cap),
                 'CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH': str(effective['delegation.max_depth']['value'])}}
-        else:
+        elif host == 'codex':
             entry['host_settings_not_written'] = {
                 'agents.max_concurrent_threads_per_session': cap,
                 'note': 'max_threads is an older name for the same limit; depth is policy only on Codex'}
+        else:
+            entry['host_settings_not_written'] = {
+                'note': 'concurrency and spawn depth are policy only on Gemini CLI and Antigravity; .gemini/agents/*.md pins model only'}
         result['hosts'][host] = entry
     return result
 

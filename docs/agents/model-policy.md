@@ -15,12 +15,12 @@ defines the file, precedence and rejections. This page holds the library default
 
 <!-- agent-models:start -->
 
-| Tier       | Agent              | OpenAI model / effort                 | Claude model / effort           |
-| ---------- | ------------------ | ------------------------------------- | ------------------------------- |
-| lead       | `orbyn-lead`       | `gpt-6.1-sol` / medium                | `opus` / medium                 |
-| worker     | `orbyn-worker`     | `gpt-6.1-terra` / medium              | `sonnet` / medium               |
-| scout      | `orbyn-scout`      | `gpt-6-luna` / medium                 | `haiku` / medium                |
-| human only | explicit selection | `gpt-6-astra` / human-selected effort | `fable` / human-selected effort |
+| Tier       | Agent              | OpenAI model / effort                 | Claude model / effort           | Google model / effort                     |
+| ---------- | ------------------ | ------------------------------------- | ------------------------------- | ----------------------------------------- |
+| lead       | `orbyn-lead`       | `gpt-6.1-sol` / medium                | `opus` / medium                 | `gemini-4-neon` / xhigh                   |
+| worker     | `orbyn-worker`     | `gpt-6.1-terra` / medium              | `sonnet` / medium               | `gemini-4-neon` / medium                  |
+| scout      | `orbyn-scout`      | `gpt-6-luna` / medium                 | `haiku` / medium                | `gemini-4-hydrogen` / medium              |
+| human only | explicit selection | `gpt-6-astra` / human-selected effort | `fable` / human-selected effort | `gemini-4-carbon` / human-selected effort |
 
 Effort cap: `gpt-6.1-sol`, `gpt-6.1-terra`, `sonnet`, `fable` may use at most medium effort. A repository file, local file or tier setting above the cap is rejected; only the user's explicit instruction in chat can go higher.
 
@@ -37,7 +37,7 @@ model; only the user's explicit `--set` can, and the resolver prints a notice.
 | Tier | Used by |
 | --- | --- |
 | lead | Parent session, Architect, consequential Reviewer, all security work, ambiguous diagnosis |
-| worker | Engineer: assigned implementation, tests and cleanup; Designer on Claude (product UI, copy and behavior drafts) |
+| worker | Engineer: assigned implementation, tests and cleanup; Designer on Claude and Gemini (product UI, copy and behavior drafts) |
 | scout | Investigator and Verifier on bounded mechanical work: file search, link checks, log extraction, classification, regenerating generated files, running a named check |
 
 Leads stay strong; workers go down a tier because writing code rarely needs the
@@ -51,11 +51,16 @@ top model.
   to the lead tier. This is a deliberate difference between the providers. The
   Designer follows the same split: `sonnet` drafts product UI well on Claude, and
   Codex keeps design on `gpt-6.1-sol`.
+- **Google/Gemini tiers (`gemini-4-neon` and `gemini-4-hydrogen`)** use
+  `gemini-4-neon` at `xhigh` for lead (adjustable via `--set`), `gemini-4-neon` at
+  `medium` for worker (routing routine coding, complex engineering and design to
+  `worker` like Claude), and `gemini-4-hydrogen` at `medium` for scout.
+  `gemini-4-carbon` is human-only to keep automatic token cost bounded.
 - **Scouts never decide.** They search, extract, classify, regenerate and run a
   named check. They may also make tiny mechanical edits under clear instruction:
   a typo, a rename, a syntax adjustment, a tag. They never write new logic or
   debug. `haiku` may also make a fully specified tiny UI edit such as a label or class change. `gpt-6-luna`
-  is narrower: light repetitive edits only, no new code and no debugging.
+  and `gemini-4-hydrogen` are narrower: light repetitive edits only, no new code and no debugging.
 - Never use a scout for design, security, data migration, final review or anything
   with a judgement call.
 
@@ -64,13 +69,18 @@ top model.
 Choosing Terra for the worker tier is a judgement call. OpenAI describes Terra as
 fast and efficient and names vision, computer use and writing, and its Codex
 documentation names Sol for ongoing code work. We route bounded Codex
-implementation to Terra for cost and keep complex work on Sol. This is our
-routing decision, not a measured result, and no benchmark score supports it here.
+implementation to Terra for cost and keep complex work on Sol. Similarly, for
+Google/Gemini we standardize lead and worker on `gemini-4-neon` (`xhigh` for lead,
+`medium` for worker) and route bounded mechanical work to `gemini-4-hydrogen`,
+keeping `gemini-4-carbon` human-only for budget control. This is our routing
+decision, not a measured result, and no benchmark score supports it here.
 
-List prices per million input/output tokens, observed 2026-11-02 and liable to
-change: Sonnet $2/$10 against Opus $4/$20; Terra $1/$5 against Sol $2/$10; Haiku
-from $0.10/$0.50; Luna $0.10/$0.50. There is no evidence yet that the worker tier
-holds quality on our work. The prepared
+List prices per million input/output tokens, observed 2026-11-02 (Claude/OpenAI)
+and 2026-12-06 (Google) and liable to change: Sonnet $2/$10 against Opus
+$4/$20; Terra $1/$5 against Sol $2/$10; Haiku from $0.10/$0.50; Luna
+$0.10/$0.50; Gemini 4 Hydrogen $1.50/$7.50 against Gemini 4 Neon $3/$15 and
+Gemini 4 Carbon $4/$20. There is no evidence yet that the worker tier holds
+quality on our work. The prepared
 [optional model tier pilot](../../skills/orbyn-skill-creator/references/evaluations.md#optional-model-tier-pilot)
 is the place to collect it; until a run is recorded, treat the worker tier as unproven
 and keep the lead's review of its diffs.
@@ -94,21 +104,21 @@ also raise delegation limits; the resolved values are what the lead follows.
 
 Default delegation: `max_children` 2, `max_depth` 1 (children never spawn), `read_only_children_extra` 0, `reviewer_children` 1.
 
-| Role or work        | Claude tier | Codex tier |
-| ------------------- | ----------- | ---------- |
-| `lead`              | lead        | lead       |
-| `architect`         | lead        | lead       |
-| `reviewer`          | lead        | lead       |
-| `security`          | lead        | lead       |
-| `security_verifier` | lead        | lead       |
-| `security_engineer` | lead        | lead       |
-| `engineer`          | worker      | worker     |
-| `engineer_complex`  | worker      | lead       |
-| `designer`          | worker      | lead       |
-| `investigator`      | worker      | worker     |
-| `verifier`          | worker      | worker     |
-| `mechanical`        | scout       | scout      |
-| `tiny_edit`         | scout       | scout      |
+| Role or work        | Claude tier | Codex tier | Gemini tier |
+| ------------------- | ----------- | ---------- | ----------- |
+| `lead`              | lead        | lead       | lead        |
+| `architect`         | lead        | lead       | lead        |
+| `reviewer`          | lead        | lead       | lead        |
+| `security`          | lead        | lead       | lead        |
+| `security_verifier` | lead        | lead       | lead        |
+| `security_engineer` | lead        | lead       | lead        |
+| `engineer`          | worker      | worker     | worker      |
+| `engineer_complex`  | worker      | lead       | worker      |
+| `designer`          | worker      | lead       | worker      |
+| `investigator`      | worker      | worker     | worker      |
+| `verifier`          | worker      | worker     | worker      |
+| `mechanical`        | scout       | scout      | scout       |
+| `tiny_edit`         | scout       | scout      | scout       |
 
 Escalation: scout to worker, worker to lead.
 
@@ -116,14 +126,14 @@ Escalation: scout to worker, worker to lead.
 
 `mechanical` and `tiny_edit` name the bounded work a scout may take; the lead
 routes other Investigator and Verifier work to the worker tier. `security`,
-`security_verifier` and `security_engineer` stay on the lead tier on both hosts,
+`security_verifier` and `security_engineer` stay on the lead tier on every host,
 and no file can move them or any lead tier. A target file can only route a role
 to a cheaper tier; the user's explicit instruction in chat outranks every file.
 
 ## Update models in one place
 
-[models.json](models.json) is the canonical, human-editable registry for **both
-OpenAI/Codex and Claude Code**: tiers, effort caps, delegation defaults, routing,
+[models.json](models.json) is the canonical, human-editable registry for **OpenAI/Codex,
+Claude Code and Google/Gemini**: tiers, effort caps, delegation defaults, routing,
 Claude minimum versions and the human-only models. The sync command preserves
 unrelated configuration and updates the hosts' parent settings, named-agent
 model/effort, descriptions, subagent limits, the portable
@@ -152,23 +162,25 @@ model pin or use a generic fallback to hide a discovery failure.
 
 Effort comes from the tier definition and is never chosen automatically. The
 registry caps `gpt-6.1-sol`, `gpt-6.1-terra`, `sonnet` and `fable` at medium
-because they are expensive. A tier, repository file or local file that asks for
-more is rejected by `harness.py` and the sync command. The user's explicit
-instruction in chat (`--set`) outranks files by the precedence rule, so only the
-user can go above a cap, and the resolver prints a notice when they do. Do not select xhigh, max, ultra or deep-effort modes. Optional
-cheaper families or lower effort need a recorded reason and supported
-configuration.
+because they are expensive; uncapped tiers (such as Google `gemini-4-neon` lead at
+`xhigh`) use their declared effort (`low`, `medium`, `high`, `xhigh`). A tier,
+repository file or local file that asks for more than a model's cap is rejected by
+`harness.py` and the sync command. The user's explicit instruction in chat (`--set`)
+outranks files by the precedence rule, so only the user can go above a cap, and the
+resolver prints a notice when they do. Do not select `max`, `ultra` or deep-effort
+modes. Optional cheaper families or lower effort need a recorded reason and
+supported configuration.
 
 ## What the host enforces and what is policy
 
-| Limit | Claude Code | Codex |
-| --- | --- | --- |
-| Concurrent children | Enforced: `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` in `.claude/settings.json` (host default 20) | Enforced: `agents.max_concurrent_threads_per_session` in `.codex/config.toml` |
-| Spawn depth | Enforced: `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` (host default 3) | Policy only. Codex 0.166.0 parses `agents.max_depth`, but it is not documented, so nothing relies on it |
-| Children cannot spawn | Enforced: the subagent definitions disallow `Agent` and `Task` | Policy only: the agent instructions forbid it |
-| Model and effort passed when spawning | Policy only: the Agent tool takes `model` and `effort` parameters that override the definition. The lead must not pass `fable` or an effort above the tier | Policy only: `spawn_agent` takes a `model` field that overrides the definition. The lead must not pass a model other than the tier's |
-| Read-only extra, routing, escalation, required checks | Policy | Policy |
-| Per-repository values | Policy unless the target's host settings carry the same numbers | Policy unless the target's host config carries the same numbers |
+| Limit | Claude Code | Codex | Gemini CLI / Antigravity |
+| --- | --- | --- | --- |
+| Concurrent children | Enforced: `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` in `.claude/settings.json` (host default 20) | Enforced: `agents.max_concurrent_threads_per_session` in `.codex/config.toml` | Policy only |
+| Spawn depth | Enforced: `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` (host default 3) | Policy only. Codex 0.166.0 parses `agents.max_depth`, but it is not documented, so nothing relies on it | Policy only |
+| Children cannot spawn | Enforced: the subagent definitions disallow `Agent` and `Task` | Policy only: the agent instructions forbid it | Policy only: agent instructions forbid it |
+| Model and effort passed when spawning | Policy only: the Agent tool takes `model` and `effort` parameters that override the definition. The lead must not pass `fable` or an effort above the tier | Policy only: `spawn_agent` takes a `model` field that overrides the definition. The lead must not pass a model other than the tier's | Gemini CLI `.gemini/agents/*.md` pins `model` while effort is policy only. Antigravity `invoke_subagent` selects from `inherit`, `pro`, `flash` and `flash_lite`, so model slug and effort stay policy/session level |
+| Read-only extra, routing, escalation, required checks | Policy | Policy | Policy |
+| Per-repository values | Policy unless the target's host settings carry the same numbers | Policy unless the target's host config carries the same numbers | Policy |
 
 `harness.py resolve --explain` prints the host values that would enforce a
 repository's settings; it never writes them. Codex loads project

@@ -29,6 +29,20 @@
         "model": "gpt-6-luna",
         "effort": "medium"
       }
+    },
+    "gemini": {
+      "lead": {
+        "model": "gemini-4-neon",
+        "effort": "xhigh"
+      },
+      "worker": {
+        "model": "gemini-4-neon",
+        "effort": "medium"
+      },
+      "scout": {
+        "model": "gemini-4-hydrogen",
+        "effort": "medium"
+      }
     }
   },
   "agents": {
@@ -67,11 +81,13 @@
     "engineer": "worker",
     "engineer_complex": {
       "claude": "worker",
-      "codex": "lead"
+      "codex": "lead",
+      "gemini": "worker"
     },
     "designer": {
       "claude": "worker",
-      "codex": "lead"
+      "codex": "lead",
+      "gemini": "worker"
     },
     "investigator": "worker",
     "verifier": "worker",
@@ -107,6 +123,17 @@
       "scout": [
         "gpt-6-luna"
       ]
+    },
+    "gemini": {
+      "lead": [
+        "gemini-4-neon"
+      ],
+      "worker": [
+        "gemini-4-neon"
+      ],
+      "scout": [
+        "gemini-4-hydrogen"
+      ]
     }
   },
   "effort_caps": {
@@ -126,6 +153,9 @@
     ],
     "codex": [
       "gpt-6-astra"
+    ],
+    "gemini": [
+      "gemini-4-carbon"
     ]
   }
 }
