@@ -3804,6 +3804,13 @@
           "effort": "high",
           "date": "2026-12-06",
           "scope": "Downgrade default Gemini lead effort in harness-defaults.json from xhigh to high"
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead)",
+          "effort": "high",
+          "date": "2026-12-06",
+          "scope": "Clarify default lead delegation for top-level sessions, peer lead budgets in parallel mode, Antigravity define_subagent/invoke_subagent worker setup, and strict inline fallback rules"
         }
       ]
     },
