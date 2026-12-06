@@ -527,7 +527,7 @@ def defaults_from_registry(registry):
         'allowed_models': {p: {t: list(registry['allowed_models'][p][t]) for t in TIERS} for p in PROVIDERS},
         'effort_caps': dict(registry['effort_caps']),
         'claude_minimum_versions': dict(registry['claude_minimum_versions']),
-        'human_only': {provider: [registry['human_only'][provider]['model']] for provider in PROVIDERS},
+        'human_only': {provider: ([] if 'effort' in registry['human_only'][provider] else [registry['human_only'][provider]['model']]) for provider in PROVIDERS},
     }
 
 

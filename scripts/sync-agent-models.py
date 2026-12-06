@@ -223,20 +223,26 @@ def agent_problems(root, data):
     return problems
 
 
-def policy_blocks(data, defaults):
+def policy_blocks(data, defaults, efforts=('low', 'medium', 'high', 'xhigh')):
     agents = data['agents']
     rows = [['Tier', 'Agent', 'OpenAI model / effort', 'Claude model / effort', 'Google model / effort']]
     for name, agent in agents.items():
         rows.append([agent['tier'], f'`{name}`', f"`{agent['codex']['model']}` / {agent['codex']['effort']}",
                      f"`{agent['claude']['model']}` / {agent['claude']['effort']}",
                      f"`{agent['gemini']['model']}` / {agent['gemini']['effort']}"])
-    rows.append(['human only', 'explicit selection', f"`{data['human_only']['codex']['model']}` / human-selected effort",
-                 f"`{data['human_only']['claude']['model']}` / human-selected effort",
-                 f"`{data['human_only']['gemini']['model']}` / human-selected effort"])
-    caps = ', '.join(f'`{m}`' for m in data['effort_caps'])
-    cap_levels = sorted(set(data['effort_caps'].values()))
+    def human_cell(entry):
+        return f"`{entry['model']}` / {entry['effort']}" if 'effort' in entry else f"`{entry['model']}` / human-selected effort"
+    rows.append(['human only', 'explicit selection',
+                 human_cell(data['human_only']['codex']),
+                 human_cell(data['human_only']['claude']),
+                 human_cell(data['human_only']['gemini'])])
+    groups = []
+    for level in efforts:
+        models = [f'`{m}`' for m, cap in data['effort_caps'].items() if cap == level]
+        if models:
+            groups.append(f"{', '.join(models)} may use at most {level} effort")
     return table(rows), (
-        f"Effort cap: {caps} may use at most {' / '.join(cap_levels)} effort. A repository file, local file or tier "
+        f"Effort cap: {'; '.join(groups)}. A repository file, local file or tier "
         "setting above the cap is rejected; only the user's explicit instruction in chat can go higher."), routing_table(data)
 
 
@@ -284,6 +290,10 @@ def main():
         model = human[provider]['model']
         if 'effort_cap' in human[provider]:
             require(caps.get(model) == human[provider]['effort_cap'], f'Human-only cap must match effort_caps: {model}')
+        if 'effort' in human[provider]:
+            require(human[provider]['effort'] in efforts, f'Invalid human-only effort: {provider}/{human[provider]["effort"]}')
+            require(model in caps and efforts.index(caps[model]) < efforts.index(human[provider]['effort']),
+                    f'Effort-gated human-only model must have a lower effort cap: {model}')
     require(human['claude'].get('effort_cap') == 'medium' and caps.get('fable') == 'medium', 'Fable must record its medium effort cap')
     for name, tier in TIERS.items():
         require(agents[name].get('tier') == tier and set(agents[name]) == {'tier', 'purpose', *PROVIDERS},
@@ -300,9 +310,13 @@ def main():
             setting = agent[host]
             require(isinstance(setting['model'], str) and bool(setting['model'].strip()) and setting['effort'] in efforts, f'Invalid model/effort: {name}/{host}')
             require(not any(x in setting['model'].lower() for x in ['astra', 'fable', 'gemini-4-carbon', 'fast', 'priority', 'ultra']), f'Manual-only or accelerated automatic model: {name}/{host}')
-            require(setting['model'] != human[host]['model'], f'Human-only model in automatic tier: {name}')
+            if 'effort' not in human[host]:
+                require(setting['model'] != human[host]['model'], f'Human-only model in automatic tier: {name}')
             limit = caps.get(setting['model'])
             require(not limit or efforts.index(setting['effort']) <= efforts.index(limit), f'Effort above the cap for {setting["model"]}: {name}/{host}')
+            if 'effort' in human[host]:
+                require(not (setting['model'] == human[host]['model'] and efforts.index(setting['effort']) >= efforts.index(human[host]['effort'])),
+                        f'Human-only model/effort in automatic tier: {name}')
     delegation = data['delegation']
     require(all(type(delegation.get(k)) is int for k in harness.DELEGATION_RANGES) and set(delegation) == set(harness.DELEGATION_RANGES), 'Invalid delegation defaults')
     require(1 <= delegation['max_children'] <= 8 and 1 <= delegation['max_depth'] <= 3
@@ -312,14 +326,15 @@ def main():
     require(set(data['routing']) == set(harness.ROLE_KEYS), 'Routing must name every role')
     require(data['escalation'] == {'scout': 'worker', 'worker': 'lead'}, 'Escalation must go scout, worker, lead')
     require(set(data['claude_minimum_versions']) == {'opus', 'sonnet', 'haiku'}, 'Minimum Claude versions must cover opus, sonnet and haiku')
+    whole_human = [human[p]['model'] for p in human if 'effort' not in human[p]]
     problems = harness.allowed_model_errors(data.get('allowed_models'), {p: {t: agents[n][p] for n, t in TIERS.items()}
-                                                                         for p in PROVIDERS}, [human[p]['model'] for p in human])
+                                                                         for p in PROVIDERS}, whole_human)
     require(not problems, 'Invalid allowed_models: ' + '; '.join(problems))
     require(isinstance(data.get('cleanup'), dict), 'Missing cleanup defaults')
     require(isinstance(data.get('work'), dict), 'Missing work defaults')
     require(data.get('evals') == {}, 'Eval defaults must leave max_runs_per_pr unset; only a local file or the user sets it')
     portable = harness.defaults_from_registry(data)
-    problems = harness.validate_layer(portable, [human[p]['model'] for p in human], complete=True)
+    problems = harness.validate_layer(portable, whole_human, complete=True)
     require(not problems, 'Routing or tier defaults invalid: ' + '; '.join(problems))
     owned = [ROOT / '.codex/config.toml', ROOT / '.claude/settings.json', ROOT / 'docs/agents/model-policy.md', DEFAULTS]
     for name in agents:
@@ -360,7 +375,7 @@ def main():
     env['CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH'] = str(delegation['max_depth'])
     outputs[path] = json.dumps(settings, indent=2) + '\n'
     path = ROOT / 'docs/agents/model-policy.md'
-    agent_table, cap_line, routing = policy_blocks(data, portable)
+    agent_table, cap_line, routing = policy_blocks(data, portable, efforts)
     text = replace_block(originals[path], 'agent-models', agent_table + '\n\n' + cap_line)
     outputs[path] = replace_block(text, 'harness-defaults', routing)
     require(all((path.read_text() if path.exists() else '') == original for path, original in originals.items()), 'Configuration changed during sync; retry after coordinating the writer')

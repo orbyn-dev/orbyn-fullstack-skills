@@ -15,14 +15,14 @@ defines the file, precedence and rejections. This page holds the library default
 
 <!-- agent-models:start -->
 
-| Tier       | Agent              | OpenAI model / effort                 | Claude model / effort           | Google model / effort                     |
-| ---------- | ------------------ | ------------------------------------- | ------------------------------- | ----------------------------------------- |
-| lead       | `orbyn-lead`       | `gpt-6.1-sol` / medium                | `opus` / medium                 | `gemini-4-neon` / high                    |
-| worker     | `orbyn-worker`     | `gpt-6.1-terra` / medium              | `sonnet` / medium               | `gemini-4-neon` / medium                  |
-| scout      | `orbyn-scout`      | `gpt-6-luna` / medium                 | `haiku` / medium                | `gemini-4-hydrogen` / medium              |
-| human only | explicit selection | `gpt-6-astra` / human-selected effort | `fable` / human-selected effort | `gemini-4-carbon` / human-selected effort |
+| Tier       | Agent              | OpenAI model / effort                 | Claude model / effort           | Google model / effort        |
+| ---------- | ------------------ | ------------------------------------- | ------------------------------- | ---------------------------- |
+| lead       | `orbyn-lead`       | `gpt-6.1-sol` / medium                | `opus` / medium                 | `gemini-4-neon` / high       |
+| worker     | `orbyn-worker`     | `gpt-6.1-terra` / medium              | `sonnet` / medium               | `gemini-4-hydrogen` / medium |
+| scout      | `orbyn-scout`      | `gpt-6-luna` / medium                 | `haiku` / medium                | `gemini-4-hydrogen` / low    |
+| human only | explicit selection | `gpt-6-astra` / human-selected effort | `fable` / human-selected effort | `gemini-4-neon` / xhigh      |
 
-Effort cap: `gpt-6.1-sol`, `gpt-6.1-terra`, `sonnet`, `fable` may use at most medium effort. A repository file, local file or tier setting above the cap is rejected; only the user's explicit instruction in chat can go higher.
+Effort cap: `gpt-6.1-sol`, `gpt-6.1-terra`, `sonnet`, `fable` may use at most medium effort; `gemini-4-neon` may use at most high effort. A repository file, local file or tier setting above the cap is rejected; only the user's explicit instruction in chat can go higher.
 
 <!-- agent-models:end -->
 
@@ -52,10 +52,10 @@ top model.
   Designer follows the same split: `sonnet` drafts product UI well on Claude, and
   Codex keeps design on `gpt-6.1-sol`.
 - **Google/Gemini tiers (`gemini-4-neon` and `gemini-4-hydrogen`)** use
-  `gemini-4-neon` at `high` for lead (adjustable via `--set`), `gemini-4-neon` at
-  `medium` for worker (routing routine coding, complex engineering and design to
-  `worker` like Claude), and `gemini-4-hydrogen` at `medium` for scout.
-  `gemini-4-carbon` is human-only to keep automatic token cost bounded.
+  `gemini-4-neon` at `high` for lead (capped at `high` automatically; `gemini-4-neon` at
+  `xhigh` is human-only via `--set`, replacing `gemini-4-carbon` which is not used),
+  `gemini-4-hydrogen` at `medium` for worker (routing routine coding, complex engineering
+  and design to `worker` like Claude), and `gemini-4-hydrogen` at `low` for scout.
 - **Scouts never decide.** They search, extract, classify, regenerate and run a
   named check. They may also make tiny mechanical edits under clear instruction:
   a typo, a rename, a syntax adjustment, a tag. They never write new logic or
@@ -70,9 +70,10 @@ Choosing Terra for the worker tier is a judgement call. OpenAI describes Terra a
 fast and efficient and names vision, computer use and writing, and its Codex
 documentation names Sol for ongoing code work. We route bounded Codex
 implementation to Terra for cost and keep complex work on Sol. Similarly, for
-Google/Gemini we standardize lead and worker on `gemini-4-neon` (`high` for lead,
-`medium` for worker) and route bounded mechanical work to `gemini-4-hydrogen`,
-keeping `gemini-4-carbon` human-only for budget control. This is our routing
+Google/Gemini we keep lead on `gemini-4-neon` (`high`, capped automatically so
+`xhigh` stays human-only via `--set`, replacing `gemini-4-carbon` which is not used),
+route worker to `gemini-4-hydrogen` (`medium`), and route bounded mechanical scout
+work to `gemini-4-hydrogen` (`low`). This is our routing
 decision, not a measured result, and no benchmark score supports it here.
 
 List prices per million input/output tokens, observed 2026-11-02 (Claude/OpenAI)
@@ -161,9 +162,9 @@ model pin or use a generic fallback to hide a discovery failure.
 ## Effort
 
 Effort comes from the tier definition and is never chosen automatically. The
-registry caps `gpt-6.1-sol`, `gpt-6.1-terra`, `sonnet` and `fable` at medium
-because they are expensive; uncapped tiers (such as Google `gemini-4-neon` lead at
-`high`, adjustable up to `xhigh` via `--set`) use their declared effort (`low`,
+registry caps `gpt-6.1-sol`, `gpt-6.1-terra`, `sonnet` and `fable` at medium and
+`gemini-4-neon` at high because they are expensive (`gemini-4-neon` at `xhigh` is
+human-only via `--set`); uncapped tiers use their declared effort (`low`,
 `medium`, `high`, `xhigh`). A tier,
 repository file or local file that asks for more than a model's cap is rejected by
 `harness.py` and the sync command. The user's explicit instruction in chat (`--set`)

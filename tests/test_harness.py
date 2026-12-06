@@ -100,7 +100,7 @@ class DefaultsAndPrecedence(HarnessCase):
         self.assertEqual(
             [(gemini_entry['tiers'][t]['model']['value'], gemini_entry['tiers'][t]['effort']['value'])
              for t in ('lead', 'worker', 'scout')],
-            [('gemini-4-neon', 'high'), ('gemini-4-neon', 'medium'), ('gemini-4-hydrogen', 'medium')],
+            [('gemini-4-neon', 'high'), ('gemini-4-hydrogen', 'medium'), ('gemini-4-hydrogen', 'low')],
         )
         self.assertEqual(gemini_entry['routing']['engineer_complex']['value'], 'worker')
         self.assertEqual(gemini_entry['routing']['designer']['value'], 'worker')
@@ -394,6 +394,7 @@ class TrustBoundary(HarnessCase):
         self.assertEqual(result['hosts']['claude']['tiers']['lead']['model']['value'], 'haiku')
         adjusted = self.resolve('--set', 'tiers.gemini.lead.effort=xhigh', host='gemini')
         self.assertEqual(adjusted['hosts']['gemini']['tiers']['lead']['effort']['value'], 'xhigh')
+        self.assertTrue(any('only because the user asked' in n for n in adjusted['notices']))
 
     def test_only_an_explicit_user_instruction_can_exceed_a_cap_or_pick_a_human_only_model(self):
         result = self.resolve('--set', 'tiers.claude.worker.effort="high"')
@@ -777,9 +778,9 @@ class DriftAndPortableDefaults(HarnessCase):
     def test_registry_records_the_owner_decisions(self):
         registry = json.loads(REGISTRY.read_text())
         self.assertEqual(registry['effort_caps'], {'gpt-6.1-sol': 'medium', 'gpt-6.1-terra': 'medium',
-                                                   'sonnet': 'medium', 'fable': 'medium'})
+                                                   'sonnet': 'medium', 'fable': 'medium', 'gemini-4-neon': 'high'})
         self.assertEqual(registry['human_only']['claude'], {'model': 'fable', 'effort_cap': 'medium'})
-        self.assertEqual(registry['human_only']['gemini'], {'model': 'gemini-4-carbon'})
+        self.assertEqual(registry['human_only']['gemini'], {'model': 'gemini-4-neon', 'effort': 'xhigh'})
         self.assertEqual(registry['routing']['engineer_complex'], {'claude': 'worker', 'codex': 'lead', 'gemini': 'worker'})
         self.assertEqual(registry['escalation'], {'scout': 'worker', 'worker': 'lead'})
         self.assertEqual(registry['claude_minimum_versions'], {'opus': '2.1.280', 'sonnet': '2.1.284', 'haiku': '2.1.293'})
