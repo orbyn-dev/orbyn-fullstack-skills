@@ -492,6 +492,16 @@ label invalidates the blind-comparison claim, even when outputs look good. Prese
 the contaminated attempt and run a separately frozen clean comparison only within
 authority. Required product behavior must not be hidden in the name of blinding.
 
+When auditing transcripts, separate documents the candidate explicitly opened
+from paths merely surfaced in the system prompt, and flag cross-condition
+reads such as Git history, sibling branches, or sibling run outputs. Strip
+branch names, commit hashes, and candidate notes along with condition tags
+before grading; for head-to-head comparisons, evaluate both A/B orderings in
+two passes (scoring reversals as ties to cancel order effects) and check
+whether higher scores track output length (verbosity bias). Whenever runs drop
+out or diverge from their assigned condition, present intention-to-treat
+totals over every scheduled trial ahead of any per-protocol subset.
+
 For cross-host qualification, inventory actual tools, child context, effects,
 resources, models/effort/processing, watch/resume and missing prerequisites at the
 frozen candidate. Keep supported task-local state isolation separate from global
