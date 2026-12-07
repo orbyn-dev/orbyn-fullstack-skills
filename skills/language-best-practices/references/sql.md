@@ -43,6 +43,7 @@ LIMIT 50;
 - Batch writes (multi-row statements, COPY, driver batching or pipelining) instead of one round trip per row; one transaction around single-row inserts saves commit cost but not round trips, and check the plan with EXPLAIN on representative data. Assert queries per request in a test so an N+1 cannot return.
 - Store money in exact numeric types, not floating point.
 - Take row locks in one consistent order to avoid deadlocks, and keep transactions free of network calls.
+- Never check out a second pool connection (e.g., `PgPool`) inside an active transaction — especially one holding an advisory lock — because concurrent bursts deadlock the connection pool; pass the active transaction or executor (e.g., `PgExecutor` / `&mut *tx`) to helpers, and prefer two-argument transaction-scoped `pg_advisory_xact_lock(int4, int4)` keys to isolate lock namespaces and avoid session-lock leaks across pooled connections.
 - Plain PostgreSQL `CREATE INDEX` blocks writes. `CONCURRENTLY` cannot run in a transaction block and can leave an INVALID index after failure; check before retrying.
 - For PostgreSQL serialization failures, retry the whole transaction under a bounded policy; replaying its final statement reuses stale reads. Do not blindly retry permanent constraint failures or duplicate external effects.
 - A PostgreSQL `CHECK (price > 0)` permits NULL. Add NOT NULL when absence is forbidden.

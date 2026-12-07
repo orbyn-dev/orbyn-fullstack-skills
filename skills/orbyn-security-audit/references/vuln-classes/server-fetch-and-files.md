@@ -27,13 +27,13 @@ Use during an explicitly requested local source audit ([audit protocol](../proto
 ## Path traversal and local file inclusion
 
 - **Where it lives:** download and export endpoints, template or language selectors (`include`, `render(name)`), static-file handlers, log viewers, archive extraction (zip slip), and `path.join`, `Path.Combine` or `os.path.join` fed by request data.
-- **Proof:** show a request value reaching a filesystem read, write or include without being resolved and compared to a base directory. Absolute input is a separate case: `Path.Combine` and `os.path.join` drop the base when the second argument is absolute. For inclusion, show the included file is executed, not just read.
+- **Proof:** show a request value reaching a filesystem read, write or include without being resolved and compared to a base directory. Absolute input is a separate case: `Path.Combine` and `os.path.join` drop the base when the second argument is absolute, and stripping `~/` can leave a rooted suffix (e.g., `~//etc/...`, `~/C:\...`) that replaces `$HOME` on `join`. On writes or extractions where the target does not yet exist, show leaf-only checks missing a symlinked parent directory. For inclusion, show the included file is executed, not just read.
 - **False-positive traps:**
   - A filter that blocks `../` text with a fixed error proves nothing in either direction; read what happens after it.
   - The value is checked against a fixed map of allowed names before use.
-  - The path is canonicalized and prefix-checked against the base after resolution, including symlinks.
+  - The path is canonicalized and prefix-checked against the base after resolution, including every existing parent directory and symlink.
   - A sandboxed or chrooted reader confines the access you claim.
-- **Fix:** take an identifier, not a path; otherwise canonicalize, resolve links and require the result to stay inside the base directory. For archives, check every entry name the same way before writing it.
+- **Fix:** take an identifier, not a path; otherwise validate every path component with non-following metadata (`symlink_metadata`/`lstat`) rather than leaf-only checks when targets may not exist, canonicalize the target (or the deepest existing ancestor directory when targets do not yet exist, since `canonicalize`/`realpath` fails with `ENOENT`), and require the resolved path to stay inside the base directory. Use stepwise per-component `openat` with `O_NOFOLLOW` (and `O_DIRECTORY` for intermediate directories) — or Linux `openat2` with `RESOLVE_BENEATH`/`RESOLVE_NO_SYMLINKS` — where writable parents allow TOCTOU races, and check every archive entry the same way before writing it.
 
 ## Source and secret leaks
 

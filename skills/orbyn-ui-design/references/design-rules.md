@@ -75,6 +75,10 @@ tokens or components already settle.
   or a JS-state class on `<html>`: hydration (seen with React 19) rewrites
   server-rendered attributes and wipes what the script set. Use attributes the
   server never renders, such as `data-theme` and `data-js` added only by the script.
+  When serving a static SPA under a strict `script-src 'self'` CSP where the static
+  HTTP server does not inject nonces or hashes, externalize the pre-paint bootstrap
+  to a same-origin, parser-blocking static JS file (not `defer`, `async`, or
+  `type="module"`) or configure its SHA-256 hash.
 - The default primary button inverts (ink fill, paper text) and follows the theme. A
   colourful accent button is opt-in and suits app chrome more than a content site.
 
@@ -147,7 +151,14 @@ act, cancel/return, fail/recover outcomes; the matrix below selects relevant che
   user is. Leading controls start after the traffic lights' inset, never under them.
 - One surface from the window edge to a single bottom separator, with no hairline
   between title and toolbar. Empty toolbar space drags the window, and
-  double-clicking it zooms.
+  double-clicking it zooms; layer custom overlay drag strips below interactive
+  controls in `z-index` and mark buttons, resize handles, and modals non-draggable
+  (e.g., `-webkit-app-region: no-drag`) so the drag region never swallows clicks.
+- In desktop WebView app shells (e.g., macOS WKWebView, not ordinary web pages),
+  lock the root scroll frame (`overflow: hidden; overscroll-behavior: none` on
+  `html, body, #root` with a `position: fixed; inset: 0` shell) and confine
+  scrolling to inner content panes with `overscroll-behavior: contain` so
+  rubber-band scrolling never pulls sidebars or exposes the native window backdrop.
 - Windows and Linux: the window controls go on the right, through the platform's
   window-controls overlay where it exists; the same single-row rule applies.
 - Check every desktop design and build against this before review; a separate

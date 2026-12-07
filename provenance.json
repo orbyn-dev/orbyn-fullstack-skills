@@ -1017,6 +1017,13 @@
           "effort": "medium",
           "date": "2026-12-02",
           "scope": "Field lessons: the server declares which optional fields it honoured, so old peers fail closed."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen (worker)",
+          "effort": "medium",
+          "date": "2026-12-07",
+          "scope": "Service contracts: explicit API 404 routing for bare/trailing-slash prefixes alongside SPA fallbacks, and updated-capacity publication with worker assignment rejections."
         }
       ]
     },
@@ -1529,6 +1536,13 @@
           "effort": "medium",
           "date": "2026-11-23",
           "scope": "Pointer from remediation patterns to class fix lines, with cross-class fix rules"
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen (worker)",
+          "effort": "medium",
+          "date": "2026-12-07",
+          "scope": "Finding patterns: broaden restrictive-permission file creation rules to cover secret, credential, and backup files via exclusive open on a unique sibling temp filename before atomic rename."
         }
       ]
     },
@@ -3058,6 +3072,13 @@
           "effort": "xhigh",
           "date": "2026-12-07",
           "scope": "Integrate extract-taste (ibelick/skills aa3806d): pinned MIT snapshot under references/upstream/extract-taste, Orbyn-reworded taste canvas method in references/taste-canvas.md with third-party rights boundary, guarded wrapper scripts/taste_measure.mjs with offline unit tests, and cross-references in SKILL.md, design-md.md, and visual-direction.md"
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen (worker)",
+          "effort": "medium",
+          "date": "2026-12-07",
+          "scope": "UI engineering lessons: pre-package desktop browser layout checks, isolated opt-in populated preview flags, externalized/hashed SPA theme scripts under strict CSP, overlay drag-strip z-index and WebView root scroll locking, and framework-neutral async subscription cancellation, early-event buffering, and monotonic poll fencing."
         },
         {
           "tool": "Claude Code",
@@ -5107,6 +5128,13 @@
           "effort": "medium",
           "date": "2026-12-01",
           "scope": "Field lessons: response-file proof covers attacker-chosen existing files; -- rules out options only."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen (worker)",
+          "effort": "medium",
+          "date": "2026-12-07",
+          "scope": "Vulnerability classes: unauthenticated ephemeral DH/X25519 handshakes, rooted tilde-strip suffixes and per-component non-following/openat path checks, and right-to-left trusted-proxy X-Forwarded-For resolution."
         }
       ]
     },
@@ -5567,6 +5595,13 @@
           "effort": "medium",
           "date": "2026-12-05",
           "scope": "JS and TS guides point browser code to orbyn-modern-web; narrow cast for new DOM attributes"
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen (worker)",
+          "effort": "medium",
+          "date": "2026-12-07",
+          "scope": "SQL and Rust contracts: avoiding nested pool checkouts inside transactions and isolating two-arg advisory locks; blocking OS/filesystem probes, char as u8 truncation, concurrent bounded subprocess pipe draining without OnceLock failure caching, serde default DTO shape tests, and exclusive-open restricted secret files."
         }
       ],
       "reviewed_inspiration": [
