@@ -148,7 +148,10 @@ For two or more things moving on one event, cast and relate them before timing.
 
 Product groups are usually under about 300 ms in total. Modals, drawers, sheets and
 toasts are the usual exceptions (up to about 500 ms), and first-run or marketing
-moments may take longer. These are starting values, not laws.
+moments may take longer. These are starting values, not laws. Animated or staggered
+hero typography must stay visible and legible at rest (never stranded at
+`opacity: 0`); prefer crisp ease-out responses (`140–240ms`) over sluggish
+`ease-in` on interactive controls, and skip idle floating or bobbing loops.
 
 ## Library note
 

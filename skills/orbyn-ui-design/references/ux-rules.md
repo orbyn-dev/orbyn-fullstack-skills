@@ -123,6 +123,10 @@ not evidence that a product's actions have already passed them.
   source/uncertainty, correction, dismissal and manual continuation visible.
 - Treat feedback as separate from training consent, and do not enable automatic
   capture from it.
+- Distinguish active AI phases (**listening**, **reasoning**, **generating**) subtly and legibly—for example via restrained translucent surface shifts or calm directional transitions that honor `prefers-reduced-motion`—instead of decorating every control with sparkle icons or loud neon glows.
+- Keep one consistent AI interaction pattern across surfaces of the same product family rather than inventing separate paradigms per screen.
+
+Reviewed inspiration, observed 2026-12-07: [Google AI-era visual identity](https://design.google/library/google-ai-era-visual-identity) (ideas only; zero article text or brand marks imported).
 
 ## Acceptance beyond screenshots
 

@@ -33,7 +33,9 @@ The backend owns state, permissions and effects; these views render it and call 
 - **Generative UI maps to known views.** A model's tool choice or data renders through
   a component the app already has, after validating against its schema, with a plain
   fallback that never executes generated code; [assistant chat](assistant-chat.md)
-  owns the renderer rules.
+  owns the renderer rules. Keep the originating prompt/source data and a plain-text
+  or raw-data toggle reachable beside any generated view so a misfired dynamic layout
+  never hides underlying facts.
 - **Protocol is not presentation.** An MCP or tool connection supplies data; the view
   is still designed here, with every state: running, waiting for a person, failed,
   cancelled, empty and too large to show.

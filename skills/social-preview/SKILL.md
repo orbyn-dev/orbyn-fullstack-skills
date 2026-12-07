@@ -34,7 +34,7 @@ product lacks.
 Choose hierarchy, spacing and a visual explanation before adding decoration. Make
 each card legible at feed size. Show the product, diagram or concrete result when it
 explains more than a text card. For original illustration or image edits, use the
-available image-generation tool; typeset final exact copy separately. Never assume
+available image-generation tool and [media prompts](../orbyn-ui-design/references/media-prompts.md); typeset final exact copy separately. Never assume
 Codex-only tool names exist in Claude or install a provider implicitly.
 
 ## Render the output
