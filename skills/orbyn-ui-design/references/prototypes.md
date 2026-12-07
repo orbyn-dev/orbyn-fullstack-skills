@@ -124,7 +124,11 @@ model call, new runtime or blanket screenshot matrix follows from this example.
 Build the relevant path through initial, loading, empty, populated, error, retry
 and success states; include only states material to the question. Use visible demo
 controls or fixtures for deterministic failure/latency and reset. Label synthetic
-data and simulated persistence/API actions. A disabled decorative button is not a
+data and simulated persistence/API actions. When default browser mode renders a
+signed-out or offline empty state, an isolated, opt-in browser preview flag or query
+parameter may expose populated tables, drawers, and modals for visual review; gate
+it strictly off in shipped and native runtimes so real users never see synthetic
+data. A disabled decorative button is not a
 working interaction. Never imply a mock saved real data, granted permission or
 sent a message. Keep production secrets, analytics and remote CDN dependencies out
 of a standalone preview unless specifically required and authorized.

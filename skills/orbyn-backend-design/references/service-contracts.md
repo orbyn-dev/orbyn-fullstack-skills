@@ -16,7 +16,11 @@ For HTTP, give success and failures deliberate method/status/content semantics.
 Do not turn a denied or stale write into a successful empty result. Keep public
 errors stable enough for recovery without returning stack traces, SQL text or
 credentials. Preserve API compatibility rather than standardizing every error
-into a new envelope during an unrelated fix.
+into a new envelope during an unrelated fix. When serving an SPA `200 OK` HTML
+fallback alongside an API prefix, explicitly route unmatched bare prefixes,
+trailing-slash prefixes (e.g., `/api/`), and nested subpaths to an API `404`,
+because catch-all wildcards in routers such as Axum 0.8 (`matchit` 0.8 `{*rest}`)
+require a non-empty segment and otherwise let `/api/` fall through to `index.html`.
 
 To accept a client-submitted result such as a score, re-simulate it from the input log; see [deterministic core and replay](../../architect/references/deterministic-replay.md).
 
@@ -36,6 +40,10 @@ Cancellation stops only effects whose contract supports it.
 For shared updates, make the freshness condition part of the actual write. Use
 constraints, conditional updates or the engine's isolation/locking contract as
 needed. Released consumers and multiple active writers need explicit compatibility.
+When a worker rejects an assignment due to local capacity, schedule, or draining
+state, publish or return its updated capacity ahead of or alongside the rejection
+(paired with scheduler backoff) so stale scheduler views do not spin-loop
+re-assigning the same task.
 
 ## Do not write back what a read cut
 

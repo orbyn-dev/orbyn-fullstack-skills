@@ -85,7 +85,7 @@ Use during an explicitly requested local source audit ([audit protocol](../proto
   - Keyspace and lifetime make guessing infeasible, so show the arithmetic.
   - Identical responses mean no enumeration.
   - CAPTCHA guards only a low-value action.
-- **Fix:** per-account and per-source limits in the server, a trusted proxy list for client IPs, and server-side CAPTCHA verification bound to the action.
+- **Fix:** per-account and per-source limits in the server, client-IP resolution against a trusted proxy list that walks `X-Forwarded-For` from the right past only verified trusted proxy hops (never trusting the spoofable leftmost entry, and never blindly taking the single rightmost entry when multiple proxies sit in front or connections arrive directly), and server-side CAPTCHA verification bound to the action.
 
 ## Source
 
