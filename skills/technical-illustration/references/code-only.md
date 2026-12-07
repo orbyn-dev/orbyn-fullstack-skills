@@ -2,7 +2,7 @@
 
 Every picture and every movement in a video comes from code we write in the project.
 This is the default for all motion work here. Only the user can lift it, for a named
-item in a named job.
+item in a named job (if lifted for generated imagery or video, follow [media prompts](../../orbyn-ui-design/references/media-prompts.md)).
 
 ## What counts
 

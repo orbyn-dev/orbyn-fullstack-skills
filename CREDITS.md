@@ -45,17 +45,24 @@ bundled, and they may carry other licences. Generated from `provenance.json` by
 | [Anil-matcha/open-duet](https://github.com/Anil-matcha/open-duet) | Open Duet contributors | See source | orbyn-ai-application, orbyn-content-design, orbyn-ui-design |
 | [anomalyco/opencode](https://github.com/anomalyco/opencode) | OpenCode contributors | MIT | architect, how, orbyn-ai-application, orbyn-content-design, orbyn-setup, orbyn-ui-design, orbyn-upstream-review, orbyn-workflow, tdd |
 | [assistant-ui/assistant-ui](https://github.com/assistant-ui/assistant-ui) | Agentbase AI and assistant-ui contributors | MIT | orbyn-ai-application, orbyn-ui-design |
+| [ChromeDevTools/chrome-devtools-mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp) | Chrome DevTools (chrome-devtools-mcp) | Apache-2.0 | orbyn-ui-design |
 | [CopilotKit/CopilotKit](https://github.com/CopilotKit/CopilotKit) | CopilotKit contributors | MIT | orbyn-ai-application |
 | [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) | DeepSeek | MIT | architect, orbyn-setup |
 | [enmerasoftware/ai-design-check](https://github.com/enmerasoftware/ai-design-check) | Enmera (ai-design-check) | See source | orbyn-ui-design |
 | [getsentry/skills](https://github.com/getsentry/skills) | Sentry (getsentry/skills) | Apache-2.0 | orbyn-workflow |
 | [github/awesome-copilot](https://github.com/github/awesome-copilot) | GitHub awesome-copilot contributors; bug-reproduction-brief credits skyestrela/ai-agent-skill-preview | MIT | how, orbyn-workflow |
+| [google-gemini/demolab](https://github.com/google-gemini/demolab) | Google Gemini (demolab) | Apache-2.0 | orbyn-ui-design |
+| [google-labs-code/design.md](https://github.com/google-labs-code/design.md) | Google Labs (design.md) | Apache-2.0 | orbyn-ui-design |
+| [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Google Labs (stitch-skills) | Apache-2.0 | orbyn-ui-design |
 | [google/elephant-goldfish-model](https://github.com/google/elephant-goldfish-model) | Google LLC (Elephant-Goldfish Model) | See source | architect, how, interrogate, orbyn-ui-design, orbyn-workflow |
 | [google/eng-practices](https://github.com/google/eng-practices) | Google Engineering Practices contributors | See source | orbyn-workflow, unslop |
 | [google/skills](https://github.com/google/skills) | Google LLC (google/skills, migrate-to-rust) | Apache-2.0 | rust-migration |
 | https://aclanthology.org/2024.eacl-demo.16/ | RAGAs, EACL 2024 | See source | orbyn-ai-application |
+| https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-nano-banana | Google Cloud (Nano Banana prompting guide) | See source | orbyn-ui-design |
+| https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-veo-3-1 | Google Cloud (Veo 3.1 prompting guide) | See source | orbyn-ui-design |
 | https://design-system.service.gov.uk/components/back-link/ | GOV.UK back link | Unverified; review only, no copied material | orbyn-ui-design |
 | https://design-system.service.gov.uk/components/error-summary/ | GOV.UK error summary | Unverified; review only, no copied material | orbyn-ui-design |
+| https://design.google/library/google-ai-era-visual-identity | Google Design (AI-era visual identity) | See source | orbyn-ui-design |
 | https://dev.to/nark3d/a-three-tier-folder-structure-for-long-lived-codebases-3a3l | Adam Lewis (Three-Tier Hoisting) | See source | architect, language-best-practices |
 | https://developer.android.com/develop/adaptive-apps/guides/use-window-size-classes | Android window size classes | Unverified; review only, no copied material | orbyn-ui-design |
 | https://developer.apple.com/design/human-interface-guidelines/layout | Apple layout guidance | Unverified; review only, no copied material | orbyn-ui-design |

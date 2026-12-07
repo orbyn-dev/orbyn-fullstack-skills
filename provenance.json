@@ -2885,6 +2885,60 @@
           "source": "https://vercel.com/blog/design-engineering-at-vercel",
           "observed": "2026-12-07",
           "relationship": "reviewed-inspiration; article concepts only, independently authored UI craft bar, one-off vs primitive boundary, and code-first prototyping guidance; no article text imported"
+        },
+        {
+          "credit": "Google Gemini (demolab)",
+          "source": "https://github.com/google-gemini/demolab/tree/6a5e364114af46a31afd64f833a41e3d83271da6/skills/gemini-frontend-design",
+          "revision": "6a5e364114af46a31afd64f833a41e3d83271da6",
+          "license": "Apache-2.0",
+          "observed": "2026-12-07",
+          "watch": true,
+          "relationship": "reviewed-inspiration; independently authored hero staging, typography scale, and anti-clutter guidance; no upstream text imported"
+        },
+        {
+          "credit": "Google Labs (design.md)",
+          "source": "https://github.com/google-labs-code/design.md/tree/db977b3c1d1f309269f43d5d17ae828d54bd6ae3",
+          "revision": "db977b3c1d1f309269f43d5d17ae828d54bd6ae3",
+          "license": "Apache-2.0",
+          "observed": "2026-12-07",
+          "watch": true,
+          "relationship": "reviewed-inspiration; official DESIGN.md schema concepts and atmospheric-glass visual concept independently reworked for WCAG AA contrast; no upstream files copied"
+        },
+        {
+          "credit": "Google Labs (stitch-skills)",
+          "source": "https://github.com/google-labs-code/stitch-skills/tree/7a82e1be1659aa5c1f3d99fdb5b4b34f4664e71a/plugins",
+          "revision": "7a82e1be1659aa5c1f3d99fdb5b4b34f4664e71a",
+          "license": "Apache-2.0",
+          "observed": "2026-12-07",
+          "watch": true,
+          "relationship": "reviewed-inspiration; framework-discovery hints and 6-dimension brief checklist independently written; no Stitch MCP boilerplate imported"
+        },
+        {
+          "credit": "Chrome DevTools (chrome-devtools-mcp)",
+          "source": "https://github.com/ChromeDevTools/chrome-devtools-mcp/tree/dff6128a7aca57ad2b8655285adeacd00a1b4d5f/skills/a11y-debugging",
+          "revision": "dff6128a7aca57ad2b8655285adeacd00a1b4d5f",
+          "license": "Apache-2.0",
+          "observed": "2026-12-07",
+          "watch": true,
+          "relationship": "reviewed-inspiration; stack-neutral runtime a11y inspection workflow and fixed read-only probe independently written; buggy upstream contrast snippet omitted"
+        },
+        {
+          "credit": "Google Cloud (Nano Banana prompting guide)",
+          "source": "https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-nano-banana",
+          "observed": "2026-12-07",
+          "relationship": "reviewed-inspiration; image prompting concepts only, no article text imported"
+        },
+        {
+          "credit": "Google Cloud (Veo 3.1 prompting guide)",
+          "source": "https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-veo-3-1",
+          "observed": "2026-12-07",
+          "relationship": "reviewed-inspiration; video prompting concepts only, no article text imported"
+        },
+        {
+          "credit": "Google Design (AI-era visual identity)",
+          "source": "https://design.google/library/google-ai-era-visual-identity",
+          "observed": "2026-12-07",
+          "relationship": "reviewed-inspiration; AI state-signalling concepts only, no article text or Google brand marks imported"
         }
       ],
       "authoring": [
@@ -3103,6 +3157,13 @@
           "effort": "medium",
           "date": "2026-12-07",
           "scope": "Added 12 original unbranded MIT DESIGN.md archetypes under references/archetypes/, offline scripts/design_catalog.py CLI with license guards and tests, and independently authored UI craft bar, one-off vs primitive boundary, and code-first prototyping guidance across SKILL.md and references"
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen (worker)",
+          "effort": "medium",
+          "date": "2026-12-07",
+          "scope": "Adapted Google DESIGN.md schema/extraction concepts, added contrast-verified atmospheric-glass archetype (#13), brief intake checklist, hero staging & anti-clutter guidance, stack-neutral runtime a11y inspection probes, AI state-signalling rules, and requested raster/video media prompting guide."
         }
       ]
     },
@@ -4406,6 +4467,13 @@
           "effort": "medium",
           "date": "2026-11-09",
           "scope": "Advance the canvas-design snapshot pin to 2c5958e after verifying identical bytes"
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen (worker)",
+          "effort": "medium",
+          "date": "2026-12-07",
+          "scope": "Cross-linked media-prompts.md for user-requested image generation prompt structure."
         }
       ]
     },
@@ -5975,6 +6043,13 @@
           "effort": "medium",
           "date": "2026-11-12",
           "scope": "Slimmed SKILL.md entry: detail moved to references, no rule changed"
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen (worker)",
+          "effort": "medium",
+          "date": "2026-12-07",
+          "scope": "Cross-linked media-prompts.md in code-only.md strictly for cases where the user explicitly lifts the code-only rule."
         }
       ]
     },

@@ -24,7 +24,9 @@ rendered browser views at desktop and minimum window widths to catch CSS grid
 header drift, action-bar misalignment, horizontal table overflow, and unstyled
 controls that typechecks and unit tests miss. Browser checks remain distinct from
 installed-native verification, which must run on the native surface because
-browser review does not cover it.
+browser review does not cover it. On rendered web pages, also check single-line
+desktop nav wrapping, scrolled header separation, below-the-fold desktop scroll
+captures, and zero clipped display words at narrow phone width (`390x844`).
 
 Example: a desktop build showed the native macOS title bar (traffic lights and the
 app name) above the app's own toolbar, so the window had two title bars. Every

@@ -58,3 +58,41 @@ Fix earlier items first.
 <input id="email" aria-invalid="true" aria-describedby="email-err">
 <span id="email-err">Enter an address like name@example.com</span>
 ```
+
+## Runtime browser inspection
+
+Use DevTools, Playwright `page.evaluate`, or browser MCP together—visual pixels alone miss semantic defects:
+
+- **Accessibility tree vs pixels:** inspect the live accessibility tree alongside screenshots to distinguish `opacity: 0` (still exposed to AT/focus) from `display: none` or `aria-hidden="true"`, and catch CSS `order`/flex/grid/float visual ordering that diverges from DOM reading order.
+- **Audit filtering:** review preserved browser `Issues` and filter Lighthouse JSON to failing checks (`score !== null && score < 1`) instead of pasting full reports.
+- **Overlay keyboard walk:** step `Tab` and `Shift+Tab` through open dialogs, drawers, and menus while watching accessibility-tree focus to confirm containment and detect keyboard traps.
+- **Read-only DOM probes:** check page globals and unlabelled form fields without mutating state (`input[type="image"]` buttons are verified separately via `alt`/ARIA name):
+
+```js
+(() => {
+  const hasText = node => Boolean(
+    node && (node.textContent.trim() || node.getAttribute('aria-label')?.trim() || node.querySelector('img[alt]:not([alt=""])'))
+  );
+  return {
+    globals: {
+      lang: document.documentElement.lang,
+      title: document.title,
+      viewport: document.querySelector('meta[name="viewport"]')?.content ?? null,
+    },
+    orphaned: [...document.querySelectorAll(
+      'input:not([type="hidden"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="image"]):not(:disabled):not([hidden]), select:not(:disabled):not([hidden]), textarea:not(:disabled):not([hidden])'
+    )]
+      .filter(el => !(
+        [...(el.labels ?? [])].some(hasText) ||
+        el.getAttribute('aria-label')?.trim() ||
+        el.getAttribute('aria-labelledby')?.trim().split(/\s+/).some(id => hasText(document.getElementById(id))) ||
+        el.title?.trim()
+      ))
+      .map(el => ({ tag: el.tagName, id: el.id || null, name: el.name || null, type: el.type ?? null })),
+  };
+})()
+```
+
+- **Contrast accuracy:** never parse `getComputedStyle` colours with a naive regex—transparent child backgrounds (`rgba(0, 0, 0, 0)`) get misread as opaque `#000000`, and `oklch()` / `color(srgb ...)` values break. Inspect composited layers in DevTools, run `axe-core`, or pass exact hex/alpha pairs to `scripts/colour_contrast.py`.
+
+Reviewed inspiration, observed 2026-12-07: `ChromeDevTools/chrome-devtools-mcp` `skills/a11y-debugging` at `dff6128a7aca57ad2b8655285adeacd00a1b4d5f` (Apache-2.0; independently written stack-neutral inspection workflow and fixed read-only probe, buggy upstream contrast snippet omitted).
