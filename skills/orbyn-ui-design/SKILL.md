@@ -101,6 +101,8 @@ inspector or handing a preview to a person.
   [page metadata](references/page-metadata.md).
 - Documenting a product's design language for agents:
   [DESIGN.md](references/design-md.md).
+- Twelve original, contrast-verified `DESIGN.md` starting families beyond the house style:
+  [design archetypes](references/archetypes/README.md) (`scripts/design_catalog.py`).
 - Capturing a visual reference as a live editable code canvas (`taste/<slug>/`) or building from one (rights-bounded): [taste canvas](references/taste-canvas.md).
 - Read-only audit of an existing UI with plans for another agent:
   [evidence-backed audit](references/visual-review.md#audit-an-existing-surface-from-evidence).

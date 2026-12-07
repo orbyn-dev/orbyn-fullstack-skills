@@ -40,6 +40,14 @@ The [focus-session example](../examples/focus-session.md) provides a portable
 interactive slice, recovery scenario and implementation handoff. Its synthetic
 style and in-memory effects are explicitly limited to the example.
 
+For animations, keyboard navigation, focus order, pointer or touch gestures, and
+responsive reflow, prototype medium-native mechanics directly in code from a rough
+sketch instead of polishing static pictures for handoff and translating behavior
+twice. Pair reusable token specs (`DESIGN.md`) with a live interactive specimen or
+playground showing glyphs, tokens, and states—such as [taste canvas](taste-canvas.md)
+or [colour gallery](../examples/colour-gallery/guide.md)—so engineers inspect real
+behavior before shipping.
+
 ## Choose the evidence surface before building
 
 Use the request and known target to identify what the human needs to inspect:

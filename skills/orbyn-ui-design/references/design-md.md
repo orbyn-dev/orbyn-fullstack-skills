@@ -68,14 +68,41 @@ both visible; invent no aliases.
   `fontFamily`, `fontSize`, `lineHeight`; never `sans: Inter`. One source radius
   variable becomes `rounded.base`; derive no steps.
 - Prose starts with an Overview, then only the sections that have evidence, in
-  this order: Colors, Themes, Typography, Layout, Elevation and Depth, Shapes,
-  Components, Do's and Don'ts. Alternate-theme values go in a Themes table if the
-  format cannot express modes.
+  this order: Colors, Themes, Typography (including optional `Font Substitutes`
+  for open-licence swaps and OpenType numeric rules such as
+  `font-variant-numeric: tabular-nums` / `tnum` when financial or tabular data
+  appears), Layout, Responsive Behavior (breakpoints, 44px minimum touch targets,
+  panel collapsing, and image aspect-ratio/crop rules), Elevation and Depth,
+  Shapes, Components, Do's and Don'ts, and Agent Iteration Guide (edit one
+  component at a time, cite `{token}` references directly, preserve the single
+  signature element, and re-run lint after changes). Alternate-theme values go
+  in a Themes table if the format cannot express modes.
 - Update, do not overwrite: keep accepted decisions unless the user or current
   governing evidence replaces them.
 
 Pick the token naming that fits the project's export target (Tailwind 4, Tailwind
 3 or neutral design tokens).
+
+## Start from a reference DESIGN.md
+
+When starting from a built-in starting system ([archetypes/README.md](archetypes/README.md))
+or an authorized local snapshot indexed by `scripts/design_catalog.py`:
+
+1. **Check the licence first:** never copy or redistribute non-MIT files from an
+   ignored `orbyn-references/` download into tracked repository files.
+2. **Scrub third-party identity:** remove external brand names, logos, marks,
+   and copied layouts so the resulting system is original.
+3. **Swap proprietary typefaces:** replace closed-licence fonts with SIL OFL or
+   Apache-2.0 substitutes under `Font Substitutes`.
+4. **Verify contrast:** check all foreground/background pairs, focus rings, and
+   status chips with `scripts/colour_contrast.py`.
+5. **Preview interactively when useful:** render a live HTML specimen canvas
+   under `taste/<slug>/` via [taste canvas](taste-canvas.md).
+
+Reviewed inspiration, observed 2026-12-07: `VoltAgent/awesome-design-md` at
+`7bbe41f49bf73c902d5825b4374976c3be3f3f62` (mixed licence: MIT root with 50
+files carrying non-redistributable `getdesign.md License`; format concepts
+reviewed only, no upstream files imported).
 
 ## Validate
 

@@ -115,7 +115,9 @@ the matching motion and layering.
 Treat the unexamined defaults as signals to revisit: a purple gradient on white, the stock
 sans at stock sizes, evenly weighted cards in a grid, an accent applied everywhere. Pick
 differently from your last design for similar content. An established product keeps its
-own direction and the house style stays the starting point for a new app without one.
+own direction and the house style stays the starting point for a new app without one;
+for twelve original, contrast-verified visual families beyond that monochrome
+baseline, see [design archetypes](archetypes/README.md).
 
 Reviewed inspiration, observed 2026-11-09: [Anthropic frontend-design](https://github.com/anthropics/skills/tree/2c5958ecac7cee2b583967a2c4981d0f4a75c579/skills/frontend-design) (Apache-2.0). Independently written; no upstream text imported.
 
@@ -176,6 +178,28 @@ A working screen is judged on familiarity, not on marketing composition.
 - A single component needs every interactive state (default, hover, focus-visible,
   active, disabled, loading, error, success) rendered in a labelled preview.
 - A framework page renders through its dev server; say when the render check did not run.
+
+## Design engineering craft bar
+
+Surface appearance alone never settles UI quality. Judge non-trivial components
+and flows across seven engineering checks: responsive affordances and feedback,
+deliberate reuse boundaries, initial load speed and smooth frame pacing, parity
+across target browsers, full input support (touch, mouse/fine pointer, keyboard),
+respect for user settings (`prefers-reduced-motion`, `prefers-color-scheme`,
+contrast, text zoom), and semantic access for assistive technology.
+
+- **One-off vs reusable primitive:** decide early whether a piece belongs to a
+  single screen or a shared primitive. Avoid premature generic wrappers for
+  one-place layouts, and avoid re-implementing existing design-system controls.
+- **Cost vs experience impact:** weigh implementation complexity and ongoing
+  maintenance against measurable help on the user's primary task; cut decorative
+  motion or visual ornament that slows comprehension or competes with action.
+- **Iterative craft without the perfection trap:** ship scoped, verified quality
+  gains steadily rather than blocking release for endless polish. Record
+  out-of-scope refinements separately instead of expanding a narrow fix into an
+  unrequested redesign.
+
+Reviewed inspiration, observed 2026-12-07: [Design Engineering at Vercel](https://vercel.com/blog/design-engineering-at-vercel). Independently written; no article text imported.
 
 ## Separate defects from taste
 

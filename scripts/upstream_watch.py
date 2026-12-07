@@ -117,7 +117,8 @@ def gather_pins(root):
                     for scope in snapshot_paths(path.parent, data))
     skills = json.loads((root/'provenance.json').read_text(encoding='utf-8'))['skills']
     for skill, record in skills.items():
-        for item in [record, *record.get('incorporated_material', [])]:
+        watched = [item for name in REVIEW_LISTS for item in record.get(name, []) if item.get('watch') is True]
+        for item in [record, *record.get('incorporated_material', []), *watched]:
             pin = record_pin(skill, item)
             if pin:
                 pins.add(pin)
@@ -132,7 +133,7 @@ def gather_reviewed(root):
     reviewed = {}
     skills = json.loads((root/'provenance.json').read_text(encoding='utf-8'))['skills']
     for record in skills.values():
-        for item in (item for name in REVIEW_LISTS for item in record.get(name, [])):
+        for item in (item for name in REVIEW_LISTS for item in record.get(name, []) if item.get('watch') is not True):
             match = SOURCE_URL.fullmatch(item.get('source') or '')
             if match and FULL_COMMIT.fullmatch(item.get('revision') or ''):
                 reviewed.setdefault(match[1], set()).add(item['revision'])

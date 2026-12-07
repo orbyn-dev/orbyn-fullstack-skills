@@ -22,6 +22,10 @@ stays closed until the facts change.
 differs from our record. A compare marked truncated lists at most 300 files; its
 affected skills still come from Git object ids. A snapshot whose `source_path` values
 start below the repository root records that folder in `source_root`.
+`reviewed_sources`, `reviewed_guidance`, and `reviewed_inspiration` entries in
+`provenance.json` stay unwatched by default unless marked `"watch": true` with a
+pinned GitHub `source`, `revision`, and `license` to track unvendored references
+without claiming upstream text was imported.
 
 ## Source health
 

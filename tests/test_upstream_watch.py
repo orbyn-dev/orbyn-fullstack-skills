@@ -204,6 +204,45 @@ class ReportTests(WatcherCase):
         self.assertIn(f'Reviewed without adopting, not pins: `{OTHER}`', body)
         self.assertNotIn(f'Pin `{OTHER}`', body)
 
+    def test_watched_reviewed_inspiration_is_pinned_and_opens_issue(self):
+        self.provenance({'kit-skill': {
+            'source': 'https://github.com/orbyn/own/tree/main/skills/kit-skill',
+            'license': 'MIT',
+            'reviewed_inspiration': [{
+                'source': f'https://github.com/{SLUG}/tree/{PIN}/skills/kit',
+                'revision': PIN,
+                'license': 'MIT',
+                'watch': True,
+            }],
+        }})
+        probe = (f'import sys; sys.path.insert(0, {str(SCRIPT.parent)!r}); import upstream_watch as u; '
+                 'from pathlib import Path; root = Path(sys.argv[1]); '
+                 'print(len(u.gather_pins(root)), len(u.gather_reviewed(root)))')
+        check = subprocess.run([sys.executable, '-B', '-c', probe, str(self.root)],
+                               capture_output=True, text=True, env=self.env)
+        self.assertEqual(check.returncode, 0, check.stderr)
+        self.assertEqual(check.stdout.strip(), '1 0')
+        result = self.run_watch()
+        self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
+        body, args = self.created_body()
+        self.assertIn(f'Pin `{PIN}`', body)
+        self.assertEqual(args[args.index('--label') + 1], 'upstream-update')
+
+    def test_unwatched_reviewed_inspiration_is_not_pinned(self):
+        self.provenance({'kit-skill': {
+            'source': 'https://github.com/orbyn/own/tree/main/skills/kit-skill',
+            'license': 'MIT',
+            'reviewed_inspiration': [{
+                'source': f'https://github.com/{SLUG}/tree/{PIN}/skills/kit',
+                'revision': PIN,
+                'license': 'MIT',
+            }],
+        }})
+        result = self.run_watch()
+        self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
+        self.assertEqual(self.writes(), [])
+        self.assertFalse(any(call['args'][0] == 'api' for call in self.calls()))
+
 
 class RetryTests(WatcherCase):
     REF = f'repos/{SLUG}/git/ref/heads/main'
