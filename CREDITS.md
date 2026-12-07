@@ -80,6 +80,7 @@ bundled, and they may carry other licences. Generated from `provenance.json` by
 | https://playwright.dev/docs/emulation | Playwright emulation | Unverified; review only, no copied material | orbyn-ui-design |
 | https://research.google/pubs/how-developers-search-for-code-a-case-study/ | Google Research, Caitlin Sadowski, Kathryn T. Stolee and Sebastian Elbaum | See source | orbyn-research |
 | https://research.swtch.com/deps | Russ Cox | See source | orbyn-research |
+| https://vercel.com/blog/design-engineering-at-vercel | Vercel (Design Engineering team) | See source | orbyn-ui-design |
 | https://web.dev/articles/defining-core-web-vitals-thresholds | web.dev Core Web Vitals | Unverified; review only, no copied material | orbyn-ui-design |
 | https://www.anthropic.com/research/building-effective-agents | Anthropic — effective agents | See source | orbyn-ai-application |
 | https://www.anthropic.com/research/demystifying-evals-for-ai-agents | Anthropic — agent evaluations, January 2026 | See source | orbyn-ai-application |
@@ -111,3 +112,4 @@ bundled, and they may carry other licences. Generated from `provenance.json` by
 | [obra/superpowers](https://github.com/obra/superpowers) | Jesse Vincent (obra/superpowers) | MIT | how, orbyn-workflow, tdd |
 | [opengrep/opengrep](https://github.com/opengrep/opengrep) | Opengrep contributors (opengrep/opengrep, forked from Semgrep Inc.) | LGPL-2.1 | orbyn-opengrep |
 | [opengrep/opengrep-rules](https://github.com/opengrep/opengrep-rules) | Opengrep contributors (opengrep/opengrep-rules, a fork of Semgrep Inc.'s semgrep-rules) | LGPL-2.1 with Commons Clause | orbyn-opengrep |
+| [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) | VoltAgent (awesome-design-md) | MIT | orbyn-ui-design |

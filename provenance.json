@@ -2879,6 +2879,21 @@
           "relationship": "reviewed-inspiration; MIT; independently written agent-run views, no upstream text imported"
         },
         {
+          "credit": "VoltAgent (awesome-design-md)",
+          "source": "https://github.com/VoltAgent/awesome-design-md/tree/7bbe41f49bf73c902d5825b4374976c3be3f3f62/design-md",
+          "revision": "7bbe41f49bf73c902d5825b4374976c3be3f3f62",
+          "license": "MIT",
+          "observed": "2026-12-07",
+          "watch": true,
+          "relationship": "reviewed-inspiration; format structure concepts only, zero upstream DESIGN.md files imported. Mixed licence note: repo root LICENSE is MIT, while 50 files added in PR #482 (dd50aa80) embed getdesign.md License (local/internal AI use only, no public redistribution)."
+        },
+        {
+          "credit": "Vercel (Design Engineering team)",
+          "source": "https://vercel.com/blog/design-engineering-at-vercel",
+          "observed": "2026-12-07",
+          "relationship": "reviewed-inspiration; article concepts only, independently authored UI craft bar, one-off vs primitive boundary, and code-first prototyping guidance; no article text imported"
+        },
+        {
           "source": "https://github.com/luannn010/orbyn-designer/tree/b129ab293ba00487549baa5da2c0b6e83d7f4f10",
           "revision": "b129ab293ba00487549baa5da2c0b6e83d7f4f10",
           "relationship": "User-specified lifecycle contract and behavior reference; independently implemented Python and synthetic fixtures. No licensed source snapshot imported."
@@ -3093,6 +3108,13 @@
           "effort": "medium",
           "date": "2026-12-07",
           "scope": "UI engineering lessons: pre-package desktop browser layout checks, isolated opt-in populated preview flags, externalized/hashed SPA theme scripts under strict CSP, overlay drag-strip z-index and WebView root scroll locking, and framework-neutral async subscription cancellation, early-event buffering, and monotonic poll fencing."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen (worker)",
+          "effort": "medium",
+          "date": "2026-12-07",
+          "scope": "Added 12 original unbranded MIT DESIGN.md archetypes under references/archetypes/, offline scripts/design_catalog.py CLI with license guards and tests, and independently authored UI craft bar, one-off vs primitive boundary, and code-first prototyping guidance across SKILL.md and references"
         },
         {
           "tool": "Claude Code",
@@ -5403,6 +5425,13 @@
           "effort": "medium",
           "date": "2026-11-29",
           "scope": "Added copy_check.py and pin_health.py with guidance for the ideas-only claim and source health"
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen (worker)",
+          "effort": "medium",
+          "date": "2026-12-07",
+          "scope": "Documented mixed-license upstream collection review handling and watchable reviewed_inspiration pin convention; added reviewed_inspiration watch support in scripts/upstream_watch.py with tests"
         }
       ]
     },
