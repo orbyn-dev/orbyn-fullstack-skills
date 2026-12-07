@@ -33,7 +33,7 @@ Use during an explicitly requested local source audit ([audit protocol](../proto
   - The value is checked against a fixed map of allowed names before use.
   - The path is canonicalized and prefix-checked against the base after resolution, including every existing parent directory and symlink.
   - A sandboxed or chrooted reader confines the access you claim.
-- **Fix:** take an identifier, not a path; otherwise validate every path component with non-following metadata (`symlink_metadata`/`lstat`) rather than leaf-only checks when targets may not exist, canonicalize, and require the resolved path to stay inside the base directory. Use `O_NOFOLLOW` or directory-fd opens (`openat`) where writable parents allow TOCTOU races, and check every archive entry the same way before writing it.
+- **Fix:** take an identifier, not a path; otherwise validate every path component with non-following metadata (`symlink_metadata`/`lstat`) rather than leaf-only checks when targets may not exist, canonicalize the target (or the deepest existing ancestor directory when targets do not yet exist, since `canonicalize`/`realpath` fails with `ENOENT`), and require the resolved path to stay inside the base directory. Use stepwise per-component `openat` with `O_NOFOLLOW` (and `O_DIRECTORY` for intermediate directories) — or Linux `openat2` with `RESOLVE_BENEATH`/`RESOLVE_NO_SYMLINKS` — where writable parents allow TOCTOU races, and check every archive entry the same way before writing it.
 
 ## Source and secret leaks
 

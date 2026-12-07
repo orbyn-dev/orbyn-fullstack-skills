@@ -77,7 +77,8 @@ tokens or components already settle.
   server never renders, such as `data-theme` and `data-js` added only by the script.
   When serving a static SPA under a strict `script-src 'self'` CSP where the static
   HTTP server does not inject nonces or hashes, externalize the pre-paint bootstrap
-  script to a static JS file or configure its SHA-256 hash.
+  to a same-origin, parser-blocking static JS file (not `defer`, `async`, or
+  `type="module"`) or configure its SHA-256 hash.
 - The default primary button inverts (ink fill, paper text) and follows the theme. A
   colourful accent button is opt-in and suits app chrome more than a content site.
 

@@ -49,7 +49,7 @@ against allocation.
 ## Traps to check
 
 - Arithmetic overflow panics in debug and wraps in the default release profile. Use `checked_add` and friends on sizes and values from input.
-- `as` truncates integers silently: `1234u16 as u8` is 210. Use `u8::try_from(value)`. Casting `char as u8` also truncates upper scalar bits silently (e.g., `'\u{0141}' as u8 == b'A'`), bypassing ASCII allowlists; check `char::is_ascii()` or convert with `u8::try_from(ch)`.
+- `as` truncates integers silently: `1234u16 as u8` is 210. Use `u8::try_from(value)`. Casting `char as u8` also truncates upper scalar bits silently (e.g., `'\u{0141}' as u8 == b'A'`), bypassing ASCII allowlists; `u8::try_from(ch)` still accepts Latin-1 (`U+0080..=U+00FF`) rather than serving as an ASCII predicate, so check `char::is_ascii()` for ASCII allowlists and use `u8::try_from(ch)` when converting to `u8` without truncation.
 - `let _ = mutex.lock()` releases the guard immediately. Bind `let _guard` to hold it.
 - `Vec` capacity is not initialized length. Prefer push/extend/resize; unsafe `set_len(n)` requires n within capacity and every newly exposed element initialized.
 - Keep public types and dependency exposure intentional, and avoid generic layers without real callers. Debug output must not reveal secrets.
@@ -57,9 +57,10 @@ against allocation.
   option to `p`. Check each argument's shape, first character included, and add
   `"--"` where the program supports it.
 - Drain piped child `stdout`/`stderr` concurrently on bounded readers before
-  `wait()` or `try_wait()` so output exceeding the OS pipe buffer cannot deadlock
-  (never hardcode OS-version-dependent byte counts), and do not cache transient or
-  empty probe failures into `OnceLock`.
+  `wait()` or `try_wait()`, discarding any excess bytes past the cap to EOF (or
+  closing the read end / terminating the child) so output exceeding the OS pipe
+  buffer cannot deadlock at the cap, and do not cache transient or empty probe
+  failures into `OnceLock`.
 - `#[serde(default)]` on request or wrapper DTOs without
   `#[serde(deny_unknown_fields)]` silently drops flat or mismatched client fields
   into `Default::default()`; assert exact wire JSON shapes in tests.

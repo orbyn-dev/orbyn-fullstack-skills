@@ -70,8 +70,10 @@ are delivered, and a snapshot is not an event barrier.
   unmounted or cancelled mid-`await` so fast remounts or strict double-effects do
   not leak listeners.
 - Attach listeners before calling async `open()` and hold early events in a
-  bounded buffer until the session ID resolves (flushing matching events and
-  discarding on cancel) so initial frames are not dropped.
+  bounded buffer until the session ID resolves (flushing matching events on
+  success, and discarding the buffer plus disposing the pre-attached listener on
+  cancel or `open()` failure/rejection) so initial frames are not dropped and
+  failed opens do not leak listeners.
 
 For a PTY surface, identify the owned terminal session independently from its PID.
 Process exit can precede transport EOF; preserve pending output until the actual
@@ -115,11 +117,12 @@ delay fast ones. Confirm this by measurement first
 - **Priority:** what the person is looking at goes first; reads triggered by change
   events go last. Cap event bursts so they cannot fill the lane ahead of the next click.
 - **Polls stay out of the lane.** A poll that waits behind slow reads shows state
-  that is no longer true. Background polls must share one monotonic
-  generation/sequence counter with mutations (as in
-  [own each request](#own-each-request-and-result)), acquire a synchronous in-flight
-  lock before `await` to prevent overlapping ticks, and avoid clearing existing
-  error banners upfront on silent background cycles.
+  that is no longer true. Mutations and explicit refreshes advance one shared
+  monotonic generation/sequence counter while background polls capture and check
+  it before applying (as in [own each request](#own-each-request-and-result)), so
+  a poll starting mid-mutation never discards a confirmed commit; acquire a
+  synchronous in-flight lock before `await` to prevent overlapping ticks, and
+  avoid clearing existing error banners upfront on silent background cycles.
 - **Do not reuse an in-flight GET that started before a write or action.** A read
   after an action starts fresh, as in [own each request](#own-each-request-and-result).
   Sharing such a read once caused stale data after an action.
