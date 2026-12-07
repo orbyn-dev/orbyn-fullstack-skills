@@ -120,6 +120,16 @@ for thirteen original, contrast-verified visual families beyond that monochrome
 baseline, see [design archetypes](archetypes/README.md).
 If the user explicitly requests generated raster imagery or video rather than code-drawn visuals, see [media prompts](media-prompts.md).
 
+- **Business-kind restraint:** match visual grammar to the subject. Technical and
+  developer products may use live UI fragments, structured diagrams, or restrained
+  canvas/shader grounds; calm place, local service, and non-technical product sites
+  belong on flat grounds with real photography—no shader, grain, dither, or duotone
+  overlays on top of photos, and no automatic dark-moody hero.
+- **Anchor-first multi-reference coherence:** when consulting multiple layout
+  references, designate **one anchor** that owns palette, typography, radii,
+  spacing, and card/button language; let secondary references inform macro layout
+  geometry only.
+
 Reviewed inspiration, observed 2026-11-09: [Anthropic frontend-design](https://github.com/anthropics/skills/tree/2c5958ecac7cee2b583967a2c4981d0f4a75c579/skills/frontend-design) (Apache-2.0). Independently written; no upstream text imported.
 
 ## Typefaces and loading
@@ -176,6 +186,19 @@ bigger visual, a statement, or a merge with its neighbour.
   bleed cleanly to `y = 0` under a borderless header that acquires clear surface
   separation on scroll, with roughly 1–2 lines of hero support copy and one
   primary CTA.
+- **Sticky header & fold check:** for non-bleed pages and scrolled header states,
+  favour a steady opaque header with a clean `1px` bottom hairline over
+  scroll-shrinking, flipping, or pill-morphing sticky bars; confirm the next
+  section's heading does not peek into the initial hero fold.
+- **Photography art direction:** keep lighting and colour grade consistent across
+  a page's photo set. Omit apologetic captions below images and collapse stock
+  credits into a single expandable footer link rather than a multi-link credit wall.
+  Avoid gradient scrims over photos unless a calm edge achieves verified `4.5:1`
+  contrast at both desktop and mobile crops. Provide responsive `<picture>` crops
+  or explicit `object-position` focal points (`fetchpriority="high"` and eager
+  loading on the hero, `loading="lazy"` + `decoding="async"` below the fold). Never
+  present identifiable third-party signage or stock portraits as client staff; log
+  stand-ins only in handoff notes.
 - **Controls and copy hygiene:** use native selection controls (segmented toggle,
   tabs, radios, switches, `<select>`) instead of bordered button clusters ("button
   walls"). Avoid decorative non-interactive chips or badges above headings or over
@@ -186,6 +209,7 @@ bigger visual, a statement, or a merge with its neighbour.
   where plain punctuation reads cleaner (while preserving user-supplied text verbatim).
 
 Reviewed inspiration, observed 2026-12-07: `google-gemini/demolab` `skills/gemini-frontend-design` at `6a5e364114af46a31afd64f833a41e3d83271da6` (Apache-2.0; independently written hero staging, type scale, and anti-clutter guidance; no upstream text imported).
+Reviewed inspiration, observed 2026-12-07: `Leonxlnx/taste-skill@952435f63acece7d2fcb4b4d3c1786c1c43603e0` (MIT) and `Leonxlnx/tastecode@746b8787142ecdc717da0a8d0d6c8c631aa2bea0` (Apache-2.0) — independently written; zero bundled upstream assets, icons, or photos.
 
 ## Check an app screen
 

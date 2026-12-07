@@ -1297,6 +1297,13 @@
           "model": "unrecorded",
           "date": "2026-11-02",
           "scope": "Work before this record existed"
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen (worker)",
+          "effort": "medium",
+          "date": "2026-12-07",
+          "scope": "Added synthetic contact safety (.example only, no invented street numbers, IDs, coordinates, or phone numbers), no live open-now claims on assumed schedules, cross-section wording consistency, and self-contained link/heading copy rules in SKILL.md."
         }
       ]
     },
@@ -2939,6 +2946,24 @@
           "source": "https://design.google/library/google-ai-era-visual-identity",
           "observed": "2026-12-07",
           "relationship": "reviewed-inspiration; AI state-signalling concepts only, no article text or Google brand marks imported"
+        },
+        {
+          "credit": "Leonxlnx (taste-skill)",
+          "source": "https://github.com/Leonxlnx/taste-skill/tree/952435f63acece7d2fcb4b4d3c1786c1c43603e0/skills/taste-skill",
+          "revision": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+          "license": "MIT",
+          "observed": "2026-12-07",
+          "watch": true,
+          "relationship": "reviewed-inspiration; independently authored business-kind restraint, photo art-direction, loop pause/timeout failsafe, form submit honesty, media sizing budgets, and pre-publish ledger rules. Zero upstream assets, logos, photos, shaders, or scripts imported."
+        },
+        {
+          "credit": "Leonxlnx (tastecode)",
+          "source": "https://github.com/Leonxlnx/tastecode/tree/746b8787142ecdc717da0a8d0d6c8c631aa2bea0/docs",
+          "revision": "746b8787142ecdc717da0a8d0d6c8c631aa2bea0",
+          "license": "Apache-2.0",
+          "observed": "2026-12-07",
+          "watch": true,
+          "relationship": "reviewed-inspiration; independently authored anchor-first multi-reference coherence, baseline-diffed design-language drift concept, and bounded repair cap. No desktop app code or screenshot assets imported."
         }
       ],
       "authoring": [
@@ -3164,6 +3189,13 @@
           "effort": "medium",
           "date": "2026-12-07",
           "scope": "Adapted Google DESIGN.md schema/extraction concepts, added contrast-verified atmospheric-glass archetype (#13), brief intake checklist, hero staging & anti-clutter guidance, stack-neutral runtime a11y inspection probes, AI state-signalling rules, and requested raster/video media prompting guide."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen (worker)",
+          "effort": "medium",
+          "date": "2026-12-07",
+          "scope": "Independently authored taste/handoff art-direction, restraint, loop-safety, form-submit, media-budget, and pre-publish ledger rules across references, plus opt-in --hygiene, --check-assets/--max-image-kib, and --save-baseline/--baseline flags in scripts/ui_check.py with black-box tests."
         }
       ]
     },

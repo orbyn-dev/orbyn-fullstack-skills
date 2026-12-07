@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 """Find objective interface defects in source: things that break for someone, not taste.
 
-Reads source files, writes nothing and prints JSON. Exit 0: no errors. Exit 1: an image
+Reads source files, writes nothing (unless --save-baseline is passed) and prints JSON. Exit 0: no errors. Exit 1: an image
 without alternative text, or zoom disabled. Exit 2: the check could not run. Everything else
 is a warning to read against the code. It reads text, so a clean run proves nothing about
 layout, contrast or how the screen looks. Standard library only.
 """
+from __future__ import annotations
+
 import argparse
 from collections import Counter
 import json
+import os
 from pathlib import Path
 import re
 import sys
@@ -16,6 +19,7 @@ import sys
 MARKUP = {'.tsx', '.jsx', '.html', '.vue', '.svelte', '.astro'}
 STYLES = {'.css', '.scss'}
 EMBEDDED_STYLE = {'.html', '.vue', '.svelte', '.astro'}
+RASTER_EXTS = {'.png', '.jpg', '.jpeg', '.webp', '.gif', '.avif'}
 SKIP_DIRS = {'node_modules', '.git', 'dist', 'build', '.next', 'generated', 'coverage', 'upstream'}
 SKIP_NAME = re.compile(r'\.(test|spec|stories)\.|\.min\.')
 TEXT_LIMIT = 2_000_000
@@ -198,6 +202,115 @@ def check_markup(text):
     return found + check_classes(text)
 
 
+PLACEHOLDER_TEXT = re.compile(
+    r'(?i:\blorem\s+ipsum\b)|\[(?:YOUR|INSERT)\s+[^\]\n]+\]|\[PLACEHOLDER\]|\[TODO:\s*[^\]\n]+\]'
+)
+PROSE_SAMPLE = re.compile(r'(?i)\(sample\)')
+HYGIENE_MARKUP_IN_STRING = re.compile(
+    r"""([=(,:\[]\s*)(?:"[^"\n]*<(?:form|video|html|head|title)\b[^"\n]*"|'[^'\n]*<(?:form|video|html|head|title)\b[^'\n]*'|`[^`]*<(?:form|video|html|head|title)\b[^`]*`)"""
+)
+QUOTED_ATTR = re.compile(r'"([^"]*)"|\'([^\']*)\'')
+NON_STYLE_QUOTED_ATTR = re.compile(r'(?<![\w-])(?!style\b\s*=)[A-Za-z_:][\w:.-]*\s*=\s*(?:"[^"]*"|\'[^\']*\')')
+STYLE_ATTR = re.compile(r'(?<![\w-])style\s*=\s*(?:"([^"]*)"|\'([^\']*)\'|\{\{([^}]*)\}\})', re.S)
+DIM_WIDTH = re.compile(r'(?<![\w:-])(?::?width\s*=|\{width\})')
+DIM_HEIGHT = re.compile(r'(?<![\w:-])(?::?height\s*=|\{height\})')
+AUTOPLAY_ON = re.compile(r'(?<![\w-])auto[pP]lay(?=[\s/>=])')
+AUTOPLAY_OFF = re.compile(r'(?<![\w-])auto[pP]lay\s*=\s*(?:\{\s*false\s*\}|["\']false["\'])')
+MUTED_ON = re.compile(r'(?<![\w:-])(?::?muted(?=[\s/>=])|\{muted\})')
+MUTED_OFF = re.compile(r'(?<![\w-])muted\s*=\s*(?:\{\s*false\s*\}|["\']false["\'])')
+LANG_ATTR = re.compile(r'(?<![\w:-])(?::?lang\s*=\s*(?!["\']\s*["\'])|\{lang\})')
+FONT_FAMILY_DECL = re.compile(r'(?<![\w-])font-family\s*:\s*([^;{}]+)')
+BORDER_RADIUS_DECL = re.compile(r'(?<![\w-])border-radius\s*:\s*([^;{}]+)')
+IGNORE_RADII = {'', '0', '0px', '50%', '9999px', '999px', 'inherit', 'initial', 'unset'}
+IGNORE_FONTS = {'', 'inherit', 'initial', 'unset'}
+
+
+def mask_quoted_attrs(opening):
+    def repl(match):
+        val = match.group(1) if match.group(1) is not None else match.group(2)
+        norm = val.strip().lower()
+        return '""' if not norm else ('"false"' if norm == 'false' else '"_"')
+    return QUOTED_ATTR.sub(repl, opening)
+
+
+def blank_elements(text, name):
+    out, pos = [], 0
+    for start, opening, inner in tags(text, name):
+        if start < pos or opening.endswith('/>') or inner is None:
+            continue
+        end = start + len(opening) + len(inner) + len(f'</{name}>')
+        out.append(text[pos:start])
+        out.append(re.sub(r'[^\n]', ' ', text[start:end]))
+        pos = end
+    out.append(text[pos:])
+    return ''.join(out)
+
+
+def is_prose_sample(text, start, end):
+    before, after = text[:start], text[end:].lstrip(' \t')
+    if before and not before[-1].isspace() and before[-1] != '>':
+        return False
+    if re.search(r'(?:[=(\[+\-*/!&|?:,;{}]|(?:\b(?:return|throw|await|typeof|yield|case|else|new|delete|void)))\s*$', before):
+        return False
+    return not re.match(r'(?:=>|[+\-*/%=!?;:\])\[({]|<(?!/[A-Za-z]))', after)
+
+
+def style_has_dimensions(opening):
+    match = STYLE_ATTR.search(NON_STYLE_QUOTED_ATTR.sub(' ', opening))
+    if not match:
+        return False
+    css = next((g for g in match.groups() if g is not None), '')
+    if re.search(r'\baspect-?ratio\b', css, re.I):
+        return True
+    return bool(re.search(r'(?<![\w-])width\s*:', css) and re.search(r'(?<![\w-])height\s*:', css))
+
+
+def check_hygiene(text, suffix=''):
+    text = blank_elements(text, 'script')
+    if suffix != '.html':
+        text = HYGIENE_MARKUP_IN_STRING.sub(lambda m: m.group(1) + re.sub(r'[^\n]', ' ', m.group(0)[len(m.group(1)):]), text)
+    found = [(m.start(), m.group(0)[:60].replace('\n', ' ')) for m in PLACEHOLDER_TEXT.finditer(text)]
+    found += [(m.start(), m.group(0)) for m in PROSE_SAMPLE.finditer(text) if is_prose_sample(text, m.start(), m.end())]
+    results = [('placeholder-residue', at, val) for at, val in found]
+    for start, opening, _ in tags(text, 'form'):
+        if re.search(r'(?<![\w-])action\s*=\s*(?:"\s*#?\s*"|\'\s*#?\s*\')', opening):
+            results.append(('dead-form-action', start, opening[:60].replace('\n', ' ')))
+    for start, opening, _ in tags(text, 'img'):
+        masked = mask_quoted_attrs(opening)
+        if not (SPREAD.search(opening) or style_has_dimensions(opening)
+                or (DIM_WIDTH.search(masked) and DIM_HEIGHT.search(masked))):
+            results.append(('img-missing-dimensions', start, opening[:60].replace('\n', ' ')))
+    for start, opening, _ in tags(text, 'video'):
+        masked = mask_quoted_attrs(opening)
+        has_auto = AUTOPLAY_ON.search(masked) and not AUTOPLAY_OFF.search(masked)
+        has_muted = MUTED_ON.search(masked) and not MUTED_OFF.search(masked)
+        if has_auto and not has_muted and not SPREAD.search(opening):
+            results.append(('video-autoplay-unmuted', start, opening[:60].replace('\n', ' ')))
+    for start, opening, _ in tags(text, 'html'):
+        masked = mask_quoted_attrs(opening)
+        if not SPREAD.search(opening) and not LANG_ATTR.search(masked):
+            results.append(('html-missing-lang', start, opening[:60].replace('\n', ' ')))
+    no_svg = blank_elements(text, 'svg')
+    if re.search(r'<head(?=[\s>])|<title(?=[\s>])', no_svg):
+        titles = [(start, inner) for start, _, inner in tags(no_svg, 'title') if inner is not None]
+        for start, _ in titles[1:]:
+            results.append(('meta-title-description', start, 'duplicate <title>'))
+        title_norm = ' '.join(titles[0][1].split()).lower() if titles else ''
+        desc_count = 0
+        for start, opening, _ in tags(no_svg, 'meta'):
+            if not re.search(r'(?<![\w-])name\s*=\s*["\']description["\']', opening, re.I):
+                continue
+            desc_count += 1
+            if desc_count > 1:
+                results.append(('meta-title-description', start, 'duplicate <meta name="description">'))
+            m = re.search(r'(?<![\w-])content\s*=\s*(?:"([^"]*)"|\'([^\']*)\')', opening)
+            desc_val = next((g for g in m.groups() if g is not None), '') if m else ''
+            desc_norm = ' '.join(desc_val.split()).lower()
+            if title_norm and desc_norm and title_norm == desc_norm:
+                results.append(('meta-title-description', start, '<title> matches <meta name="description">'))
+    return results
+
+
 def style_blocks(text):
     """Only the contents of <style>, at their original offsets."""
     kept = re.sub(r'[^\n]', ' ', text)
@@ -206,26 +319,114 @@ def style_blocks(text):
     return kept
 
 
-def source_files(paths, skipped):
+def norm_decl(raw_val):
+    val = re.sub(r'\s*!important$', '', ' '.join(raw_val.strip().lower().split()))
+    return re.sub(r'\s*,\s*', ', ', val)
+
+
+def extract_style_tokens(css_text, path, raw, font_locs, radius_locs):
+    for match in FONT_FAMILY_DECL.finditer(css_text):
+        val = norm_decl(match.group(1))
+        if val not in IGNORE_FONTS and not val.startswith('var(') and val not in font_locs:
+            font_locs[val] = (path, line_of(raw, match.start()))
+    for match in BORDER_RADIUS_DECL.finditer(css_text):
+        val = norm_decl(match.group(1))
+        if val not in IGNORE_RADII and not val.startswith('var(') and val not in radius_locs:
+            radius_locs[val] = (path, line_of(raw, match.start()))
+
+
+def valid_avif(h):
+    if len(h) < 16 or h[4:8] != b'ftyp':
+        return False
+    box_size = int.from_bytes(h[:4], 'big')
+    if box_size != 0 and box_size < 16:
+        return False
+    box_end = len(h) if box_size == 0 else min(len(h), box_size)
+    brands = [h[8:12]] + [h[i:i + 4] for i in range(16, box_end - 3, 4)]
+    return any(b in (b'avif', b'avis') for b in brands)
+
+
+RASTER_MAGIC = {
+    '.png': lambda h: h.startswith(b'\x89PNG\r\n\x1a\n'),
+    '.jpg': lambda h: h.startswith(b'\xff\xd8\xff'),
+    '.jpeg': lambda h: h.startswith(b'\xff\xd8\xff'),
+    '.gif': lambda h: h.startswith((b'GIF87a', b'GIF89a')),
+    '.webp': lambda h: len(h) >= 12 and h[:4] == b'RIFF' and h[8:12] == b'WEBP',
+    '.avif': valid_avif,
+}
+
+
+def check_asset_file(path, max_image_kib):
+    found, ext = [], path.suffix.lower()
+    with path.open('rb') as fh:
+        head = fh.read(128)
+    if not RASTER_MAGIC[ext](head):
+        sniff = head.lstrip().lower()
+        kind = ' (looks like SVG/XML)' if sniff.startswith((b'<svg', b'<?xml')) else (
+            ' (looks like HTML)' if sniff.startswith((b'<!doctype', b'<html')) else '')
+        found.append(finding('asset-type-mismatch', path, 1, f'extension {ext} does not match content{kind}'))
+    size = path.stat().st_size
+    if size > max_image_kib * 1024:
+        found.append(finding('image-over-budget', path, 1, f'{size} bytes exceeds {max_image_kib} KiB budget'))
+    return found
+
+
+def walk_files(paths, skipped, exts, is_source=True, exclude_ext=()):
     for root in paths:
         root = Path(root)
         if not root.exists():
             raise ValueError(f'No such path: {root}')
         if root.is_file():
-            yield root
+            if (is_source and root.suffix.lower() not in exclude_ext) or (not is_source and root.suffix.lower() in exts):
+                yield root
             continue
         for path in sorted(root.rglob('*')):
             parts = set(path.relative_to(root).parts[:-1])
-            if path.is_symlink() or not path.is_file() or path.suffix.lower() not in MARKUP | STYLES:
+            if path.is_symlink() or not path.is_file() or path.suffix.lower() not in exts:
                 continue
-            if parts & {'node_modules', '.git'} or SKIP_NAME.search(path.name):
+            if parts & {'node_modules', '.git'} or (is_source and SKIP_NAME.search(path.name)):
                 continue
             if parts & SKIP_DIRS:
                 skipped.append({'path': str(path), 'reason': f'in {sorted(parts & SKIP_DIRS)[0]}/'})
-            elif path.stat().st_size > TEXT_LIMIT:
+            elif is_source and path.stat().st_size > TEXT_LIMIT:
                 skipped.append({'path': str(path), 'reason': 'over 2 MB'})
             else:
                 yield path
+
+
+def load_baseline(path_str):
+    path = Path(path_str)
+    if not path.is_file():
+        raise ValueError(f'Baseline file not found: {path}')
+    try:
+        data = json.loads(path.read_text(encoding='utf-8'))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise ValueError(f'Invalid baseline JSON in {path}: {exc}') from exc
+    if not isinstance(data, dict) or type(data.get('schema_version')) is not int or data['schema_version'] != 1:
+        raise ValueError(f'Invalid baseline schema in {path}')
+    for key in ('font_families', 'border_radii'):
+        val = data.get(key)
+        if not isinstance(val, list) or not all(isinstance(item, str) for item in val):
+            raise ValueError(f'Invalid baseline field {key!r} in {path}')
+    return set(data['font_families']), set(data['border_radii'])
+
+
+def validate_save_baseline(path_str):
+    target = Path(path_str)
+    if target.is_symlink():
+        raise ValueError(f'Refusing to write baseline to symlink: {target}')
+    if target.exists() and target.is_dir():
+        raise ValueError(f'Baseline target is a directory: {target}')
+    if not target.parent.is_dir():
+        raise ValueError(f'Baseline parent directory does not exist: {target.parent}')
+    return target
+
+
+def write_baseline(target, font_locs, radius_locs):
+    payload = json.dumps({'schema_version': 1, 'font_families': sorted(font_locs), 'border_radii': sorted(radius_locs)}, indent=2) + '\n'
+    flags = os.O_WRONLY | os.O_CREAT | os.O_TRUNC | getattr(os, 'O_NOFOLLOW', 0)
+    with os.fdopen(os.open(target, flags, 0o644), 'w', encoding='utf-8') as fh:
+        fh.write(payload)
 
 
 def inventory(text, counts):
@@ -241,44 +442,81 @@ def finding(rule, path, line, value):
     return {'rule': rule, 'severity': 'error' if rule in ERRORS else 'warn', 'path': str(path), 'line': line, 'value': value}
 
 
-def check(paths):
-    findings, counts, scanned, skipped = [], Counter(), 0, []
-    animates, respects = None, False
-    for path in source_files(paths, skipped):
+def apply_baseline(base_data, font_locs, radius_locs, findings):
+    base_fonts, base_radii = base_data
+    added_fonts = sorted(font_locs.keys() - base_fonts)
+    added_radii = sorted(radius_locs.keys() - base_radii)
+    for val in added_fonts:
+        findings.append(finding('font-family-drift', *font_locs[val], val))
+    for val in added_radii:
+        findings.append(finding('radius-scale-drift', *radius_locs[val], val))
+    return {'added_font_families': added_fonts, 'added_border_radii': added_radii, 'total_non_pill_radii': len(radius_locs)}
+
+
+def check(paths, hygiene=False, check_assets=False, max_image_kib=400, save_baseline=None, baseline=None):
+    if type(max_image_kib) is not int or max_image_kib < 1:
+        raise ValueError('--max-image-kib must be >= 1')
+    base_data = load_baseline(baseline) if baseline is not None else None
+    save_target = validate_save_baseline(save_baseline) if save_baseline is not None else None
+    findings, counts, scanned, assets_checked, skipped = [], Counter(), 0, 0, []
+    font_locs, radius_locs, animates, respects = {}, {}, None, False
+    exclude_ext = RASTER_EXTS if check_assets else ()
+    for path in walk_files(paths, skipped, MARKUP | STYLES, is_source=True, exclude_ext=exclude_ext):
         scanned += 1
         raw = path.read_text(errors='replace')
         suffix = path.suffix.lower()
         text = clean_source(raw, suffix)
         results = check_styles(text) if suffix in STYLES else check_markup(text)
+        if hygiene and suffix in MARKUP:
+            results += check_hygiene(text, suffix)
+        css_text = text if suffix in STYLES else (style_blocks(text) if suffix in EMBEDDED_STYLE else '')
         if suffix in EMBEDDED_STYLE:
-            results += check_styles(style_blocks(text))
+            results += check_styles(css_text)
+        if css_text and (base_data is not None or save_target is not None):
+            extract_style_tokens(css_text, path, raw, font_locs, radius_locs)
         if suffix in MARKUP:
             inventory(text, counts)
         findings += [finding(rule, path, line_of(raw, at), value) for rule, at, value in results]
         respects = respects or 'prefers-reduced-motion' in raw or 'useReducedMotion' in raw
         if animates is None and ANIMATES.search(text):
             animates = path
-    if not scanned:
+    if check_assets:
+        for asset in walk_files(paths, skipped, RASTER_EXTS, is_source=False):
+            assets_checked += 1
+            findings += check_asset_file(asset, max_image_kib)
+    if not scanned and not assets_checked:
         raise ValueError('No interface source found, so nothing was checked')
     if animates and not respects:
         findings.append(finding('reduced-motion-missing', animates, 1, 'animation found, and prefers-reduced-motion appears nowhere'))
+    if save_target is not None:
+        write_baseline(save_target, font_locs, radius_locs)
+    baseline_drift = apply_baseline(base_data, font_locs, radius_locs, findings) if base_data is not None else None
     rules = Counter(item['rule'] for item in findings)
     errors = sum(item['severity'] == 'error' for item in findings)
-    return {'status': 'fail' if errors else 'pass', 'scanned': scanned, 'skipped': skipped[:50], 'skipped_count': len(skipped),
-            'errors': errors, 'warnings': len(findings) - errors, 'rules': dict(rules.most_common()), 'inventory': dict(counts),
-            'findings': findings,
-            'limits': ['Reads source text, so it cannot see computed styles, layout or contrast',
-                       'Only a missing alt and disabled zoom are errors; read every warning against the code',
-                       'A control named by a spread is skipped, not proven named',
-                       'Run orbyn-ui-design visual review as well; a pass says nothing about design']}
+    report = {'status': 'fail' if errors else 'pass', 'scanned': scanned, 'skipped': skipped[:50], 'skipped_count': len(skipped),
+              'errors': errors, 'warnings': len(findings) - errors, 'rules': dict(rules.most_common()), 'inventory': dict(counts),
+              'findings': findings,
+              'limits': ['Reads source text, so it cannot see computed styles, layout or contrast',
+                         'Only a missing alt and disabled zoom are errors; read every warning against the code',
+                         'A control named by a spread is skipped, not proven named',
+                         'Run orbyn-ui-design visual review as well; a pass says nothing about design']}
+    if baseline_drift is not None:
+        report['baseline_drift'] = baseline_drift
+    return report
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('paths', nargs='+')
+    parser.add_argument('--hygiene', action='store_true', help='warn on mechanical markup hygiene defects')
+    parser.add_argument('--check-assets', action='store_true', help='verify raster image headers and size budgets')
+    parser.add_argument('--max-image-kib', type=int, default=400, help='maximum raster image size in KiB (default: 400)')
+    parser.add_argument('--save-baseline', help='write normalized CSS font-family and border-radius baseline JSON')
+    parser.add_argument('--baseline', help='compare normalized CSS font-family and border-radius values against baseline JSON')
     options = parser.parse_args()
     try:
-        report = check(options.paths)
+        report = check(options.paths, hygiene=options.hygiene, check_assets=options.check_assets,
+                       max_image_kib=options.max_image_kib, save_baseline=options.save_baseline, baseline=options.baseline)
     except (OSError, ValueError) as error:
         print(f'ui_check: {error}', file=sys.stderr)
         return 2

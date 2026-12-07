@@ -86,7 +86,12 @@ not evidence that a product's actions have already passed them.
 ## Forms, state, and recovery
 
 - Prefer safe defaults and suitable input types; keep labels visible. Validate
-  actionable field errors next to the field and preserve entered values.
+  actionable field errors next to the field and preserve entered values. Run
+  validation on submit or once a field is completed rather than aggressively on
+  initial keystrokes, keep submit enabled until pressed, move focus to the first
+  invalid field, and announce the total error count in one `role="status"` live
+  region. Without a live backend endpoint, wire forms to `mailto:` on `.example`
+  rather than `action="#"` or a fake client-side `"Sent!"` confirmation.
 - Distinguish invalid input from unavailable service, revoked access, missing
   permission, or provider outage. Explain the relevant next action briefly;
   do not ask a person to edit a correct field to solve a server problem.
