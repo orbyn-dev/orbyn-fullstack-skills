@@ -1303,7 +1303,7 @@
           "model": "gemini-4-neon (lead), gemini-4-hydrogen (worker)",
           "effort": "medium",
           "date": "2026-12-07",
-          "scope": "Added placeholder-residue and realistic domain-copy restraint guidance in SKILL.md."
+          "scope": "Added synthetic contact safety (.example only, no invented street numbers, IDs, coordinates, or phone numbers), no live open-now claims on assumed schedules, cross-section wording consistency, and self-contained link/heading copy rules in SKILL.md."
         }
       ]
     },

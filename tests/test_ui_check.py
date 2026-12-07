@@ -196,6 +196,17 @@ class UiCheckTests(unittest.TestCase):
                                 capture_output=True, text=True, timeout=30)
         return result.returncode, json.loads(result.stdout) if result.stdout else {}, result.stderr
 
+    def run_fresh(self, *args, **files):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name, content in files.items():
+                target = root/name.replace('__', '.')
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(content) if isinstance(content, bytes) else target.write_text(content)
+            result = subprocess.run([sys.executable, str(SCRIPT), *args, str(root)],
+                                    capture_output=True, text=True, timeout=30)
+            return result.returncode, json.loads(result.stdout) if result.stdout else {}, result.stderr
+
     def test_hygiene_flags_mechanical_defects_and_default_stays_quiet(self):
         bad = (
             '<html class="dark">\n'
@@ -328,7 +339,124 @@ class UiCheckTests(unittest.TestCase):
         link = self.root/'link.json'
         link.symlink_to(baseline_file)
         self.assertEqual(self.run_args('--save-baseline', str(link))[0], 2)
+        broken_link = self.root/'broken_link.json'
+        broken_link.symlink_to(self.root/'nonexistent_target.json')
+        self.assertEqual(self.run_args('--save-baseline', str(broken_link))[0], 2)
         self.assertEqual(self.run_args('--save-baseline', str(self.root/'no_dir'/'out.json'))[0], 2)
+
+    def test_hygiene_sample_and_script_and_string_literals_and_self_closing_svg(self):
+        quiet_code = (
+            'const a = play(sample);\n'
+            'type Fn = (sample: string) => void;\n'
+            'const b = items.map((sample) => sample.id);\n'
+            'function f() { return (sample); }\n'
+            'const c = (sample) + 1;\n'
+            'const tpl = "<html><form action=\'#\'><video autoplay></video></form><head><title>X</title><title>Y</title></head></html>";\n'
+            'const tpl2 = `<form action=""><video autoPlay /></form>`;\n'
+            'export const View = () => (\n'
+            '  <div>\n'
+            '    <img\n      src="/a.png"\n      alt="Ok"\n      width={800}\n      height={600}\n    />\n'
+            '  </div>\n'
+            ');\n'
+        )
+        code, report, _ = self.run_fresh('--hygiene', a__tsx=quiet_code)
+        self.assertEqual((code, report['rules']), (0, {}))
+
+        prose = '<p>Acme (sample)</p><h1>Pricing (sample)</h1>'
+        code, report, _ = self.run_fresh('--hygiene', b__html=prose)
+        self.assertEqual((code, report['rules']), (0, {'placeholder-residue': 2}))
+
+        script_html = (
+            '<script src="/a.js" />\n'
+            '<form action="/ok"><button>Go</button></form>\n'
+            '<script>\n'
+            'const s = "<html class=\\"x\\"><form action=\\"#\\"><video autoplay></video></form></html>";\n'
+            '</script>\n'
+        )
+        code, report, _ = self.run_fresh('--hygiene', c__html=script_html)
+        self.assertEqual((code, report['rules']), (0, {}))
+
+        self_closing_svg = (
+            '<svg className="icon" />\n'
+            '<head><title>A</title><title>B</title></head>\n'
+            '<svg><title>Icon</title></svg>\n'
+        )
+        code, report, _ = self.run_fresh('--hygiene', d__tsx=self_closing_svg)
+        self.assertEqual((code, report['rules']), (0, {'meta-title-description': 1}))
+
+    def test_hygiene_masks_quoted_attribute_values_and_handles_edge_forms(self):
+        repros = (
+            '<html data-url="https://x.example/?lang=en"><body>ok</body></html>\n'
+            '<img src="https://cdn.example/p.jpg?width=800&height=600" alt="Hero" />\n'
+            '<img aria-label="width: 100px; height: 100px" src="/a.png" alt="Hero" />\n'
+            '<video src="https://cdn.example/v.mp4?muted=1" autoplay></video>\n'
+            '<video title="muted preview" autoplay src="/v.mp4"></video>\n'
+            '<video autoplay muted={false} src="/v.mp4"></video>\n'
+        )
+        code, report, _ = self.run_fresh('--hygiene', a__tsx=repros)
+        self.assertEqual((code, report['rules']), (0, {
+            'html-missing-lang': 1,
+            'img-missing-dimensions': 2,
+            'video-autoplay-unmuted': 3,
+        }))
+
+        for empty_lang in ('<html lang=""><body>x</body></html>', '<html lang="   "><body>x</body></html>'):
+            code, report, _ = self.run_fresh('--hygiene', a__html=empty_lang)
+            self.assertEqual(report['rules'], {'html-missing-lang': 1}, empty_lang)
+
+        quiet_forms = (
+            '<html lang="en"><body>\n'
+            '<video src="https://cdn.example/v.mp4?autoplay=1" controls></video>\n'
+            '<video aria-label="autoplay demo" src="/v.mp4" controls></video>\n'
+            '<video autoPlay="false" src="/v.mp4"></video>\n'
+            '<video autoPlay={false} src="/v.mp4"></video>\n'
+            '</body></html>'
+        )
+        code, report, _ = self.run_fresh('--hygiene', a__tsx=quiet_forms)
+        self.assertEqual((code, report['rules']), (0, {}))
+
+    def test_assets_and_baseline_hardening_edge_cases(self):
+        heic_as_avif = b'\x00\x00\x00\x18ftypheic\x00\x00\x00\x00mif1heic'
+        long_avif = b'\x00\x00\x00\x24ftypmif1\x00\x00\x00\x00mif1miafiso6avif'
+        code, report, _ = self.run_args('--check-assets',
+                                        heic__avif=heic_as_avif,
+                                        valid36__avif=long_avif,
+                                        empty__png=b'',
+                                        short__webp=b'RIFF\x00\x00\x00\x00WEB')
+        self.assertEqual((code, report['rules']), (0, {'asset-type-mismatch': 3}))
+        bad_names = sorted(Path(f['path']).name for f in report['findings'])
+        self.assertEqual(bad_names, ['empty.png', 'heic.avif', 'short.webp'])
+
+        explicit = self.root/'valid36.avif'
+        res = subprocess.run([sys.executable, str(SCRIPT), '--check-assets', str(explicit)],
+                             capture_output=True, text=True, timeout=30)
+        self.assertEqual(res.returncode, 0)
+        self.assertEqual(json.loads(res.stdout)['rules'], {})
+
+        baseline_file = self.root/'b.json'
+        self.assertEqual(self.run_args('--save-baseline', str(baseline_file),
+                                       v__css='.x { border-radius: var(--r-md); font-family: var(--f-sans); }')[0], 0)
+        self.assertEqual(json.loads(baseline_file.read_text()),
+                         {'schema_version': 1, 'font_families': [], 'border_radii': []})
+
+        for bad_payload in (
+            [],
+            {'schema_version': 1.0, 'font_families': [], 'border_radii': []},
+            {'schema_version': True, 'font_families': [], 'border_radii': []},
+            {'schema_version': 1, 'font_families': [123], 'border_radii': []},
+        ):
+            bad_file = self.root/'bad_base.json'
+            bad_file.write_text(json.dumps(bad_payload))
+            self.assertEqual(self.run_args('--baseline', str(bad_file))[0], 2)
+
+        sys.path.insert(0, str(SCRIPT.parent))
+        try:
+            import ui_check
+            for bad_kib in (True, False, 1.5, float('nan')):
+                with self.assertRaises(ValueError):
+                    ui_check.check([str(self.root)], check_assets=True, max_image_kib=bad_kib)
+        finally:
+            sys.path.remove(str(SCRIPT.parent))
 
 
 if __name__ == '__main__':

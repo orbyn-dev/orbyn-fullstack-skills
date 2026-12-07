@@ -186,9 +186,10 @@ bigger visual, a statement, or a merge with its neighbour.
   bleed cleanly to `y = 0` under a borderless header that acquires clear surface
   separation on scroll, with roughly 1–2 lines of hero support copy and one
   primary CTA.
-- **Sticky header & fold check:** favour a steady opaque header with a clean
-  `1px` bottom hairline over scroll-shrinking, flipping, or pill-morphing sticky
-  bars; confirm the next section's heading does not peek into the initial hero fold.
+- **Sticky header & fold check:** for non-bleed pages and scrolled header states,
+  favour a steady opaque header with a clean `1px` bottom hairline over
+  scroll-shrinking, flipping, or pill-morphing sticky bars; confirm the next
+  section's heading does not peek into the initial hero fold.
 - **Photography art direction:** keep lighting and colour grade consistent across
   a page's photo set. Omit apologetic captions below images and collapse stock
   credits into a single expandable footer link rather than a multi-link credit wall.

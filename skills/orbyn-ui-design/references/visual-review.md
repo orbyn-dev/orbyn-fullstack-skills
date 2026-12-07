@@ -149,8 +149,13 @@ three-finding limit does not truncate.
 Run `python3 scripts/ui_check.py <source>` from the skill folder before review. Exit 1 means
 an image with no alternative text or disabled zoom. Everything else is a warning to read
 against the code: focus rings removed, buttons and links with no name, clickable `div`s,
-positive `tabIndex`, `transition: all` and missing reduced-motion support. The report lists
-skipped files, and counts raw controls beside shared ones, which shows drift worth tidying.
+positive `tabIndex`, `transition: all` and missing reduced-motion support. Opt-in flags add
+extra warning checks: `--hygiene` (placeholder residue, dead forms, missing `<img>` dimensions,
+unmuted autoplay `<video>`, missing `<html lang>`, duplicate/identical title and description),
+`--check-assets` with `--max-image-kib` (default `400`, raster header and size-budget checks),
+and `--save-baseline` / `--baseline` (CSS `font-family` and non-pill `border-radius` drift).
+The report lists skipped files, and counts raw controls beside shared ones, which shows drift
+worth tidying.
 
 It judges no taste, and a pass says nothing about how the screen looks, so it never replaces
 this review. On one real application it gave no errors and 7 warnings, of which 4 were real

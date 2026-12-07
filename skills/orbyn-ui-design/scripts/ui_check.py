@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Find objective interface defects in source: things that break for someone, not taste.
 
-Reads source files, writes nothing and prints JSON. Exit 0: no errors. Exit 1: an image
+Reads source files, writes nothing (unless --save-baseline is passed) and prints JSON. Exit 0: no errors. Exit 1: an image
 without alternative text, or zoom disabled. Exit 2: the check could not run. Everything else
 is a warning to read against the code. It reads text, so a clean run proves nothing about
 layout, contrast or how the screen looks. Standard library only.
@@ -203,8 +203,14 @@ def check_markup(text):
 
 
 PLACEHOLDER_TEXT = re.compile(
-    r'(?i:\blorem\s+ipsum\b|\(sample\))|\[(?:YOUR|INSERT)\s+[^\]\n]+\]|\[PLACEHOLDER\]|\[TODO:\s*[^\]\n]+\]'
+    r'(?i:\blorem\s+ipsum\b)|\[(?:YOUR|INSERT)\s+[^\]\n]+\]|\[PLACEHOLDER\]|\[TODO:\s*[^\]\n]+\]'
 )
+PROSE_SAMPLE = re.compile(r'(?i)\(sample\)')
+HYGIENE_MARKUP_IN_STRING = re.compile(
+    r"""([=(,:\[]\s*)(?:"[^"\n]*<(?:form|video|html|head|title)\b[^"\n]*"|'[^'\n]*<(?:form|video|html|head|title)\b[^'\n]*'|`[^`]*<(?:form|video|html|head|title)\b[^`]*`)"""
+)
+QUOTED_ATTR = re.compile(r'"([^"]*)"|\'([^\']*)\'')
+NON_STYLE_QUOTED_ATTR = re.compile(r'(?<![\w-])(?!style\b\s*=)[A-Za-z_:][\w:.-]*\s*=\s*(?:"[^"]*"|\'[^\']*\')')
 STYLE_ATTR = re.compile(r'(?<![\w-])style\s*=\s*(?:"([^"]*)"|\'([^\']*)\'|\{\{([^}]*)\}\})', re.S)
 DIM_WIDTH = re.compile(r'(?<![\w:-])(?::?width\s*=|\{width\})')
 DIM_HEIGHT = re.compile(r'(?<![\w:-])(?::?height\s*=|\{height\})')
@@ -219,8 +225,38 @@ IGNORE_RADII = {'', '0', '0px', '50%', '9999px', '999px', 'inherit', 'initial', 
 IGNORE_FONTS = {'', 'inherit', 'initial', 'unset'}
 
 
+def mask_quoted_attrs(opening):
+    def repl(match):
+        val = match.group(1) if match.group(1) is not None else match.group(2)
+        norm = val.strip().lower()
+        return '""' if not norm else ('"false"' if norm == 'false' else '"_"')
+    return QUOTED_ATTR.sub(repl, opening)
+
+
+def blank_elements(text, name):
+    out, pos = [], 0
+    for start, opening, inner in tags(text, name):
+        if start < pos or opening.endswith('/>') or inner is None:
+            continue
+        end = start + len(opening) + len(inner) + len(f'</{name}>')
+        out.append(text[pos:start])
+        out.append(re.sub(r'[^\n]', ' ', text[start:end]))
+        pos = end
+    out.append(text[pos:])
+    return ''.join(out)
+
+
+def is_prose_sample(text, start, end):
+    before, after = text[:start], text[end:].lstrip(' \t')
+    if before and not before[-1].isspace() and before[-1] != '>':
+        return False
+    if re.search(r'(?:[=(\[+\-*/!&|?:,;{}]|(?:\b(?:return|throw|await|typeof|yield|case|else|new|delete|void)))\s*$', before):
+        return False
+    return not re.match(r'(?:=>|[+\-*/%=!?;:\])\[({]|<(?!/[A-Za-z]))', after)
+
+
 def style_has_dimensions(opening):
-    match = STYLE_ATTR.search(opening)
+    match = STYLE_ATTR.search(NON_STYLE_QUOTED_ATTR.sub(' ', opening))
     if not match:
         return False
     css = next((g for g in match.groups() if g is not None), '')
@@ -229,25 +265,32 @@ def style_has_dimensions(opening):
     return bool(re.search(r'(?<![\w-])width\s*:', css) and re.search(r'(?<![\w-])height\s*:', css))
 
 
-def check_hygiene(text):
+def check_hygiene(text, suffix=''):
+    text = blank_elements(text, 'script')
+    if suffix != '.html':
+        text = HYGIENE_MARKUP_IN_STRING.sub(lambda m: m.group(1) + re.sub(r'[^\n]', ' ', m.group(0)[len(m.group(1)):]), text)
     found = [(m.start(), m.group(0)[:60].replace('\n', ' ')) for m in PLACEHOLDER_TEXT.finditer(text)]
+    found += [(m.start(), m.group(0)) for m in PROSE_SAMPLE.finditer(text) if is_prose_sample(text, m.start(), m.end())]
     results = [('placeholder-residue', at, val) for at, val in found]
     for start, opening, _ in tags(text, 'form'):
         if re.search(r'(?<![\w-])action\s*=\s*(?:"\s*#?\s*"|\'\s*#?\s*\')', opening):
             results.append(('dead-form-action', start, opening[:60].replace('\n', ' ')))
     for start, opening, _ in tags(text, 'img'):
+        masked = mask_quoted_attrs(opening)
         if not (SPREAD.search(opening) or style_has_dimensions(opening)
-                or (DIM_WIDTH.search(opening) and DIM_HEIGHT.search(opening))):
+                or (DIM_WIDTH.search(masked) and DIM_HEIGHT.search(masked))):
             results.append(('img-missing-dimensions', start, opening[:60].replace('\n', ' ')))
     for start, opening, _ in tags(text, 'video'):
-        has_auto = AUTOPLAY_ON.search(opening) and not AUTOPLAY_OFF.search(opening)
-        has_muted = MUTED_ON.search(opening) and not MUTED_OFF.search(opening)
+        masked = mask_quoted_attrs(opening)
+        has_auto = AUTOPLAY_ON.search(masked) and not AUTOPLAY_OFF.search(masked)
+        has_muted = MUTED_ON.search(masked) and not MUTED_OFF.search(masked)
         if has_auto and not has_muted and not SPREAD.search(opening):
             results.append(('video-autoplay-unmuted', start, opening[:60].replace('\n', ' ')))
     for start, opening, _ in tags(text, 'html'):
-        if not SPREAD.search(opening) and not LANG_ATTR.search(opening):
+        masked = mask_quoted_attrs(opening)
+        if not SPREAD.search(opening) and not LANG_ATTR.search(masked):
             results.append(('html-missing-lang', start, opening[:60].replace('\n', ' ')))
-    no_svg = re.sub(r'<svg\b.*?</svg>', blank, text, flags=re.S)
+    no_svg = blank_elements(text, 'svg')
     if re.search(r'<head(?=[\s>])|<title(?=[\s>])', no_svg):
         titles = [(start, inner) for start, _, inner in tags(no_svg, 'title') if inner is not None]
         for start, _ in titles[1:]:
@@ -288,8 +331,19 @@ def extract_style_tokens(css_text, path, raw, font_locs, radius_locs):
             font_locs[val] = (path, line_of(raw, match.start()))
     for match in BORDER_RADIUS_DECL.finditer(css_text):
         val = norm_decl(match.group(1))
-        if val not in IGNORE_RADII and val not in radius_locs:
+        if val not in IGNORE_RADII and not val.startswith('var(') and val not in radius_locs:
             radius_locs[val] = (path, line_of(raw, match.start()))
+
+
+def valid_avif(h):
+    if len(h) < 16 or h[4:8] != b'ftyp':
+        return False
+    box_size = int.from_bytes(h[:4], 'big')
+    if box_size != 0 and box_size < 16:
+        return False
+    box_end = len(h) if box_size == 0 else min(len(h), box_size)
+    brands = [h[8:12]] + [h[i:i + 4] for i in range(16, box_end - 3, 4)]
+    return any(b in (b'avif', b'avis') for b in brands)
 
 
 RASTER_MAGIC = {
@@ -298,14 +352,14 @@ RASTER_MAGIC = {
     '.jpeg': lambda h: h.startswith(b'\xff\xd8\xff'),
     '.gif': lambda h: h.startswith((b'GIF87a', b'GIF89a')),
     '.webp': lambda h: len(h) >= 12 and h[:4] == b'RIFF' and h[8:12] == b'WEBP',
-    '.avif': lambda h: len(h) >= 12 and h[4:8] == b'ftyp' and any(b in h[8:32] for b in (b'avif', b'avis', b'mif1')),
+    '.avif': valid_avif,
 }
 
 
 def check_asset_file(path, max_image_kib):
     found, ext = [], path.suffix.lower()
     with path.open('rb') as fh:
-        head = fh.read(64)
+        head = fh.read(128)
     if not RASTER_MAGIC[ext](head):
         sniff = head.lstrip().lower()
         kind = ' (looks like SVG/XML)' if sniff.startswith((b'<svg', b'<?xml')) else (
@@ -348,7 +402,7 @@ def load_baseline(path_str):
         data = json.loads(path.read_text(encoding='utf-8'))
     except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
         raise ValueError(f'Invalid baseline JSON in {path}: {exc}') from exc
-    if not isinstance(data, dict) or data.get('schema_version') != 1 or isinstance(data.get('schema_version'), bool):
+    if not isinstance(data, dict) or type(data.get('schema_version')) is not int or data['schema_version'] != 1:
         raise ValueError(f'Invalid baseline schema in {path}')
     for key in ('font_families', 'border_radii'):
         val = data.get(key)
@@ -400,7 +454,7 @@ def apply_baseline(base_data, font_locs, radius_locs, findings):
 
 
 def check(paths, hygiene=False, check_assets=False, max_image_kib=400, save_baseline=None, baseline=None):
-    if max_image_kib < 1:
+    if type(max_image_kib) is not int or max_image_kib < 1:
         raise ValueError('--max-image-kib must be >= 1')
     base_data = load_baseline(baseline) if baseline is not None else None
     save_target = validate_save_baseline(save_baseline) if save_baseline is not None else None
@@ -414,7 +468,7 @@ def check(paths, hygiene=False, check_assets=False, max_image_kib=400, save_base
         text = clean_source(raw, suffix)
         results = check_styles(text) if suffix in STYLES else check_markup(text)
         if hygiene and suffix in MARKUP:
-            results += check_hygiene(text)
+            results += check_hygiene(text, suffix)
         css_text = text if suffix in STYLES else (style_blocks(text) if suffix in EMBEDDED_STYLE else '')
         if suffix in EMBEDDED_STYLE:
             results += check_styles(css_text)

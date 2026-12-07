@@ -30,10 +30,12 @@ rewriting them. Copy changes follow the content owner and authorized scope.
 - **Baseline-diffed design-language drift:** before editing, snapshot existing
   `font-family` and non-pill `border-radius` sets with
   `python3 skills/orbyn-ui-design/scripts/ui_check.py <paths> --save-baseline <file>`,
-  then compare after edits with `--baseline <file>`. Diffing against that saved
-  snapshot flags newly added drift—unplanned font families, `> 5` distinct
-  non-pill radii, decorative card-edge border strips, or unbacked `> 6 KiB` inline
-  SVGs—without blaming untouched legacy code.
+  then compare after edits with `--baseline <file>`. That automated diff reports
+  newly added `font-family` values (`font-family-drift`), newly added non-pill
+  `border-radius` values (`radius-scale-drift`), and `baseline_drift.total_non_pill_radii`
+  without blaming untouched legacy styles; during visual/source review, also inspect
+  for `> 5` distinct non-pill radii overall, decorative card-edge border strips, and
+  unbacked `> 6 KiB` inline SVGs.
 
 ## Change the owner and exercise the contract
 
