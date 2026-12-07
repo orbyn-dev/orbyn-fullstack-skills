@@ -184,6 +184,152 @@ class UiCheckTests(unittest.TestCase):
         result = subprocess.run([sys.executable, str(SCRIPT), '/no/such/path'], capture_output=True, text=True)
         self.assertEqual(result.returncode, 2)
 
+    def run_args(self, *args, **files):
+        for name, content in files.items():
+            target = self.root/name.replace('__', '.')
+            target.parent.mkdir(parents=True, exist_ok=True)
+            if isinstance(content, bytes):
+                target.write_bytes(content)
+            else:
+                target.write_text(content)
+        result = subprocess.run([sys.executable, str(SCRIPT), *args, str(self.root)],
+                                capture_output=True, text=True, timeout=30)
+        return result.returncode, json.loads(result.stdout) if result.stdout else {}, result.stderr
+
+    def test_hygiene_flags_mechanical_defects_and_default_stays_quiet(self):
+        bad = (
+            '<html class="dark">\n'
+            '<head><title>Acme</title><title>Acme 2</title>'
+            '<meta name="description" content=" acme "></head>\n'
+            '<body>\n'
+            '  <p>Lorem ipsum dolor sit amet</p>\n'
+            '  <p>[PLACEHOLDER] [YOUR NAME] [INSERT LOGO] [TODO: copy] (sample)</p>\n'
+            '  <form action="#"><button>Go</button></form>\n'
+            '  <form action=""><button>Go 2</button></form>\n'
+            '  <img src="/a.png" alt="Hero" />\n'
+            '  <img src="/b.png" alt="Partial" width="100" />\n'
+            '  <video src="/v.mp4" autoplay />\n'
+            '</body></html>'
+        )
+        code, report, _ = self.run_args(a__html=bad)
+        self.assertEqual((code, report['rules']), (0, {}))
+        self.assertNotIn('baseline_drift', report)
+
+        code, report, _ = self.run_args('--hygiene', a__html=bad)
+        self.assertEqual((code, report['errors']), (0, 0))
+        self.assertEqual(report['rules'], {
+            'placeholder-residue': 6,
+            'dead-form-action': 2,
+            'img-missing-dimensions': 2,
+            'video-autoplay-unmuted': 1,
+            'html-missing-lang': 1,
+            'meta-title-description': 2,
+        })
+
+    def test_hygiene_respects_valid_forms_spreads_comments_and_svg_titles(self):
+        good = (
+            '<html lang="en">\n'
+            '<head><title>Acme</title><meta name="description" content="Acme task tracker"></head>\n'
+            '<body>\n'
+            '  <!-- [PLACEHOLDER] lorem ipsum -->\n'
+            '  <form action="/submit"><button><svg><title>Icon 1</title></svg><svg><title>Icon 2</title></svg></button></form>\n'
+            '  <img src="/a.png" alt="" width="100" height="50" />\n'
+            '  <img src="/b.png" alt="" {...props} />\n'
+            '  <img src="/c.png" alt="" :width="w" :height="h" />\n'
+            '  <img src="/d.png" alt="" {width} {height} />\n'
+            '  <img src="/e.png" alt="" style="aspect-ratio: 16/9" />\n'
+            '  <img src="/f.png" alt="" style="width: 100px; height: 80px" />\n'
+            '  <video src="/v.mp4" autoPlay muted />\n'
+            '  <video src="/v2.mp4" autoPlay {...vProps} />\n'
+            '</body></html>'
+        )
+        code, report, _ = self.run_args('--hygiene', a__tsx=good)
+        self.assertEqual((code, report['rules']), (0, {}))
+
+        dup_meta = '<head><title>App</title><meta name="description" content="One"><meta name="description" content="Two"></head>'
+        code, report, _ = self.run_args('--hygiene', b__html=dup_meta)
+        self.assertEqual((code, report['rules']), (0, {'meta-title-description': 1}))
+
+    def test_check_assets_valid_mismatch_budget_and_asset_only_dir(self):
+        valid_assets = {
+            'a__png': b'\x89PNG\r\n\x1a\n' + b'\x00' * 32,
+            'b__jpg': b'\xff\xd8\xff\xe0' + b'\x00' * 32,
+            'c__gif': b'GIF89a' + b'\x00' * 32,
+            'd__webp': b'RIFF\x00\x00\x00\x00WEBP' + b'\x00' * 32,
+            'e__avif': b'\x00\x00\x00\x1cftypavif\x00\x00\x00\x00avif' + b'\x00' * 16,
+        }
+        code, report, _ = self.run_args('--check-assets', **valid_assets)
+        self.assertEqual((code, report['scanned'], report['rules']), (0, 0, {}))
+
+        bad_svg = b'<svg xmlns="http://www.w3.org/2000/svg"><circle r="5"/></svg>'
+        bad_html = b'<!DOCTYPE html><html><body>404</body></html>'
+        (self.root/'build').mkdir()
+        (self.root/'build'/'ignored.png').write_bytes(b'not-a-png')
+        (self.root/'sym.png').symlink_to(self.root/'a.png')
+        code, report, _ = self.run_args('--check-assets', '--max-image-kib', '1',
+                                        disguised__png=bad_svg,
+                                        fake__webp=bad_html,
+                                        heavy__jpg=b'\xff\xd8\xff' + b'x' * 1200)
+        self.assertEqual((code, report['errors']), (0, 0))
+        self.assertEqual(report['rules'], {'asset-type-mismatch': 2, 'image-over-budget': 1})
+        mismatches = {Path(f['path']).name: f['value'] for f in report['findings'] if f['rule'] == 'asset-type-mismatch'}
+        self.assertIn('SVG/XML', mismatches['disguised.png'])
+        self.assertIn('HTML', mismatches['fake.webp'])
+        self.assertEqual(report['skipped_count'], 1)
+
+        code, _, err = self.run_args('--check-assets', '--max-image-kib', '0', a__png=b'\x89PNG\r\n\x1a\n')
+        self.assertEqual(code, 2)
+        self.assertIn('max-image-kib', err)
+
+    def test_baseline_save_compare_and_error_exits(self):
+        baseline_file = self.root/'baseline.json'
+        css_v1 = (
+            'body { font-family: "Inter",  sans-serif; border-radius: 9999px; }\n'
+            '.avatar { border-radius: 50%; font-family: inherit; }\n'
+            '.card { border-radius: 8px; font-family: var(--font-body); }\n'
+        )
+        html_v1 = '<style>.btn { border-radius: 0px; }</style><p>ok</p>'
+        code, report, _ = self.run_args('--save-baseline', str(baseline_file), a__css=css_v1, b__html=html_v1)
+        self.assertEqual(code, 0)
+        self.assertNotIn('baseline_drift', report)
+        saved = json.loads(baseline_file.read_text())
+        self.assertEqual(saved, {
+            'schema_version': 1,
+            'font_families': ['"inter", sans-serif'],
+            'border_radii': ['8px'],
+        })
+
+        code, report, _ = self.run_args('--baseline', str(baseline_file))
+        self.assertEqual((code, report['rules']), (0, {}))
+        self.assertEqual(report['baseline_drift'], {
+            'added_font_families': [],
+            'added_border_radii': [],
+            'total_non_pill_radii': 1,
+        })
+
+        css_v2 = css_v1 + '.promo { font-family: "Comic Sans", cursive; border-radius: 14px; }\n.pill2 { border-radius: 999px; }\n'
+        code, report, _ = self.run_args('--baseline', str(baseline_file), a__css=css_v2)
+        self.assertEqual((code, report['errors']), (0, 0))
+        self.assertEqual(report['rules'], {'font-family-drift': 1, 'radius-scale-drift': 1})
+        self.assertEqual(report['baseline_drift'], {
+            'added_font_families': ['"comic sans", cursive'],
+            'added_border_radii': ['14px'],
+            'total_non_pill_radii': 2,
+        })
+
+        corrupt = self.root/'corrupt.json'
+        corrupt.write_text('{bad json')
+        self.assertEqual(self.run_args('--baseline', str(corrupt))[0], 2)
+        bad_schema = self.root/'bad_schema.json'
+        bad_schema.write_text(json.dumps({'schema_version': 2, 'font_families': [], 'border_radii': []}))
+        self.assertEqual(self.run_args('--baseline', str(bad_schema))[0], 2)
+        self.assertEqual(self.run_args('--baseline', str(self.root/'missing.json'))[0], 2)
+
+        link = self.root/'link.json'
+        link.symlink_to(baseline_file)
+        self.assertEqual(self.run_args('--save-baseline', str(link))[0], 2)
+        self.assertEqual(self.run_args('--save-baseline', str(self.root/'no_dir'/'out.json'))[0], 2)
+
 
 if __name__ == '__main__':
     unittest.main()

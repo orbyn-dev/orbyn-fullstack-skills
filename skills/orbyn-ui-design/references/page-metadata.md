@@ -29,23 +29,31 @@ neutral. Keep the diff to metadata.
 - Titles are unique and say what the page is: never "Home", "Products" or a bare
   category. Do not change a slug only to chase a year or number.
 - Shareable or searchable pages have a plain-text description. No markdown, no
-  quote spam.
+  quote spam. Keep `<title>` distinct from `<meta name="description">`.
 
-**Images**
+**Media budgets and images**
 - Descriptive `alt` for meaningful images, empty `alt` for decoration; explicit
-  `width` and `height`; a modern compressed format; lazy-load below the first
-  screen, never the main image above it. Search visibility beyond this:
-  [orbyn-seo](../../orbyn-seo/SKILL.md).
+  `width`/`height` or `aspect-ratio` on every `<img>`; a modern compressed format;
+  lazy-load below the first screen, never the hero above it.
+- Keep target sizing bounded (hero image `<= 350–400 KiB`, non-hero `<= 250 KiB`,
+  `<= 4` font files, `CLS < 0.1`), natural-to-rendered scale within `0.75×–2.2×`,
+  and verify raster magic bytes (`ui_check.py --hygiene --check-assets`) so SVG or
+  HTML payloads renamed to `.png`/`.webp` are caught. Search visibility beyond
+  this: [orbyn-seo](../../orbyn-seo/SKILL.md).
 
 **Canonical and indexing**
-- Canonical is the preferred URL of that page; paginated pages get their own.
+- Omit or comment out `rel="canonical"` until a real production domain exists;
+  never invent a placeholder canonical URL, and record the deferred domain as an
+  open handoff item. Once live, set canonical to the preferred URL of that page;
+  paginated pages get their own.
 - `noindex` only for private, duplicate or non-public pages. Robots tags match
   the real access intent.
 - Previews and staging default to `noindex`.
 
 **Social cards**
 - Shareable pages set Open Graph title, description and image; add `twitter:card`
-  (`summary_large_image` by default).
+  (`summary_large_image` by default). Generate `og:image` from an actual rendered
+  hero frame rather than an unverified placeholder.
 - Image URLs are absolute, with stable dimensions and aspect ratio.
 - `og:url` equals the canonical. `og:type` is `website` or `article` unless
   something fits better.
@@ -53,8 +61,8 @@ neutral. Keep the diff to metadata.
 **Icons and manifest**
 - At least one favicon that works across browsers; an apple-touch icon where
   relevant.
-- A manifest is valid and linked when used. `theme-color` is a choice, so it does
-  not clash with the UI chrome.
+- A manifest is valid and linked when used. Match `theme-color` to the page ground
+  so it does not clash with the UI chrome.
 - Icon paths are stable and cacheable.
 
 **Structured data**

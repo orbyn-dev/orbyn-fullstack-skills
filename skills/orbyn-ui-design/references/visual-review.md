@@ -47,12 +47,16 @@ Report delegated pixel review as delegated; do not label it personal inspection.
 
 ## Fix, recheck and report
 
-Fix reproduced problems and request a targeted recheck. Retain failed attempts and
-unverified states. If browser permission or export is rejected, report the blocked
-action and use an allowed handoff; do not bypass it through another browser, port,
-transport, or indirect export. Integrate a scoped checkpoint only when its
-acceptance evidence supports it, and report it as a checkpoint rather than the whole
-task.
+Fix reproduced problems and request a targeted recheck. Cap visual polish and
+repair loops at **2–3 bounded rounds** before stopping and reporting remaining open
+findings. Retain failed attempts and unverified states. If browser permission or
+export is rejected, report the blocked action and use an allowed handoff; do not
+bypass it through another browser, port, transport, or indirect export. Integrate
+a scoped checkpoint only when its acceptance evidence supports it, and report it
+as a checkpoint rather than the whole task. Include a compact pre-publish handoff
+ledger (`Verify before publishing:`) listing every stand-in photo, `.example`
+contact, assumed hour or price, deferred canonical domain, and client-supplied
+asset slot.
 
 ## Keep design records true to the build
 

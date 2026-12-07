@@ -76,3 +76,7 @@ exceptions.
   layout work.
 - Work within the existing animation library; do not migrate or mix APIs in one
   component to fix performance.
+- Cap live WebGL contexts at `<= 4` per page; draw static shader or ambient
+  grounds once to a raster image and release the WebGL context immediately.
+- Bound below-the-fold transfer and per-frame cost so offscreen media, canvases,
+  and effects do not stall initial fold rendering or drain idle power.

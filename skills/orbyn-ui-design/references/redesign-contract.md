@@ -27,6 +27,14 @@ does not prove the destination, payload, effect or authority remains correct.
 Flag dubious existing facts as unverified rather than certifying or silently
 rewriting them. Copy changes follow the content owner and authorized scope.
 
+- **Baseline-diffed design-language drift:** before editing, snapshot existing
+  `font-family` and non-pill `border-radius` sets with
+  `python3 skills/orbyn-ui-design/scripts/ui_check.py <paths> --save-baseline <file>`,
+  then compare after edits with `--baseline <file>`. Diffing against that saved
+  snapshot flags newly added drift—unplanned font families, `> 5` distinct
+  non-pill radii, decorative card-edge border strips, or unbacked `> 6 KiB` inline
+  SVGs—without blaming untouched legacy code.
+
 ## Change the owner and exercise the contract
 
 Edit the owning component, shared token or layout rather than appending an

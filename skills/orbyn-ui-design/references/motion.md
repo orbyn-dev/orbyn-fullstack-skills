@@ -85,7 +85,8 @@ surfaces; unsupported settings remain unverified rather than invented properties
 Review rapid open-close-open, delayed readiness, pointer takeover/cancel/multitouch,
 keyboard and hidden focus, stale completion, reduced motion and route unmount.
 Separate behavioral/accessibility defects from stylistic taste. A valid review may
-recommend no animation. [Performance](animation-performance.md) owns trace claims;
+recommend no animation. Require a visible pause control on any page or hero motion
+loop lasting `> 5s`. [Performance](animation-performance.md) owns trace claims;
 [mobile motion](mobile/motion.md) keeps RN/UI runtimes explicit.
 
 Useful vocabulary: origin is the resolved spatial source; interruption is a new
@@ -102,6 +103,10 @@ Hidden-until-revealed content must stay indexable and readable without JS.
 - Hide content only under a root attribute the script sets (`html[data-js]`) and
   `prefers-reduced-motion: no-preference`. Drive it with data attributes
   (`data-reveal`) so pages stay server-rendered and need no client wrapper.
+- Add a bounded pre-paint timeout failsafe (~`0.7–2.5s`) whenever JavaScript
+  triggers reveals so a slow or failed module load never traps content invisible.
+- Keep both start and end states of scroll-scrubbed sections complete and legible,
+  and avoid scroll-triggered reveal animations inside dense cards.
 - Tilt and magnetic effects run only on `(pointer: fine)`.
 - A reveal transform and a tilt transform on one element conflict; put one on a
   wrapper.

@@ -18,6 +18,10 @@ Choose viewport strategy from the task: `100svh` reserves a stable small viewpor
 keyboard clearance. Use safe-area env insets with fallbacks, scrollable content
 and tested keyboard/visualViewport behavior before fixed bottom actions. Keep
 focused input and submit reachable in portrait/landscape and browser chrome changes.
+Hide floating mobile bottom action bars (marking them `inert` while hidden)
+whenever the hero CTA or footer CTA is already visible in the viewport so identical
+CTAs do not appear twice at once. Maintain `>= 44px` tap-target height and
+`>= 8px` spacing between adjacent mobile targets.
 Do not disable zoom to avoid input auto-zoom; choose readable input typography
 that works with actual browser accessibility settings. A universal 16px rule does
 not replace testing a scaled user setting.
