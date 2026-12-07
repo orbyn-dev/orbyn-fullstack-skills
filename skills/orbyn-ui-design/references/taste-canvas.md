@@ -14,6 +14,7 @@ existing `taste/` directory. Adapted from
 | --- | --- |
 | `taste-canvas.md` | Live HTML specimen canvas (`taste/<slug>/index.html` + `canvas.js`) or building from `taste/` |
 | [DESIGN.md](design-md.md) | Structured YAML/Markdown token-and-governance spec for a product's own system |
+| [archetypes](archetypes/README.md) | Twelve original, contrast-checked unbranded `DESIGN.md` starting systems; taste canvas provides live interactive HTML previews for any `DESIGN.md` |
 | [colour-palettes.md](colour-palettes.md) | Semantic role mapping and WCAG 2.2 contrast checks via `scripts/colour_contrast.py` (4.5:1 normal, 3:1 large/UI) |
 | [visual-direction.md](visual-direction.md) | Selecting and justifying overall product visual direction |
 | [motion-match](../../motion-match/SKILL.md) | Frame-accurate motion filming, numeric timing/easing specs, and comparison proofs |
