@@ -57,7 +57,7 @@ URL mode: keep a ledger of page, viewport, element role, computed value and the 
 - Frontmatter or interleaved ```` ```yaml ```` blocks merged into one token tree:
   `version`, `name`, `description`; add `colors`, `typography`, `rounded`,
   `spacing`, `components`, `motion` (`duration` in `ms`, `delay`, `timingFunction`),
-  and `omitted` (`string[]` or `{ section, reason }[]` for intentional omissions)
+  and `omitted` (`string[]` or `{ section, reason? }[]` for intentional omissions)
   when a governing source defines them. Each top-level schema key and `##` section
   heading may appear at most once. References look like `{colors.primary}`.
 - Token groups are mappings. Typography entries are named scales holding
@@ -81,8 +81,9 @@ URL mode: keep a ledger of page, viewport, element role, computed value and the 
   to a Themes table only if a target exporter drops nested modes). Mixing flat
   hyphenated keys (`colors.primary-light`) with nested keys (`colors.primary.light`)
   that flatten to the same CSS variable is a collision error.
-- External `@path#fragment` references resolve relative to the `DESIGN.md`
-  directory against a Markdown heading slug, HTML `id`, or
+- External `@path#fragment` references (written as an inline code span ending in
+  a file extension, e.g., `` `@tokens.md#colors` ``) resolve relative to the
+  `DESIGN.md` directory against a Markdown heading slug, HTML `id`, or
   `<!-- COMPONENT: name -->` marker; leading `/` or `..` escaping the `DESIGN.md`
   directory is an error.
 - Update, do not overwrite: keep accepted decisions unless the user or current

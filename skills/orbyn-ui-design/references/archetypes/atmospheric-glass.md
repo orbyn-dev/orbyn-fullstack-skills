@@ -86,7 +86,7 @@ Built for ambient telemetry hubs, spatial control decks, and atmospheric overvie
 | --- | --- | --- | --- | --- |
 | Primary ink (solid) | `ink` / `canvas` | `#F1F5FF` / `#0B1326` | `canvas` | `16.95:1` |
 | Primary ink (worst glass) | `ink` / composited standard glass | `#F1F5FF` / `#231530` | `rgba(11, 19, 38, 0.72)` over scrimmed `#DB2777` | `15.76:1` |
-| Primary ink (worst elevated) | `ink` / composited elevated glass | `#F1F5FF` / `#1C1834` | `rgba(15, 24, 48, 0.84)` over scrimmed `#DB2777` | `15.65:1` |
+| Primary ink (worst elevated) | `ink` / composited elevated glass | `#F1F5FF` / `#1C1834` | `rgba(15, 24, 48, 0.84)` over `#621B48` (8-bit scrimmed `#DB2777`) | `15.65:1` |
 | Muted ink (solid raised) | `ink-muted` / `surface-raised` | `#B8C4DE` / `#1D263E` | `surface-raised` | `8.57:1` |
 | Muted ink (worst glass) | `ink-muted` / composited standard glass | `#B8C4DE` / `#231530` | `rgba(11, 19, 38, 0.72)` over scrimmed `#DB2777` | `9.82:1` |
 | Primary CTA | `on-primary` / `primary` | `#0B1326` / `#93C5FD` | `primary` | `10.26:1` |
@@ -112,7 +112,7 @@ Spacious modular bento grid (`1280px` max container, `20px` gutter) floating ove
 Breakpoints at `640px`, `1024px`, and `1280px`. Stack multi-column glass decks into single-column cards below `768px`, preserve `44px` minimum touch targets on interactive controls, and cap concurrent blurred layers on mobile viewports to avoid scroll compositing lag.
 
 ## Elevation and Depth
-Depth combines dark-tinted translucent fills (`rgba(11, 19, 38, 0.72)` -> `rgba(15, 24, 48, 0.84)`), `backdrop-filter: blur(20px)`, a crisp `1px solid rgba(255, 255, 255, 0.18)` outer refraction edge, and soft dark elevation (`0 18px 42px rgba(4, 8, 20, 0.55)`) on raised overlays. Interactive controls use `{colors.border}` (`#687BA6`) so input and button boundaries meet non-text contrast independently of the specular rim.
+Depth combines dark-tinted translucent fills (`rgba(11, 19, 38, 0.72)` -> `rgba(15, 24, 48, 0.84)`), `backdrop-filter: blur(20px) saturate(135%)`, a crisp `1px solid rgba(255, 255, 255, 0.18)` outer refraction edge, and soft dark elevation (`0 18px 42px rgba(4, 8, 20, 0.55)`) on raised overlays. Interactive controls use `{colors.border}` (`#687BA6`) so input and button boundaries meet non-text contrast independently of the specular rim.
 
 ## Shapes
 Generous `18px` card radii, `22px` modal and drawer shells, `10px` inner controls, and pill (`9999px`) status chips.

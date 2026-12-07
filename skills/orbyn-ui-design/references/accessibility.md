@@ -66,15 +66,31 @@ Use DevTools, Playwright `page.evaluate`, or browser MCP together—visual pixel
 - **Accessibility tree vs pixels:** inspect the live accessibility tree alongside screenshots to distinguish `opacity: 0` (still exposed to AT/focus) from `display: none` or `aria-hidden="true"`, and catch CSS `order`/flex/grid/float visual ordering that diverges from DOM reading order.
 - **Audit filtering:** review preserved browser `Issues` and filter Lighthouse JSON to failing checks (`score !== null && score < 1`) instead of pasting full reports.
 - **Overlay keyboard walk:** step `Tab` and `Shift+Tab` through open dialogs, drawers, and menus while watching accessibility-tree focus to confirm containment and detect keyboard traps.
-- **Read-only DOM probes:** check page globals and unlabelled form fields without mutating state:
+- **Read-only DOM probes:** check page globals and unlabelled form fields without mutating state (`input[type="image"]` buttons are verified separately via `alt`/ARIA name):
 
 ```js
-// 1. Page globals: document language, title, and zoom-blocking viewport meta
-({ lang: document.documentElement.lang, title: document.title, viewport: document.querySelector('meta[name="viewport"]')?.content ?? null })
-
-// 2. Orphaned form controls (read-only)
-[...document.querySelectorAll('input:not([type="hidden"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="image"]):not([disabled]), select:not([disabled]), textarea:not([disabled])')]
-  .filter(el => !(el.labels?.length || el.getAttribute('aria-label')?.trim() || el.getAttribute('aria-labelledby')?.trim().split(/\s+/).some(id => document.getElementById(id)?.textContent.trim()) || el.title?.trim()))
+(() => {
+  const hasText = node => Boolean(
+    node && (node.textContent.trim() || node.getAttribute('aria-label')?.trim() || node.querySelector('img[alt]:not([alt=""])'))
+  );
+  return {
+    globals: {
+      lang: document.documentElement.lang,
+      title: document.title,
+      viewport: document.querySelector('meta[name="viewport"]')?.content ?? null,
+    },
+    orphaned: [...document.querySelectorAll(
+      'input:not([type="hidden"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="image"]):not(:disabled):not([hidden]), select:not(:disabled):not([hidden]), textarea:not(:disabled):not([hidden])'
+    )]
+      .filter(el => !(
+        [...(el.labels ?? [])].some(hasText) ||
+        el.getAttribute('aria-label')?.trim() ||
+        el.getAttribute('aria-labelledby')?.trim().split(/\s+/).some(id => hasText(document.getElementById(id))) ||
+        el.title?.trim()
+      ))
+      .map(el => ({ tag: el.tagName, id: el.id || null, name: el.name || null, type: el.type ?? null })),
+  };
+})()
 ```
 
 - **Contrast accuracy:** never parse `getComputedStyle` colours with a naive regex—transparent child backgrounds (`rgba(0, 0, 0, 0)`) get misread as opaque `#000000`, and `oklch()` / `color(srgb ...)` values break. Inspect composited layers in DevTools, run `axe-core`, or pass exact hex/alpha pairs to `scripts/colour_contrast.py`.
