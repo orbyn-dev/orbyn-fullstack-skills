@@ -33,6 +33,17 @@ Marketing drafts do not change app copy.
 - Routine Settings/Admin/task surfaces need no welcome essay, motivational quote,
   feature list or marketing footer. Public landing pages can tell the product
   story, in deliberate sections instead of repeated benefit prose.
+- **Public & landing-page synthetic contact safety:** when real client details are
+  missing, show street and district only—never invent house numbers, postcodes,
+  coordinates, VAT/company IDs, or real-format phone numbers. Keep placeholder
+  contacts strictly on `.example`, tag assumed hours or prices explicitly, and
+  never derive live “Open now” claims from assumed schedules.
+- **Consistent cross-section wording:** use one steady phrasing for identical facts
+  repeated across sections (such as hours, pricing, policies, or tier names) so
+  numbers and terms never drift down the page.
+- **Self-contained links and headings:** replace generic “click here” link labels
+  with specific destinations, and avoid run-on muted heading fragments that lose
+  meaning when scanned out of context.
 
 ## Write concise, specific copy
 
