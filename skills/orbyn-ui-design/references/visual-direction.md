@@ -116,8 +116,9 @@ Treat the unexamined defaults as signals to revisit: a purple gradient on white,
 sans at stock sizes, evenly weighted cards in a grid, an accent applied everywhere. Pick
 differently from your last design for similar content. An established product keeps its
 own direction and the house style stays the starting point for a new app without one;
-for twelve original, contrast-verified visual families beyond that monochrome
+for thirteen original, contrast-verified visual families beyond that monochrome
 baseline, see [design archetypes](archetypes/README.md).
+If the user explicitly requests generated raster imagery or video rather than code-drawn visuals, see [media prompts](media-prompts.md).
 
 Reviewed inspiration, observed 2026-11-09: [Anthropic frontend-design](https://github.com/anthropics/skills/tree/2c5958ecac7cee2b583967a2c4981d0f4a75c579/skills/frontend-design) (Apache-2.0). Independently written; no upstream text imported.
 
@@ -139,6 +140,14 @@ licence before using a non-free face; a font file keeps its own licence.
 - Set `font-synthesis: none` and load the real italic or bold a heading uses.
 - If the brand face ships only 400 and 500, map semibold and bold to 500 in the font
   declarations rather than letting the browser synthesize a fake bold.
+- Outside code, docs, or terminal tools, avoid introducing a third monospace face
+  merely for prices, timers, or counters—apply `font-variant-numeric: tabular-nums`
+  on the body family instead.
+- Below the hero, keep body typography to roughly three tight size steps (a fourth
+  only for dense tables or dashboards); use weight and colour for minor labels
+  rather than extra intermediate sizes, hold consecutive paragraphs and lists on
+  one body scale, keep reading measure `<= 65ch`, and avoid sub-`13px`
+  (`0.8125rem`) copy above the fold.
 - Inspect the page with fonts ready, as in the concept comparison below.
 
 ## Check a page composition
@@ -160,6 +169,23 @@ bigger visual, a statement, or a merge with its neighbour.
 - Narrow widths stack in reading order; visuals keep aspect ratio; only a named rail
   or table scrolls sideways.
 - Squint with the words blurred: each section still has a shape.
+- **Hero-led page staging:** avoid defaulting every landing page to a 50/50 split
+  hero beside right media and a bottom stat strip. Match staging to the subject—
+  such as a centered display headline over a wide stage, a full-bleed `100dvh`
+  takeover, a layered foreground subject, or poster typography. Let hero backdrops
+  bleed cleanly to `y = 0` under a borderless header that acquires clear surface
+  separation on scroll, with roughly 1–2 lines of hero support copy and one
+  primary CTA.
+- **Controls and copy hygiene:** use native selection controls (segmented toggle,
+  tabs, radios, switches, `<select>`) instead of bordered button clusters ("button
+  walls"). Avoid decorative non-interactive chips or badges above headings or over
+  photography (reserve bordered pills for interactive controls or real status cells).
+  Skip fake `01`/`02` heading prefixes without a real sequence, fake `"LIVE"` dots,
+  and redundant `"SCROLL"` cues. Prefer benefit-led headings over raw specs, avoid
+  `<br><em>` italic headline splits, and keep em-dashes out of generated microcopy
+  where plain punctuation reads cleaner (while preserving user-supplied text verbatim).
+
+Reviewed inspiration, observed 2026-12-07: `google-gemini/demolab` `skills/gemini-frontend-design` at `6a5e364114af46a31afd64f833a41e3d83271da6` (Apache-2.0; independently written hero staging, type scale, and anti-clutter guidance; no upstream text imported).
 
 ## Check an app screen
 

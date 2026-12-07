@@ -1,6 +1,6 @@
 # Design Archetypes
 
-The [Orbyn house style](../house-style/README.md) remains the default quiet monochrome baseline for a new app without a visual direction. When a distinct visual family is requested, pick one of these 12 original, contrast-verified, MIT-licensed starting systems instead of inventing tokens from memory or copying third-party brand assets.
+The [Orbyn house style](../house-style/README.md) remains the default quiet monochrome baseline for a new app without a visual direction. When a distinct visual family is requested, pick one of these 13 original, contrast-verified, MIT-licensed starting systems instead of inventing tokens from memory or copying third-party brand assets.
 
 ## Catalog
 
@@ -18,6 +18,7 @@ The [Orbyn house style](../house-style/README.md) remains the default quiet mono
 | [Industrial Console](industrial-console.md) | `dark` | `operations-telemetry` | `IBM Plex Sans` + `IBM Plex Mono` | `#38BDF8` | Fleet monitors, incident queues, hardware telemetry |
 | [Soft Consumer Mobile](soft-consumer-mobile.md) | `light` | `consumer-marketplace` | `DM Sans` + `Inter` | `#C8284B` | Booking flows, consumer storefronts, mobile marketplaces |
 | [Chambers Executive](chambers-executive.md) | `light` | `enterprise-advisory` | `Libre Baskerville` + `Inter` | `#0F5E5E` | Advisory practices, legal briefs, executive portals |
+| [Atmospheric Glass](atmospheric-glass.md) | `dark` | `glass-ambient` | `Inter` + `JetBrains Mono` | `#93C5FD` | Ambient telemetry hubs, spatial control decks, backdrop panels |
 
 ## Inspect with `design_catalog.py`
 

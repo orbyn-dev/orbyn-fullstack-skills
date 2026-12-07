@@ -30,16 +30,9 @@ reconstructed.
 
 Record per candidate: role, value, source, scope, recurrence.
 
-Repository order: existing design document and guidance, tokens/themes/globals,
-shared primitives and variants, representative routes, local styles. A source
-counts only if the product imports, inherits or renders it; skip proposals,
-migrations, examples, generated output and legacy code.
+Repository order: existing design document and guidance; `package.json`/manifests for token tooling (`style-dictionary`, `@tokens-studio`, Tailwind `@theme` or theme config) and theme naming comments (`--warm-*` vs `--cool-*`); tokens/themes/globals; shared primitives and variants; representative routes; local styles. A source counts only if the product imports, inherits or renders it; skip proposals, migrations, examples, generated output and legacy code. Consolidate near-duplicate hex literals into one canonical semantic token and group extracted colours by role (`Foundation → Accent/Interactive → Text Hierarchy → Functional States`).
 
-URL mode: keep a ledger of page, viewport, element role, computed value and the
-matching loaded declaration. Keep a value when the computed value matches a
-loaded declaration, or the same value recurs for the same role across samples.
-Otherwise omit it. Use a custom-property name only if its declaration and use are
-both visible; invent no aliases.
+URL mode: keep a ledger of page, viewport, element role, computed value and the matching loaded declaration. Keep a value when the computed value matches a loaded declaration, or the same value recurs for the same role across samples. Otherwise omit it. Use a custom-property name only if its declaration and use are both visible; invent no aliases. Explicitly mark unobserved hover/focus states, breakpoints, and functional status colours as **unknown** instead of guessing them from a single rendered view.
 
 ## What belongs
 
@@ -61,22 +54,37 @@ both visible; invent no aliases.
 
 ## Shape
 
-- Frontmatter: `version`, `name`, `description`; add `colors`, `typography`,
-  `rounded`, `spacing`, `components` only when a governing source defines that
-  system. References look like `{colors.primary}`.
+- Frontmatter or interleaved ```` ```yaml ```` blocks merged into one token tree:
+  `version`, `name`, `description`; add `colors`, `typography`, `rounded`,
+  `spacing`, `components`, `motion` (`duration` in `ms`, `delay`, `timingFunction`),
+  and `omitted` (`string[]` or `{ section, reason }[]` for intentional omissions)
+  when a governing source defines them. Each top-level schema key and `##` section
+  heading may appear at most once. References look like `{colors.primary}`.
 - Token groups are mappings. Typography entries are named scales holding
-  `fontFamily`, `fontSize`, `lineHeight`; never `sans: Inter`. One source radius
-  variable becomes `rounded.base`; derive no steps.
+  `fontFamily`, `fontSize`, `lineHeight` (unitless recommended), plus optional
+  `fontWeight`, `fontFeature`, and `fontVariation`; never `sans: Inter`. One source
+  radius variable becomes `rounded.base`; derive no steps. Convert `oklch()` or
+  `rgb()` tokens to sRGB hex before running contrast checks.
 - Prose starts with an Overview, then only the sections that have evidence, in
   this order: Colors, Themes, Typography (including optional `Font Substitutes`
   for open-licence swaps and OpenType numeric rules such as
   `font-variant-numeric: tabular-nums` / `tnum` when financial or tabular data
   appears), Layout, Responsive Behavior (breakpoints, 44px minimum touch targets,
   panel collapsing, and image aspect-ratio/crop rules), Elevation and Depth,
-  Shapes, Components, Do's and Don'ts, and Agent Iteration Guide (edit one
-  component at a time, cite `{token}` references directly, preserve the single
-  signature element, and re-run lint after changes). Alternate-theme values go
-  in a Themes table if the format cannot express modes.
+  Shapes, Motion & Micro-interaction, Voice & Content Strategy (tone,
+  capitalization, canonical terminology, verb-led CTA labels, empty/loading/error
+  copy, date/unit formatting), Components, Do's and Don'ts, and Agent Iteration
+  Guide (edit one component at a time, cite `{token}` references directly,
+  preserve the single signature element, and re-run lint after changes).
+- Alternate themes and responsive overrides use nested `colors.light.*` /
+  `colors.dark.*` and `typography.sm.*` / `spacing.lg.*` sub-maps (falling back
+  to a Themes table only if a target exporter drops nested modes). Mixing flat
+  hyphenated keys (`colors.primary-light`) with nested keys (`colors.primary.light`)
+  that flatten to the same CSS variable is a collision error.
+- External `@path#fragment` references resolve relative to the `DESIGN.md`
+  directory against a Markdown heading slug, HTML `id`, or
+  `<!-- COMPONENT: name -->` marker; leading `/` or `..` escaping the `DESIGN.md`
+  directory is an error.
 - Update, do not overwrite: keep accepted decisions unless the user or current
   governing evidence replaces them.
 
@@ -102,7 +110,10 @@ or an authorized local snapshot indexed by `scripts/design_catalog.py`:
 Reviewed inspiration, observed 2026-12-07: `VoltAgent/awesome-design-md` at
 `7bbe41f49bf73c902d5825b4374976c3be3f3f62` (mixed licence: MIT root with 50
 files carrying non-redistributable `getdesign.md License`; format concepts
-reviewed only, no upstream files imported).
+reviewed only, no upstream files imported), `google-labs-code/design.md@db977b3c`
+(Apache-2.0, schema/interleaved YAML/motion/omitted/nesting/fragment concepts),
+and `google-labs-code/stitch-skills@7a82e1be` (`extract-design-md`, Apache-2.0,
+token-system discovery and functional colour grouping).
 
 ## Validate
 

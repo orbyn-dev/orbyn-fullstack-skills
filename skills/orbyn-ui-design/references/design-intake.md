@@ -22,3 +22,20 @@ invent a logo/icon export or shrink text to hide overflow. Retain original asset
 license and reference identity. Keep this mapping inline for a small change; a
 complex screen can use an existing design note. Compare the matched content,
 theme and state under [visual parity](../../orbyn-workflow/playbooks/visual-parity.md).
+
+## Rough-brief intake checklist
+
+When starting from prose rather than Figma or live screens, pin six concrete dimensions before designing:
+
+1. **Platform & viewport:** `web`, `mobile`, or `desktop`, plus target breakpoint or container width.
+2. **Screen & task type:** primary user flow (e.g., settings form, comparison workspace, onboarding step).
+3. **Section & task structure:** ordered regions from entry through primary action and recovery.
+4. **Visual direction & density:** intended mood, spacing rhythm, and compact vs spacious hierarchy.
+5. **Token & semantic colour roles:** check any existing repo `DESIGN.md` first; otherwise name explicit semantic colour roles rather than arbitrary hexes.
+6. **Concrete UI component terms:** name specific controls (`segmented control`, `navigation bar`, `data table`, `disclosure drawer`) instead of vague requests ("modern bar", "clean box").
+
+## Targeted-edit preservation rule
+
+For scoped revisions to an existing view, state the exact target region, geometry/width constraints, and affected interactive states. Enforce an explicit boundary: preserve all existing elements and apply one change at a time.
+
+Reviewed inspiration, observed 2026-12-07: `google-labs-code/stitch-skills@7a82e1be` (`enhance-prompt`, Apache-2.0; independently written 6-dimension brief checklist and targeted-edit guard, no Stitch MCP boilerplate imported).
