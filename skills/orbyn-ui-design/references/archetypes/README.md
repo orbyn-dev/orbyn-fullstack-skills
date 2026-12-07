@@ -23,7 +23,8 @@ The [Orbyn house style](../house-style/README.md) remains the default quiet mono
 
 ```bash
 python3 skills/orbyn-ui-design/scripts/design_catalog.py list
-python3 skills/orbyn-ui-design/scripts/design_catalog.py search --category fintech-data --polarity mixed
+python3 skills/orbyn-ui-design/scripts/design_catalog.py list --polarity mixed
+python3 skills/orbyn-ui-design/scripts/design_catalog.py search fintech-data
 python3 skills/orbyn-ui-design/scripts/design_catalog.py show obsidian-devtool
 ```
 

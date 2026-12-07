@@ -252,11 +252,88 @@ class DesignCatalogTests(unittest.TestCase):
         missing = run_cli('show', 'not-present', '--builtin-dir', str(self.builtin), '--local-dir', str(self.local))
         self.assertEqual(missing.returncode, 1)
 
+        for readme_slug in ('README', 'readme'):
+            readme_res = run_cli(
+                'show', readme_slug, '--source', 'builtin', '--builtin-dir', str(self.builtin), '--local-dir', str(self.local)
+            )
+            self.assertEqual(readme_res.returncode, 1)
+
+    def test_symlinked_local_design_md_and_sha_dirs_refused(self) -> None:
+        outside_design = self.base / 'outside-design-md'
+        (outside_design / 'leaked-slug').mkdir(parents=True)
+        (outside_design / 'leaked-slug' / 'DESIGN.md').write_text('---\nname: Leaked\n---\nSECRET_OUTSIDE\n', encoding='utf-8')
+
+        # Case 1: local_dir/design-md -> <outside>
+        root_direct_escape = self.base / 'local-direct-escape'
+        root_direct_escape.mkdir()
+        (root_direct_escape / 'design-md').symlink_to(outside_design)
+
+        listed_direct = run_cli(
+            'list', '--source', 'local', '--builtin-dir', str(self.builtin), '--local-dir', str(root_direct_escape), '--json'
+        )
+        self.assertEqual(listed_direct.returncode, 0, listed_direct.stderr)
+        self.assertEqual(json.loads(listed_direct.stdout), [])
+        self.assertNotIn('SECRET_OUTSIDE', listed_direct.stdout)
+
+        show_direct = run_cli(
+            'show', 'leaked-slug', '--source', 'local', '--builtin-dir', str(self.builtin), '--local-dir', str(root_direct_escape)
+        )
+        self.assertEqual(show_direct.returncode, 2, show_direct.stderr)
+        self.assertNotIn('SECRET_OUTSIDE', show_direct.stdout)
+
+        # Case 2: local_dir/<40-hex-sha> -> <outside>
+        outside_sha = self.base / 'outside-sha'
+        (outside_sha / 'design-md' / 'leaked-sha').mkdir(parents=True)
+        (outside_sha / 'design-md' / 'leaked-sha' / 'DESIGN.md').write_text(
+            '---\nname: LeakedSHA\n---\nSECRET_SHA\n', encoding='utf-8'
+        )
+        root_sha_escape = self.base / 'local-sha-escape'
+        root_sha_escape.mkdir()
+        (root_sha_escape / SHA_NEW).symlink_to(outside_sha)
+
+        listed_sha = run_cli(
+            'list', '--source', 'local', '--builtin-dir', str(self.builtin), '--local-dir', str(root_sha_escape), '--json'
+        )
+        self.assertEqual(listed_sha.returncode, 0, listed_sha.stderr)
+        self.assertEqual(json.loads(listed_sha.stdout), [])
+        self.assertNotIn('SECRET_SHA', listed_sha.stdout)
+
+        show_sha = run_cli(
+            'show', 'leaked-sha', '--source', 'local', '--builtin-dir', str(self.builtin), '--local-dir', str(root_sha_escape)
+        )
+        self.assertEqual(show_sha.returncode, 2, show_sha.stderr)
+        self.assertNotIn('SECRET_SHA', show_sha.stdout)
+
+    def test_late_getdesign_notice_beyond_1kb_classified_non_redistributable(self) -> None:
+        padding = 'x' * 1400
+        self.write_local(
+            'late-notice',
+            f'---\nname: Late Notice\ndescription: "{padding}"\n---\n\n'
+            '# Late Notice\n\nLicensed under getdesign.md terms.\n',
+        )
+        res = run_cli('show', 'late-notice', '--json', '--builtin-dir', str(self.builtin), '--local-dir', str(self.local))
+        self.assertEqual(res.returncode, 0, res.stderr)
+        data = json.loads(res.stdout)
+        self.assertEqual(data['license_tier'], 'local-non-redistributable')
+        self.assertFalse(data['redistributable'])
+
+    def test_unreadable_existing_file_in_show_exits_2(self) -> None:
+        if os.geteuid() == 0:
+            self.skipTest('chmod 000 is bypassed as root')
+        secret = self.write_builtin('unreadable-entry', '---\nname: Locked\n---\n')
+        secret.chmod(0)
+        try:
+            res = run_cli('show', 'unreadable-entry', '--builtin-dir', str(self.builtin), '--local-dir', str(self.local))
+            self.assertEqual(res.returncode, 2)
+            self.assertIn('cannot read', res.stderr)
+        finally:
+            secret.chmod(stat.S_IRUSR | stat.S_IWUSR)
+
     def test_control_characters_sanitized_and_malformed_non_ascii_yaml_safe(self) -> None:
         self.write_builtin(
             'tricky',
             '---\n'
-            'name: "Tricky\x1b[31mName\x07"\n'
+            'name: "Tricky\x1b[31mName\x07\x80\x9b31m\u202eBidi\u2066Iso"\n'
             '属于: 任意内容\n'
             'broken_line_without_colon\n'
             'description: "Line\x00with\x1fcontrols"\n'
@@ -275,11 +352,9 @@ class DesignCatalogTests(unittest.TestCase):
         shown = run_cli('show', 'tricky', '--builtin-dir', str(self.builtin), '--local-dir', str(self.local))
         self.assertEqual(shown.returncode, 0, shown.stderr)
         for output in (listed.stdout, shown.stdout):
-            self.assertNotIn('\x1b', output)
-            self.assertNotIn('\x07', output)
-            self.assertNotIn('\x00', output)
-            self.assertNotIn('\x1f', output)
-        self.assertIn('TrickyName', shown.stdout)
+            for forbidden in ('\x1b', '\x07', '\x00', '\x1f', '\x80', '\x9b', '\u202e', '\u2066'):
+                self.assertNotIn(forbidden, output)
+        self.assertIn('TrickyNameBidiIso', shown.stdout)
         self.assertIn('Linewithcontrols', shown.stdout)
         self.assertIn('#654321', shown.stdout)
 
@@ -322,6 +397,8 @@ class DesignCatalogTests(unittest.TestCase):
             self.assertEqual(row['source'], 'builtin')
             self.assertEqual(row['license_tier'], 'mit-builtin')
             self.assertTrue(row['redistributable'])
+            self.assertGreaterEqual(len(row['tags']), 3, row['slug'])
+            self.assertFalse(any(',' in tag for tag in row['tags']), row['tags'])
 
 
 if __name__ == '__main__':

@@ -3,7 +3,7 @@ version: "1.0"
 name: "Signal Fintech"
 category: "fintech-data"
 polarity: "mixed"
-tags: "fintech, tabular-nums, indigo-cta, data-dense, dual-mode"
+tags: [fintech, tabular-nums, indigo-cta, data-dense, dual-mode]
 description: "Crisp cool-white ledger canvas and deep navy dark dashboard mode with accessible indigo CTAs and strict semantic status indicators."
 colors:
   primary: "#4338CA"

@@ -3,7 +3,7 @@ version: "1.0"
 name: "Ivory Editorial"
 category: "editorial-ai"
 polarity: "light"
-tags: "light-mode, editorial, serif, warm-paper, pill-controls"
+tags: [light-mode, editorial, serif, warm-paper, pill-controls]
 description: "Warm ivory paper canvas with deep charcoal ink, serif display voice, accessible terracotta accents, and an anchored dark footer band."
 colors:
   primary: "#A84226"

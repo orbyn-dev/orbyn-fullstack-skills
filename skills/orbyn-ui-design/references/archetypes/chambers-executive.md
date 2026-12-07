@@ -3,7 +3,7 @@ version: "1.0"
 name: "Chambers Executive"
 category: "enterprise-advisory"
 polarity: "light"
-tags: "executive, advisory, charcoal-nav, zero-radius, deep-teal"
+tags: [executive, advisory, charcoal-nav, zero-radius, deep-teal]
 description: "Authoritative advisory layout pairing a deep charcoal navigation band, spacious light-weight serif headings, zero-radius buttons, and deep teal accents."
 colors:
   primary: "#0F5E5E"

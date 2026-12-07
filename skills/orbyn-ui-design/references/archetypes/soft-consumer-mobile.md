@@ -3,7 +3,7 @@ version: "1.0"
 name: "Soft Consumer Mobile"
 category: "consumer-marketplace"
 polarity: "light"
-tags: "consumer, mobile-first, rounded-cards, soft-shadow, coral-cta"
+tags: [consumer, mobile-first, rounded-cards, soft-shadow, coral-cta]
 description: "Warm white consumer marketplace canvas with generous 12-16px rounded cards, soft elevation shadows, and a decisive deep-rose primary CTA."
 colors:
   primary: "#C8284B"

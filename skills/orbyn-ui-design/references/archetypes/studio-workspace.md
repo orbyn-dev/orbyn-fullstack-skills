@@ -3,7 +3,7 @@ version: "1.0"
 name: "Studio Workspace"
 category: "productivity-saas"
 polarity: "light"
-tags: "productivity, workspace, neutral-chrome, pastel-tags, readable-density"
+tags: [productivity, workspace, neutral-chrome, pastel-tags, readable-density]
 description: "Quiet white and warm-gray workspace shell with neutral chrome, comfortable reading density, and contrast-verified pastel category tags."
 colors:
   primary: "#262522"

@@ -20,9 +20,13 @@ DEFAULT_LOCAL_ROOT = Path(__file__).resolve().parents[3] / 'orbyn-references' / 
 SLUG_RE = re.compile(r'^[a-zA-Z0-9][a-zA-Z0-9._-]*$')
 SHA_DIR_RE = re.compile(r'^[0-9a-fA-F]{40}$')
 BLOCK_SCALAR_RE = re.compile(r'^([|>])(?:[+-]?\d*|\d*[+-]?)(?:\s+#.*)?$')
-ANSI_ESCAPE_RE = re.compile(r'\x1b\[[0-9;?]*[ -/]*[@-~]')
-CONTROL_CHAR_RE = re.compile(r'[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]')
-NON_REDIST_PATTERNS = ('getdesign.md/license', 'getdesign.md license', 'design.md pro')
+ANSI_ESCAPE_RE = re.compile(r'(?:\x1b\[|\x9b)[0-9;?]*[ -/]*[@-~]')
+CONTROL_CHAR_RE = re.compile(r'[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069]')
+NON_REDIST_PATTERNS = ('getdesign.md', 'design.md pro')
+
+
+class PathEscapeError(ValueError):
+    """Raised when a symlink or path resolves outside its allowed catalog root."""
 
 LICENSE_NOTES = {
     'mit-builtin': 'MIT (original Orbyn unbranded archetype)',
@@ -385,7 +389,7 @@ def parse_frontmatter(text: str) -> dict[str, Any]:
     return result
 
 
-def classify_license(source: str, parsed: dict[str, Any], top_text: str) -> tuple[str, bool, bool, str]:
+def classify_license(source: str, parsed: dict[str, Any], head_text: str) -> tuple[str, bool, bool, str]:
     """Return (license_tier, redistributable, upstream_root_mit, license_note)."""
     if source == 'builtin':
         tier = 'mit-builtin'
@@ -395,7 +399,7 @@ def classify_license(source: str, parsed: dict[str, Any], top_text: str) -> tupl
         parsed.get('license', ''),
         parsed.get('analyzedBy', ''),
         parsed.get('frontmatter_text', ''),
-        top_text[:1024],
+        head_text,
     ]).lower()
     if any(pattern in haystack for pattern in NON_REDIST_PATTERNS):
         tier = 'local-non-redistributable'
@@ -423,44 +427,71 @@ def _sha_sort_key(root: Path, sha_dir: Path) -> tuple[int, str, float, str]:
     return (has_meta, retrieved_on, mtime, sha_dir.name)
 
 
-def resolve_local_design_dir(local_dir: Path) -> Path | None:
+def _check_contained(path: Path, root_real: Path, *, strict: bool) -> Path | None:
+    resolved = path.resolve()
+    if not resolved.is_relative_to(root_real):
+        msg = f'design_catalog: symlink escapes local root: {path}'
+        if strict:
+            raise PathEscapeError(msg)
+        print(f'Warning: {msg}', file=sys.stderr)
+        return None
+    return resolved
+
+
+def resolve_local_design_dir(local_dir: Path, *, strict: bool = False) -> Path | None:
     """Resolve `local_dir` (root, `<sha>`, or `design-md`) to the active `design-md` directory."""
     try:
         if not local_dir.exists() or not local_dir.is_dir():
             return None
+        local_root = local_dir.resolve()
         direct = local_dir / 'design-md'
-        if direct.is_dir():
-            return direct
+        if direct.is_symlink() or direct.exists():
+            resolved_direct = _check_contained(direct, local_root, strict=strict)
+            if resolved_direct is not None and resolved_direct.is_dir():
+                return resolved_direct
         children = list(local_dir.iterdir())
     except OSError:
         return None
 
-    sha_candidates: list[Path] = []
+    sha_candidates: list[tuple[Path, Path]] = []
     has_slug_design_md = False
     for child in children:
         try:
-            if not child.is_dir():
-                continue
-            if SHA_DIR_RE.fullmatch(child.name) and (child / 'design-md').is_dir():
-                sha_candidates.append(child)
-            elif (child / 'DESIGN.md').is_file():
-                has_slug_design_md = True
+            if SHA_DIR_RE.fullmatch(child.name) and (child.is_symlink() or child.is_dir()):
+                resolved_child = _check_contained(child, local_root, strict=strict)
+                if resolved_child is None or not resolved_child.is_dir():
+                    continue
+                sub_design = resolved_child / 'design-md'
+                if sub_design.is_symlink() or sub_design.exists():
+                    resolved_sub = _check_contained(sub_design, local_root, strict=strict)
+                    if resolved_sub is not None and resolved_sub.is_dir():
+                        sha_candidates.append((child, resolved_sub))
+            elif child.is_symlink() or child.is_dir():
+                resolved_child = child.resolve()
+                if resolved_child.is_relative_to(local_root) and resolved_child.is_dir():
+                    design_md = resolved_child / 'DESIGN.md'
+                    if (design_md.is_symlink() or design_md.exists()):
+                        resolved_md = design_md.resolve()
+                        if resolved_md.is_relative_to(local_root) and resolved_md.is_file():
+                            has_slug_design_md = True
         except OSError:
             continue
 
     if sha_candidates:
-        best = max(sha_candidates, key=lambda d: _sha_sort_key(local_dir, d))
-        return best / 'design-md'
-    if local_dir.name == 'design-md' or has_slug_design_md:
-        return local_dir
+        _, best_design_dir = max(sha_candidates, key=lambda pair: _sha_sort_key(local_dir, pair[0]))
+        return best_design_dir
+    if (local_dir.name == 'design-md' and not direct.is_symlink()) or has_slug_design_md:
+        return local_root
     return None
 
 
-def _build_entry(slug: str, source: str, path: Path) -> dict[str, Any] | None:
+def _build_entry(slug: str, source: str, path: Path, *, raise_on_error: bool = False) -> dict[str, Any] | None:
     try:
         with path.open('r', encoding='utf-8', errors='replace') as handle:
             head_text = handle.read(FRONTMATTER_READ_LIMIT)
     except OSError:
+        if raise_on_error:
+            raise
         return None
 
     parsed = parse_frontmatter(head_text)
@@ -517,12 +548,15 @@ def load_builtin_entries(builtin_dir: Path) -> list[dict[str, Any]]:
 
 def load_local_entries(local_dir: Path) -> list[dict[str, Any]]:
     """Load optional local snapshot entries under `local_dir`."""
-    design_dir = resolve_local_design_dir(local_dir)
+    design_dir = resolve_local_design_dir(local_dir, strict=False)
     if design_dir is None:
         return []
     entries: list[dict[str, Any]] = []
     try:
+        local_root = local_dir.resolve()
         root_real = design_dir.resolve()
+        if not root_real.is_relative_to(local_root):
+            return entries
         dirs = sorted(design_dir.iterdir(), key=lambda p: p.name)
     except OSError:
         return entries
@@ -533,11 +567,11 @@ def load_local_entries(local_dir: Path) -> list[dict[str, Any]]:
             continue
         try:
             dir_real = entry_dir.resolve()
-            if not dir_real.is_relative_to(root_real) or not dir_real.is_dir():
+            if not dir_real.is_relative_to(root_real) or not dir_real.is_relative_to(local_root) or not dir_real.is_dir():
                 continue
             candidate = entry_dir / 'DESIGN.md'
             cand_real = candidate.resolve()
-            if not cand_real.is_relative_to(root_real) or not cand_real.is_file():
+            if not cand_real.is_relative_to(root_real) or not cand_real.is_relative_to(local_root) or not cand_real.is_file():
                 continue
         except OSError:
             continue
@@ -561,7 +595,7 @@ def search_entries(entries: list[dict[str, Any]], query: str) -> list[dict[str, 
     if not tokens:
         return []
 
-    scored: list[tuple[int, int, str, dict[str, Any]]] = []
+    scored: list[tuple[int, int, int, str, dict[str, Any]]] = []
     for entry in entries:
         head_hay = ' '.join([
             entry['slug'],
@@ -601,7 +635,7 @@ def _resolve_show_target(
 
     matches: list[dict[str, Any]] = []
 
-    if source in ('all', 'builtin'):
+    if source in ('all', 'builtin') and slug.lower() != 'readme':
         try:
             if builtin_dir.exists() and builtin_dir.is_dir():
                 builtin_real = builtin_dir.resolve()
@@ -611,36 +645,40 @@ def _resolve_show_target(
                     if not cand_real.is_relative_to(builtin_real):
                         return None, 2, f'design_catalog: path escapes builtin root for slug {slug!r}'
                     if cand_real.is_file():
-                        entry = _build_entry(slug, 'builtin', cand_real)
+                        entry = _build_entry(slug, 'builtin', cand_real, raise_on_error=True)
                         if entry is not None:
                             matches.append(entry)
         except OSError as exc:
-            if source == 'builtin':
-                return None, 2, f'design_catalog: cannot read builtin dir: {exc}'
+            return None, 2, f'design_catalog: cannot read builtin entry for {slug!r}: {exc}'
 
     if source in ('all', 'local'):
-        design_dir = resolve_local_design_dir(local_dir)
+        try:
+            design_dir = resolve_local_design_dir(local_dir, strict=True)
+        except PathEscapeError as exc:
+            return None, 2, str(exc)
         if design_dir is not None:
             try:
+                local_root = local_dir.resolve()
                 local_real = design_dir.resolve()
+                if not local_real.is_relative_to(local_root):
+                    return None, 2, f'design_catalog: path escapes local root for slug {slug!r}'
                 entry_dir = design_dir / slug
                 if entry_dir.is_symlink() or entry_dir.exists():
                     dir_real = entry_dir.resolve()
-                    if not dir_real.is_relative_to(local_real):
+                    if not dir_real.is_relative_to(local_real) or not dir_real.is_relative_to(local_root):
                         return None, 2, f'design_catalog: path escapes local root for slug {slug!r}'
                     if dir_real.is_dir():
                         candidate = entry_dir / 'DESIGN.md'
                         if candidate.is_symlink() or candidate.exists():
                             cand_real = candidate.resolve()
-                            if not cand_real.is_relative_to(local_real):
+                            if not cand_real.is_relative_to(local_real) or not cand_real.is_relative_to(local_root):
                                 return None, 2, f'design_catalog: path escapes local root for slug {slug!r}'
                             if cand_real.is_file():
-                                entry = _build_entry(slug, 'local', cand_real)
+                                entry = _build_entry(slug, 'local', cand_real, raise_on_error=True)
                                 if entry is not None:
                                     matches.append(entry)
             except OSError as exc:
-                if source == 'local':
-                    return None, 2, f'design_catalog: cannot read local dir: {exc}'
+                return None, 2, f'design_catalog: cannot read local entry for {slug!r}: {exc}'
 
     if not matches:
         return None, 1, f'design_catalog: slug {slug!r} not found'
@@ -772,7 +810,12 @@ def build_parser() -> argparse.ArgumentParser:
     show_cmd = sub.add_parser('show', parents=[common], help='Show one archetype with licence notice')
     show_cmd.add_argument('slug')
     mode = show_cmd.add_mutually_exclusive_group()
-    mode.add_argument('--raw', action='store_true', help='Print licence notice to stderr and raw Markdown to stdout')
+    mode.add_argument(
+        '--raw',
+        action='store_true',
+        help='Print licence notice to stderr and stream unmodified Markdown to stdout '
+             '(avoid raw output of untrusted local files on an interactive terminal)',
+    )
     mode.add_argument('--json', action='store_true', help='Print structured JSON metadata')
 
     return parser

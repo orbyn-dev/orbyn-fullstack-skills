@@ -3,7 +3,7 @@ version: "1.0"
 name: "Industrial Console"
 category: "operations-telemetry"
 polarity: "dark"
-tags: "telemetry, operations, high-density, sharp-radii, tabular-mono"
+tags: [telemetry, operations, high-density, sharp-radii, tabular-mono]
 description: "Slate-black operations console with crisp 1px borders, tabular monospace metrics, uppercase micro-labels, sharp 2-4px radii, and strict status colors."
 colors:
   primary: "#38BDF8"

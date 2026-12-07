@@ -3,7 +3,7 @@ version: "1.0"
 name: "Obsidian Devtool"
 category: "developer-tools"
 polarity: "dark"
-tags: "dark-mode, developer-tools, precision, tabular, hairline"
+tags: [dark-mode, developer-tools, precision, tabular, hairline]
 description: "Cool-stepped charcoal-black workspace with muted periwinkle accents, 1px hairline separation, and crisp tabular telemetry."
 colors:
   primary: "#8592FF"

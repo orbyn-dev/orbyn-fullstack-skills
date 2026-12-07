@@ -3,7 +3,7 @@ version: "1.0"
 name: "Broadsheet News"
 category: "news-publishing"
 polarity: "light"
-tags: "editorial, multi-column, rules-not-cards, serif-display, ink-blue"
+tags: [editorial, multi-column, rules-not-cards, serif-display, ink-blue]
 description: "Paper-white multi-column editorial grid separated by 1px hairline rules instead of cards, high-contrast serif headlines, and ink-blue links."
 colors:
   primary: "#1A4D8F"

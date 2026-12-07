@@ -3,7 +3,7 @@ version: "1.0"
 name: "Listening Room Dark"
 category: "media-audio"
 polarity: "dark"
-tags: "dark-mode, audio-media, emerald-play, warm-surface, editorial-serif"
+tags: [dark-mode, audio-media, emerald-play, warm-surface, editorial-serif]
 description: "Warm near-black listening environment with elevated charcoal surfaces, bright emerald play controls with dark ink, and crisp media aspect ratios."
 colors:
   primary: "#22C56E"

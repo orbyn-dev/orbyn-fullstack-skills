@@ -3,7 +3,7 @@ version: "1.0"
 name: "Monochrome Stage"
 category: "platform-builder"
 polarity: "mixed"
-tags: "high-contrast, alternating-bands, hairline-grid, geometric, minimal"
+tags: [high-contrast, alternating-bands, hairline-grid, geometric, minimal]
 description: "Alternating stark white and near-black structural bands separated by 1px hairlines, geometric sans display, and a single action-blue interactive token."
 colors:
   primary: "#0A0A0B"

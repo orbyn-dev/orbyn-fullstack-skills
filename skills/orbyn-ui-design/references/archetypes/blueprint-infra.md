@@ -3,7 +3,7 @@ version: "1.0"
 name: "Blueprint Infra"
 category: "infrastructure-docs"
 polarity: "light"
-tags: "documentation, structural-grid, technical, emerald-amber, mono-badges"
+tags: [documentation, structural-grid, technical, emerald-amber, mono-badges]
 description: "Cool off-white structural canvas with visible hairline grid lines, dark slate ink, emerald/amber status accents, and compact code badges."
 colors:
   primary: "#0B6E4F"

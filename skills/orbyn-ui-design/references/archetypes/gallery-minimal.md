@@ -3,7 +3,7 @@ version: "1.0"
 name: "Gallery Minimal"
 category: "showcase-retail"
 polarity: "mixed"
-tags: "showcase, photography-first, alternating-chapters, whitespace, action-blue"
+tags: [showcase, photography-first, alternating-chapters, whitespace, action-blue]
 description: "Generous gallery whitespace and edge-to-edge photography tiles across alternating light and dark chapters with a single action-blue interactive token."
 colors:
   primary: "#0058CC"
