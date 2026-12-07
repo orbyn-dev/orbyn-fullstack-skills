@@ -42,6 +42,14 @@ patch contains only selected library changes; the memory/candidate linkage stays
 in local storage. Private code can still be present in an allowed path, so a path
 allowlist does not replace content review.
 
+When the same fix occurs twice, lift it up the structure ladder first —
+architecture, types, lint or tests beat skill prose
+([encode lessons in structure](../../architect/references/principles/encode-lessons-in-structure.md)).
+When a skill edit is needed, rerun the harvested failed cases plus adjacent
+non-regression controls and keep the edit only if pass rate `T` improves without
+regressing other slices (gated by `evals.max_runs_per_pr`; without a live eval
+budget, report it as untested).
+
 Run library validation and the candidate's failure-sensitive/adjacent cases under
 the [evaluation method](evaluations.md). Record actual source/base/diff/settings,
 failures and limits in existing evidence artifacts. A helper receipt says

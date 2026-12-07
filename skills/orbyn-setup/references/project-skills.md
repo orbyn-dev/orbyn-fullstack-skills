@@ -29,6 +29,13 @@ steps in the [workspace contract](repository-workspaces.md#retiring-old-installa
 Never delete foreign guidance merely to make the target resemble Orbyn's cleanup.
 No target skill registration or migration helper remains supported.
 
+## Before adding a project-local agent
+
+Keep agent rosters small: a handful of focused roles beats dozens of overlapping
+agents. Before creating a custom consumer-owned agent definition, answer three
+questions: (1) What is its **one** job? (2) What is it **never** allowed to do
+(anti-job)? (3) How is done proved and which separate role reviews it?
+
 ## Rules beside the code they govern
 
 Give each rule one home and link to it from everywhere else:

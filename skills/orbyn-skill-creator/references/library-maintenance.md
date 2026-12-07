@@ -105,3 +105,20 @@ many eval cases name each skill. Read-only.
 - Add an `authoring` entry in `provenance.json` and keep source credit for text that stays.
 - Live evals before and after a cut need the owner's eval budget (`evals.max_runs_per_pr`).
   Without it, report the cut as untested against live behavior.
+
+## Periodic review cadence (user-triggered)
+
+Complement per-task fast loops with a periodic slow loop using the existing
+read-only maintenance tools:
+
+- **Friction review (for example mid-week or after a sprint):** run
+  `scripts/pr_insights.py` over merged PRs and
+  `skills/orbyn-workflow/scripts/cost_ledger.py trust --period week` to spot
+  recurring rework and slice regressions.
+- **Waste audit (for example weekly):** run `skills/reflect/scripts/memory.py garden`
+  on authorized local memory and `skills/orbyn-skill-creator/scripts/skill_diet.py`
+  to trim stale rules or orphan docs.
+- **Explicit boundaries:** always user-triggered (or on a schedule the user
+  explicitly configures) — never auto-install hidden background monitors, never mine
+  unrelated chat histories, and route any resulting skill PR through human review
+  and merge (`human-reviewed` when agent-requested).
