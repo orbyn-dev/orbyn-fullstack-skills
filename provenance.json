@@ -1706,6 +1706,13 @@
           "effort": "high",
           "date": "2026-12-06",
           "scope": "Update SKILL.md description for instruction pruning/ablation discoverability and strengthen references/prune-instructions.md with guardrail protection, root-vs-on-demand routing, stop-early audit rules, active-read vs system-prompt transcript checks, pairwise order-swapping/verbosity/intention-to-treat controls, and scorecard defect reporting"
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen (worker)",
+          "effort": "medium",
+          "date": "2026-12-07",
+          "scope": "Add readiness and rollout ladder cross-links in SKILL.md and a 3-question gate in references/project-skills.md before adding project-local agents (original project-neutral wording)"
         }
       ],
       "reviewed_inspiration": [
@@ -2233,6 +2240,13 @@
           "effort": "xhigh",
           "date": "2026-12-07",
           "scope": "Two development routing eval cases for taste canvas extraction and building from an existing taste/ canvas"
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen (worker)",
+          "effort": "medium",
+          "date": "2026-12-07",
+          "scope": "Add regression-gated skill promotion in references/memory-learning.md and references/evaluations.md, and user-triggered periodic review cadence in references/library-maintenance.md (original project-neutral wording)"
         },
         {
           "tool": "Claude Code",
@@ -3940,6 +3954,13 @@
           "effort": "xhigh",
           "date": "2026-12-07",
           "scope": "Link taste canvas reference from SKILL.md task routing and playbooks/visual-parity.md with own/licensed vs third-party boundary"
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen (worker)",
+          "effort": "medium",
+          "date": "2026-12-07",
+          "scope": "Add cost_ledger.py --slice and trust rolling pass-rate metrics, answer_key.py --allow-paths owned-path gating, playbooks/autonomous-run.md pre-run readiness, trust-before-parallel, graduated rollout ladder and 10-point checklist, references/lead-contract.md Goal/Done/Never echo and owned-path/preview gates, and separate-before-serializing-shared-state.md keychain/logins/forge accounts guidance (original project-neutral wording)"
         }
       ]
     },
@@ -4268,6 +4289,13 @@
           "model": "unrecorded",
           "date": "2026-11-02",
           "scope": "Work before this record existed"
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen (worker)",
+          "effort": "medium",
+          "date": "2026-12-07",
+          "scope": "Add consolidated catch-up decision list with settle, snooze and steer triage verbs in SKILL.md (original project-neutral wording)"
         }
       ]
     },

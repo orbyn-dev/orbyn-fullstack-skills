@@ -245,6 +245,11 @@ requests, light and dark, phone-readable) with pass rate by case, tier and host,
 cost per evaluation, and non-discriminating cases flagged. `dashboard --publish [--send]` also writes `index.html` to
 `eval-results`; it is a dry run by default, and GitHub Pages stays off unless the owner turns it on.
 
+For a recurring-fix skill change (see [memory learning](memory-learning.md)), keep
+the edit only when the harvested failed cases and adjacent controls show net
+pass-rate `T` improvement with no cross-slice regression, subject to
+`evals.max_runs_per_pr` (or report it as untested when no live budget is set).
+
 ## Suite evolution
 
 When adding development cases, keep existing holdout criteria unchanged and record

@@ -6,11 +6,11 @@ Give independent workers separate owned paths or records. When one shared object
 
 Which resources are actually shared?
 
-Two worktrees isolate files, but can still race on one database, export directory or QA account. Give workers separate fixtures and output paths. Where a shared row is the invariant, use a transaction/version condition and assign cleanup ownership; a chat message is not a lock.
+Two worktrees isolate files, but can still race on one database, export directory, QA account, OS keychain/vault secret, browser login/session, shared local machine/runtime, or shared Git/forge account. Give workers separate fixtures and output paths. Where a shared row is the invariant, use a transaction/version condition and assign cleanup ownership; a chat message is not a lock. When running parallel workers on one host, keep credentials, browser sessions, and forge account writes serialized under one designated owner (normally the lead under user authorization) rather than letting workers touch them concurrently.
 
 ## Apply and hand off
 
-Inventory shared refs, generated files, databases, ports and external fixtures even when files are isolated. Give independent writers distinct resources or one explicit serialization owner.
+Inventory shared refs, generated files, databases, ports, external fixtures, OS keychain/vault secrets, browser logins/sessions, shared local machine/runtime state, and shared Git/forge accounts even when files are isolated. Give independent writers distinct resources or one explicit serialization owner, and state which owner may touch shared host credentials or forge sessions.
 
 Concrete check: Two worktrees using one export directory can overwrite evidence. Separate output paths first; use a transaction or version condition for a genuinely shared row.
 

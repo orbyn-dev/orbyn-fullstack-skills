@@ -268,5 +268,104 @@ class CleanCopy(AnswerKeyCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
 
+class AllowPaths(AnswerKeyCase):
+    def setUp(self):
+        super().setUp()
+        self.write('src/ui/button.txt', 'old\n')
+        self.write('src/ui/remove_me.txt', 'bye\n')
+        self.write('src/ui_extra/file.txt', 'sibling\n')
+        self.write('src/ui.txt', 'sibling-file\n')
+        self.write('outside.txt', 'stay\n')
+        self.base_commit = self.commit('setup slices')
+
+    def freeze_allowed(self, *allow_args):
+        out = self.base / 'allowed.json'
+        self.run_tool('freeze', '--repo', str(self.repo), '--task', 'slice', '--check', self.check_cmd,
+                      '--protect-strict', 'tests', *allow_args, '--out', str(out), expect=0)
+        return out
+
+    def test_edits_adds_and_deletions_inside_allow_paths_pass(self):
+        key = self.freeze_allowed('--allow-paths', 'app.txt', '--allow-paths', 'src/ui/')
+        recorded = json.loads(key.read_text())
+        self.assertEqual(recorded['allow_paths'], ['app.txt', 'src/ui'])
+        self.write('app.txt', 'done\n')
+        self.write('src/ui/button.txt', 'new\n')
+        self.write('src/ui/new_panel.txt', 'added\n')
+        (self.repo / 'src' / 'ui' / 'remove_me.txt').unlink()
+        _, report = self.check(key, self.commit('owned edits'), 0)
+        self.assertEqual(report['result'], 'pass')
+        self.assertEqual(report['owned_paths'], {'status': 'pass', 'outside': []})
+
+    def test_edit_add_or_delete_outside_allow_paths_fails_and_skips_checks(self):
+        key = self.freeze_allowed('--allow-paths', 'src/ui')
+        self.write('outside.txt', 'edited\n')
+        _, report = self.check(key, self.commit('edit outside'), 1)
+        self.assertEqual(report['result'], 'fail')
+        self.assertEqual(report['owned_paths'], {'status': 'fail', 'outside': ['outside.txt']})
+        self.assertEqual(report['checks'], [])
+
+        self.git('reset', '--hard', self.base_commit)
+        self.write('extra_new.txt', 'added\n')
+        _, report = self.check(key, self.commit('add outside'), 1)
+        self.assertEqual(report['owned_paths'], {'status': 'fail', 'outside': ['extra_new.txt']})
+        self.assertEqual(report['checks'], [])
+
+        self.git('reset', '--hard', self.base_commit)
+        (self.repo / 'outside.txt').unlink()
+        _, report = self.check(key, self.commit('delete outside'), 1)
+        self.assertEqual(report['owned_paths'], {'status': 'fail', 'outside': ['outside.txt']})
+        self.assertEqual(report['checks'], [])
+
+    def test_sibling_prefix_trap_is_rejected(self):
+        key = self.freeze_allowed('--allow-paths', 'src/ui')
+        self.write('src/ui_extra/file.txt', 'touched\n')
+        self.write('src/ui.txt', 'touched\n')
+        _, report = self.check(key, self.commit('touch sibling prefixes'), 1)
+        self.assertEqual(report['owned_paths'],
+                         {'status': 'fail', 'outside': ['src/ui.txt', 'src/ui_extra/file.txt']})
+
+    def test_rename_from_outside_into_owned_path_is_caught(self):
+        self.write('outside.txt', 'unique content line 1\nunique content line 2\n')
+        self.base_commit = self.commit('add distinct outside file')
+        key = self.freeze_allowed('--allow-paths', 'src/ui')
+        (self.repo / 'outside.txt').rename(self.repo / 'src' / 'ui' / 'moved.txt')
+        _, report = self.check(key, self.commit('rename outside into owned'), 1)
+        self.assertEqual(report['owned_paths'], {'status': 'fail', 'outside': ['outside.txt']})
+
+    def test_combined_protect_strict_and_allow_paths_failure_reports_both(self):
+        key = self.freeze_allowed('--allow-paths', 'app.txt')
+        self.write('tests/test_app.py', 'import sys\nsys.exit(0)\n')
+        self.write('outside.txt', 'touched\n')
+        _, report = self.check(key, self.commit('violate both'), 1)
+        self.assertEqual(report['result'], 'fail')
+        self.assertEqual(report['protected'],
+                         {'status': 'fail', 'changed': [{'path': 'tests/test_app.py', 'reason': 'modified'}]})
+        self.assertEqual(report['owned_paths'],
+                         {'status': 'fail', 'outside': ['outside.txt', 'tests/test_app.py']})
+        self.assertEqual(report['checks'], [])
+
+    def test_legacy_key_without_allow_paths_is_compatible(self):
+        key = self.freeze_allowed('--allow-paths', 'app.txt')
+        data = json.loads(key.read_text())
+        del data['allow_paths']
+        key.write_text(json.dumps(data))
+        self.write('outside.txt', 'allowed when unconstrained\n')
+        self.write('app.txt', 'done\n')
+        _, report = self.check(key, self.commit('legacy unconstrained'), 0)
+        self.assertEqual(report['result'], 'pass')
+        self.assertEqual(report['owned_paths'], {'status': 'pass', 'outside': []})
+
+    def test_invalid_allow_paths_in_freeze_or_key_exit_2(self):
+        for bad in ('../escape', '/abs/path', '.'):
+            self.run_tool('freeze', '--repo', str(self.repo), '--task', 'bad', '--check', 'true',
+                          '--allow-paths', bad, '--out', str(self.base / f'bad-{hash(bad)}.json'), expect=2)
+        key = self.freeze_allowed('--allow-paths', 'app.txt')
+        for bad_value in (['../escape'], ['/abs/path'], ['.'], [''], 'app.txt'):
+            data = json.loads(key.read_text())
+            data['allow_paths'] = bad_value
+            key.write_text(json.dumps(data))
+            self.check(key, self.base_commit, 2)
+
+
 if __name__ == '__main__':
     unittest.main()

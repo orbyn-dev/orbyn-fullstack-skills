@@ -64,6 +64,8 @@ def blob_hash(repo, commit, name):
 
 
 def clean_spec(spec):
+    if not isinstance(spec, str) or not spec or '\0' in spec:
+        raise Unusable(f'path must be relative to the repository root: {spec}')
     path = Path(spec)
     if path.is_absolute() or '..' in path.parts or not path.parts:
         raise Unusable(f'path must be relative to the repository root: {spec}')
@@ -105,13 +107,16 @@ def command_freeze(args):
                 raise Unusable(f'protected path has uncommitted changes; commit them first: {spec}')
             protected.append({'path': spec, 'mode': mode, 'files': {name: blob_hash(repo, base, name) for name in names}})
     expected = [clean_spec(name) for name in args.expect_file or []]
+    allowed = list(dict.fromkeys(clean_spec(spec) for spec in args.allow_paths or []))
     key = {'schema_version': SCHEMA, 'task': args.task, 'repo': str(repo), 'base': base,
-           'checks': list(args.check), 'protected': protected, 'expect_files': expected}
+           'checks': list(args.check), 'protected': protected, 'expect_files': expected,
+           'allow_paths': allowed}
     with open(target, 'x', encoding='utf-8') as handle:
         handle.write(json.dumps(key, indent=2) + '\n')
     os.chmod(target, 0o600)
     print(json.dumps({'key': str(target), 'task': args.task, 'base': base, 'checks': len(args.check),
-                      'protected_files': sum(len(p['files']) for p in protected)}))
+                      'protected_files': sum(len(p['files']) for p in protected),
+                      'allow_paths': len(allowed)}))
     return 0
 
 
@@ -133,6 +138,16 @@ def load_key(path):
             ok = ok and isinstance(item, dict) and isinstance(item.get('path'), str) \
                 and isinstance(item.get('files'), dict) and all(isinstance(v, str) for v in item['files'].values()) \
                 and item.get('mode', 'restore') in MODES  # A key written before modes existed restores.
+    if ok and 'allow_paths' in key:
+        raw_allowed = key['allow_paths']
+        ok = isinstance(raw_allowed, list) and all(isinstance(p, str) and p for p in raw_allowed)
+        if ok:
+            try:
+                key['allow_paths'] = [clean_spec(p) for p in raw_allowed]
+            except Unusable:
+                ok = False
+    elif ok:
+        key['allow_paths'] = []
     if not ok:
         raise Unusable('key is not a valid answer key (schema_version 1)')
     if not Path(key['repo']).is_dir():
@@ -170,6 +185,17 @@ def protected_changes(key, commit):
             elif now != digest:
                 changed.append({'path': name, 'reason': 'modified', 'mode': mode})
     return changed
+
+
+def outside_allowed_paths(key, commit):
+    """Changed paths between base and commit that fall outside the key's allow_paths prefixes."""
+    allowed = key.get('allow_paths') or []
+    if not allowed:
+        return []
+    out = git(key['repo'], 'diff', '--name-only', '-z', '--no-renames', key['base'], commit).stdout
+    names = [name for name in out.split('\0') if name]
+    return sorted(name for name in names
+                  if not any(name == spec or name.startswith(spec + '/') for spec in allowed))
 
 
 def shown(changes):
@@ -227,12 +253,18 @@ def command_check(args):
     key = load_key(args.key)
     commit = resolve_candidate(key, args.candidate)
     report = {'task': key['task'], 'base': key['base'], 'candidate': commit,
-              'protected': {'status': 'pass', 'changed': []}, 'protected_changed': [], 'checks': [], 'result': 'pass'}
+              'protected': {'status': 'pass', 'changed': []},
+              'owned_paths': {'status': 'pass', 'outside': []},
+              'protected_changed': [], 'checks': [], 'result': 'pass'}
     changes = protected_changes(key, commit)
     strict = [c for c in changes if c['mode'] == 'strict']
+    outside = outside_allowed_paths(key, commit)
     report['protected_changed'] = shown(c for c in changes if c['mode'] == 'restore')
     if strict:
         report['protected'] = {'status': 'fail', 'changed': shown(strict)}
+    if outside:
+        report['owned_paths'] = {'status': 'fail', 'outside': outside}
+    if strict or outside:
         report['result'] = 'fail'
         print(json.dumps(report, indent=2))
         return 1
@@ -275,6 +307,8 @@ def build_parser():
     freeze.add_argument('--protect-strict', action='extend', nargs='+',
                         help='like --protect, but any change fails; for tasks where editing it is the forbidden act')
     freeze.add_argument('--expect-file', action='extend', nargs='+', help='file that must exist at the candidate')
+    freeze.add_argument('--allow-paths', action='extend', nargs='+',
+                        help='relative file or folder prefix the candidate is allowed to modify, add or delete (repeatable); changes outside fail check')
     freeze.add_argument('--out', required=True, help='key path outside the repository or in an ignored location')
     check = sub.add_parser('check', help='run the key against a committed candidate from a clean export')
     check.add_argument('--key', required=True)

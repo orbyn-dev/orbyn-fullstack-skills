@@ -53,3 +53,5 @@ After migration, a failed working directory or a runtime mismatch, reconcile the
 - Shrinking a project's agent text, turning rules and comments into checks, and proving what stays: [prune instructions](references/prune-instructions.md).
 - Shared memory is on by default and manual-only; `prepare` and `check --target` register it idempotently, and `--no-memory` or `ORBYN_MEMORY=off` skips it. The store is local and unencrypted, outside Git. Report the root and state from the setup output ([reflect's memory contract](../reflect/references/memory.md)).
 - Isolation: [orbyn-worktree](../orbyn-worktree/SKILL.md) and sibling `repo/<project-slug>-wt/<purpose>/`; assign ports, databases and output separately.
+- Before multi-unit autonomous runs, run a read-only readiness check (CLIs, auth/connectors, env-var presence without printing secrets).
+- Step up work modes (`simple` → `isolated` → `parallel`, gated by `T ≥ 0.8`) via [autonomous delivery](../orbyn-workflow/playbooks/autonomous-run.md#trust-before-parallel).
