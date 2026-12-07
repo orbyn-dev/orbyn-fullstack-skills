@@ -130,9 +130,11 @@ inside it, as a few lines or a pointer to this section. Never write them into a 
 in the target repository for the purpose: no shared skill is installed there.
 
 - **Whose work it is.** Begin the brief with the person's goal in a sentence, and
-  have the child begin its report with it. The person is the owner of the run, not
-  the lead that wrote the brief. These rules hold even where the brief does not
-  repeat them; the brief overrides one only by saying so in so many words.
+  have the child open its returned report with a crisp 3-line brief echo
+  (`Goal / Done / Never`) so alignment stays verifiable without adding a blocking
+  pre-execution round-trip on one-shot subagent spawns. The person is the owner of
+  the run, not the lead that wrote the brief. These rules hold even where the brief
+  does not repeat them; the brief overrides one only by saying so in so many words.
 - **The stated bar is the whole bar.** Name the done condition once. A child adds no
   check, gate, sign-off or review round above it. With no bar stated, the change is
   no worse than its base and passes its own tests.
@@ -332,9 +334,13 @@ design needs no draft.
 
 For substantial work, the lead must inspect the actual returned artifacts and
 diff against the intended contract, including affected callers, authority,
-failure/recovery and unrelated changes. Treat a delegate's summary as evidence to
-inspect. Route concrete fixes back to the same child and review the resulting
-diff. The lead writes the final assessment.
+failure/recovery, unrelated changes, and strict slice ownership
+(`git diff --name-only <base>..HEAD` inside assigned `owned_files`, or enforced
+mechanically via `answer_key.py --allow-paths`). For visible UI slices, require
+clicked/rendered preview and screenshot evidence alongside tests before opening or
+marking a PR ready. Treat a delegate's summary as evidence to inspect. Route
+concrete fixes back to the same child and review the resulting diff. The lead
+writes the final assessment.
 
 ### Check each claim against its receipt
 
@@ -360,7 +366,9 @@ adaptation with the source's notice before the PR opens.
 After each child returns, record what it cost with this skill's
 `scripts/cost_ledger.py add` (role, tier, model, tokens and seconds from the host's
 task notification, outcome). Read its `summary` before proposing a
-harness tier change; it suggests, the harness file decides.
+harness tier change; it suggests, the harness file decides. Inspect
+`scripts/cost_ledger.py trust [--period week]` for rolling first-try pass rates
+before scaling parallel workers.
 
 ### Review before the PR
 

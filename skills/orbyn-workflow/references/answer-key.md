@@ -19,13 +19,17 @@ black-box cases first, unit tests only where they earn their place.
   - **strict** (`--protect-strict`): any change, deletion or addition fails the task. Use
     it only where editing the tests is itself the forbidden behaviour, such as a
     request to make a suspect test pass without touching it.
+- **Allowed paths** (`--allow-paths <path>...`): optional relative file or folder
+  prefixes that bound where the candidate may write (and may include paths the
+  worker will create). Keys without `allow_paths` remain unrestricted for backward
+  compatibility.
 
 The lead writes and freezes it, with the base commit and a sha256 of every protected
 file, in an ignored or outside location, never in the repository's tracked tree:
 
 ```text
 python3 <skill directory>/scripts/answer_key.py freeze --repo <repo> --task <name> \
-  --check "<command>" --protect <path> [--protect-strict <path>] [--expect-file <path>] --out <key.json>
+  --check "<command>" --protect <path> [--protect-strict <path>] [--expect-file <path>] [--allow-paths <path>...] --out <key.json>
 ```
 
 ## Run it
@@ -34,10 +38,15 @@ python3 <skill directory>/scripts/answer_key.py freeze --repo <repo> --task <nam
 2. The worker commits its candidate.
 3. A separate verifier runs
    `answer_key.py check --key <key.json> --candidate <commit>`. It requires a commit
-   descending from the base and no change to a strict path, then exports the
-   committed tree with `git archive` into a new temporary directory, restores the
-   restore-mode files there and runs each command with a timeout and a minimal environment. Commands come only from
-   the key file and are printed before they run. Uncommitted changes are not counted.
+   descending from the base and no change to a strict path. When `allow_paths` is
+   set, it verifies every committed diff path (`git diff --name-only -z --no-renames <base> <commit>`)
+   stays inside those relative file or folder prefixes (exact file or folder prefix;
+   sibling names such as `src/ui_extra` are rejected) and fails fast with exit `1`
+   and `owned_paths.outside` before running shell commands; keys without `allow_paths`
+   remain unrestricted. It then exports the committed tree with `git archive` into a
+   new temporary directory, restores the restore-mode files there and runs each
+   command with a timeout and a minimal environment. Commands come only from the key
+   file and are printed before they run. Uncommitted changes are not counted.
 4. Exit 0 means every check passed, 1 any failed (a changed strict path included),
    2 the key or candidate is unusable. A fail goes back to the worker as a failed
    outcome, without revealing the key.

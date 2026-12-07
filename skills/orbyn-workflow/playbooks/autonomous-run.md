@@ -9,11 +9,21 @@ pending human decisions. Preserve the requested completion predicate through sta
 
 ## Select ready work
 
+**Pre-run readiness.** Before dispatching a multi-unit queue, run a read-only
+check of required CLIs/runtimes, connector/auth status, presence of required
+environment variables (never read or print secret values), clean harness/worktree
+state, and shared credentials or resources; never auto-install tools silently.
+
 Reconcile actual source, dirty work, local/remote refs, PR state and live handles
 before dispatch. Do not restart already merged items from stale notes. Select
 only dependency-ready work; pass the actual upstream artifact/ref to a consumer,
 not merely its task name. Keep independent work moving when another item is blocked.
 An invalid shared premise suspends its dependent work, not unrelated slices.
+
+**Station ownership & slice delivery.** Assign parallel workers disjoint domain
+stations (such as sync, UI, or perf) with non-overlapping paths, shipping one
+small, easy-to-revert PR per independent slice. Feed compact failure and
+verification traces — not unrelated chat dumps — into retries and reflection.
 
 Follow the [coordination boundary](../references/project-policy.md#delegation-and-host-configuration):
 one lead, one child by default, never more than the resolved harness `max_children`, and no recursive delegates.
@@ -68,6 +78,43 @@ On plateau choose an evidence-led different mechanism, continue independent work
 or report the actual blocker; never relax the target or retry indefinitely. Pause
 at the safe boundary on explicit stop, preserving dirty work/resources and next
 action under [pause](pause-safely.md). Resume from actual current state.
+
+## Trust before parallel
+
+For clean first-try gate pass rate `T` (across all required slice gates: tests,
+typecheck, owned-path check, and rendered preview for UI) and bad-PR cost `c`
+(review plus revert effort in good-PR units, default `3`), net useful work
+`u(N) = N·T − c·N·(1 − T)` grows with parallelism `N` only when `T > c / (1 + c)`
+(for `c = 3`, `T > 0.75`). Two limits apply: averaging over attempts measures
+attempt pass rate rather than eventual pass-within-`k`, and both `T` and `c`
+worsen as `N` grows from merge conflicts and reviewer load.
+
+- **Scale up (Rule 1).** Consider raising `N` (`max_children` or active workers)
+  only when rolling `T ≥ 0.8` and `T > c / (1 + c)` over recent runs (for example
+  the last 20 via `python3 skills/orbyn-workflow/scripts/cost_ledger.py trust --window 20 --cost 3`)
+  and no other slice regressed. Advisory only — harness caps stay user-owned.
+- **Shrink and fix foundation (Rule 2).** When `T < 0.6`, halve active `N` and
+  fix codebase, lint, and CI checks first — before editing prompts or escalating
+  model tiers.
+- **Track weekly health.** Inspect `cost_ledger.py trust --period week` for
+  system-level delivery trends alongside per-skill evals.
+- **Graduated rollout ladder.** Step up work modes only once the current step
+  holds `T ≥ 0.8`: `simple` → `isolated` (lead + 1 worker + separate reviewer) →
+  `parallel` (multiple disjoint station workers + reviewer + scout).
+
+**Multi-agent readiness checklist** (10 checks for multi-unit or `parallel` runs;
+skip for small single tasks):
+
+1. Each role has ONE job.
+2. Each role has a `Never` anti-job (`docs/agents/roles.md` in the outer library).
+3. Splitter + per-file ownership keeps parallel paths disjoint.
+4. Proof-of-done command/preview gate defines completion.
+5. Non-author reviewer inspects the candidate diff.
+6. Human-approval boundaries stay intact (billing, auth, migrations, outbound mail/messaging, publish, merge, deploy).
+7. Repeated fixes promote into structure or verified skills.
+8. Slow-loop cadence stays user-triggered, never hidden timers ([periodic review](../../orbyn-skill-creator/references/library-maintenance.md#periodic-review-cadence-user-triggered)).
+9. Shared machine, vault, logins, and forge accounts are inventoried ([separate shared state](../references/principles/separate-before-serializing-shared-state.md)).
+10. Weekly rolling pass rate `T` is tracked.
 
 ## Decide whether to loop, and bound it
 
