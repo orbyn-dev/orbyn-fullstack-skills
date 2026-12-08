@@ -61,6 +61,75 @@ For read-only investigation, one line naming the independent slices or why one
 investigator is sufficient is enough. Revisit the checkpoint when a phase changes
 ownership or dependencies.
 
+## Three-layer orchestration
+
+This contract is host- and runtime-agnostic: it applies across any coding harness
+(`Claude Code`, `Codex`, `Gemini CLI`, `Cursor`, `GitHub Copilot`, `OpenCode`,
+`Antigravity`, or any other tool-equipped agent host) without assuming any specific
+app UI, status panel, or proprietary messaging bus.
+
+- **Layer 1 — Coordinator (Chief of Staff / top-level session):** Communicates with
+  the user, resolves harness settings and project setup (`harness.py resolve`),
+  handles questions and [small clear edits](#small-clear-edit) (`<= 2` files, no new
+  test, no new behavior) directly, and delegates substantial slices. Owns user
+  approvals, consequential authority, integration, and final delivery reporting.
+- **Layer 2 — Role-based Task Leads (`max_depth: 1` for their own helpers):**
+  Persistent peer sessions (in `parallel` mode) or dedicated spawned role leads
+  (only on hosts that support nested spawning and when configured). Each Task Lead
+  owns one slice, its isolated worktree and exclusive `owned_paths` write lease (for
+  writer roles), and may spawn bounded ephemeral leaf helpers at most one hop beneath
+  itself (`max_depth: 1`, within resolved `max_children` and `reviewer_children`) when
+  a slice splits cleanly. Hop counting matches
+  [harness settings](harness-settings.md#the-file): `max_depth: 1` means one subagent
+  hop beneath an owning Task Lead, and peer top-level sessions remain owning Task
+  Leads with their own `max_depth: 1` budget.
+- **Layer 3 — Ephemeral Leaf Sub-Workers (remaining depth `0`, no further spawning):**
+  Execute one bounded slice inside their parent Task Lead's scope and lease, inherit
+  their parent Task Lead's resolved model, effort, and harness by default unless
+  overridden by resolved tier routing or explicit user instruction, return the diff
+  and check evidence, and **cannot spawn further sub-workers** (`StrictDepthOne`).
+- **Graceful degradation on flat harnesses (no nested spawning):** When a host
+  supports only flat 1-level delegation (no child-of-child spawning and no separate
+  peer sessions), the Coordinator collapses Layer 2 into direct dispatch and spawns
+  ephemeral leaf workers directly while preserving the same role mapping, default
+  skill routing, isolated worktree / exclusive `owned_paths` write lease, strictly
+  read-only `Reviewer` slot, and `StrictDepthOne` cap (zero nested spawns). When a
+  host lacks any subagent primitive, fall back inline only per
+  [delegate on any host](#delegate-on-any-host) step 1 and state the exact reason in
+  one line.
+
+### Role-based Task Lead routing
+
+Domain skills stay role-agnostic and load only when the task needs them.
+
+| Task Lead | Harness role & write lease | Default skills | Never |
+| --- | --- | --- | --- |
+| `Builder` | `Engineer`; writer (isolated worktree + exclusive `owned_paths` lease) | [language-best-practices](../../language-best-practices/SKILL.md), [tdd](../../tdd/SKILL.md), [orbyn-worktree](../../orbyn-worktree/SKILL.md), [orbyn-backend-design](../../orbyn-backend-design/SKILL.md) | Edits outside lease, self-approves, or merges |
+| `UI/UX Designer` | `Designer`; draft-only by default per [get a design draft first](#get-a-design-draft-first); writer on an exclusive UI slice only when explicitly assigned | [orbyn-ui-design](../../orbyn-ui-design/SKILL.md), [orbyn-content-design](../../orbyn-content-design/SKILL.md), [orbyn-modern-web](../../orbyn-modern-web/SKILL.md) | Makes unrequested product edits during design-only drafts, or merges |
+| `Reviewer` | `Reviewer`; strictly read-only | [interrogate](../../interrogate/SKILL.md), [orbyn-security-audit](../../orbyn-security-audit/SKILL.md) | Edits candidate files, posts externally, approves as human, or merges |
+| `QA / Release` | `Verifier`; read-only verification by default, or exclusive test/CI lease when explicitly assigned | [tdd](../../tdd/SKILL.md), [orbyn-ci-design](../../orbyn-ci-design/SKILL.md) | Weakens checks, verifies code it authored, or deploys/merges without authority |
+| `Researcher` | `Investigator`; strictly read-only | [how](../../how/SKILL.md), [why](../../why/SKILL.md), [orbyn-research](../../orbyn-research/SKILL.md) | Edits product files or widens design scope unasked |
+
+### Cross-harness invariants
+
+- **`NoSilentModelSwap`:** Never silently swap an unavailable or stale model or
+  provider; report it and ask before substituting (running on the session model when
+  a host lacks per-child model selection is allowed only when announced, per
+  [delegate on any host](#delegate-on-any-host)).
+- **`SingleWriteLease`:** Two concurrent writer Task Leads or workers never hold
+  overlapping `owned_paths` or write concurrently to the same worktree; prefer
+  isolated worktrees with disjoint paths, and serialize shared generated files or
+  fixtures under one owner.
+- **`StrictDepthOne`:** Each owning Task Lead spawns at most one hop of ephemeral
+  leaf helpers (`max_depth: 1`); leaf sub-workers have remaining depth `0` and never
+  spawn further sub-workers or sessions.
+- **`IndependentReviewGate`:** Substantial diffs cannot close without a separate
+  pre-PR `Reviewer` pass plus passing verification and [answer key](#answer-key)
+  checks. Keep the naming rule in [review before the PR](#review-before-the-pr)
+  exact: a reviewer child or session on the same model family is a *separate
+  review*; reserve *independent review* strictly for a human or a different model
+  family.
+
 ## Answer key
 
 For substantial work, write the [answer key](answer-key.md) before implementation:
@@ -87,7 +156,10 @@ a batch, and when the model the user named is gone, ask before using another.
 
 Give each child its role, outcome, source/candidate, owned files, allowed effects,
 exclusions, relevant pointers and stopping condition. Reuse matching children;
-tell writers they share the checkout and must preserve others' work. Start with one child when slices are coupled or share files, and launch parallel
+separate concurrent writers into isolated worktrees with disjoint `owned_paths`
+(`SingleWriteLease`), and when writers must share one checkout sequentially or
+under a host limit, assign non-overlapping `owned_paths` and tell them to preserve
+others' work. Start with one child when slices are coupled or share files, and launch parallel
 workers across independent slices or worktrees up to the resolved `max_children`
 when work mode is `isolated` or `parallel` and `max_children > 1`, staying
 within `max_depth` (a read-only child may use `read_only_children_extra` more,
