@@ -4049,6 +4049,13 @@
           "effort": "medium",
           "date": "2026-12-07",
           "scope": "Add cost_ledger.py --slice and trust rolling pass-rate metrics, answer_key.py --allow-paths owned-path gating, playbooks/autonomous-run.md pre-run readiness, trust-before-parallel, graduated rollout ladder and 10-point checklist, references/lead-contract.md Goal/Done/Never echo and owned-path/preview gates, and separate-before-serializing-shared-state.md keychain/logins/forge accounts guidance (original project-neutral wording)"
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen (worker)",
+          "effort": "medium",
+          "date": "2026-12-08",
+          "scope": "Define harness-agnostic three-layer orchestration contract (Coordinator, Role-Based Task Leads, Ephemeral Leaf Sub-Workers), flat-harness graceful degradation, role routing table, and cross-harness invariants (NoSilentModelSwap, SingleWriteLease, StrictDepthOne, IndependentReviewGate) in SKILL.md and references/lead-contract.md"
         }
       ]
     },
