@@ -352,7 +352,8 @@ CSS_EASE_KW = re.compile(r'(?<![\w-])(ease-in-out|ease-in|ease-out|ease|linear)(
 CSS_STEPS_FN = re.compile(r'(?<![\w-])steps\(\s*([^()]+?)\s*\)', re.I)
 CSS_LINEAR_FN = re.compile(r'(?<![\w-])linear\(\s*([^()]+?)\s*\)', re.I)
 CLASS_ATTR_START = re.compile(
-    r'(?<![\w-])(?:(?::|v-bind:)?class(?:Name)?\s*=\s*|class:([A-Za-z0-9_:-]+(?:\[[^\]]+\])?))'
+    r'(?<![\w-])(?:(?::|v-bind:)?class(?:Name)?|class:list)\s*=\s*'
+    r'|(?<![\w-])class:(?!list\s*=)([A-Za-z0-9_:-]+(?:\[[^\]]+\])?)'
 )
 TW_MOTION_TIME = re.compile(
     r'(?:^|[\s"\'`:])(duration|delay)-(?:(\d+)|\[((?:\d+\.?\d*|\.\d+)(?:ms|s))\])(?=[\s"\'`},;)]|$)'
@@ -368,6 +369,7 @@ JS_TRANSITION_START = re.compile(
 JS_TYPE_SPRING = re.compile(r'(?<![\w$.])type\s*:\s*([\'"])spring\1')
 JS_REPEAT_INF = re.compile(r'(?<![\w$.])repeat\s*:\s*(?:Number\s*\.\s*POSITIVE_INFINITY|Infinity)(?![\w$.])')
 JS_REPEAT_FINITE = re.compile(r'(?<![\w$.])repeat\s*:\s*(?:0|false)\b')
+JS_INHERIT_TRUE = re.compile(r'(?<![\w$.])inherit\s*:\s*true(?![\w$.])')
 JS_TIME_PROP = re.compile(r'(?<![\w$.])(duration|visualDuration|delay)\s*:\s*(\d+(?:\.\d+)?|\.\d+)(?![\w$.])(?!\s*[*/])')
 JS_STIFFNESS = re.compile(r'(?<![\w$.])stiffness\s*:\s*(\d+(?:\.\d+)?|\.\d+)(?![\w$.])(?!\s*[*/])')
 JS_DAMPING = re.compile(r'(?<![\w$.])damping\s*:\s*(\d+(?:\.\d+)?|\.\d+)(?![\w$.])(?!\s*[*/])')
@@ -521,37 +523,97 @@ def extract_css_easings(text, base_offset, path, raw, ease_locs):
 def check_css_motion(css_text, path, raw, motion_budget, dur_locs, ease_locs, collect_tokens):
     results = []
     for block in iter_css_blocks(css_text):
-        iter_counts = []
-        for prop, val, _ in block:
-            if prop == 'animation-iteration-count':
-                cleaned = re.sub(r'\s*!important\b.*$', '', blank_var_calls(val), flags=re.I | re.S)
-                iter_counts = [bool(CSS_INFINITE.search(part)) for part, _ in split_top_level_commas(cleaned, 0)]
+        anim_names = None
+        anim_durs = None
+        anim_delays = None
+        anim_shorthand = None
+        anim_iter_counts = []
         for prop, raw_val, val_offset in block:
-            if prop not in MOTION_CSS_PROPS and prop not in EASING_CSS_PROPS:
+            if prop not in MOTION_CSS_PROPS and prop not in EASING_CSS_PROPS and prop not in ('animation-name', 'animation-iteration-count'):
                 continue
             val = re.sub(r'\s*!important\b.*$', '', blank_var_calls(raw_val), flags=re.I | re.S)
             if prop in EASING_CSS_PROPS and collect_tokens:
                 extract_css_easings(val, val_offset, path, raw, ease_locs)
-            if prop not in MOTION_CSS_PROPS:
-                continue
-            is_anim = prop.startswith('animation')
-            is_shorthand = prop in ('transition', 'animation')
-            is_duration_prop = prop in ('transition-duration', 'animation-duration')
-            is_delay_prop = prop in ('transition-delay', 'animation-delay')
-            for item_idx, (item, item_offset) in enumerate(split_top_level_commas(val, val_offset)):
-                iter_infinite = iter_counts[item_idx % len(iter_counts)] if iter_counts else False
-                exempt = is_anim and (iter_infinite or (is_shorthand and bool(CSS_INFINITE.search(item))))
-                for idx, m in enumerate(CSS_TIME.finditer(item)):
+            if prop == 'animation-name':
+                anim_names = [part.strip() for part, _ in split_top_level_commas(val, val_offset) if part.strip()]
+            elif prop == 'animation-iteration-count':
+                anim_iter_counts = [bool(CSS_INFINITE.search(part)) for part, _ in split_top_level_commas(val, 0)]
+            elif prop == 'animation-duration':
+                anim_durs = split_top_level_commas(val, val_offset)
+            elif prop == 'animation-delay':
+                anim_delays = split_top_level_commas(val, val_offset)
+            elif prop == 'animation':
+                items = split_top_level_commas(val, val_offset)
+                anim_shorthand = items
+                anim_names = None
+                anim_durs = None
+                anim_delays = None
+                anim_iter_counts = [bool(CSS_INFINITE.search(part)) for part, _ in items]
+            elif prop in ('transition', 'transition-duration', 'transition-delay'):
+                is_shorthand = prop == 'transition'
+                is_duration_prop = prop == 'transition-duration'
+                is_delay_prop = prop == 'transition-delay'
+                for item, item_offset in split_top_level_commas(val, val_offset):
+                    for idx, m in enumerate(CSS_TIME.finditer(item)):
+                        num = float(m.group(1))
+                        ms = num if m.group(2).lower() == 'ms' else num * 1000.0
+                        at = item_offset + m.start()
+                        is_delay = is_delay_prop or (is_shorthand and idx >= 1)
+                        if motion_budget is not None and ms > motion_budget:
+                            prefix = 'delay ' if is_delay else ''
+                            results.append(('motion-over-budget', at,
+                                            f'{prefix}{m.group(0)} ({format_ms(ms)} > {motion_budget}ms budget)'))
+                        if collect_tokens and ms > 0 and (is_duration_prop or (is_shorthand and idx == 0)):
+                            record_token(dur_locs, format_ms(ms), path, raw, at)
+
+        dur_items = anim_durs if anim_durs is not None else (anim_shorthand or [])
+        delay_items = anim_delays if anim_delays is not None else ([] if anim_durs is not None else (anim_shorthand or []))
+        if anim_durs is not None or anim_delays is not None or anim_shorthand is not None:
+            if anim_names is not None:
+                n_anims = len(anim_names)
+            else:
+                n_anims = max(len(dur_items), len(delay_items))
+
+            def non_exempt_slots(items_len):
+                if not items_len:
+                    return set()
+                if not anim_iter_counts:
+                    return set(range(items_len))
+                bad = set()
+                for i in range(n_anims):
+                    if not anim_iter_counts[i % len(anim_iter_counts)]:
+                        bad.add(i % items_len)
+                return bad
+
+            dur_from_shorthand = anim_durs is None and anim_shorthand is not None
+            for item_idx, (item, item_offset) in enumerate(dur_items):
+                exempt = item_idx not in non_exempt_slots(len(dur_items))
+                times = list(CSS_TIME.finditer(item))
+                if dur_from_shorthand:
+                    times = times[:1]
+                for m in times:
                     num = float(m.group(1))
                     ms = num if m.group(2).lower() == 'ms' else num * 1000.0
                     at = item_offset + m.start()
-                    is_delay = is_delay_prop or (is_shorthand and idx >= 1)
                     if motion_budget is not None and not exempt and ms > motion_budget:
-                        prefix = 'delay ' if is_delay else ''
                         results.append(('motion-over-budget', at,
-                                        f'{prefix}{m.group(0)} ({format_ms(ms)} > {motion_budget}ms budget)'))
-                    if collect_tokens and ms > 0 and (is_duration_prop or (is_shorthand and idx == 0)):
+                                        f'{m.group(0)} ({format_ms(ms)} > {motion_budget}ms budget)'))
+                    if collect_tokens and ms > 0:
                         record_token(dur_locs, format_ms(ms), path, raw, at)
+
+            delay_from_shorthand = anim_delays is None and anim_shorthand is not None
+            for item_idx, (item, item_offset) in enumerate(delay_items):
+                exempt = item_idx not in non_exempt_slots(len(delay_items))
+                times = list(CSS_TIME.finditer(item))
+                if delay_from_shorthand:
+                    times = times[1:]
+                for m in times:
+                    num = float(m.group(1))
+                    ms = num if m.group(2).lower() == 'ms' else num * 1000.0
+                    at = item_offset + m.start()
+                    if motion_budget is not None and not exempt and ms > motion_budget:
+                        results.append(('motion-over-budget', at,
+                                        f'delay {m.group(0)} ({format_ms(ms)} > {motion_budget}ms budget)'))
     return results
 
 
@@ -773,7 +835,9 @@ def check_js_motion(text, path, raw, motion_budget, dur_locs, ease_locs, collect
         obj_start, obj_end, is_transition_ctx, parent_infinite = queue.pop(0)
         top_text, children = split_object_levels(text[obj_start:obj_end], obj_start)
         is_spring = bool(JS_TYPE_SPRING.search(top_text))
-        is_infinite = bool(JS_REPEAT_INF.search(top_text)) or (parent_infinite and not JS_REPEAT_FINITE.search(top_text))
+        is_infinite = bool(JS_REPEAT_INF.search(top_text)) or (
+            parent_infinite and bool(JS_INHERIT_TRUE.search(top_text)) and not JS_REPEAT_FINITE.search(top_text)
+        )
         if is_transition_ctx:
             for child_start, child_end in children:
                 if (child_start, child_end) not in seen:
@@ -789,7 +853,7 @@ def check_js_motion(text, path, raw, motion_budget, dur_locs, ease_locs, collect
             if sec >= MOTION_UNITS_SUSPECT_SEC:
                 if motion_budget is not None and not is_infinite:
                     results.append(('motion-units-suspect', at,
-                                    f'{m.group(0)} — Motion durations are seconds; value looks like milliseconds'))
+                                    f'{m.group(0)}: value >= 20 s; Motion durations are seconds - check units'))
                 continue
             ms = sec * 1000.0
             if motion_budget is not None and not is_infinite and ms > motion_budget:

@@ -182,7 +182,9 @@ hero typography must stay visible and legible at rest (never stranded at
   [loading indicators](async-state.md#loading-indicators).
 - **Budget check:** `ui_check.py --motion-budget <ms>` (opt-in, warnings only,
   project-supplied budget, infinite loops exempt, spring settle estimate)
-  flags literal over-budget durations and delays.
+  flags literal over-budget durations and delays. The check is static and
+  conservative: classes built outside class attributes, CSS custom properties
+  and runtime values are not checked.
 
 ## Library note
 

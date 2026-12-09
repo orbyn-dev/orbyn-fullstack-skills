@@ -485,13 +485,15 @@ class UiCheckTests(unittest.TestCase):
             '.anim-delay { animation: fade 200ms ease 2s; }\n'
             '.list-inf { animation: spin 3s linear infinite, pop 2s ease-out; }\n'
             '.list-iter { animation-name: spin, pop; animation-duration: 3s, 2s; animation-iteration-count: infinite, 1; }\n'
+            '.list-wrap { animation-name: a, b, c; animation-duration: 3s; animation-iteration-count: infinite, 1; }\n'
+            '.shorthand-reset { animation-iteration-count: infinite; animation: pop 2s; }\n'
         )
         tsx = (
             'const ok = <div className="duration-200 delay-150 duration-[0.25s]" />;\n'
             'const bad = <div className="duration-500 delay-400 duration-[350ms] duration-[0.4s]" />;\n'
             'const motionOk = <motion.div transition={{ duration: 0.2, delay: 0.1 }} />;\n'
             'const motionBad = <motion.div transition={{ duration: 0.45 }} />;\n'
-            'const motionInf = <motion.div transition={{ duration: 0.9, repeat: Infinity, opacity: { duration: 3 } }} />;\n'
+            'const motionInf = <motion.div transition={{ duration: 0.9, repeat: Infinity, opacity: { duration: 3 }, scale: { duration: 3, inherit: true } }} />;\n'
             'const motionPosInf = <motion.div transition={{ duration: 0.9, repeat: Number.POSITIVE_INFINITY }} />;\n'
             'const springOk = <motion.div transition={{ type: "spring", stiffness: 400, damping: 28 }} />;\n'
             'const springBad = <motion.div transition={{ type: \'spring\', stiffness: 400, damping: 10 }} />;\n'
@@ -515,13 +517,16 @@ class UiCheckTests(unittest.TestCase):
             'export const theme = { transition: { duration: 250 } };\n'
         )
         html = '<p>Use the delay-1000 utility sparingly.</p>\n'
+        astro = (
+            '<div class:list={[\'duration-500\', { \'delay-400\': active }, \'duration-200\']} />\n'
+        )
 
         # Without --motion-budget, no motion rules are emitted.
-        code, report, _ = self.run_fresh(a__css=css, b__tsx=tsx, c__ts=ts, d__html=html)
+        code, report, _ = self.run_fresh(a__css=css, b__tsx=tsx, c__ts=ts, d__html=html, e__astro=astro)
         self.assertEqual((code, report['rules']), (0, {}))
 
         # With --motion-budget 300, assert exact (file, line, rule) findings.
-        code, report, _ = self.run_fresh('--motion-budget', '300', a__css=css, b__tsx=tsx, c__ts=ts, d__html=html)
+        code, report, _ = self.run_fresh('--motion-budget', '300', a__css=css, b__tsx=tsx, c__ts=ts, d__html=html, e__astro=astro)
         self.assertEqual((code, report['errors']), (0, 0))
         flagged = sorted((Path(f['path']).name, f['line'], f['rule']) for f in report['findings'])
         expected = sorted([
@@ -533,11 +538,14 @@ class UiCheckTests(unittest.TestCase):
             ('a.css', 13, 'motion-over-budget'),
             ('a.css', 14, 'motion-over-budget'),
             ('a.css', 15, 'motion-over-budget'),
+            ('a.css', 16, 'motion-over-budget'),
+            ('a.css', 17, 'motion-over-budget'),
             ('b.tsx', 2, 'motion-over-budget'),
             ('b.tsx', 2, 'motion-over-budget'),
             ('b.tsx', 2, 'motion-over-budget'),
             ('b.tsx', 2, 'motion-over-budget'),
             ('b.tsx', 4, 'motion-over-budget'),
+            ('b.tsx', 5, 'motion-over-budget'),
             ('b.tsx', 8, 'spring-settle-over-budget'),
             ('b.tsx', 9, 'spring-settle-over-budget'),
             ('b.tsx', 10, 'spring-settle-over-budget'),
@@ -549,6 +557,8 @@ class UiCheckTests(unittest.TestCase):
             ('b.tsx', 22, 'motion-over-budget'),
             ('c.ts', 1, 'motion-over-budget'),
             ('c.ts', 2, 'motion-units-suspect'),
+            ('e.astro', 1, 'motion-over-budget'),
+            ('e.astro', 1, 'motion-over-budget'),
         ])
         self.assertEqual(flagged, expected)
 
@@ -556,6 +566,12 @@ class UiCheckTests(unittest.TestCase):
         anim_delay = [f for f in report['findings'] if Path(f['path']).name == 'a.css' and f['line'] == 13]
         self.assertEqual(len(anim_delay), 1)
         self.assertIn('delay', anim_delay[0]['value'].lower())
+
+        # Suspect ms-unit findings include the guidance message.
+        suspect = [f for f in report['findings'] if f['rule'] == 'motion-units-suspect']
+        self.assertEqual(len(suspect), 2)
+        for item in suspect:
+            self.assertIn('value >= 20 s; Motion durations are seconds - check units', item['value'])
 
         # Invalid CLI budget values exit 2.
         for bad in ('0', '-1', 'abc'):
