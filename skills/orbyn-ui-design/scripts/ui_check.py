@@ -18,6 +18,7 @@ import sys
 
 MARKUP = {'.tsx', '.jsx', '.html', '.vue', '.svelte', '.astro'}
 STYLES = {'.css', '.scss'}
+SCRIPTS = {'.js', '.ts'}
 EMBEDDED_STYLE = {'.html', '.vue', '.svelte', '.astro'}
 RASTER_EXTS = {'.png', '.jpg', '.jpeg', '.webp', '.gif', '.avif'}
 SKIP_DIRS = {'node_modules', '.git', 'dist', 'build', '.next', 'generated', 'coverage', 'upstream'}
@@ -335,6 +336,374 @@ def extract_style_tokens(css_text, path, raw, font_locs, radius_locs):
             radius_locs[val] = (path, line_of(raw, match.start()))
 
 
+CSS_DELIM = re.compile(r'\\.|["\'{}();]')
+CSS_TIME = re.compile(r'(?<![\w.-])(-?(?:\d+\.?\d*|\.\d+))(ms|s)(?![\w-])', re.I)
+CSS_INFINITE = re.compile(r'(?<![\w-])infinite(?![\w-])', re.I)
+CUBIC_BEZIER = re.compile(
+    r'(?<![\w-])cubic-bezier\(\s*'
+    r'(-?(?:\d+\.?\d*|\.\d+))\s*,\s*'
+    r'(-?(?:\d+\.?\d*|\.\d+))\s*,\s*'
+    r'(-?(?:\d+\.?\d*|\.\d+))\s*,\s*'
+    r'(-?(?:\d+\.?\d*|\.\d+))\s*\)',
+    re.I,
+)
+CSS_EASE_KW = re.compile(r'(?<![\w-])ease-(?:in-out|in|out|linear)(?![\w-])', re.I)
+TW_MOTION_TIME = re.compile(
+    r'(?:^|[\s"\'`:])(duration|delay)-(?:(\d+)|\[((?:\d+\.?\d*|\.\d+)(?:ms|s))\])(?=[\s"\'`},;)]|$)'
+)
+TW_MOTION_EASE = re.compile(
+    r'(?:^|[\s"\'`:])(ease-(?:linear|in-out|in|out)|ease-\[([^\]]+)\])(?=[\s"\'`},;)]|$)'
+)
+JS_TRANSITION_START = re.compile(
+    r'(?:(?<![\w$."\'`])transition\s*=\s*\{\s*\{'
+    r'|(?<![\w$."\'`])transition\s*:\s*\{'
+    r'|(?:^|[\s;(,])(?:[A-Za-z_$][\w$]*[Tt]ransition|\btransition)\s*(?::\s*[^=\n;{}]+?)?=\s*\{)'
+)
+JS_TYPE_SPRING = re.compile(r'(?<![\w$.])type\s*:\s*([\'"])spring\1')
+JS_REPEAT_INF = re.compile(r'(?<![\w$.])repeat\s*:\s*(?:Number\s*\.\s*POSITIVE_INFINITY|Infinity)(?![\w$.])')
+JS_TIME_PROP = re.compile(r'(?<![\w$.])(duration|delay)\s*:\s*(\d+(?:\.\d+)?|\.\d+)(?![\w$.])(?!\s*[*/])')
+JS_DAMPING = re.compile(r'(?<![\w$.])damping\s*:\s*(\d+(?:\.\d+)?|\.\d+)(?![\w$.])(?!\s*[*/])')
+JS_MASS = re.compile(r'(?<![\w$.])mass\s*:\s*(\d+(?:\.\d+)?|\.\d+)(?![\w$.])(?!\s*[*/])')
+JS_EASE_ARRAY = re.compile(
+    r'(?<![\w$.])ease\s*:\s*\[\s*'
+    r'(-?(?:\d+\.?\d*|\.\d+))\s*,\s*'
+    r'(-?(?:\d+\.?\d*|\.\d+))\s*,\s*'
+    r'(-?(?:\d+\.?\d*|\.\d+))\s*,\s*'
+    r'(-?(?:\d+\.?\d*|\.\d+))\s*\]'
+)
+JS_EASE_STR = re.compile(
+    r'(?<![\w$.])ease\s*:\s*([\'"])'
+    r'(easeInOut|easeIn|easeOut|ease-in-out|ease-in|ease-out|ease-linear|linear|cubic-bezier\([^)]+\))'
+    r'\1'
+)
+JS_EASE_MAP = {'easeIn': 'ease-in', 'easeOut': 'ease-out', 'easeInOut': 'ease-in-out', 'linear': 'ease-linear'}
+MOTION_CSS_PROPS = {
+    'transition', 'transition-duration', 'transition-delay',
+    'animation', 'animation-duration', 'animation-delay',
+}
+EASING_CSS_PROPS = {'transition', 'transition-timing-function', 'animation', 'animation-timing-function'}
+
+
+def fmt_num(val):
+    num = round(float(val), 6)
+    if num == 0:
+        num = 0.0
+    return f'{int(num)}' if num == int(num) else f'{num:g}'
+
+
+def format_ms(ms):
+    rounded = round(float(ms), 4)
+    if rounded == 0:
+        rounded = 0.0
+    return f'{int(rounded)}ms' if rounded == int(rounded) else f'{rounded:g}ms'
+
+
+def norm_cubic_bezier(a, b, c, d):
+    return f'cubic-bezier({fmt_num(a)}, {fmt_num(b)}, {fmt_num(c)}, {fmt_num(d)})'
+
+
+def record_token(locs, token, path, raw, offset):
+    if token not in locs:
+        locs[token] = (path, line_of(raw, offset))
+
+
+def blank_var_calls(text):
+    out, idx = list(text), 0
+    while True:
+        found = re.search(r'(?<![\w-])var\s*\(', text[idx:], re.I)
+        if not found:
+            break
+        start = idx + found.start()
+        at = idx + found.end()
+        depth = 1
+        while at < len(text) and depth > 0:
+            if text[at] == '(':
+                depth += 1
+            elif text[at] == ')':
+                depth -= 1
+            at += 1
+        for pos in range(start, at):
+            if out[pos] != '\n':
+                out[pos] = ' '
+        idx = at
+    return ''.join(out)
+
+
+def iter_css_blocks(css_text):
+    stack, quote, paren_depth, decl_start = [[]], '', 0, 0
+    for match in CSS_DELIM.finditer(css_text):
+        tok = match.group(0)
+        if quote:
+            if tok == quote:
+                quote = ''
+            continue
+        if tok in ('"', "'"):
+            quote = tok
+        elif tok == '(':
+            paren_depth += 1
+        elif tok == ')':
+            paren_depth = max(0, paren_depth - 1)
+        elif paren_depth > 0:
+            continue
+        elif tok == '{':
+            stack.append([])
+            decl_start = match.end()
+        elif tok in (';', '}'):
+            stmt = css_text[decl_start:match.start()]
+            prop, sep, val = stmt.partition(':')
+            if sep and re.match(r'^[a-zA-Z-][a-zA-Z0-9-]*$', prop.strip()):
+                stack[-1].append((prop.strip().lower(), val, decl_start + len(prop) + 1))
+            decl_start = match.end()
+            if tok == '}' and len(stack) > 1:
+                yield stack.pop()
+    for block in stack:
+        if block:
+            yield block
+
+
+def split_top_level_commas(text, base_offset):
+    items, start, quote, paren_depth = [], 0, '', 0
+    for idx, ch in enumerate(text):
+        if quote:
+            if ch == quote and (idx == 0 or text[idx - 1] != '\\'):
+                quote = ''
+        elif ch in ('"', "'"):
+            quote = ch
+        elif ch == '(':
+            paren_depth += 1
+        elif ch == ')':
+            paren_depth = max(0, paren_depth - 1)
+        elif ch == ',' and paren_depth == 0:
+            items.append((text[start:idx], base_offset + start))
+            start = idx + 1
+    items.append((text[start:], base_offset + start))
+    return items
+
+
+def extract_css_easings(text, base_offset, path, raw, ease_locs):
+    for m in CUBIC_BEZIER.finditer(text):
+        norm = norm_cubic_bezier(*m.groups())
+        record_token(ease_locs, norm, path, raw, base_offset + m.start())
+    for m in CSS_EASE_KW.finditer(text):
+        record_token(ease_locs, m.group(0).lower(), path, raw, base_offset + m.start())
+
+
+def check_css_motion(css_text, path, raw, motion_budget, dur_locs, ease_locs, collect_tokens):
+    results = []
+    for block in iter_css_blocks(css_text):
+        block_infinite = any(
+            prop == 'animation-iteration-count' and CSS_INFINITE.search(blank_var_calls(val))
+            for prop, val, _ in block
+        )
+        for prop, raw_val, val_offset in block:
+            if prop not in MOTION_CSS_PROPS and prop not in EASING_CSS_PROPS:
+                continue
+            val = re.sub(r'\s*!important\b.*$', '', blank_var_calls(raw_val), flags=re.I | re.S)
+            if prop in EASING_CSS_PROPS and collect_tokens:
+                extract_css_easings(val, val_offset, path, raw, ease_locs)
+            if prop not in MOTION_CSS_PROPS:
+                continue
+            is_anim = prop.startswith('animation')
+            is_shorthand = prop in ('transition', 'animation')
+            is_duration_prop = prop in ('transition-duration', 'animation-duration')
+            for item, item_offset in split_top_level_commas(val, val_offset):
+                exempt = is_anim and (block_infinite or (is_shorthand and bool(CSS_INFINITE.search(item))))
+                for idx, m in enumerate(CSS_TIME.finditer(item)):
+                    num = float(m.group(1))
+                    ms = num if m.group(2).lower() == 'ms' else num * 1000.0
+                    at = item_offset + m.start()
+                    if motion_budget is not None and not exempt and ms > motion_budget:
+                        results.append(('motion-over-budget', at,
+                                        f'{m.group(0)} ({format_ms(ms)} > {motion_budget}ms budget)'))
+                    if collect_tokens and ms > 0 and (is_duration_prop or (is_shorthand and idx == 0)):
+                        record_token(dur_locs, format_ms(ms), path, raw, at)
+    return results
+
+
+def check_tailwind_motion(text, path, raw, motion_budget, dur_locs, ease_locs, collect_tokens):
+    results = []
+    for m in TW_MOTION_TIME.finditer(text):
+        kind = m.group(1)
+        if m.group(2) is not None:
+            ms = float(m.group(2))
+            lit = f'{kind}-{m.group(2)}'
+        else:
+            raw_time = m.group(3)
+            lit = f'{kind}-[{raw_time}]'
+            if raw_time.endswith('ms'):
+                ms = float(raw_time[:-2])
+            else:
+                ms = float(raw_time[:-1]) * 1000.0
+        at = m.start(1)
+        if motion_budget is not None and ms > motion_budget:
+            results.append(('motion-over-budget', at, f'{lit} ({format_ms(ms)} > {motion_budget}ms budget)'))
+        if collect_tokens and kind == 'duration' and ms > 0:
+            record_token(dur_locs, format_ms(ms), path, raw, at)
+    if collect_tokens:
+        for m in TW_MOTION_EASE.finditer(text):
+            if m.group(2) is not None:
+                inner = m.group(2).replace('_', ' ')
+                cb = CUBIC_BEZIER.search(inner)
+                if cb:
+                    record_token(ease_locs, norm_cubic_bezier(*cb.groups()), path, raw, m.start(1))
+            else:
+                record_token(ease_locs, m.group(1).lower(), path, raw, m.start(1))
+    return results
+
+
+def in_js_string_on_line(text, pos):
+    line_start = text.rfind('\n', 0, pos) + 1
+    quote, escape = '', False
+    for idx in range(line_start, pos):
+        ch = text[idx]
+        if escape:
+            escape = False
+        elif quote:
+            if ch == '\\':
+                escape = True
+            elif ch == quote:
+                quote = ''
+        elif ch in ('"', "'", '`'):
+            prev = text[idx - 1] if idx > line_start else ''
+            if not prev or not (prev.isalnum() or prev == '_'):
+                quote = ch
+    return bool(quote)
+
+
+def brace_end(text, start):
+    depth, quote, escape, at = 0, '', False, start
+    while at < len(text):
+        ch = text[at]
+        if escape:
+            escape = False
+        elif quote:
+            if ch == '\\':
+                escape = True
+            elif ch == quote:
+                quote = ''
+        elif ch in ('"', "'", '`'):
+            quote = ch
+        elif ch == '{':
+            depth += 1
+        elif ch == '}':
+            depth -= 1
+            if depth == 0:
+                return at + 1
+        at += 1
+    return -1
+
+
+def enclosing_brace_start(text, pos):
+    depth, at = 0, pos - 1
+    while at >= 0:
+        ch = text[at]
+        if ch == '}':
+            depth += 1
+        elif ch == '{':
+            if depth == 0:
+                return at
+            depth -= 1
+        at -= 1
+    return -1
+
+
+def split_object_levels(obj_text, base_offset):
+    """Return top-level text (nested {...} blanked) and list of immediate child (start, end) spans."""
+    out = list(obj_text)
+    children, depth, quote, escape, child_start = [], 0, '', False, -1
+    for idx, ch in enumerate(obj_text):
+        if escape:
+            escape = False
+        elif quote:
+            if ch == '\\':
+                escape = True
+            elif ch == quote:
+                quote = ''
+        elif ch in ('"', "'", '`'):
+            quote = ch
+        elif ch == '{':
+            if depth == 1:
+                child_start = idx
+            depth += 1
+        elif ch == '}':
+            depth -= 1
+            if depth == 1 and child_start >= 0:
+                children.append((base_offset + child_start, base_offset + idx + 1))
+                child_start = -1
+        if depth >= 2 and out[idx] != '\n':
+            out[idx] = ' '
+    return ''.join(out), children
+
+
+def check_js_motion(text, path, raw, motion_budget, dur_locs, ease_locs, collect_tokens):
+    results, seen, queue = [], set(), []
+    for m in JS_TRANSITION_START.finditer(text):
+        if in_js_string_on_line(text, m.start()):
+            continue
+        open_idx = m.end() - 1
+        close_idx = brace_end(text, open_idx)
+        if close_idx > open_idx and (open_idx, close_idx) not in seen:
+            seen.add((open_idx, close_idx))
+            queue.append((open_idx, close_idx, True))
+    for m in JS_TYPE_SPRING.finditer(text):
+        if in_js_string_on_line(text, m.start()):
+            continue
+        open_idx = enclosing_brace_start(text, m.start())
+        if open_idx < 0:
+            continue
+        close_idx = brace_end(text, open_idx)
+        if close_idx > m.end() and (open_idx, close_idx) not in seen:
+            seen.add((open_idx, close_idx))
+            queue.append((open_idx, close_idx, False))
+
+    while queue:
+        obj_start, obj_end, is_transition_ctx = queue.pop(0)
+        top_text, children = split_object_levels(text[obj_start:obj_end], obj_start)
+        if is_transition_ctx:
+            for child_start, child_end in children:
+                if (child_start, child_end) not in seen:
+                    seen.add((child_start, child_end))
+                    queue.append((child_start, child_end, True))
+        is_spring = bool(JS_TYPE_SPRING.search(top_text))
+        if not is_transition_ctx and not is_spring:
+            continue
+        is_infinite = bool(JS_REPEAT_INF.search(top_text))
+        has_duration_key = bool(re.search(r'(?<![\w$.])duration\s*:', top_text))
+        for m in JS_TIME_PROP.finditer(top_text):
+            kind, sec_str = m.group(1), m.group(2)
+            ms = float(sec_str) * 1000.0
+            at = obj_start + m.start()
+            if motion_budget is not None and not is_infinite and ms > motion_budget:
+                results.append(('motion-over-budget', at,
+                                f'{m.group(0)} ({format_ms(ms)} > {motion_budget}ms budget)'))
+            if collect_tokens and kind == 'duration' and ms > 0:
+                record_token(dur_locs, format_ms(ms), path, raw, at)
+        if is_spring and not has_duration_key and not is_infinite and motion_budget is not None:
+            damp_m = JS_DAMPING.search(top_text)
+            mass_key = re.search(r'(?<![\w$.])mass\s*:', top_text)
+            mass_m = JS_MASS.search(top_text) if mass_key else None
+            if damp_m and (not mass_key or mass_m):
+                damping = float(damp_m.group(1))
+                mass = float(mass_m.group(1)) if mass_m else 1.0
+                if damping > 0:
+                    settle_ms = (8.0 * mass / damping) * 1000.0
+                    if settle_ms > motion_budget:
+                        results.append(('spring-settle-over-budget', obj_start,
+                                        f'~{format_ms(settle_ms)} settle (8*{fmt_num(mass)}/{fmt_num(damping)}s > {motion_budget}ms budget)'))
+        if collect_tokens:
+            for m in JS_EASE_ARRAY.finditer(top_text):
+                record_token(ease_locs, norm_cubic_bezier(*m.groups()), path, raw, obj_start + m.start())
+            for m in JS_EASE_STR.finditer(top_text):
+                raw_ease = m.group(2)
+                if raw_ease.lower().startswith('cubic-bezier('):
+                    cb = CUBIC_BEZIER.search(raw_ease)
+                    if cb:
+                        record_token(ease_locs, norm_cubic_bezier(*cb.groups()), path, raw, obj_start + m.start())
+                else:
+                    record_token(ease_locs, JS_EASE_MAP.get(raw_ease, raw_ease.lower()), path, raw, obj_start + m.start())
+    return results
+
+
 def valid_avif(h):
     if len(h) < 16 or h[4:8] != b'ftyp':
         return False
@@ -408,7 +777,16 @@ def load_baseline(path_str):
         val = data.get(key)
         if not isinstance(val, list) or not all(isinstance(item, str) for item in val):
             raise ValueError(f'Invalid baseline field {key!r} in {path}')
-    return set(data['font_families']), set(data['border_radii'])
+    motion_fields = {}
+    for key in ('motion_durations', 'motion_easings'):
+        if key in data:
+            val = data[key]
+            if not isinstance(val, list) or not all(isinstance(item, str) for item in val):
+                raise ValueError(f'Invalid baseline field {key!r} in {path}')
+            motion_fields[key] = set(val)
+        else:
+            motion_fields[key] = None
+    return set(data['font_families']), set(data['border_radii']), motion_fields['motion_durations'], motion_fields['motion_easings']
 
 
 def validate_save_baseline(path_str):
@@ -422,8 +800,14 @@ def validate_save_baseline(path_str):
     return target
 
 
-def write_baseline(target, font_locs, radius_locs):
-    payload = json.dumps({'schema_version': 1, 'font_families': sorted(font_locs), 'border_radii': sorted(radius_locs)}, indent=2) + '\n'
+def write_baseline(target, font_locs, radius_locs, dur_locs, ease_locs):
+    payload = json.dumps({
+        'schema_version': 1,
+        'font_families': sorted(font_locs),
+        'border_radii': sorted(radius_locs),
+        'motion_durations': sorted(dur_locs),
+        'motion_easings': sorted(ease_locs),
+    }, indent=2) + '\n'
     flags = os.O_WRONLY | os.O_CREAT | os.O_TRUNC | getattr(os, 'O_NOFOLLOW', 0)
     with os.fdopen(os.open(target, flags, 0o644), 'w', encoding='utf-8') as fh:
         fh.write(payload)
@@ -442,44 +826,77 @@ def finding(rule, path, line, value):
     return {'rule': rule, 'severity': 'error' if rule in ERRORS else 'warn', 'path': str(path), 'line': line, 'value': value}
 
 
-def apply_baseline(base_data, font_locs, radius_locs, findings):
-    base_fonts, base_radii = base_data
+def apply_baseline(base_data, font_locs, radius_locs, dur_locs, ease_locs, findings):
+    base_fonts, base_radii, base_durs, base_eases = base_data
     added_fonts = sorted(font_locs.keys() - base_fonts)
     added_radii = sorted(radius_locs.keys() - base_radii)
     for val in added_fonts:
         findings.append(finding('font-family-drift', *font_locs[val], val))
     for val in added_radii:
         findings.append(finding('radius-scale-drift', *radius_locs[val], val))
-    return {'added_font_families': added_fonts, 'added_border_radii': added_radii, 'total_non_pill_radii': len(radius_locs)}
+    drift = {'added_font_families': added_fonts, 'added_border_radii': added_radii, 'total_non_pill_radii': len(radius_locs)}
+    if base_durs is not None:
+        added_durs = sorted(dur_locs.keys() - base_durs)
+        for val in added_durs:
+            findings.append(finding('motion-token-drift', *dur_locs[val], val))
+        drift['added_motion_durations'] = added_durs
+    if base_eases is not None:
+        added_eases = sorted(ease_locs.keys() - base_eases)
+        for val in added_eases:
+            findings.append(finding('motion-token-drift', *ease_locs[val], val))
+        drift['added_motion_easings'] = added_eases
+    return drift
 
 
-def check(paths, hygiene=False, check_assets=False, max_image_kib=400, save_baseline=None, baseline=None):
+def check(paths, hygiene=False, check_assets=False, max_image_kib=400, save_baseline=None, baseline=None, motion_budget=None):
     if type(max_image_kib) is not int or max_image_kib < 1:
         raise ValueError('--max-image-kib must be >= 1')
+    if motion_budget is not None and (type(motion_budget) is not int or motion_budget < 1):
+        raise ValueError('--motion-budget must be >= 1')
     base_data = load_baseline(baseline) if baseline is not None else None
     save_target = validate_save_baseline(save_baseline) if save_baseline is not None else None
+    collect_motion = base_data is not None or save_target is not None
+    run_motion = motion_budget is not None or collect_motion
+    base_motion_active = base_data is not None and (base_data[2] is not None or base_data[3] is not None)
     findings, counts, scanned, assets_checked, skipped = [], Counter(), 0, 0, []
-    font_locs, radius_locs, animates, respects = {}, {}, None, False
+    font_locs, radius_locs, dur_locs, ease_locs, animates, respects = {}, {}, {}, {}, None, False
     exclude_ext = RASTER_EXTS if check_assets else ()
-    for path in walk_files(paths, skipped, MARKUP | STYLES, is_source=True, exclude_ext=exclude_ext):
+    source_exts = (MARKUP | STYLES | SCRIPTS) if motion_budget is not None else (MARKUP | STYLES)
+    for path in walk_files(paths, skipped, source_exts, is_source=True, exclude_ext=exclude_ext):
         scanned += 1
         raw = path.read_text(errors='replace')
         suffix = path.suffix.lower()
         text = clean_source(raw, suffix)
+        if suffix in SCRIPTS:
+            results = check_js_motion(text, path, raw, motion_budget, dur_locs, ease_locs, collect_motion)
+            findings += [finding(rule, path, line_of(raw, at), value) for rule, at, value in results]
+            continue
         results = check_styles(text) if suffix in STYLES else check_markup(text)
         if hygiene and suffix in MARKUP:
             results += check_hygiene(text, suffix)
         css_text = text if suffix in STYLES else (style_blocks(text) if suffix in EMBEDDED_STYLE else '')
         if suffix in EMBEDDED_STYLE:
             results += check_styles(css_text)
-        if css_text and (base_data is not None or save_target is not None):
+        if css_text and collect_motion:
             extract_style_tokens(css_text, path, raw, font_locs, radius_locs)
+        if run_motion:
+            if css_text:
+                results += check_css_motion(css_text, path, raw, motion_budget, dur_locs, ease_locs, collect_motion)
+            if suffix in MARKUP:
+                results += check_tailwind_motion(text, path, raw, motion_budget, dur_locs, ease_locs, collect_motion)
+            if suffix in ('.tsx', '.jsx'):
+                results += check_js_motion(text, path, raw, motion_budget, dur_locs, ease_locs, collect_motion)
         if suffix in MARKUP:
             inventory(text, counts)
         findings += [finding(rule, path, line_of(raw, at), value) for rule, at, value in results]
         respects = respects or 'prefers-reduced-motion' in raw or 'useReducedMotion' in raw
         if animates is None and ANIMATES.search(text):
             animates = path
+    if motion_budget is None and (save_target is not None or base_motion_active):
+        for path in walk_files(paths, [], SCRIPTS, is_source=True, exclude_ext=exclude_ext):
+            raw = path.read_text(errors='replace')
+            text = clean_source(raw, path.suffix.lower())
+            check_js_motion(text, path, raw, None, dur_locs, ease_locs, True)
     if check_assets:
         for asset in walk_files(paths, skipped, RASTER_EXTS, is_source=False):
             assets_checked += 1
@@ -489,8 +906,8 @@ def check(paths, hygiene=False, check_assets=False, max_image_kib=400, save_base
     if animates and not respects:
         findings.append(finding('reduced-motion-missing', animates, 1, 'animation found, and prefers-reduced-motion appears nowhere'))
     if save_target is not None:
-        write_baseline(save_target, font_locs, radius_locs)
-    baseline_drift = apply_baseline(base_data, font_locs, radius_locs, findings) if base_data is not None else None
+        write_baseline(save_target, font_locs, radius_locs, dur_locs, ease_locs)
+    baseline_drift = apply_baseline(base_data, font_locs, radius_locs, dur_locs, ease_locs, findings) if base_data is not None else None
     rules = Counter(item['rule'] for item in findings)
     errors = sum(item['severity'] == 'error' for item in findings)
     report = {'status': 'fail' if errors else 'pass', 'scanned': scanned, 'skipped': skipped[:50], 'skipped_count': len(skipped),
@@ -511,12 +928,15 @@ def main():
     parser.add_argument('--hygiene', action='store_true', help='warn on mechanical markup hygiene defects')
     parser.add_argument('--check-assets', action='store_true', help='verify raster image headers and size budgets')
     parser.add_argument('--max-image-kib', type=int, default=400, help='maximum raster image size in KiB (default: 400)')
-    parser.add_argument('--save-baseline', help='write normalized CSS font-family and border-radius baseline JSON')
-    parser.add_argument('--baseline', help='compare normalized CSS font-family and border-radius values against baseline JSON')
+    parser.add_argument('--motion-budget', type=int, default=None,
+                        help='warn on one-shot motion durations/delays above this budget in ms')
+    parser.add_argument('--save-baseline', help='write normalized CSS font-family, border-radius and motion token baseline JSON')
+    parser.add_argument('--baseline', help='compare normalized CSS font-family, border-radius and motion tokens against baseline JSON')
     options = parser.parse_args()
     try:
         report = check(options.paths, hygiene=options.hygiene, check_assets=options.check_assets,
-                       max_image_kib=options.max_image_kib, save_baseline=options.save_baseline, baseline=options.baseline)
+                       max_image_kib=options.max_image_kib, save_baseline=options.save_baseline,
+                       baseline=options.baseline, motion_budget=options.motion_budget)
     except (OSError, ValueError) as error:
         print(f'ui_check: {error}', file=sys.stderr)
         return 2

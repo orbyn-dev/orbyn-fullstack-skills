@@ -308,6 +308,8 @@ class UiCheckTests(unittest.TestCase):
             'schema_version': 1,
             'font_families': ['"inter", sans-serif'],
             'border_radii': ['8px'],
+            'motion_durations': [],
+            'motion_easings': [],
         })
 
         code, report, _ = self.run_args('--baseline', str(baseline_file))
@@ -316,6 +318,8 @@ class UiCheckTests(unittest.TestCase):
             'added_font_families': [],
             'added_border_radii': [],
             'total_non_pill_radii': 1,
+            'added_motion_durations': [],
+            'added_motion_easings': [],
         })
 
         css_v2 = css_v1 + '.promo { font-family: "Comic Sans", cursive; border-radius: 14px; }\n.pill2 { border-radius: 999px; }\n'
@@ -326,6 +330,8 @@ class UiCheckTests(unittest.TestCase):
             'added_font_families': ['"comic sans", cursive'],
             'added_border_radii': ['14px'],
             'total_non_pill_radii': 2,
+            'added_motion_durations': [],
+            'added_motion_easings': [],
         })
 
         corrupt = self.root/'corrupt.json'
@@ -437,7 +443,8 @@ class UiCheckTests(unittest.TestCase):
         self.assertEqual(self.run_args('--save-baseline', str(baseline_file),
                                        v__css='.x { border-radius: var(--r-md); font-family: var(--f-sans); }')[0], 0)
         self.assertEqual(json.loads(baseline_file.read_text()),
-                         {'schema_version': 1, 'font_families': [], 'border_radii': []})
+                         {'schema_version': 1, 'font_families': [], 'border_radii': [],
+                          'motion_durations': [], 'motion_easings': []})
 
         for bad_payload in (
             [],
@@ -455,8 +462,111 @@ class UiCheckTests(unittest.TestCase):
             for bad_kib in (True, False, 1.5, float('nan')):
                 with self.assertRaises(ValueError):
                     ui_check.check([str(self.root)], check_assets=True, max_image_kib=bad_kib)
+            for bad_budget in (True, False, 0, -1, 1.5, float('nan')):
+                with self.assertRaises(ValueError):
+                    ui_check.check([str(self.root)], motion_budget=bad_budget)
         finally:
             sys.path.remove(str(SCRIPT.parent))
+
+    def test_motion_budget_css_tailwind_motion_and_default_quiet(self):
+        css = (
+            '@media (prefers-reduced-motion: reduce) { * { animation: none; } }\n'
+            '.ok-ms { transition-duration: 200ms; }\n'
+            '.ok-s { transition-delay: .25s; }\n'
+            '.over-s { transition-duration: 0.45s; }\n'
+            '.over-list { transition: opacity 200ms ease-out, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) 350ms; }\n'
+            '.var-ignored { transition-duration: var(--dur, 900ms); }\n'
+            '.spin-shorthand { animation: spin 1.5s linear infinite; }\n'
+            '.spin-prop { animation: spin 1.2s linear; animation-iteration-count: infinite; }\n'
+            '.once-anim { animation: fadeIn 500ms ease-in; }\n'
+        )
+        tsx = (
+            'const ok = <div className="duration-200 delay-150 duration-[0.25s]" />;\n'
+            'const bad = <div className="duration-500 delay-400 duration-[350ms] duration-[0.4s]" />;\n'
+            'const motionOk = <motion.div transition={{ duration: 0.2, delay: 0.1 }} />;\n'
+            'const motionBad = <motion.div transition={{ duration: 0.45 }} />;\n'
+            'const motionInf = <motion.div transition={{ duration: 0.9, repeat: Infinity }} />;\n'
+            'const motionPosInf = <motion.div transition={{ duration: 0.9, repeat: Number.POSITIVE_INFINITY }} />;\n'
+            'const springOk = <motion.div transition={{ type: "spring", stiffness: 400, damping: 28 }} />;\n'
+            'const springBad = <motion.div transition={{ type: \'spring\', stiffness: 400, damping: 10 }} />;\n'
+            'const springMassBad = <motion.div transition={{ type: "spring", damping: 28, mass: 2 }} />;\n'
+            'const springDurOk = <motion.div transition={{ type: "spring", damping: 10, duration: 0.2 }} />;\n'
+            'const springDurBad = <motion.div transition={{ type: "spring", damping: 10, duration: 0.5 }} />;\n'
+        )
+        ts = 'export const modalTransition = { duration: 0.45 };\n'
+
+        # Without --motion-budget, no motion rules are emitted.
+        code, report, _ = self.run_fresh(a__css=css, b__tsx=tsx, c__ts=ts)
+        self.assertEqual((code, report['rules']), (0, {}))
+
+        # With --motion-budget 300, over-budget one-shot durations/delays and slow springs warn.
+        code, report, _ = self.run_fresh('--motion-budget', '300', a__css=css, b__tsx=tsx, c__ts=ts)
+        self.assertEqual((code, report['errors']), (0, 0))
+        self.assertEqual(report['rules'], {
+            'motion-over-budget': 11,
+            'spring-settle-over-budget': 2,
+        })
+        spring_findings = [f for f in report['findings'] if f['rule'] == 'spring-settle-over-budget']
+        self.assertEqual(len(spring_findings), 2)
+        self.assertIn('800ms', spring_findings[0]['value'])
+
+        # Invalid CLI budget values exit 2.
+        for bad in ('0', '-1', 'abc'):
+            code, _, _ = self.run_fresh('--motion-budget', bad, a__css='.a { color: red; }')
+            self.assertEqual(code, 2, bad)
+
+    def test_motion_baseline_drift_and_old_baseline_compatibility(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root/'a.css').write_text(
+                '@media (prefers-reduced-motion: reduce) { * { transition: none; } }\n'
+                '.a { transition: opacity 0.2s cubic-bezier(.22, 1.0, 0.36, 1), transform 250ms ease-out; }\n'
+            )
+            (root/'b.tsx').write_text(
+                'export const C = () => <motion.div className="duration-200 ease-out" '
+                'transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }} />;\n'
+            )
+
+            # Old baseline without motion_durations / motion_easings loads cleanly and skips motion drift.
+            old_base = root/'old_baseline.json'
+            old_base.write_text(json.dumps({
+                'schema_version': 1,
+                'font_families': [],
+                'border_radii': [],
+            }))
+            res = subprocess.run([sys.executable, str(SCRIPT), '--baseline', str(old_base), str(root)],
+                                 capture_output=True, text=True, timeout=30)
+            self.assertEqual(res.returncode, 0)
+            old_report = json.loads(res.stdout)
+            self.assertEqual(old_report['rules'], {})
+            self.assertNotIn('added_motion_durations', old_report['baseline_drift'])
+            self.assertNotIn('added_motion_easings', old_report['baseline_drift'])
+
+            # Save new baseline, verify normalized motion keys, then detect new easing drift.
+            new_base = root/'baseline.json'
+            res = subprocess.run([sys.executable, str(SCRIPT), '--save-baseline', str(new_base), str(root)],
+                                 capture_output=True, text=True, timeout=30)
+            self.assertEqual(res.returncode, 0)
+            saved = json.loads(new_base.read_text())
+            self.assertEqual(saved['motion_durations'], ['200ms', '250ms'])
+            self.assertEqual(saved['motion_easings'], ['cubic-bezier(0.22, 1, 0.36, 1)', 'ease-out'])
+
+            # Equivalent normalized values produce zero drift.
+            res = subprocess.run([sys.executable, str(SCRIPT), '--baseline', str(new_base), str(root)],
+                                 capture_output=True, text=True, timeout=30)
+            self.assertEqual(res.returncode, 0)
+            self.assertEqual(json.loads(res.stdout)['rules'], {})
+
+            # Adding a new easing emits motion-token-drift warning under baseline_drift.
+            (root/'c.tsx').write_text('<motion.div transition={{ duration: 0.2, ease: [0.4, 0, 0.2, 1] }} />\n')
+            res = subprocess.run([sys.executable, str(SCRIPT), '--baseline', str(new_base), str(root)],
+                                 capture_output=True, text=True, timeout=30)
+            self.assertEqual(res.returncode, 0)
+            drift_report = json.loads(res.stdout)
+            self.assertEqual(drift_report['errors'], 0)
+            self.assertEqual(drift_report['rules'], {'motion-token-drift': 1})
+            self.assertEqual(drift_report['baseline_drift']['added_motion_easings'],
+                             ['cubic-bezier(0.4, 0, 0.2, 1)'])
 
 
 if __name__ == '__main__':
