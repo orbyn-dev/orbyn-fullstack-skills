@@ -104,6 +104,13 @@ dispatching or reviewing a child, and before a commit or push.
 - A spawned subagent child (`max_depth: 1`) completes its slice directly without
   further delegation, whereas a peer top-level session in `parallel` mode stays
   an owning lead with its own `max_children` budget.
+- Use [three-layer orchestration](references/lead-contract.md#three-layer-orchestration)
+  on any harness: **Coordinator** (user dialogue, setup, questions, small clear edits)
+  → role **Task Leads** (`Builder`, `UI/UX Designer`, `Reviewer`, `QA / Release`,
+  `Researcher`; peer sessions at `max_depth: 1`, or spawned leads when `max_depth: 2`
+  is configured) → ephemeral **leaf sub-workers** (no recursive spawns); flat
+  1-level harnesses or default `isolated` mode at `max_depth: 1` dispatch leaf
+  workers directly under the same role, skill, write-lease, and review rules.
 - Stay within the resolved `max_children`, `reviewer_children` and `max_depth`, use the
   resolved tier's model and effort, announce every child in one line; sessions only in
   `parallel` mode or on request.

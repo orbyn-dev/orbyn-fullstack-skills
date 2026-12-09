@@ -132,3 +132,22 @@ delay fast ones. Confirm this by measurement first
   the event stream reconnects following a gap. A Refresh button forces a real read.
 - **Check neighbours:** a cap can slow a screen that needs the laned call; give the
   visible one foreground priority and re-measure it.
+
+## Loading indicators
+
+- **Delay before showing, then hold briefly:** Wait a short, project-tuned
+  grace period (typically a few hundred ms) before revealing a loader so fast
+  responses never flash. Once shown, keep it visible for a brief minimum hold
+  before swapping to content so the screen does not flicker.
+- **Match the indicator to the job:** Use layout-shaped skeletons for loading
+  content regions to prevent layout shift, and spinners or progress bars for
+  pending actions. Show determinate progress whenever completion is known
+  instead of an indefinite loop.
+- **Announce state accessibly:** Mark updating regions with `aria-busy` and a
+  `role="status"` text label (keeping action labels visible beside inline
+  indicators). Under `prefers-reduced-motion: reduce`, render a static
+  indicator with text rather than spinning or pulsing loops.
+- **Pause unseen loops and bound waits:** Pause or stop repeating loaders when
+  off-screen or when the tab is hidden. Never leave a loader as the only end
+  state: pair every wait with a bounded timeout that moves to an error and
+  retry path.
