@@ -158,6 +158,34 @@ hero typography must stay visible and legible at rest (never stranded at
 `opacity: 0`); prefer crisp ease-out responses (`140–240ms`) over sluggish
 `ease-in` on interactive controls, and skip idle floating or bobbing loops.
 
+### Budgets, springs and loops
+
+- **Check a spring against the budget:** An underdamped spring's
+  (`damping² < 4 × stiffness × mass`) oscillation envelope decays at rate
+  `damping / (2 × mass)`, so settling within ~2% takes roughly
+  `8 × mass / damping` (e.g. `stiffness: 400, damping: 28, mass: 1` settles
+  in ~`0.29 s`). At higher damping (`c² ≥ 4km`), the slow pole
+  `p = (c − √(c² − 4km)) / (2m)` dominates and settle is roughly `4 / p`,
+  which can be much longer. Duration-based springs (`duration` /
+  `visualDuration` + `bounce`) state the time directly; measure the real
+  settle in a recording with [motion-match](../../motion-match/SKILL.md)
+  when it matters.
+- **Never inherit library default durations:** Chart, carousel and animation
+  components often ship defaults of a second or more. Check defaults when
+  adding a component and set duration and easing (such as chart draw-ins)
+  explicitly from project motion tokens.
+- **Bound long stagger:** Cap total stagger delay (per-item step up to a
+  ceiling) so a list or grid finishes inside the group budget; animate only
+  the first screenful of a long list and let the rest appear without delay.
+- **Loops are periods, not transitions:** Infinite loaders and spinners are
+  exempt from transition budgets and follow
+  [loading indicators](async-state.md#loading-indicators).
+- **Budget check:** `ui_check.py --motion-budget <ms>` (opt-in, warnings only,
+  project-supplied budget, infinite loops exempt, spring settle estimate)
+  flags literal over-budget durations and delays. The check is static and
+  conservative: classes built outside class attributes, CSS custom properties
+  and runtime values are not checked.
+
 ## Library note
 
 Motion 14.2 and later hardware-accelerates the `x`, `y`, `scale` and `rotate`

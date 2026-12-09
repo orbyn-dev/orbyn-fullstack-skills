@@ -2964,6 +2964,15 @@
           "observed": "2026-12-07",
           "watch": true,
           "relationship": "reviewed-inspiration; independently authored anchor-first multi-reference coherence, baseline-diffed design-language drift concept, and bounded repair cap. No desktop app code or screenshot assets imported."
+        },
+        {
+          "credit": "Subhan-code (Amicro)",
+          "source": "https://github.com/Subhan-code/Amicro--Micro-transitions-/tree/fa5f8ffbe39537a8db191806066b8773c47c82e9",
+          "revision": "fa5f8ffbe39537a8db191806066b8773c47c82e9",
+          "license": "MIT",
+          "observed": "2026-12-09",
+          "watch": true,
+          "relationship": "reviewed-inspiration; independently authored spring settle estimate, library default duration, bounded stagger, loop and loading indicator guidance, and the opt-in --motion-budget check. No upstream components, tokens, assets or text imported."
         }
       ],
       "authoring": [
@@ -3196,6 +3205,13 @@
           "effort": "medium",
           "date": "2026-12-07",
           "scope": "Independently authored taste/handoff art-direction, restraint, loop-safety, form-submit, media-budget, and pre-publish ledger rules across references, plus opt-in --hygiene, --check-assets/--max-image-kib, and --save-baseline/--baseline flags in scripts/ui_check.py with black-box tests."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "claude-opus-5-5 (lead), gemini-4-hydrogen (worker)",
+          "effort": "medium",
+          "date": "2026-12-09",
+          "scope": "Independently authored spring settle, library default duration, bounded stagger and loop guidance in references/motion.md, loading indicator rules in references/async-state.md, and opt-in --motion-budget plus baseline motion-token drift in scripts/ui_check.py with black-box tests."
         }
       ]
     },
