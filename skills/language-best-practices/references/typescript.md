@@ -103,7 +103,9 @@ the element rather than dropping the feature or editing `@types/*`.
 
 Use the [JavaScript reference](javascript.md) for runtime, cancellation and resource
 effects. Other languages route through [language guidance](../SKILL.md); schema-library
-examples here are not a mandatory dependency for them.
+examples here are not a mandatory dependency for them. For compiling TypeScript CLIs
+or sidecars into binaries, follow [standalone executables](javascript.md#standalone-executables);
+a type-check proves nothing about packaged runtime behaviour.
 
 ## Local contract example
 

@@ -77,6 +77,15 @@ old result is not applied, and test revocation at the service boundary. A per-mo
 observer callback is fine when its owner really unsubscribes it. Memory claims need
 their own profiling evidence.
 
+## Standalone executables
+
+- **Measure first:** record a baseline on the real workload before changing packaging or runtime: cold-start latency (ms), idle and active RSS (MiB), CPU %, and binary or bundle size. Compare identical commands on the same machine and keep the numbers; another product's published gains are not evidence for yours.
+- **Order of options:** cheapest first — minify and enable startup aids (Bun `--bytecode`, Node SEA `useCodeCache`/`useSnapshot`) → JIT-bundled executable (Bun `--compile`, Node SEA) → stable AOT native compilation where documented → a native rewrite only for a profiled hot path via [orbyn-stack-selection](../../orbyn-stack-selection/SKILL.md).
+- **Stability gate:** never make a canary, nightly, or pre-release compiler mode the production default; ship it behind a flag or channel with the stable build as fallback after all target checks pass.
+- **What AOT changes:** dynamic loading (`import()`, `require()`, disk workers, plugins), `eval`/`new Function`, and runtime env tuning or inspectors may fail or need a size- and speed-costing opt-in. Inventory these first and prefer compiling plugins in.
+- **OS and confinement contracts:** test the signed binary under real constraints: macOS `codesign` and entitlements (JIT runtimes need JIT entitlements; check if AOT can drop them) plus `sandbox-exec`/App Sandbox, Windows `signtool`, Unix thread stack limits, and notarization or SmartScreen.
+- **Evidence:** before/after table per target, signature verification output, and a smoke run of dynamic-import or plugin paths.
+
 ## Evidence to report
 
 Use the configured runtime and lint/type checks for the touched module. A passing promise fixture does not prove browser rendering or cancellation of an unsupported underlying API.
@@ -88,3 +97,5 @@ Reviewed 24 October 2026: [MDN promises](https://developer.mozilla.org/en-US/doc
 Focused semantics reviewed 30 October 2026: [Node 22 stream backpressure/pipeline](https://nodejs.org/docs/latest-v22.x/api/stream.html).
 
 Reviewed 1 November 2026: [Node 26 unhandled rejections](https://nodejs.org/docs/latest-v26.x/api/cli.html#--unhandled-rejectionsmode), [Node release status](https://nodejs.org/en/about/previous-releases) (22, 24 and 26 are LTS).
+
+Reviewed 9 December 2026: [Bun standalone executables](https://bun.com/docs/bundler/executables), [Bun macOS codesign guide](https://bun.com/docs/guides/runtime/codesign-macos-executable), [Node.js single executable applications](https://nodejs.org/api/single-executable-applications.html).
