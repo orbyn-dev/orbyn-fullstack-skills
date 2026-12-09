@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 from collections import Counter
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -347,7 +348,12 @@ CUBIC_BEZIER = re.compile(
     r'(-?(?:\d+\.?\d*|\.\d+))\s*\)',
     re.I,
 )
-CSS_EASE_KW = re.compile(r'(?<![\w-])ease-(?:in-out|in|out|linear)(?![\w-])', re.I)
+CSS_EASE_KW = re.compile(r'(?<![\w-])(ease-in-out|ease-in|ease-out|ease|linear)(?![\w-])', re.I)
+CSS_STEPS_FN = re.compile(r'(?<![\w-])steps\(\s*([^()]+?)\s*\)', re.I)
+CSS_LINEAR_FN = re.compile(r'(?<![\w-])linear\(\s*([^()]+?)\s*\)', re.I)
+CLASS_ATTR_START = re.compile(
+    r'(?<![\w-])(?:(?::|v-bind:)?class(?:Name)?\s*=\s*|class:([A-Za-z0-9_:-]+(?:\[[^\]]+\])?))'
+)
 TW_MOTION_TIME = re.compile(
     r'(?:^|[\s"\'`:])(duration|delay)-(?:(\d+)|\[((?:\d+\.?\d*|\.\d+)(?:ms|s))\])(?=[\s"\'`},;)]|$)'
 )
@@ -361,7 +367,9 @@ JS_TRANSITION_START = re.compile(
 )
 JS_TYPE_SPRING = re.compile(r'(?<![\w$.])type\s*:\s*([\'"])spring\1')
 JS_REPEAT_INF = re.compile(r'(?<![\w$.])repeat\s*:\s*(?:Number\s*\.\s*POSITIVE_INFINITY|Infinity)(?![\w$.])')
-JS_TIME_PROP = re.compile(r'(?<![\w$.])(duration|delay)\s*:\s*(\d+(?:\.\d+)?|\.\d+)(?![\w$.])(?!\s*[*/])')
+JS_REPEAT_FINITE = re.compile(r'(?<![\w$.])repeat\s*:\s*(?:0|false)\b')
+JS_TIME_PROP = re.compile(r'(?<![\w$.])(duration|visualDuration|delay)\s*:\s*(\d+(?:\.\d+)?|\.\d+)(?![\w$.])(?!\s*[*/])')
+JS_STIFFNESS = re.compile(r'(?<![\w$.])stiffness\s*:\s*(\d+(?:\.\d+)?|\.\d+)(?![\w$.])(?!\s*[*/])')
 JS_DAMPING = re.compile(r'(?<![\w$.])damping\s*:\s*(\d+(?:\.\d+)?|\.\d+)(?![\w$.])(?!\s*[*/])')
 JS_MASS = re.compile(r'(?<![\w$.])mass\s*:\s*(\d+(?:\.\d+)?|\.\d+)(?![\w$.])(?!\s*[*/])')
 JS_EASE_ARRAY = re.compile(
@@ -373,10 +381,14 @@ JS_EASE_ARRAY = re.compile(
 )
 JS_EASE_STR = re.compile(
     r'(?<![\w$.])ease\s*:\s*([\'"])'
-    r'(easeInOut|easeIn|easeOut|ease-in-out|ease-in|ease-out|ease-linear|linear|cubic-bezier\([^)]+\))'
+    r'(easeInOut|easeIn|easeOut|ease-in-out|ease-in|ease-out|ease|linear|cubic-bezier\([^)]+\)|steps\([^)]+\)|linear\([^)]+\))'
     r'\1'
 )
-JS_EASE_MAP = {'easeIn': 'ease-in', 'easeOut': 'ease-out', 'easeInOut': 'ease-in-out', 'linear': 'ease-linear'}
+JS_EASE_MAP = {'easeIn': 'ease-in', 'easeOut': 'ease-out', 'easeInOut': 'ease-in-out', 'linear': 'linear'}
+MOTION_UNITS_SUSPECT_SEC = 20.0
+DEFAULT_SPRING_STIFFNESS = 100.0
+DEFAULT_SPRING_DAMPING = 10.0
+DEFAULT_SPRING_MASS = 1.0
 MOTION_CSS_PROPS = {
     'transition', 'transition-duration', 'transition-delay',
     'animation', 'animation-duration', 'animation-delay',
@@ -480,21 +492,40 @@ def split_top_level_commas(text, base_offset):
     return items
 
 
+def blank_span(chars, start, end):
+    for pos in range(start, end):
+        if chars[pos] != '\n':
+            chars[pos] = ' '
+
+
+def norm_fn_args(inner):
+    return re.sub(r'\s*,\s*', ', ', ' '.join(inner.lower().split()))
+
+
 def extract_css_easings(text, base_offset, path, raw, ease_locs):
+    rest = list(text)
     for m in CUBIC_BEZIER.finditer(text):
         norm = norm_cubic_bezier(*m.groups())
         record_token(ease_locs, norm, path, raw, base_offset + m.start())
-    for m in CSS_EASE_KW.finditer(text):
+        blank_span(rest, m.start(), m.end())
+    for m in CSS_STEPS_FN.finditer(text):
+        record_token(ease_locs, f'steps({norm_fn_args(m.group(1))})', path, raw, base_offset + m.start())
+        blank_span(rest, m.start(), m.end())
+    for m in CSS_LINEAR_FN.finditer(text):
+        record_token(ease_locs, f'linear({norm_fn_args(m.group(1))})', path, raw, base_offset + m.start())
+        blank_span(rest, m.start(), m.end())
+    for m in CSS_EASE_KW.finditer(''.join(rest)):
         record_token(ease_locs, m.group(0).lower(), path, raw, base_offset + m.start())
 
 
 def check_css_motion(css_text, path, raw, motion_budget, dur_locs, ease_locs, collect_tokens):
     results = []
     for block in iter_css_blocks(css_text):
-        block_infinite = any(
-            prop == 'animation-iteration-count' and CSS_INFINITE.search(blank_var_calls(val))
-            for prop, val, _ in block
-        )
+        iter_counts = []
+        for prop, val, _ in block:
+            if prop == 'animation-iteration-count':
+                cleaned = re.sub(r'\s*!important\b.*$', '', blank_var_calls(val), flags=re.I | re.S)
+                iter_counts = [bool(CSS_INFINITE.search(part)) for part, _ in split_top_level_commas(cleaned, 0)]
         for prop, raw_val, val_offset in block:
             if prop not in MOTION_CSS_PROPS and prop not in EASING_CSS_PROPS:
                 continue
@@ -506,48 +537,122 @@ def check_css_motion(css_text, path, raw, motion_budget, dur_locs, ease_locs, co
             is_anim = prop.startswith('animation')
             is_shorthand = prop in ('transition', 'animation')
             is_duration_prop = prop in ('transition-duration', 'animation-duration')
-            for item, item_offset in split_top_level_commas(val, val_offset):
-                exempt = is_anim and (block_infinite or (is_shorthand and bool(CSS_INFINITE.search(item))))
+            is_delay_prop = prop in ('transition-delay', 'animation-delay')
+            for item_idx, (item, item_offset) in enumerate(split_top_level_commas(val, val_offset)):
+                iter_infinite = iter_counts[item_idx % len(iter_counts)] if iter_counts else False
+                exempt = is_anim and (iter_infinite or (is_shorthand and bool(CSS_INFINITE.search(item))))
                 for idx, m in enumerate(CSS_TIME.finditer(item)):
                     num = float(m.group(1))
                     ms = num if m.group(2).lower() == 'ms' else num * 1000.0
                     at = item_offset + m.start()
+                    is_delay = is_delay_prop or (is_shorthand and idx >= 1)
                     if motion_budget is not None and not exempt and ms > motion_budget:
+                        prefix = 'delay ' if is_delay else ''
                         results.append(('motion-over-budget', at,
-                                        f'{m.group(0)} ({format_ms(ms)} > {motion_budget}ms budget)'))
+                                        f'{prefix}{m.group(0)} ({format_ms(ms)} > {motion_budget}ms budget)'))
                     if collect_tokens and ms > 0 and (is_duration_prop or (is_shorthand and idx == 0)):
                         record_token(dur_locs, format_ms(ms), path, raw, at)
     return results
 
 
-def check_tailwind_motion(text, path, raw, motion_budget, dur_locs, ease_locs, collect_tokens):
-    results = []
-    for m in TW_MOTION_TIME.finditer(text):
-        kind = m.group(1)
-        if m.group(2) is not None:
-            ms = float(m.group(2))
-            lit = f'{kind}-{m.group(2)}'
+def iter_expr_string_spans(text, start, end):
+    """Yield (span_text, span_offset) for string and template-literal segments inside a JSX {expr}."""
+    idx, quote, escape, seg_start, tmpl_stack = start, '', False, -1, []
+    while idx < end:
+        ch = text[idx]
+        if escape:
+            escape = False
+            idx += 1
+            continue
+        if quote:
+            if ch == '\\':
+                escape = True
+            elif quote == '`' and ch == '$' and idx + 1 < end and text[idx + 1] == '{':
+                if seg_start >= 0:
+                    yield text[seg_start:idx], seg_start
+                    seg_start = -1
+                tmpl_stack.append(1)
+                quote = ''
+                idx += 2
+                continue
+            elif ch == quote:
+                if seg_start >= 0:
+                    yield text[seg_start:idx], seg_start
+                    seg_start = -1
+                quote = ''
         else:
-            raw_time = m.group(3)
-            lit = f'{kind}-[{raw_time}]'
-            if raw_time.endswith('ms'):
-                ms = float(raw_time[:-2])
-            else:
-                ms = float(raw_time[:-1]) * 1000.0
-        at = m.start(1)
-        if motion_budget is not None and ms > motion_budget:
-            results.append(('motion-over-budget', at, f'{lit} ({format_ms(ms)} > {motion_budget}ms budget)'))
-        if collect_tokens and kind == 'duration' and ms > 0:
-            record_token(dur_locs, format_ms(ms), path, raw, at)
-    if collect_tokens:
-        for m in TW_MOTION_EASE.finditer(text):
+            if ch in ('"', "'", '`'):
+                quote = ch
+                seg_start = idx + 1
+            elif tmpl_stack:
+                if ch == '{':
+                    tmpl_stack[-1] += 1
+                elif ch == '}':
+                    tmpl_stack[-1] -= 1
+                    if tmpl_stack[-1] == 0:
+                        tmpl_stack.pop()
+                        quote = '`'
+                        seg_start = idx + 1
+        idx += 1
+
+
+def iter_class_attr_spans(text, suffix):
+    is_jsx = suffix in ('.tsx', '.jsx')
+    for m in CLASS_ATTR_START.finditer(text):
+        if is_jsx and in_js_string_on_line(text, m.start()):
+            continue
+        if m.group(1) is not None:
+            yield m.group(1), m.start(1)
+            continue
+        at = m.end()
+        if at >= len(text):
+            continue
+        ch = text[at]
+        if ch in ('"', "'"):
+            pos = at + 1
+            while pos < len(text) and text[pos] != ch:
+                if text[pos] == '\\':
+                    pos += 2
+                else:
+                    pos += 1
+            if pos < len(text):
+                yield text[at + 1:pos], at + 1
+        elif ch == '{':
+            end = brace_end(text, at)
+            if end > at + 1:
+                yield from iter_expr_string_spans(text, at + 1, end - 1)
+
+
+def check_tailwind_motion(text, suffix, path, raw, motion_budget, dur_locs, ease_locs, collect_tokens):
+    results = []
+    for span_text, span_offset in iter_class_attr_spans(text, suffix):
+        for m in TW_MOTION_TIME.finditer(span_text):
+            kind = m.group(1)
             if m.group(2) is not None:
-                inner = m.group(2).replace('_', ' ')
-                cb = CUBIC_BEZIER.search(inner)
-                if cb:
-                    record_token(ease_locs, norm_cubic_bezier(*cb.groups()), path, raw, m.start(1))
+                ms = float(m.group(2))
+                lit = f'{kind}-{m.group(2)}'
             else:
-                record_token(ease_locs, m.group(1).lower(), path, raw, m.start(1))
+                raw_time = m.group(3)
+                lit = f'{kind}-[{raw_time}]'
+                if raw_time.endswith('ms'):
+                    ms = float(raw_time[:-2])
+                else:
+                    ms = float(raw_time[:-1]) * 1000.0
+            at = span_offset + m.start(1)
+            if motion_budget is not None and ms > motion_budget:
+                results.append(('motion-over-budget', at, f'{lit} ({format_ms(ms)} > {motion_budget}ms budget)'))
+            if collect_tokens and kind == 'duration' and ms > 0:
+                record_token(dur_locs, format_ms(ms), path, raw, at)
+        if collect_tokens:
+            for m in TW_MOTION_EASE.finditer(span_text):
+                at = span_offset + m.start(1)
+                if m.group(2) is not None:
+                    inner = m.group(2).replace('_', ' ')
+                    cb = CUBIC_BEZIER.search(inner)
+                    if cb:
+                        record_token(ease_locs, f'tw:{norm_cubic_bezier(*cb.groups())}', path, raw, at)
+                else:
+                    record_token(ease_locs, f'tw:{m.group(1).lower()}', path, raw, at)
     return results
 
 
@@ -635,6 +740,14 @@ def split_object_levels(obj_text, base_offset):
     return ''.join(out), children
 
 
+def spring_settle_seconds(stiffness, damping, mass):
+    disc = damping * damping - 4.0 * stiffness * mass
+    if disc < 0:
+        return 8.0 * mass / damping
+    p_slow = (2.0 * stiffness) / (damping + math.sqrt(disc))
+    return 4.0 / p_slow if p_slow > 0 else 0.0
+
+
 def check_js_motion(text, path, raw, motion_budget, dur_locs, ease_locs, collect_tokens):
     results, seen, queue = [], set(), []
     for m in JS_TRANSITION_START.finditer(text):
@@ -644,7 +757,7 @@ def check_js_motion(text, path, raw, motion_budget, dur_locs, ease_locs, collect
         close_idx = brace_end(text, open_idx)
         if close_idx > open_idx and (open_idx, close_idx) not in seen:
             seen.add((open_idx, close_idx))
-            queue.append((open_idx, close_idx, True))
+            queue.append((open_idx, close_idx, True, False))
     for m in JS_TYPE_SPRING.finditer(text):
         if in_js_string_on_line(text, m.start()):
             continue
@@ -654,53 +767,73 @@ def check_js_motion(text, path, raw, motion_budget, dur_locs, ease_locs, collect
         close_idx = brace_end(text, open_idx)
         if close_idx > m.end() and (open_idx, close_idx) not in seen:
             seen.add((open_idx, close_idx))
-            queue.append((open_idx, close_idx, False))
+            queue.append((open_idx, close_idx, False, False))
 
     while queue:
-        obj_start, obj_end, is_transition_ctx = queue.pop(0)
+        obj_start, obj_end, is_transition_ctx, parent_infinite = queue.pop(0)
         top_text, children = split_object_levels(text[obj_start:obj_end], obj_start)
+        is_spring = bool(JS_TYPE_SPRING.search(top_text))
+        is_infinite = bool(JS_REPEAT_INF.search(top_text)) or (parent_infinite and not JS_REPEAT_FINITE.search(top_text))
         if is_transition_ctx:
             for child_start, child_end in children:
                 if (child_start, child_end) not in seen:
                     seen.add((child_start, child_end))
-                    queue.append((child_start, child_end, True))
-        is_spring = bool(JS_TYPE_SPRING.search(top_text))
+                    queue.append((child_start, child_end, True, is_infinite))
         if not is_transition_ctx and not is_spring:
             continue
-        is_infinite = bool(JS_REPEAT_INF.search(top_text))
-        has_duration_key = bool(re.search(r'(?<![\w$.])duration\s*:', top_text))
+        has_duration_key = bool(re.search(r'(?<![\w$.])(?:duration|visualDuration)\s*:', top_text))
         for m in JS_TIME_PROP.finditer(top_text):
             kind, sec_str = m.group(1), m.group(2)
-            ms = float(sec_str) * 1000.0
+            sec = float(sec_str)
             at = obj_start + m.start()
+            if sec >= MOTION_UNITS_SUSPECT_SEC:
+                if motion_budget is not None and not is_infinite:
+                    results.append(('motion-units-suspect', at,
+                                    f'{m.group(0)} — Motion durations are seconds; value looks like milliseconds'))
+                continue
+            ms = sec * 1000.0
             if motion_budget is not None and not is_infinite and ms > motion_budget:
                 results.append(('motion-over-budget', at,
                                 f'{m.group(0)} ({format_ms(ms)} > {motion_budget}ms budget)'))
-            if collect_tokens and kind == 'duration' and ms > 0:
+            if collect_tokens and kind in ('duration', 'visualDuration') and ms > 0:
                 record_token(dur_locs, format_ms(ms), path, raw, at)
         if is_spring and not has_duration_key and not is_infinite and motion_budget is not None:
-            damp_m = JS_DAMPING.search(top_text)
+            stiff_key = re.search(r'(?<![\w$.])stiffness\s*:', top_text)
+            stiff_m = JS_STIFFNESS.search(top_text) if stiff_key else None
+            damp_key = re.search(r'(?<![\w$.])damping\s*:', top_text)
+            damp_m = JS_DAMPING.search(top_text) if damp_key else None
             mass_key = re.search(r'(?<![\w$.])mass\s*:', top_text)
             mass_m = JS_MASS.search(top_text) if mass_key else None
-            if damp_m and (not mass_key or mass_m):
-                damping = float(damp_m.group(1))
-                mass = float(mass_m.group(1)) if mass_m else 1.0
-                if damping > 0:
-                    settle_ms = (8.0 * mass / damping) * 1000.0
+            if (not stiff_key or stiff_m) and (not damp_key or damp_m) and (not mass_key or mass_m):
+                stiffness = float(stiff_m.group(1)) if stiff_m else DEFAULT_SPRING_STIFFNESS
+                damping = float(damp_m.group(1)) if damp_m else DEFAULT_SPRING_DAMPING
+                mass = float(mass_m.group(1)) if mass_m else DEFAULT_SPRING_MASS
+                if damping > 0 and stiffness > 0 and mass > 0:
+                    settle_ms = spring_settle_seconds(stiffness, damping, mass) * 1000.0
                     if settle_ms > motion_budget:
                         results.append(('spring-settle-over-budget', obj_start,
-                                        f'~{format_ms(settle_ms)} settle (8*{fmt_num(mass)}/{fmt_num(damping)}s > {motion_budget}ms budget)'))
+                                        f'~{format_ms(settle_ms)} settle (stiffness {fmt_num(stiffness)}, '
+                                        f'damping {fmt_num(damping)}, mass {fmt_num(mass)} > {motion_budget}ms budget)'))
         if collect_tokens:
             for m in JS_EASE_ARRAY.finditer(top_text):
                 record_token(ease_locs, norm_cubic_bezier(*m.groups()), path, raw, obj_start + m.start())
             for m in JS_EASE_STR.finditer(top_text):
                 raw_ease = m.group(2)
-                if raw_ease.lower().startswith('cubic-bezier('):
+                low = raw_ease.lower()
+                if low.startswith('cubic-bezier('):
                     cb = CUBIC_BEZIER.search(raw_ease)
                     if cb:
                         record_token(ease_locs, norm_cubic_bezier(*cb.groups()), path, raw, obj_start + m.start())
+                elif low.startswith('steps('):
+                    st = CSS_STEPS_FN.search(raw_ease)
+                    if st:
+                        record_token(ease_locs, f'steps({norm_fn_args(st.group(1))})', path, raw, obj_start + m.start())
+                elif low.startswith('linear('):
+                    ln = CSS_LINEAR_FN.search(raw_ease)
+                    if ln:
+                        record_token(ease_locs, f'linear({norm_fn_args(ln.group(1))})', path, raw, obj_start + m.start())
                 else:
-                    record_token(ease_locs, JS_EASE_MAP.get(raw_ease, raw_ease.lower()), path, raw, obj_start + m.start())
+                    record_token(ease_locs, JS_EASE_MAP.get(raw_ease, low), path, raw, obj_start + m.start())
     return results
 
 
@@ -883,7 +1016,7 @@ def check(paths, hygiene=False, check_assets=False, max_image_kib=400, save_base
             if css_text:
                 results += check_css_motion(css_text, path, raw, motion_budget, dur_locs, ease_locs, collect_motion)
             if suffix in MARKUP:
-                results += check_tailwind_motion(text, path, raw, motion_budget, dur_locs, ease_locs, collect_motion)
+                results += check_tailwind_motion(text, suffix, path, raw, motion_budget, dur_locs, ease_locs, collect_motion)
             if suffix in ('.tsx', '.jsx'):
                 results += check_js_motion(text, path, raw, motion_budget, dur_locs, ease_locs, collect_motion)
         if suffix in MARKUP:

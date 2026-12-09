@@ -154,7 +154,8 @@ extra warning checks: `--hygiene` (placeholder residue, dead forms, missing `<im
 unmuted autoplay `<video>`, missing `<html lang>`, duplicate/identical title and description),
 `--check-assets` with `--max-image-kib` (default `400`, raster header and size-budget checks),
 `--motion-budget <ms>` (project-supplied budget; infinite loops exempt; spring settle estimate),
-and `--save-baseline` / `--baseline` (CSS `font-family` and non-pill `border-radius` drift).
+and `--save-baseline` / `--baseline` (CSS `font-family` and non-pill `border-radius` drift;
+also tracks motion durations and easings via `motion-token-drift`).
 The report lists skipped files, and counts raw controls beside shared ones, which shows drift
 worth tidying.
 
