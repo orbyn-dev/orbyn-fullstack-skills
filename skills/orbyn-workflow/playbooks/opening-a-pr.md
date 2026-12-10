@@ -31,6 +31,7 @@ receipt. A bug issue describes the affected behavior and reproduction; the fix P
 describes the correction and validation. Keep candidate success out of the issue
 by default unless a proposed-fix discussion is requested or required by the target.
 
+For a queue rather than a single PR, use [landing steward](landing-steward.md).
 
 ## State the benefit before publication
 
