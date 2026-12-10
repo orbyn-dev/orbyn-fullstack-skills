@@ -19,6 +19,13 @@ or a comment whose tool consumes it is not automatically cosmetic. Inspect actua
 callers and project conventions. Retain failed results; do not add a path filter
 just to conceal an observed failure or call skipped tests passing.
 
+Classify the change before selecting checks: the
+[approval policy's change classes](../../orbyn-workflow/references/approval-policy.md#change-classes)
+name the extra evidence each class needs, and an unknown class gets broad checks.
+Keep the selector simple. A new gate must catch a real past miss and permit a safe
+neighbour; retire a gate only when its risk is gone; one that never fired is not dead
+([diff review](../../interrogate/references/diff-review.md#3-match-the-rules-to-each-group)).
+
 ## Designate gates for the feature worktree
 
 Creating a branch/worktree or implementing a feature does not itself require a
