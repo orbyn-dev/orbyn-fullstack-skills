@@ -9,7 +9,7 @@ line that mattered is missed.
 - **Answer first.** The first line is the result, the decision or the question.
 - **Fragments and bullets are fine.** Full sentences are not required. One fact per bullet.
 - **Only what the reader needs to act.** Leave out how you got there: chronology,
-  repair rounds, retries, tool calls, alternatives you dropped.
+  repair rounds, retries, tool calls, alternatives you dropped, reasoning narration.
 - **Do not repeat what the page already shows.** CI results, the diff, commit lists,
   the title, the template's own questions.
 - **Numbers and names over adjectives.** "3 tests fail on Windows", not "some

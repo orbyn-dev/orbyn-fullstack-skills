@@ -118,6 +118,7 @@ dispatching or reviewing a child, and before a commit or push.
 - Never poll a background job or child (`sleep`, `ps`, `pgrep`, `top`); [wait without polling](references/waiting.md).
 - For substantial work, write the [answer key](references/answer-key.md) first; the worker gets the outcome only.
 - Inspect returned artifacts and diff; a delegate's summary is evidence. The lead writes the final assessment.
+- Long run: [execution economy](references/execution-economy.md).
 
 ## Verify and deliver
 
