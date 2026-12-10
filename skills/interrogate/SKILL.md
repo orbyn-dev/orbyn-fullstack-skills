@@ -27,6 +27,18 @@ file, related files reviewed together, rules matched to file types, a location
 check on every finding and a [fact check](references/diff-review/fact-check.md)
 that removes only findings the diff proves wrong. The report leads with coverage.
 
+## Measure review against outcomes
+
+Keep a private [outcome corpus](references/outcome-corpus.md) of changes that
+caused an incident, revert, fix-forward, blocked canary or public issue, plus safe
+changes a gate wrongly blocked.
+
+- Replay each escaped change through the current checklist or check, without using the outcome as a hint.
+- Record caught or missed per replay; report the catch rate as `caught / (caught + missed)` with its denominator.
+- Count safe-blocked changes separately as false positives; they never enter the catch rate.
+- Add or tighten one checklist item that flags the original diff, then replay and report the new rate.
+- Treat a review comment as a lead, not a label; only an outcome or recurrence justifies a corpus row and, later, a lesson.
+
 ## Paraphrase a document first
 
 When the candidate is a design, spec or plan, restate in your own words what it
