@@ -31,6 +31,15 @@ Finding `tm:T1`: a revoked share link keeps streaming to a recipient who connect
 
 The corrected patch rechecks the link on each frame and closes the stream on revoke. The ledger adds the alternate-path test (connected then revoked) beside the reported-trigger test and the authorized-reader control. The lesson is step 6: a trigger passing proves one path.
 
+## Expedited security fixes
+
+A security owner may approve a fast lane for an accepted finding: targeted checks on
+the reported trigger, its alternate path and one legitimate control. **Stage-four
+verification still gates the handback; the fast lane adds post-merge verification.**
+No verification is skipped, and no human-only compliance approval is relaxed. Record
+the approval with the receipt fields in the
+[approval policy](../orbyn-workflow/references/approval-policy.md#expedited-paths).
+
 ## Ownership
 
 Patches are written by the `security_engineer` role at lead tier, and a fresh `security_verifier` at lead tier verifies them. Preserve unrelated work and candidate provenance. Findings from a private threat model or audit are sensitive: keep them in the run folder and the ledger, and do not paste them into public issues, commits or pull requests. Follow [project instructions and scope](../orbyn-workflow/references/project-policy.md#scope-and-evidence) for testing and delivery scope.

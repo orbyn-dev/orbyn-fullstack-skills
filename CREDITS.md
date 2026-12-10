@@ -58,6 +58,7 @@ bundled, and they may carry other licences. Generated from `provenance.json` by
 | [google/eng-practices](https://github.com/google/eng-practices) | Google Engineering Practices contributors | See source | orbyn-workflow, unslop |
 | [google/skills](https://github.com/google/skills) | Google LLC (google/skills, migrate-to-rust) | Apache-2.0 | rust-migration |
 | https://aclanthology.org/2024.eacl-demo.16/ | RAGAs, EACL 2024 | See source | orbyn-ai-application |
+| https://claude.dev/blog/our-prs-doubled-every-45-days/ | Mohamed Hegazy (claude.dev) | See source | architect, orbyn-ci-design, orbyn-security-remediation, orbyn-workflow |
 | https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-nano-banana | Google Cloud (Nano Banana prompting guide) | See source | orbyn-ui-design |
 | https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-veo-3-1 | Google Cloud (Veo 3.1 prompting guide) | See source | orbyn-ui-design |
 | https://design-system.service.gov.uk/components/back-link/ | GOV.UK back link | Unverified; review only, no copied material | orbyn-ui-design |

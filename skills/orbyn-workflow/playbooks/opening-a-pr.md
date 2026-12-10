@@ -93,12 +93,16 @@ Every PR says, in a line each, using the target's own template fields when it ha
   wrote it. Low: docs, tests, isolated internals, behind a flag. Medium: ordinary
   behavior change with tests. High: data, money, auth, security, migrations, public
   APIs, CI or release workflows, or anything hard to undo. Name who or what is affected.
+  The risk level is a label; the [approval policy](../references/approval-policy.md#default-matrix)
+  maps it to required evidence and approvers.
+- **Decision:** `none`, `reversible` or `owner decision`, and what the decision changes
+  ([expedited paths](../references/approval-policy.md#expedited-paths)).
 - **How to undo:** revert the merge commit, turn off a flag, or the exact steps when a
   plain revert is not enough (data written, a migration, a published release).
 
-Some paths always need a person, whatever the risk level: the target's CODEOWNERS and
-sensitive paths such as auth, billing, CI workflows and release. Follow the target's
-rules for how many approvals each level needs. An agent's review or approval never
+Some paths always need a person, whatever the risk level: the human-only paths in
+the [approval policy](../references/approval-policy.md#default-matrix). Follow the
+target's rules for how many approvals each level needs. An agent's review or approval never
 fills a slot that calls for a human, and an approval covers only the commit it saw.
 Prefer small, reversible changes: when undo is hard, say so and ask for a human review
 instead of a quick approval.
