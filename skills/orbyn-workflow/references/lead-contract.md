@@ -483,12 +483,25 @@ before scaling parallel workers.
   independent.
 - **Rounds.** Fix or answer every `important` finding, then re-review only the new
   diff; stop after three rounds.
+- **Proportional review.** Review finished work at the boundaries named in
+  [execution economy](execution-economy.md#review-at-boundaries), not every tool
+  call.
+
+## Tool selection
+
+For an ordinary read, search or edit, use the host's general tool unless a
+specialized tool enforces a permission, approval or structured-output boundary, the
+workflow requires it, or the project's search guidance prefers it. A tool that only
+wraps the same action in ceremony is not required. This section changes no
+delegation, verification, review or accounting step.
 
 ## Verify
 
 The lead performs verification proportional to the changed contract and inspects
-its results. An implementation request includes appropriate local checks unless
-explicitly excluded; respect consumer limits and separate external effects.
+its results. Verify the finished artifact once at its delivered head
+([execution economy](execution-economy.md#verify-once-at-the-head)). An
+implementation request includes appropriate local checks unless explicitly
+excluded; respect consumer limits and separate external effects.
 Documentation needs document/link checks rather than product builds. When runtime
 or surface evidence is unavailable or excluded, report that limit explicitly.
 

@@ -7,6 +7,13 @@ Use the existing task record, plan or tracker for goal, exclusions, endpoint,
 items/dependencies, current owners, exact candidate heads, evidence, resources and
 pending human decisions. Preserve the requested completion predicate through stalls.
 
+Budget the run before dispatch: estimate tokens and wall-clock time, keep a
+checkpoint with the current goal, candidate heads, evidence and next action, and
+continue through a permitted handoff before either limit
+([execution economy](../references/execution-economy.md#budget-the-context)). Near
+the time limit, stop starting new slices and report unfinished items instead of
+truncating the work.
+
 ## Select ready work
 
 **Pre-run readiness.** Before dispatching a multi-unit queue, run a read-only

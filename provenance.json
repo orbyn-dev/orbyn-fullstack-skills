@@ -3364,6 +3364,12 @@
           "credit": "Mohamed Hegazy (claude.dev)",
           "source": "https://claude.dev/blog/our-prs-doubled-every-45-days/",
           "relationship": "reviewed-inspiration (observed 2026-12-10); independently authored approval-policy, reapproval, expedited-path, outcome-corpus, evidence-ranking and landing-steward guidance; ideas only, no text copied"
+        },
+        {
+          "credit": "Not stated (user-supplied screenshot)",
+          "source": "Screenshot supplied in chat, 2026-12-10; no author or licence stated",
+          "relationship": "reviewed-inspiration (observed 2026-12-10); independently authored execution-economy guidance; ideas only, no text imported",
+          "license": "Not stated"
         }
       ],
       "incorporated_material": [
@@ -4150,6 +4156,13 @@
           "effort": "default",
           "date": "2026-12-10",
           "scope": "Added landing-steward, delivery-flow metric and staged gate-adoption guidance"
+        },
+        {
+          "tool": "OpenCode",
+          "model": "deepseek-v4.1-flash-free",
+          "effort": "default",
+          "date": "2026-12-10",
+          "scope": "Added execution-economy guidance for verify-once, boundary review, decision reporting, goal-directed order, tool selection, context budgets, run pacing and proportional checks"
         }
       ]
     },
@@ -4956,6 +4969,12 @@
           "source": "https://github.com/google/eng-practices/blob/3bb3ec25b3b0199f4940b1aa75f0ac5c5753301c/review/reviewer/looking-for.md",
           "revision": "3bb3ec25b3b0199f4940b1aa75f0ac5c5753301c",
           "relationship": "reviewed-inspiration; independently authored review feedback or source rationale guidance and synthetic development cases; no upstream text or code imported"
+        },
+        {
+          "credit": "Not stated (user-supplied screenshot)",
+          "source": "Screenshot supplied in chat, 2026-12-10; no author or licence stated",
+          "relationship": "reviewed-inspiration (observed 2026-12-10); independently authored short-by-default reasoning-narration guidance; ideas only, no text imported",
+          "license": "Not stated"
         }
       ],
       "reviewed_sources": [
@@ -5040,6 +5059,13 @@
           "effort": "high",
           "date": "2026-12-06",
           "scope": "Add Scope and owners cross-link from unslop to orbyn-setup/references/prune-instructions.md for agent-facing instruction pruning and blinded ablation"
+        },
+        {
+          "tool": "OpenCode",
+          "model": "deepseek-v4.1-flash-free",
+          "effort": "default",
+          "date": "2026-12-10",
+          "scope": "Added reasoning narration to the short-by-default exclusions"
         }
       ]
     },

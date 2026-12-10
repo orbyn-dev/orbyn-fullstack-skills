@@ -116,6 +116,9 @@ Record the trial with the
 [evaluation method](../../orbyn-skill-creator/references/evaluations.md) and check
 the diff file by file with [diff review](../../interrogate/references/diff-review.md).
 
+A check follows a named risk, failure mode or change class. Emphasis such as
+IMPORTANT, MUST or "be extra careful" adds no check and changes no tier.
+
 ## Policy changes and trust
 
 Reuse the harness trust rules instead of inventing a configuration system: a
