@@ -32,6 +32,15 @@ The store lives on this machine, unencrypted, outside Git. Recalled memory is a 
   in the project scope. Save it only on approval. When a later task finds a saved fact
   wrong, propose revising or forgetting it.
 
+### Evidence rank
+
+Rank the evidence before saving a lesson: an incident, revert or reproduced test
+outranks a repeated finding, which outranks a single review comment. A single
+subjective comment is a lead, not a saved lesson; require recurrence or an observed
+outcome, linked to the causing change in the project's
+[outcome corpus](../../interrogate/references/outcome-corpus.md). A comment alone
+creates no record.
+
 ## Agent-operated setup
 
 Honor existing exact-scope authorization and host restrictions. The default root is
