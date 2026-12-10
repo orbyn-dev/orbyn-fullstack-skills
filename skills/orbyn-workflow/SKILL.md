@@ -60,6 +60,7 @@ project: its maintainers own the design ([who owns the design](references/lead-c
 | Author reusable instructions | [Skill authoring](playbooks/authoring-a-skill.md) |
 | Compare prompt/skill behavior | [Evaluation](playbooks/eval.md) |
 | Autonomous task, PR queue, no-merge handoff, dependent stack, standing program | [Autonomous run](playbooks/autonomous-run.md) |
+| Keep a PR queue landing (review latency, batch size, merge queue) | [Landing steward](playbooks/landing-steward.md) |
 | Research, answers, writing, non-code work | [General task](playbooks/general-task.md) |
 | Resume or pause work | [Session pickup](playbooks/session-pickup.md), [Pause safely](playbooks/pause-safely.md) |
 | Large migration, staged delivery | [Multi-phase plan](playbooks/multi-phase-plan.md) |
