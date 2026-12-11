@@ -237,6 +237,23 @@ are finished and both validators pass. Otherwise record incomplete status, exact
 reason, affected candidates/units and next evidence needed. A finite audit cannot
 promise exhaustive absence of vulnerabilities.
 
+### Optional offline helpers
+
+Use the bundled standard-library helper for mechanical reconnaissance, diff
+packaging and citation/SARIF export without network access or target execution:
+
+```sh
+python3 scripts/audit_helpers.py deps --repo <target>
+python3 scripts/audit_helpers.py seeds --repo <target> [--max-commits 200]
+python3 scripts/audit_helpers.py diff-packet --repo <target> --base <ref> [--head HEAD] [--max-bytes 200000] [--include-tests] [--allow-truncate]
+python3 scripts/audit_helpers.py verify-citations --repo <target> --findings <findings.json> [--sarif] [--include-rejected]
+```
+
+These commands are strictly offline, read-only on `<target>`, make zero network
+requests and execute no target code or package hooks. Outputs from `deps` and
+`seeds` are heuristic leads only—never confirmed findings—and never replace
+reading the source and clearing the seven-question gate.
+
 ## 7. Verify a remediation
 
 A fresh verifier, never the author of the patch, checks each remediated finding

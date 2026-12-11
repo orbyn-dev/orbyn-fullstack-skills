@@ -32,7 +32,8 @@ NODE = shutil.which('node')
 REVISION = '2a94457c7bc63ffbc4a44ea50ae645ab8cee26bf'
 PINNED = ROOT/'orbyn-references/grim-prompter'/REVISION
 ARCHITECTURES = ['web', 'api', 'multi-tenant-saas', 'agentic-ai', 'rag', 'cicd-supply-chain',
-                 'cli-developer-tools', 'desktop', 'mobile', 'serverless', 'microservices', 'data-platform']
+                 'cli-developer-tools', 'desktop', 'mobile', 'serverless', 'microservices', 'data-platform',
+                 'native-binary']
 HELPERS = ['architecture-selector', 'method-selector', 'evidence-guide', 'model-challenger',
            'change-reviewer', 'tool-credential-boundaries', 'artifact-contract', 'method-notes',
            'privacy', 'privacy-gdpr', 'privacy-ccpa-cpra']
@@ -259,9 +260,12 @@ class RecordTests(unittest.TestCase):
     def test_manifest_lists_every_maintained_file_with_both_hashes(self):
         manifest = json.loads((RECORDS/'source-manifest.json').read_text())
         self.assertEqual(manifest['revision'], REVISION)
+        orbyn_original_bundle = {'references/threat-model/architectures/native-binary.md'}
         maintained = {p.relative_to(AUDIT).as_posix() for p in BUNDLE.rglob('*') if p.is_file()}
-        maintained |= {'references/threat-model.md', 'scripts/check_threat_model.py'}
+        maintained = (maintained | {'references/threat-model.md', 'scripts/check_threat_model.py'}) - orbyn_original_bundle
         self.assertEqual(set(manifest['files']), maintained)
+        for path in orbyn_original_bundle:
+            self.assertNotIn(path, manifest['files'])
         for name, entry in manifest['files'].items():
             self.assertEqual(sha256(AUDIT/name), entry['sha256'], name)
             if entry['relationship'] == 'maintained-adaptation':

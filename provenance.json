@@ -886,6 +886,13 @@
           "effort": "medium",
           "date": "2026-12-11",
           "scope": "Keep security steering files in scope and pin target threat models or security baselines to the base ref (<merge_base>) in references/diff-review.md"
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen (worker)",
+          "effort": "medium",
+          "date": "2026-12-11",
+          "scope": "Documented optional mechanical diff-packet and verify-citations helpers in references/diff-review.md"
         }
       ],
       "incorporated_material": [
@@ -5425,6 +5432,20 @@
           "effort": "medium",
           "date": "2026-12-11",
           "scope": "Add 3 clean-room niche vertical vuln-classes guides (firmware-and-hardware, smart-contracts-and-web3, ot-and-infra-protocols) and index them in vuln-classes.md"
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen (worker)",
+          "effort": "medium",
+          "date": "2026-12-11",
+          "scope": "Added offline mechanical audit and diff helpers (scripts/audit_helpers.py: deps, seeds, diff-packet, verify-citations [--sarif]), protocol.md documentation, and black-box tests"
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen (worker)",
+          "effort": "medium",
+          "date": "2026-12-11",
+          "scope": "Add clean-room memory-safety-and-binary vuln-class guide and original native-binary threat-model architecture checks; wire threat-boundaries, architecture-selector, vuln-classes index, grim-prompter manifest sha256, and security workflow tests"
         }
       ]
     },
