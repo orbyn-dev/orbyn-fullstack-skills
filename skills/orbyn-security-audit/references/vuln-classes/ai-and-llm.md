@@ -73,7 +73,6 @@ Use during an explicitly requested local source audit ([audit protocol](../proto
   - Guardrails wrap the unified transport client across streaming, retries, and fallbacks, evaluating canonical decoded text with no caller bypass flag.
   - Telemetry and provider exports strip secrets/PII, propagate tenant deletion, and exclude restricted data from training sinks.
   - Terminal and stored UI views strip ANSI control sequences and apply context-appropriate output encoding.
-  - Streaming aggregators and fallback model adapters run the identical guardrail interceptor used by primary synchronous calls.
 - **Fix:** apply deterministic policy checks uniformly across streaming, retry, and fallback paths, redact telemetry/training exports with retention parity, and strip ANSI escapes before terminal output.
 
 ## Source

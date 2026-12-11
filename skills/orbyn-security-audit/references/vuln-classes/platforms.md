@@ -55,8 +55,8 @@ Exposed debug endpoints, actuators and client-bundled environment variables belo
 
 - **Where it lives:** framework and proxy configuration files alongside route handlers:
   - **Next.js / Node / Express / Vite:** Next.js server actions and `images.remotePatterns`; Express with `NODE_ENV` unset (dev stack traces), default `MemoryStore` sessions, `cors({origin: true})`, and broad `trust proxy`; Vite `import.meta.env.DEV`/`PROD` vs `--mode` mismatches and `VITE_` public env inlining.
-  - **Django / Flask:** Django `ALLOWED_HOSTS=['*']`, `PickleSerializer` cookie sessions, `SECURE_PROXY_SSL_HEADER`, and `'autoescape': False`; Flask default/committed `SECRET_KEY`, `SESSION_COOKIE_SAMESITE=None` default, extension-gated autoescape (`.html`/`.htm`/`.xml`/`.xhtml`/`.svg` only), unbounded `MAX_CONTENT_LENGTH`, and over-counting `ProxyFix`.
-  - **Rails / Spring Boot / Laravel:** Rails `config.hosts` disabled in production, `:marshal` cookie serializer (`load_defaults < 7.0`), and `ActionController::API` lacking CSRF; Spring Boot Actuator `management.endpoints.web.exposure.include`, `spring.h2.console.enabled`, `csrf().disable()`, and `server.forward-headers-strategy`; Laravel `$guarded = []` and SpEL evaluation.
+  - **Django / Flask:** Django `ALLOWED_HOSTS=['*']`, `PickleSerializer` cookie sessions, `SECURE_PROXY_SSL_HEADER`, and `'autoescape': False`; Flask default/committed `SECRET_KEY`, `SESSION_COOKIE_SAMESITE=None` (omits `SameSite` by default), extension-gated autoescape (`.html`/`.htm`/`.xml`/`.xhtml`/`.svg` only), unbounded `MAX_CONTENT_LENGTH`, and over-counting `ProxyFix`.
+  - **Rails / Spring Boot / Laravel:** Rails `config.hosts` disabled in production, `:marshal` cookie serializer (`load_defaults < 7.0`), and `ActionController::API` lacking CSRF; Spring Boot Actuator `management.endpoints.web.exposure.include`, `spring.h2.console.enabled`, `csrf().disable()`, `server.forward-headers-strategy`, and SpEL evaluation; Laravel `$guarded = []`.
   - **nginx / Caddy / Envoy:** nginx `alias` missing trailing `/` (parent traversal), decoded `$uri` CRLF injection, `location` `add_header` dropping parent security headers, and `proxy_pass` with vs without URI normalization; Caddy directive sort order outside `route`, case-insensitive `path` matching, and unauthenticated `:2019` admin API; Envoy `normalize_path`/`merge_slashes` off by default, `ext_authz` `failure_mode_allow: true`, and `headers_with_underscores_action` admitting `x_user` alongside `x-user`.
 - **Proof:** attacker input or request routing reaching the unsafe default or misconfigured feature at `path:line`, pinned to the deployed framework/proxy version.
 - **False-positive traps:**
@@ -74,7 +74,7 @@ Exposed debug endpoints, actuators and client-bundled environment variables belo
   - Disabled verification only in tests or a local tool.
   - TLS terminated by a managed load balancer configured elsewhere; mark it unknown.
   - Early data (`0-RTT`) is gated strictly to replay-safe idempotent reads.
-- **Fix:** keep verification on in shared client setup, bind SNI and resumed TLS sessions to the target tenant/host, block 0-RTT on state-changing routes, set HSTS and secure cookies at the edge, strip identity headers from clients, and prefer standard authenticated protocols (TLS, Noise) over custom key exchange — or mutually sign the full handshake transcript with pinned long-term identity keys.
+- **Fix:** keep verification on in shared client setup, bind SNI and resumed TLS sessions to the target tenant/host, block 0-RTT on state-changing routes, set HSTS and secure cookies at the edge, strip identity headers from clients, and prefer standard authenticated protocols (TLS, Noise) over custom key exchange — or mutually sign the full handshake transcript (domain separator, both ephemeral keys, peer identities, and a fresh nonce or timestamp checked against bounded clock skew) with pinned long-term identity keys (e.g., Ed25519).
 
 ## Source
 

@@ -17,8 +17,7 @@ Use during an explicitly requested local source audit ([audit protocol](../proto
 - **Where it lives:** search/filter endpoints, ORM `include`/`expand` parameters, batch endpoints, and GraphQL schema execution before resolver dispatch.
 - **Proof:** at `path:line`, a caller supplies nested fields, repeated aliases, fragment spreads, large page sizes, or multi-item batch arrays that fan out into unbounded SQL joins, table scans, or N+1 downstream RPCs before any complexity or cost budget runs.
 - **False-positive traps:**
-  - A query-complexity analyzer resolves aliases, fragments, and list-size arguments upfront and rejects over-budget queries pre-execution.
-  - A pre-execution expanded-cost analyzer budgets aliases, fragments, and list multipliers (depth caps alone do not bound wide alias or batch fan-out).
+  - A pre-execution expanded-cost analyzer budgets aliases, fragments, and list multipliers upfront (depth caps alone do not bound wide alias or batch fan-out).
   - The endpoint is restricted to trusted internal operators and bounded by hard database statement timeouts.
 - **Fix:** calculate expanded query cost (counting aliases, fragments, list multipliers, and batch elements) before running resolvers, cap pagination/expansion globally, and enforce query timeouts.
 

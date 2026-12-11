@@ -85,7 +85,7 @@ Use during an explicitly requested local source audit ([audit protocol](../proto
   - Keyspace and lifetime make guessing infeasible, so show the arithmetic.
   - Identical responses mean no enumeration, and auth caches key on the full verified credential hash and resource scope.
   - CAPTCHA guards only a low-value action.
-- **Fix:** share per-account and per-source limits across challenge reissues without permanent third-party lockout, never accept raw stored hashes or under-keyed auth caches, resolve client IP from trusted proxy hops, and bind CAPTCHA server-side to the action.
+- **Fix:** share per-account and per-source limits across challenge reissues without permanent third-party lockout, never accept raw stored hashes or under-keyed auth caches, resolve client IP against a trusted proxy list by walking `X-Forwarded-For` from the right past verified proxy hops (never trusting the spoofable leftmost entry or blindly taking the single rightmost entry when multiple proxies sit in front or connections arrive directly), and bind CAPTCHA server-side to the action.
 
 ## WebAuthn, passkeys, and step-up auth
 
