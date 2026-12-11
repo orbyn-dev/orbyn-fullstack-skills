@@ -911,7 +911,7 @@
     "skills/orbyn-security-audit/references/vuln-classes/server-fetch-and-files.md": "90803ae1a59e35b4a9d053c04941dc5d7bf25329b2fdd202568a8e563c697f40",
     "skills/orbyn-security-audit/references/vuln-classes/state-and-logic.md": "81c40c57b1a1af8fc4b042cefbcf6a360a1124b6d8b724b2ed9058fceed6d23c",
     "skills/orbyn-security-audit/references/vuln-classes/supply-chain-and-release.md": "16b130db7a6382c81a964d798561e199bd2687625a70eb7358e3a48ebe917cff",
-    "skills/orbyn-security-audit/scripts/audit_helpers.py": "9c5e29f6e06dd346b3a647230410704b4104dd64619e369ec7188d5acebbc452",
+    "skills/orbyn-security-audit/scripts/audit_helpers.py": "d2bc7728365b465002197501b8d67574dc5aa89509f3e1f194c58189bce11ee7",
     "skills/orbyn-security-audit/scripts/check_threat_model.py": "fb011eaa3e5ce9972b34308deab6d6f976ee46a1b5cc19b73ab8b130e526c0a1",
     "skills/orbyn-security-audit/scripts/threats_to_ledger.py": "ef31eff798d916a380ad3fb93ecbc8f9ba8d3dfc4fe20ff2925bd8b4f0f905bc",
     "skills/orbyn-security-remediation/LICENSE": "b960a8c01d83aa48ed709780a5c9940f8e2861f2fdcdc8f931fbe3ece90a5e04",

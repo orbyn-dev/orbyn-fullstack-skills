@@ -31,7 +31,6 @@ MAX_INVARIANT_FILES = 100
 MAX_ROUTE_FILE_BYTES = 512 * 1024
 MAX_THREAT_MODEL_BYTES = 32 * 1024
 MAX_CITATION_ERRORS = 100
-MAX_GIT_OUTPUT_BYTES = 64 * 1024 * 1024
 
 EXIT_OK = 0
 EXIT_INVALID = 1
@@ -359,8 +358,8 @@ def _walk_repo_files(repo_root: str) -> Iterable[Tuple[str, str]]:
 # Subcommand 1: deps
 # ---------------------------------------------------------------------------
 
-def _strip_jsonc(text: str) -> str:
-    """Strip //, /* */ comments and trailing commas outside string literals."""
+def _strip_jsonc_comments(text: str) -> str:
+    """Strip // and /* */ comments outside string literals."""
     out: List[str] = []
     n = len(text)
     i = 0
@@ -386,11 +385,36 @@ def _strip_jsonc(text: str) -> str:
         elif ch == "/" and i + 1 < n and text[i + 1] == "*":
             end = text.find("*/", i + 2)
             i = n if end == -1 else end + 2
+        else:
+            out.append(ch)
+            i += 1
+    return "".join(out)
+
+
+def _strip_jsonc(text: str) -> str:
+    """Strip //, /* */ comments first, then trailing commas outside string literals."""
+    cleaned = _strip_jsonc_comments(text)
+    out: List[str] = []
+    n = len(cleaned)
+    i = 0
+    while i < n:
+        ch = cleaned[i]
+        if ch == '"':
+            j = i + 1
+            while j < n:
+                if cleaned[j] == "\\":
+                    j += 2
+                    continue
+                if cleaned[j] == '"':
+                    break
+                j += 1
+            out.append(cleaned[i : j + 1])
+            i = j + 1
         elif ch == ",":
             j = i + 1
-            while j < n and text[j].isspace():
+            while j < n and cleaned[j].isspace():
                 j += 1
-            if j < n and text[j] in ("}", "]"):
+            if j < n and cleaned[j] in ("}", "]"):
                 i += 1
             else:
                 out.append(ch)
@@ -421,19 +445,20 @@ def _parse_package_lock(text: str) -> List[Tuple[str, str, str]]:
                 out.append(("npm", name, version))
         return out
 
-    def _walk_deps(deps: Any) -> None:
+    stack: List[Any] = [data.get("dependencies")]
+    while stack:
+        deps = stack.pop()
         if not isinstance(deps, dict):
-            return
+            continue
         for name, val in deps.items():
             if not isinstance(val, dict):
                 continue
             ver = val.get("version")
             if isinstance(ver, str) and ver:
                 out.append(("npm", name, ver))
-            if "dependencies" in val:
-                _walk_deps(val["dependencies"])
-
-    _walk_deps(data.get("dependencies"))
+            nested = val.get("dependencies")
+            if isinstance(nested, dict):
+                stack.append(nested)
     return out
 
 
@@ -454,7 +479,7 @@ def _parse_package_json(text: str) -> List[Tuple[str, str, str]]:
 def _parse_pnpm_lock(text: str) -> List[Tuple[str, str, str]]:
     out: List[Tuple[str, str, str]] = []
     section: Optional[str] = None
-    pkg_re = re.compile(r"^ {2}['\"]?/?((?:@[^@/\s'\"]+/)?[^@\s'\":(]+)[@/]([0-9][^\s'\":(]*)")
+    pkg_re = re.compile(r"^ {2}['\"]?/?((?:@[^@/\s'\"]+/)?[^@/\s'\":(]+)[@/]([0-9][^\s'\":(/]*)")
     for line in text.splitlines():
         if line and not line[0].isspace() and not line.startswith("#"):
             section = line.split(":", 1)[0].strip()
@@ -463,8 +488,30 @@ def _parse_pnpm_lock(text: str) -> List[Tuple[str, str, str]]:
             continue
         m = pkg_re.match(line)
         if m:
-            out.append(("npm", m.group(1), m.group(2)))
+            ver = re.sub(r"_[A-Za-z@].*$", "", m.group(2))
+            out.append(("npm", m.group(1), ver))
     return out
+
+
+def _split_outside_quotes(header: str) -> List[str]:
+    parts: List[str] = []
+    buf: List[str] = []
+    quote: Optional[str] = None
+    for ch in header:
+        if quote is not None:
+            buf.append(ch)
+            if ch == quote:
+                quote = None
+        elif ch in ('"', "'"):
+            quote = ch
+            buf.append(ch)
+        elif ch == ",":
+            parts.append("".join(buf))
+            buf = []
+        else:
+            buf.append(ch)
+    parts.append("".join(buf))
+    return parts
 
 
 def _parse_yarn_lock(text: str) -> List[Tuple[str, str, str]]:
@@ -473,9 +520,12 @@ def _parse_yarn_lock(text: str) -> List[Tuple[str, str, str]]:
     ver_re = re.compile(r'^ {2}version:?\s+"?([^"\s]+)"?')
     for line in text.splitlines():
         if line and not line[0].isspace() and not line.startswith("#") and line.endswith(":"):
+            if line.startswith("__metadata:"):
+                current_names = []
+                continue
             header = line[:-1]
             names: List[str] = []
-            for part in header.split(","):
+            for part in _split_outside_quotes(header):
                 item = part.strip().strip('"').strip("'")
                 item = re.sub(r"@(?:npm:)?[^@]*$", "", item)
                 if item and item not in names:
@@ -557,6 +607,32 @@ def _parse_toml_array_deps(block: str) -> List[Tuple[str, str, str]]:
     return out
 
 
+def _strip_toml_comment(line: str) -> str:
+    """Strip the first unquoted # comment in linear O(N) time."""
+    in_single = False
+    in_double = False
+    escaped = False
+    for idx, ch in enumerate(line):
+        if in_double:
+            if escaped:
+                escaped = False
+            elif ch == "\\":
+                escaped = True
+            elif ch == '"':
+                in_double = False
+        elif in_single:
+            if ch == "'":
+                in_single = False
+        else:
+            if ch == '"':
+                in_double = True
+            elif ch == "'":
+                in_single = True
+            elif ch == "#":
+                return line[:idx]
+    return line
+
+
 def _parse_pyproject_toml(text: str) -> List[Tuple[str, str, str]]:
     out: List[Tuple[str, str, str]] = []
     section = ""
@@ -565,7 +641,7 @@ def _parse_pyproject_toml(text: str) -> List[Tuple[str, str, str]]:
     bracket_depth = 0
 
     for raw in text.splitlines():
-        no_comment = re.sub(r'#(?=(?:[^"\']*["\'][^"\']*["\'])*[^"\']*$).*$', "", raw)
+        no_comment = _strip_toml_comment(raw)
         stripped = no_comment.strip()
         if not stripped:
             continue
@@ -644,7 +720,7 @@ def _parse_cargo_toml(text: str) -> List[Tuple[str, str, str]]:
     dep_sec_re = re.compile(r"(?:^|\.)(?:dev-|build-|workspace\.)?dependencies$")
     named_dep_re = re.compile(r"^(?:dev-|build-|workspace\.)?dependencies\.([A-Za-z0-9_-]+)$")
     for raw in text.splitlines():
-        stripped = re.sub(r'#(?=(?:[^"\']*["\'][^"\']*["\'])*[^"\']*$).*$', "", raw).strip()
+        stripped = _strip_toml_comment(raw).strip()
         if not stripped:
             continue
         sec_m = re.match(r"^\[([^\]]+)\]\s*$", stripped)
@@ -745,6 +821,8 @@ def _parse_composer_lock(text: str) -> List[Tuple[str, str, str]]:
 
 
 def _parse_pom_xml(text: str) -> List[Tuple[str, str, str]]:
+    if re.search(r"<!(?:DOCTYPE|ENTITY)\b", text, re.I):
+        raise ValueError("DTD/ENTITY declarations disallowed")
     out: List[Tuple[str, str, str]] = []
     root = ET.fromstring(text)
     for elem in root.iter():
@@ -830,7 +908,7 @@ def run_deps(repo_root: str) -> Dict[str, Any]:
             continue
         try:
             entries = parser(text)
-        except (ValueError, ET.ParseError):
+        except (ValueError, ET.ParseError, RecursionError):
             manifests.append(rel)
             continue
 
@@ -1172,7 +1250,7 @@ def _is_secret_path(rel_path: str) -> bool:
     if not rel_path:
         return False
     parts = rel_path.replace("\\", "/").split("/")
-    if ".ssh" in parts:
+    if any(p.lower() == ".ssh" for p in parts):
         return True
     base = parts[-1]
     low = base.lower()
@@ -1284,6 +1362,12 @@ def _parse_numstat_z(raw: bytes) -> Dict[str, Tuple[Optional[int], Optional[int]
 
 
 def _read_base_threat_model(repo_root: str, merge_base: str) -> Optional[str]:
+    ls_proc = _run_git(repo_root, ["ls-tree", merge_base, "--", "THREAT-MODEL.md"])
+    if ls_proc.returncode != 0:
+        return None
+    line = ls_proc.stdout.strip()
+    if not (line.startswith("100644 blob ") or line.startswith("100755 blob ")):
+        return None
     proc = _run_git_bytes(repo_root, ["show", f"{merge_base}:THREAT-MODEL.md"])
     if proc.returncode != 0:
         return None
@@ -1299,15 +1383,23 @@ def run_diff_packet(
     include_tests: bool,
     allow_truncate: bool,
 ) -> Tuple[int, Dict[str, Any]]:
+    resolved_refs: Dict[str, str] = {}
     for ref in (base_ref, head_ref):
+        if not ref or ref.startswith("-") or any(ch.isspace() for ch in ref):
+            raise HelperInputError(f"invalid git ref {ref!r}")
         res = _run_git(repo_root, ["rev-parse", "--verify", "--quiet", f"{ref}^{{commit}}"])
-        if res.returncode != 0:
+        sha = res.stdout.strip()
+        if res.returncode != 0 or not re.fullmatch(r"[0-9a-f]{40,64}", sha):
             raise HelperInputError(f"cannot resolve git ref {ref!r} in {repo_root}")
+        resolved_refs[ref] = sha
 
-    mb_res = _run_git(repo_root, ["merge-base", base_ref, head_ref])
-    if mb_res.returncode != 0 or not mb_res.stdout.strip():
-        raise HelperInputError(f"cannot compute merge-base for {base_ref!r} and {head_ref!r}")
+    base_sha = resolved_refs[base_ref]
+    head_sha = resolved_refs[head_ref]
+
+    mb_res = _run_git(repo_root, ["merge-base", base_sha, head_sha])
     merge_base = mb_res.stdout.strip()
+    if mb_res.returncode != 0 or not re.fullmatch(r"[0-9a-f]{40,64}", merge_base):
+        raise HelperInputError(f"cannot compute merge-base for {base_ref!r} and {head_ref!r}")
 
     git_common = [
         "-c", "core.quotepath=off",
@@ -1318,10 +1410,10 @@ def run_diff_packet(
         "--no-textconv",
         "--no-color",
     ]
-    ns_proc = _run_git_bytes(repo_root, [*git_common, "--name-status", "-z", f"{merge_base}..{head_ref}"])
+    ns_proc = _run_git_bytes(repo_root, [*git_common, "--name-status", "-z", f"{merge_base}..{head_sha}"])
     if ns_proc.returncode != 0:
         raise HelperInputError("git diff --name-status failed")
-    num_proc = _run_git_bytes(repo_root, [*git_common, "--numstat", "-z", f"{merge_base}..{head_ref}"])
+    num_proc = _run_git_bytes(repo_root, [*git_common, "--numstat", "-z", f"{merge_base}..{head_sha}"])
     if num_proc.returncode != 0:
         raise HelperInputError("git diff --numstat failed")
 
@@ -1330,14 +1422,24 @@ def run_diff_packet(
 
     included: List[Dict[str, Any]] = []
     excluded: List[Dict[str, Any]] = []
+    secret_paths: Set[str] = set()
+    all_paths: Set[str] = set()
 
     for entry in sorted(entries, key=lambda e: e["path"] or ""):
         path = entry["path"] or ""
         old_path = entry["old_path"]
+        if path:
+            all_paths.add(path)
+        if old_path:
+            all_paths.add(old_path)
         status = entry["status"] or "M"
         added, deleted, is_binary = stats.get(path, (None, None, False))
 
         if _is_secret_path(path) or (old_path and _is_secret_path(old_path)):
+            if path:
+                secret_paths.add(path)
+            if old_path:
+                secret_paths.add(old_path)
             excluded.append({"path": path, "status": status, "reason": "secret"})
             continue
         if status == "D":
@@ -1367,11 +1469,7 @@ def run_diff_packet(
 
     base_threat_model = _read_base_threat_model(repo_root, merge_base)
 
-    secret_excludes = [
-        f":(exclude,literal){item['path']}"
-        for item in excluded
-        if item.get("reason") == "secret" and item.get("path")
-    ]
+    secret_excludes = [f":(exclude,literal){p}" for p in sorted(secret_paths)]
     patches: List[Dict[str, Any]] = []
     truncated_files: List[str] = []
     total_bytes = 0
@@ -1384,7 +1482,15 @@ def run_diff_packet(
             truncated_files.append(path)
             continue
 
-        if old_path or secret_excludes:
+        target_paths = {p for p in (path, old_path) if p}
+        child_excludes = [
+            f":(exclude,literal){other}"
+            for other in sorted(all_paths)
+            if other not in target_paths and any(other.startswith(tp + "/") for tp in target_paths)
+        ]
+        extra_excludes = sorted(set(secret_excludes) | set(child_excludes))
+
+        if old_path or extra_excludes:
             pathspecs = [f":(literal){path}"]
             if old_path:
                 pathspecs.insert(0, f":(literal){old_path}")
@@ -1395,13 +1501,13 @@ def run_diff_packet(
                 "--no-ext-diff",
                 "--no-textconv",
                 "--no-color",
-                f"{merge_base}..{head_ref}",
+                f"{merge_base}..{head_sha}",
                 "--",
                 *pathspecs,
-                *secret_excludes,
+                *extra_excludes,
             ]
         else:
-            diff_args = [*git_common, f"{merge_base}..{head_ref}", "--", path]
+            diff_args = [*git_common, f"{merge_base}..{head_sha}", "--", path]
 
         diff_proc = _run_git_bytes(repo_root, diff_args)
         if diff_proc.returncode != 0:
@@ -1458,22 +1564,18 @@ def _is_safe_rel_path(value: Any) -> bool:
 def _count_lines_bytes(raw: bytes) -> int:
     if not raw:
         return 0
-    lines = 0
-    last = 0x0A
-    for b in raw:
-        if b == 0x0D or (b == 0x0A and last != 0x0D):
-            lines += 1
-        last = b
-    return lines if last in (0x0A, 0x0D) else lines + 1
+    return raw.count(b"\n") + raw.count(b"\r") - raw.count(b"\r\n") + (0 if raw[-1] in (10, 13) else 1)
 
 
 def _inspect_source_lines(repo_root: str, rel_path: str) -> Tuple[Optional[int], Optional[str]]:
     if not _is_safe_rel_path(rel_path):
         return None, f"unsafe repository-relative path {rel_path!r}"
-    candidate = os.path.join(repo_root, *rel_path.split("/"))
-    if os.path.islink(candidate):
-        return None, f"source path {rel_path!r} must not be a symbolic link"
-    resolved = os.path.realpath(candidate)
+    current = repo_root
+    for part in rel_path.split("/"):
+        current = os.path.join(current, part)
+        if os.path.islink(current):
+            return None, f"source path {rel_path!r} must not traverse a symbolic link"
+    resolved = os.path.realpath(current)
     if not _is_contained(repo_root, resolved):
         return None, f"source path {rel_path!r} resolves outside repository root"
     if not os.path.exists(resolved):

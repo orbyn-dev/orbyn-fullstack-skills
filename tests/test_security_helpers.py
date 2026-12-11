@@ -10,6 +10,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -208,6 +209,68 @@ class DepsTests(unittest.TestCase):
         }
         self.assertTrue(expected.issubset(hits), expected - hits)
 
+    def test_lockfile_edge_cases_toml_xml_and_deep_json(self):
+        # 1. bun.lock comment between trailing comma and }
+        (self.repo / "bun.lock").write_text(
+            '{\n  "packages": {\n    "sharp": ["sharp@0.33.2", "", {}, ""], // trailing\n  }, // end\n}\n',
+            encoding="utf-8",
+        )
+        # 2. yarn.lock __metadata header + quoted range comma
+        (self.repo / "yarn.lock").write_text(
+            '__metadata:\n  version: 8\n\n'
+            'js-yaml@">=4.0.0, <5.0.0":\n  version: 4.1.0\n',
+            encoding="utf-8",
+        )
+        # 3. pnpm-lock.yaml v5/v6 peer-dep paths
+        (self.repo / "pnpm-lock.yaml").write_text(
+            "lockfileVersion: '5.4'\npackages:\n"
+            "  /@xmldom/xmldom/0.8.11/react@18.0.0:\n    resolution: {}\n"
+            "  /marked/12.0.0_peer@1.0.0:\n    resolution: {}\n",
+            encoding="utf-8",
+        )
+        # 4. TOML apostrophe in comment + 15KB # line (linear O(N) check)
+        huge_comment = "#" * 15000 + "'"
+        (self.repo / "pyproject.toml").write_text(
+            f"[tool.poetry.dependencies]\nlxml = \"5.0.0\" # don't break\n{huge_comment}\n",
+            encoding="utf-8",
+        )
+        (self.repo / "Cargo.toml").write_text(
+            f"[dependencies]\nserde_yaml = \"0.9.34\" # don't break\n{huge_comment}\n",
+            encoding="utf-8",
+        )
+        # 5. pom.xml with DTD/ENTITY rejected cleanly
+        (self.repo / "pom.xml").write_text(
+            '<!DOCTYPE foo [<!ENTITY a "lol">]>\n'
+            "<project><dependencies><dependency>"
+            "<groupId>org.yaml</groupId><artifactId>snakeyaml</artifactId><version>2.2</version>"
+            "</dependency></dependencies></project>\n",
+            encoding="utf-8",
+        )
+        # 6. Deeply nested 1200-level package-lock.json does not crash
+        deep_lock = '{"lockfileVersion": 1, "dependencies": '
+        deep_lock += '{"a": {"version": "1.0.0", "dependencies": ' * 1200
+        deep_lock += '{}' + '}}' * 1200 + '}'
+        (self.repo / "package-lock.json").write_text(deep_lock, encoding="utf-8")
+
+        t0 = time.monotonic()
+        res = run_cli("deps", "--repo", str(self.repo))
+        elapsed = time.monotonic() - t0
+        self.assertEqual(res.returncode, 0, res.stderr)
+        self.assertLess(elapsed, 10.0)
+        data = json.loads(res.stdout)
+
+        hits = {(h["ecosystem"], h["package"], h["version"], h["category"], h["manifest"]) for h in data["parser_hits"]}
+        self.assertIn(("npm", "sharp", "0.33.2", "image-media", "bun.lock"), hits)
+        self.assertIn(("npm", "js-yaml", "4.1.0", "yaml-toml-ini", "yarn.lock"), hits)
+        self.assertIn(("npm", "@xmldom/xmldom", "0.8.11", "html-xml", "pnpm-lock.yaml"), hits)
+        self.assertIn(("npm", "marked", "12.0.0", "markdown", "pnpm-lock.yaml"), hits)
+        self.assertIn(("pypi", "lxml", "5.0.0", "html-xml", "pyproject.toml"), hits)
+        self.assertIn(("cargo", "serde_yaml", "0.9.34", "yaml-toml-ini", "Cargo.toml"), hits)
+        # DTD pom.xml was refused without expanding entities
+        self.assertNotIn("pom.xml", {h["manifest"] for h in data["parser_hits"]})
+        self.assertIn("pom.xml", data["manifests"])
+        self.assertIn("package-lock.json", data["manifests"])
+
     def test_missing_repo_exits_two(self):
         res = run_cli("deps", "--repo", str(self.dir / "does-not-exist"))
         self.assertEqual(res.returncode, 2)
@@ -379,6 +442,56 @@ class DiffPacketTests(unittest.TestCase):
         self.assertEqual(res_allow.returncode, 0, res_allow.stderr)
         self.assertTrue(json.loads(res_allow.stdout)["truncated"])
 
+    def test_file_directory_rename_no_secret_or_child_leak_and_ssh_case(self):
+        repo2 = Path(self.tmp.name).resolve() / "repo_rename"
+        repo2.mkdir()
+        git(repo2, "init", "-q", "-b", "main")
+        (repo2 / "sub").mkdir()
+        (repo2 / "sub" / ".env").write_text("TOP_SECRET_RENAME_LEAK=12345\n", encoding="utf-8")
+        (repo2 / "cfg").write_text("base cfg\n", encoding="utf-8")
+        (repo2 / "THREAT-MODEL.md").mkdir()
+        (repo2 / "THREAT-MODEL.md" / "notes.txt").write_text("dir threat model\n", encoding="utf-8")
+        git(repo2, "add", ".")
+        git(repo2, "commit", "-q", "-m", "base")
+
+        git(repo2, "checkout", "-q", "-b", "pr")
+        git(repo2, "mv", "sub/.env", "moved.txt")
+        (repo2 / "sub").rmdir()
+        (repo2 / "sub").write_text("new regular file sub\n", encoding="utf-8")
+        git(repo2, "mv", "cfg", "cfg.old")
+        (repo2 / "cfg").mkdir()
+        (repo2 / "cfg" / "test_x.py").write_text("EXCLUDED_TEST_MARKER=1\n", encoding="utf-8")
+        (repo2 / ".SSH").mkdir()
+        (repo2 / ".SSH" / "config").write_text("IdentityFile SECRET_SSH_KEY_MARKER\n", encoding="utf-8")
+        git(repo2, "add", ".")
+        git(repo2, "commit", "-q", "-m", "pr rename and ssh")
+
+        res = run_cli("diff-packet", "--repo", str(repo2), "--base", "main")
+        self.assertEqual(res.returncode, 0, res.stderr)
+        self.assertNotIn("TOP_SECRET_RENAME_LEAK", res.stdout)
+        self.assertNotIn("SECRET_SSH_KEY_MARKER", res.stdout)
+        self.assertNotIn("EXCLUDED_TEST_MARKER", res.stdout)
+
+        data = json.loads(res.stdout)
+        self.assertIsNone(data["base_threat_model"])
+        excluded = {e["path"]: e["reason"] for e in data["excluded"]}
+        self.assertEqual(excluded["moved.txt"], "secret")
+        self.assertEqual(excluded[".SSH/config"], "secret")
+        self.assertEqual(excluded["cfg/test_x.py"], "test")
+        included = {i["path"] for i in data["included"]}
+        self.assertIn("sub", included)
+        self.assertIn("cfg.old", included)
+
+    def test_leading_dash_refs_rejected(self):
+        for flag in ("--base", "--head"):
+            args = ["diff-packet", "--repo", str(self.repo)]
+            if flag == "--base":
+                args += ["--base", "-badref"]
+            else:
+                args += ["--base", "main", "--head", "-badref"]
+            res = run_cli(*args)
+            self.assertEqual(res.returncode, 2)
+
 
 class VerifyCitationsTests(unittest.TestCase):
     def setUp(self):
@@ -510,6 +623,26 @@ class VerifyCitationsTests(unittest.TestCase):
         fpath4.write_text(json.dumps(findings), encoding="utf-8")
         res4 = run_cli("verify-citations", "--repo", str(self.repo), "--findings", str(fpath4))
         self.assertEqual(res4.returncode, 1)
+
+        # Invalid citations + --sarif must fail closed with exit 1 and no $schema
+        res_sarif_fail = run_cli("verify-citations", "--repo", str(self.repo), "--findings", str(fpath), "--sarif")
+        self.assertEqual(res_sarif_fail.returncode, 1)
+        sarif_fail_data = json.loads(res_sarif_fail.stdout)
+        self.assertFalse(sarif_fail_data["valid"])
+        self.assertNotIn("$schema", sarif_fail_data)
+
+        # Intermediate symbolic-link directory inside repo must be refused
+        real_dir = self.repo / "real_dir"
+        real_dir.mkdir()
+        (real_dir / "mod.py").write_text("x = 1\n", encoding="utf-8")
+        (self.repo / "linked_dir").symlink_to(real_dir)
+        findings = self._findings()
+        findings[0]["trace"][0]["file"] = "linked_dir/mod.py"
+        fpath5 = self.dir / "dir-symlink.json"
+        fpath5.write_text(json.dumps(findings), encoding="utf-8")
+        res5 = run_cli("verify-citations", "--repo", str(self.repo), "--findings", str(fpath5))
+        self.assertEqual(res5.returncode, 1)
+        self.assertFalse(json.loads(res5.stdout)["valid"])
 
     def test_symlinked_or_invalid_findings_exits_two(self):
         real_f = self.dir / "real.json"
