@@ -35,8 +35,8 @@ Use during an explicitly requested local source audit ([audit protocol](../proto
 
 ## Server-side template injection
 
-- **Where it lives:** calls that compile a template from a string (`render_template_string`, `Template(src)`, `Handlebars.compile(userText)`, `Velocity.evaluate`), user-editable email or notification templates, and preview endpoints.
-- **Proof:** attacker-controlled text becomes template source, not template data, at `path:line`, in an engine that permits expressions or object access, and the render runs on the server.
+- **Where it lives:** calls that compile a template from a string (`render_template_string`, `Template(src)`, `Handlebars.compile(userText)`, `Velocity.evaluate`), user- or tenant-editable email, notification, or rule/workflow expression configs, and preview endpoints.
+- **Proof:** attacker- or tenant-controlled text becomes template, rule, or expression source (not typed data) at `path:line`, in an engine or sandbox that permits object access, host-method invocation, or reflection on the server.
 - **False-positive traps:**
   - Input is passed only as a context variable to a fixed template file.
   - The double-brace syntax is evaluated by a client framework in the browser, which makes it a client-side issue.
@@ -68,15 +68,15 @@ Use during an explicitly requested local source audit ([audit protocol](../proto
 
 ## Command execution and code evaluation
 
-- **Where it lives:** shell calls (`exec`, `system`, `subprocess` with `shell=True`, backticks, `Runtime.exec` with a single string), `eval`, `Function`, dynamic `require` or import, script engines, and file writes into executable or interpreted locations.
-- **Proof:** attacker input reaches a shell string, an evaluated expression or a dynamically loaded module at `path:line`; or a write lands in a location the server later interprets.
+- **Where it lives:** shell calls (`exec`, `system`, `subprocess` with `shell=True`, backticks, `Runtime.exec` with a single string), `eval`, `Function`, dynamic `require` or import, script engines, Node `vm`/QuickJS/isolate realms, and file writes into executable or interpreted locations.
+- **Proof:** attacker input reaches a shell string, an evaluated expression, or a dynamically loaded module at `path:line`; a restricted `vm`/isolate realm receives host objects, callbacks, error objects, or module loaders reaching host constructors/prototypes without OS isolation; or a write lands in a location the server later interprets.
 - **False-positive traps:**
   - Arguments are passed as an array with no shell, and the binary is fixed.
-  - Input is matched to an allowlist.
+  - Input is matched to an allowlist, and restricted script execution runs inside an OS-confined process with a clean object graph and closed module map.
   - The evaluated code is a constant.
   - An upload directory is served as static content with no interpreter.
   - A file read or a reflected error is a different, smaller class.
-- **Fix:** call programs with argument arrays and fixed binaries, remove `eval` on input, and keep writable paths out of anything executed.
+- **Fix:** call programs with argument arrays and fixed binaries, remove `eval` on input, isolate untrusted scripts in OS sandboxes with zero host prototypes/callbacks, and keep writable paths out of anything executed.
 
 ## Argument injection
 
@@ -104,6 +104,25 @@ Use during an explicitly requested local source audit ([audit protocol](../proto
   dot-separated parts that each start with a letter or digit), pass `--` where the
   program supports it, and test `-x`, `--foo`, `.hidden` and `a..b`.
 
+## Export formulas, mail headers, format strings, and logs
+
+- **Where it lives:** CSV/XLSX spreadsheet exporters, SMTP/mail composition helpers, line-protocol writers, dynamic `format`/`sprintf` calls, and structured or plain-text loggers.
+- **Proof:** at `path:line`, untrusted data writes active spreadsheet formulas (`=`, `+`, `-`, `@`, even after leading whitespace or locale separators); injects CR/LF into email recipients, subjects, display names, or line commands; controls format-string placeholders that traverse object attributes (`{0.__class__...}`); or injects record boundaries, terminal control bytes, or colliding severity/source fields into structured logs.
+- **False-positive traps:**
+  - Exporters force string cell types or quote/prefix formula triggers consistently across whitespace and locale variants.
+  - Mail and header builders validate structured addresses and reject CR/LF after final decoding.
+  - Format strings are static constants, and loggers encode control bytes and keep fixed metadata keys immutable.
+- **Fix:** write literal string cells in exports, validate mail headers against CR/LF with structured builders, keep format strings constant, and sanitize or isolate untrusted log fields.
+
+## Canonical identifier collisions
+
+- **Where it lives:** account registration, username/email/slug normalization, lookup queries, cache keys, and case- or Unicode-folding comparisons.
+- **Proof:** at `path:line`, two components compare or store an identifier using different case-folding or Unicode normalization forms (e.g., NFC vs NFKC, ASCII lower vs locale case, trailing spaces), allowing a new or alternate spelling to collide with an existing principal, route, or cache entry.
+- **False-positive traps:**
+  - Registration, lookup, unique constraints, and cache keys all normalize once into one canonical ASCII/Unicode form at entry.
+  - Collisions affect only display labels while authority relies on immutable internal IDs.
+- **Fix:** canonicalize identifiers once with a consistent case-folding and Unicode form across registration, storage constraints, lookup, and caching.
+
 ## Source
 
-Adapted from Claude-BugHunter by elementalsouls (https://github.com/elementalsouls/Claude-BugHunter at 9ba66b1b3a7d84c501202a527cdc22b2051c5711; code MIT, content CC BY 4.0), rewritten for read-only source review. Licence: [claude-bughunter-LICENSE.txt](claude-bughunter-LICENSE.txt).
+Adapted from Claude-BugHunter by elementalsouls (https://github.com/elementalsouls/Claude-BugHunter at 9ba66b1b3a7d84c501202a527cdc22b2051c5711; code MIT, content CC BY 4.0), rewritten for read-only source review (licence: [claude-bughunter-LICENSE.txt](claude-bughunter-LICENSE.txt)), with export-formula, mail-CRLF, format-string, structured-log, `vm`-escape, tenant-rule, and canonical-identifier enrichments reviewed for ideas from [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) (MIT).

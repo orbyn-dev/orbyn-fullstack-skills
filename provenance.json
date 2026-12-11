@@ -879,6 +879,13 @@
           "effort": "default",
           "date": "2026-12-10",
           "scope": "Added outcome-corpus and review catch-rate replay guidance"
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen (worker)",
+          "effort": "medium",
+          "date": "2026-12-11",
+          "scope": "Keep security steering files in scope and pin target threat models or security baselines to the base ref (<merge_base>) in references/diff-review.md"
         }
       ],
       "incorporated_material": [
@@ -5111,9 +5118,9 @@
       "credit": "Cloudflare, Inc. (audit record tooling); Manicode Security (Grim Prompter threat-model adaptation); Orbyn adaptations by Anh Dang and contributors",
       "copyright": "Copyright (c) 2025-2026 Cloudflare, Inc.",
       "license": "MIT",
-      "source": "https://github.com/cloudflare/security-audit-skill/tree/c1c8a8c1471069fb0e188eeaff69b8e8db6564a8/skills/security-audit",
-      "revision": "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8",
-      "changes": "Orbyn-owned audit workflow, protocol and threat-boundary guide. Only the licensed record schema, validators and synthetic fixtures are retained as support files from the Cloudflare source. Threat-model mode adapts selected MIT Grim Prompter material: the read-only operating boundary, evidence guide, architecture and method selection, challenger, change reviewer, artifact contract, tool and shared-credential boundaries, twelve architecture checks, and the privacy review scope with condensed GDPR and CCPA/CPRA profiles, condensed into references/threat-model with per-file original and maintained hashes under references/upstream/grim-prompter. The 36 deep chains, the six privacy deep stages, the other-regimes screening profile, the data-inventory companion, 24 other quick prompts, 29 method prompts and all install or host-specific steps are excluded. Original additions: the threat-model checker and its privacy-object checks, the profile-loading rule, the threat-to-ledger converter, the join with the boundary guide, status words, run-folder and no-publication rules, the threat model, audit, remediation and verification workflow, and the verification protocol section.",
+      "source": "https://github.com/cloudflare/security-audit-skill/tree/b76cf16b6b6b9d386f37ca15dbc8b4d292c9a7f6/skills/security-audit",
+      "revision": "b76cf16b6b6b9d386f37ca15dbc8b4d292c9a7f6",
+      "changes": "Orbyn-owned audit workflow, protocol and threat-boundary guide. Only the licensed record schema, validators and synthetic fixtures are retained as support files from the Cloudflare source. Threat-model mode adapts selected MIT Grim Prompter material: the read-only operating boundary, evidence guide, architecture and method selection, challenger, change reviewer, artifact contract, tool and shared-credential boundaries, twelve architecture checks, and the privacy review scope with condensed GDPR and CCPA/CPRA profiles, condensed into references/threat-model with per-file original and maintained hashes under references/upstream/grim-prompter. The 36 deep chains, the six privacy deep stages, the other-regimes screening profile, the data-inventory companion, 24 other quick prompts, 29 method prompts and all install or host-specific steps are excluded. Original additions: the threat-model checker and its privacy-object checks, the profile-loading rule, the threat-to-ledger converter, the join with the boundary guide, status words, run-folder and no-publication rules, the threat model, audit, remediation and verification workflow, and the verification protocol section. Refreshed bundled Cloudflare validators to b76cf16b (validate-findings.cjs verbatim; validate-coverage-ledger.cjs with --skill-opt-in gate and self-contained test fixture); added 8 clean-room vuln-classes guides (cryptography, availability-and-resources, data-isolation-and-lifecycle, desktop-mobile-ipc, ai-and-llm, cloud-and-deployment, supply-chain-and-release, protocols-and-messaging) and enriched existing vuln-classes, platforms.md, threat-model/architectures, protocol.md and evidence-and-variants.md (reviewed for ideas only, MIT, observed 2026-12-11).",
       "incorporated_material": [
         {
           "source": "https://github.com/jmanico/grim-prompter/tree/2a94457c7bc63ffbc4a44ea50ae645ab8cee26bf",
@@ -5397,6 +5404,13 @@
           "effort": "medium",
           "date": "2026-12-07",
           "scope": "Vulnerability classes: unauthenticated ephemeral DH/X25519 handshakes, rooted tilde-strip suffixes and per-component non-following/openat path checks, and right-to-left trusted-proxy X-Forwarded-For resolution."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen (worker)",
+          "effort": "medium",
+          "date": "2026-12-11",
+          "scope": "Refresh Cloudflare audit validators to b76cf16b with --skill-opt-in ledger adaptation; expand vuln-classes (8 new guides and updates to existing guides/platforms.md), threat-model/architectures, protocol.md, evidence-and-variants.md and test_security_workflow.py"
         }
       ]
     },

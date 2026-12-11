@@ -4,14 +4,14 @@ Use during an explicitly requested local source audit ([audit protocol](../proto
 
 ## Account takeover paths
 
-- **Where it lives:** email and phone change, social sign-in that merges accounts by email, invitation acceptance, sign-up that can claim an address already on file, and support impersonation.
-- **Proof:** a path at `path:line` that changes an account's identity or credential without proof from its current owner: an email change with no reauthentication or confirmation to the old address, an external login linked by an unverified email claim, or an unverified sign-up later merged into an existing account.
+- **Where it lives:** email and phone change, social sign-in that merges accounts by email, invitation and referral acceptance, sign-up claiming an existing address, SCIM/deprovisioning handlers, password set/verify paths, and support impersonation.
+- **Proof:** a path at `path:line` that changes or retains account authority without proof: an email change missing reauthentication or old-channel confirmation; external login merged by unverified email; invite/referral acceptance skipping issuer authority recheck, taking role/target from request fields, or allowing self-referral; SCIM/offboarding failing to revoke every password, key, factor, device, session, and external link in one transaction; or divergent password normalization/length truncation across signup, change, admin reset, and login.
 - **False-positive traps:**
   - The change requires recent reauthentication (cite it).
   - The provider's email claim is accepted only when marked verified by a trusted issuer.
-  - The existing account must approve the link.
-  - Only the caller's own unverified account is affected.
-- **Fix:** bind identity changes to reauthentication and confirmation through the existing channel; link external identities by issuer and subject, never email.
+  - The existing account must approve the link, and deprovisioning atomically revokes all sessions, keys, and linked subjects.
+  - Only the caller's own unverified account is affected, and all password paths share one normalization and length policy.
+- **Fix:** bind identity changes to reauthentication and confirmation; link external identities by issuer and subject; recheck invite/referral issuer and consume once; apply identical password normalization everywhere; and revoke all credentials atomically on deprovision.
 
 ## Password reset
 
@@ -78,15 +78,35 @@ Use during an explicitly requested local source audit ([audit protocol](../proto
 
 ## Brute force, lockout and bot controls
 
-- **Where it lives:** login, OTP, reset-token, sign-up and voucher endpoints, rate-limit middleware and its keys, client-IP resolution and CAPTCHA verification calls.
-- **Proof:** a guessable-secret endpoint at `path:line` with no per-account attempt bound; a limiter keyed only on a client-settable value such as an untrusted forwarded-for header; a limit on one route but not its alias or older version; a CAPTCHA token never verified server-side, its result ignored, or not bound to the action.
+- **Where it lives:** login, OTP, reset-token, sign-up and voucher endpoints, rate-limit middleware and its keys, auth-result caches, client-IP resolution and CAPTCHA verification calls.
+- **Proof:** a guessable-secret endpoint at `path:line` with no per-account attempt bound; a limiter keyed only on a client-settable header, reset whenever a new challenge issues, or allowing unauthenticated third parties to trigger indefinite owner lockout; a verifier accepting a stored hash directly as proof or keying an auth-result cache without the full credential and target; or a CAPTCHA token unchecked or unbound to the action.
 - **False-positive traps:**
-  - A gateway enforces the limit (cite its config, or mark unknown).
+  - A gateway enforces the limit (cite its config, or mark unknown), and temporary lockouts back off or challenge without blocking legitimate recovery.
   - Keyspace and lifetime make guessing infeasible, so show the arithmetic.
-  - Identical responses mean no enumeration.
+  - Identical responses mean no enumeration, and auth caches key on the full verified credential hash and resource scope.
   - CAPTCHA guards only a low-value action.
-- **Fix:** per-account and per-source limits in the server, client-IP resolution against a trusted proxy list that walks `X-Forwarded-For` from the right past only verified trusted proxy hops (never trusting the spoofable leftmost entry, and never blindly taking the single rightmost entry when multiple proxies sit in front or connections arrive directly), and server-side CAPTCHA verification bound to the action.
+- **Fix:** share per-account and per-source limits across challenge reissues without permanent third-party lockout, never accept raw stored hashes or under-keyed auth caches, resolve client IP from trusted proxy hops, and bind CAPTCHA server-side to the action.
+
+## WebAuthn, passkeys, and step-up auth
+
+- **Where it lives:** passkey registration and assertion verifiers, account-discovery/linking callbacks, and step-up or reauthentication enforcement gates.
+- **Proof:** at `path:line`, WebAuthn registration or login skips checking server-issued challenge, RP ID, expected origin, `userHandle`, or policy-required user verification/presence (`UV`/`UP`), confuses credentials during passkey linking/discovery, or a step-up proof upgrades a session without binding to principal, current session, target action/resource, expiry, and single use across UI, API, batch, and resume paths.
+- **False-positive traps:**
+  - A maintained FIDO/WebAuthn library validates challenge, RP ID, origin, signature, `userHandle`, and `UV`/`UP` flags against stored session state.
+  - Passkey linking requires an active authenticated session and fresh user verification before attaching the credential.
+  - Step-up tokens record single-use consumption, narrow expiry, and exact operation/resource scope verified on every alternate route.
+- **Fix:** verify challenge, RP ID, origin, `userHandle`, and `UV`/`UP` via a standard WebAuthn verifier bound to the initiating session, and scope step-up tokens to one session, action, resource, and short single-use lifetime.
+
+## API keys, sender-constrained tokens, and device identity
+
+- **Where it lives:** API-key validators, revocation caches, DPoP / `cnf` / `jkt` proof verifiers, and device enrollment, attestation, claim, or factory-reset handlers.
+- **Proof:** at `path:line`, an API key reaches broader tenants, scopes, or environments than assigned, accepts prefix-only matching or publishable keys on secret endpoints, or outlives revocation in cache; a sender-constrained token (`cnf`/`jkt`) skips DPoP proof verification (bound key, method, canonical target URI, freshness, single-use `jti`) or falls back to plain bearer; or device enrollment/factory-reset trusts client-declared IDs/serials without attestation nonce/key proof or leaves prior-owner bindings active.
+- **False-positive traps:**
+  - API keys look up by prefix only to locate the record, then verify the full secret hash in constant time and enforce server-side scopes and short-TTL/invalidated revocation checks.
+  - DPoP proofs bind tightly to the canonical URI, method, `ath` token hash, and nonce/jti replay cache with plain-bearer fallback disabled.
+  - Factory reset and ownership transfer atomically wipe device keys and revoke previous-owner credentials in one transaction.
+- **Fix:** enforce server-side API-key scopes and constant-time full verification with immediate revocation; verify sender-constrained proofs on every route without bearer fallback; and bind attested device keys per unique bootstrap credential wiped on reset.
 
 ## Source
 
-Adapted from Claude-BugHunter by elementalsouls (https://github.com/elementalsouls/Claude-BugHunter at 9ba66b1b3a7d84c501202a527cdc22b2051c5711; code MIT, content CC BY 4.0), rewritten for read-only source review. Licence: [claude-bughunter-LICENSE.txt](claude-bughunter-LICENSE.txt).
+Adapted from Claude-BugHunter by elementalsouls (https://github.com/elementalsouls/Claude-BugHunter at 9ba66b1b3a7d84c501202a527cdc22b2051c5711; code MIT, content CC BY 4.0), rewritten for read-only source review (licence: [claude-bughunter-LICENSE.txt](claude-bughunter-LICENSE.txt)), with WebAuthn, API-key, DPoP, step-up, SCIM, and device-lifecycle enrichments reviewed for ideas from [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) (MIT).

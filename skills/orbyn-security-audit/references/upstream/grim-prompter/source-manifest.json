@@ -25,7 +25,7 @@
       ]
     },
     "references/threat-model/architectures/agentic-ai.md": {
-      "sha256": "0511ed660b931e25c4cc5d648761f68039e073cff832c7915d24c21341a01357",
+      "sha256": "1ccf4285e9859cad76a3df0bcb2c4be85f95e0060c3928e207eb73c865d79d6f",
       "source_path": "quick/agentic-ai.md",
       "original_sha256": "50496606ffa87de7667513ab44c8d1802b477bdaaaa0fffa1cb78f24d8f67ef9",
       "relationship": "maintained-adaptation"
@@ -49,7 +49,7 @@
       "relationship": "maintained-adaptation"
     },
     "references/threat-model/architectures/data-platform.md": {
-      "sha256": "38e105fca6a60a1462dad5f031df01a7c0d55e0d318e92585fffd73b710d7eff",
+      "sha256": "d79d7f34810ec11768f35e2afa81b96e2ae9c8f0753a8f3bcf601cd2ec9d2e98",
       "source_path": "quick/data-platform.md",
       "original_sha256": "cef6afe4f059cc9c90a61fc642034ac2ae55fb1264f70646aa3a0d00862eaa4f",
       "relationship": "maintained-adaptation"
@@ -73,7 +73,7 @@
       "relationship": "maintained-adaptation"
     },
     "references/threat-model/architectures/multi-tenant-saas.md": {
-      "sha256": "2a9f5a7555bf54db0212972c29489297d52d907d89799967d7916ddf41c1f022",
+      "sha256": "b8e9367b6106767fbcbca7d7ad75e4621f8eaf67197a47ef9a6a79334ffe38b9",
       "source_path": "quick/multi-tenant-saas.md",
       "original_sha256": "e39236b20431f7d3c77e5033773d0ffee1d3456edf044c993721d2794fc20ba7",
       "relationship": "maintained-adaptation"

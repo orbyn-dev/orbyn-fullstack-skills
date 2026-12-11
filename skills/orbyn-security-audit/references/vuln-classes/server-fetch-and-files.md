@@ -4,14 +4,14 @@ Use during an explicitly requested local source audit ([audit protocol](../proto
 
 ## Server-side request forgery (SSRF)
 
-- **Where it lives:** any server code that builds an outbound request from caller input: URL previews, webhook registration and delivery, import-from-URL, avatar or feed fetchers, PDF and HTML renderers (headless browsers, wkhtmltopdf), image proxies such as `/_next/image`, and RPC arguments that carry a host or URL. XML parsers that load external entities are covered under [XML external entities](injection.md#xml-external-entities).
-- **Proof:** trace the caller-controlled URL, host or path fragment to the HTTP client, socket or renderer call, and show what validation sits between them. An allowlist only counts if it checks the address the client actually connects to. Name the internal target the server could reach: cloud metadata, loopback admin ports, cluster services.
+- **Where it lives:** any server code that builds an outbound request from caller input: URL previews, webhook registration and delivery, import-from-URL, avatar or feed fetchers, PDF and HTML renderers (headless browsers, wkhtmltopdf) triggering derived subresource fetches, image proxies such as `/_next/image`, outbound HTTP clients attaching credentials/cookies/client certs across redirects and keepalive pools, and RPC arguments that carry a host or URL. XML parsers that load external entities are covered under [XML external entities](injection.md#xml-external-entities).
+- **Proof:** trace the caller-controlled URL, host or path fragment to the HTTP client, socket or renderer call, and show what validation sits between them: string-only allowlists failing to classify parsed binary IP addresses (missing IPv4-mapped/translated IPv6, zone IDs, or non-decimal IPv4 forms), DNS checks separate from the connected IP, derived subresource fetches inside headless renderers bypassing top-level URL checks, or redirects/pooled connections retaining `Authorization`, cookies, or client certificates across scheme/host/port changes. Name the internal target or leaked credential.
 - **False-positive traps:**
   - The URL is only parsed, logged or echoed in an error, and no network call follows on that path.
   - The fetch runs in the browser (`fetch` in client code), so it never leaves the server's network.
-  - The client is pinned to a fixed host and the input only picks a path on a public API.
-  - Egress is denied by configuration you can cite, such as a proxy with an allowlist or a network policy.
-- **Fix:** in one outbound-fetch helper, resolve the name, reject private, loopback, link-local and metadata ranges, then connect to that checked IP. Turn off automatic redirects or re-check every hop; a check before a second DNS lookup loses to rebinding.
+  - The client is pinned to a fixed host and strips credentials on cross-origin redirects and distinct pooled connections.
+  - Egress is denied (including renderer subresources) by request interception, an egress proxy allowlist, or a network policy you cite.
+- **Fix:** in one outbound-fetch helper, classify parsed binary addresses (covering IPv4-mapped/translated IPv6, zone IDs, and non-decimal forms), reject private/loopback/link-local/metadata ranges, pin the socket connection to the checked IP, intercept or isolate renderer subresources, and strip credentials on redirects or host/scheme/port changes.
 
 ## File upload
 
@@ -27,7 +27,7 @@ Use during an explicitly requested local source audit ([audit protocol](../proto
 ## Path traversal and local file inclusion
 
 - **Where it lives:** download and export endpoints, template or language selectors (`include`, `render(name)`), static-file handlers, log viewers, archive extraction (zip slip), and `path.join`, `Path.Combine` or `os.path.join` fed by request data.
-- **Proof:** show a request value reaching a filesystem read, write or include without being resolved and compared to a base directory. Absolute input is a separate case: `Path.Combine` and `os.path.join` drop the base when the second argument is absolute, and stripping `~/` can leave a rooted suffix (e.g., `~//etc/...`, `~/C:\...`) that replaces `$HOME` on `join`. On writes or extractions where the target does not yet exist, show leaf-only checks missing a symlinked parent directory. For inclusion, show the included file is executed, not just read.
+- **Proof:** show a request value reaching a filesystem read, write or include without being resolved and compared to a base directory. Check rooted/platform forms separately: `Path.Combine` and `os.path.join` drop the base on rooted input, stripping `~/` can leave a rooted suffix (`~//etc/...`, `~/C:\...`), and Win32 drive-relative, UNC share (`\\host\share`), device (`CON`, `NUL`, `\\.\`), extended-length (`\\?\`), or alternate-data-stream names bypass naive checks. On writes or extractions where the target does not yet exist, show leaf-only checks missing a symlinked parent directory. For inclusion, show the included file is executed, not just read.
 - **False-positive traps:**
   - A filter that blocks `../` text with a fixed error proves nothing in either direction; read what happens after it.
   - The value is checked against a fixed map of allowed names before use.
@@ -37,15 +37,16 @@ Use during an explicitly requested local source audit ([audit protocol](../proto
 
 ## Source and secret leaks
 
-- **Where it lives:** build and deploy output (`.map` files shipped to production, `.git` or `.env` inside the web root), web server configs that serve dotfiles or backups, framework debug consoles and actuator endpoints, OpenAPI documents describing internal routes, and client bundles that inline environment variables.
-- **Proof:** show the configuration or build step that places the file or value on a public path, and what it contains: a live credential, a signing key, internal routes that lack authorization. A secret in a bundle needs the variable's prefix rule or inlining step cited, such as `NEXT_PUBLIC_` or a `define` block.
+- **Where it lives:** build and deploy output (`.map` files shipped to production, `.git` or `.env` inside the web root), web server configs that serve dotfiles or backups, sensitive file/temp/backup creation (`umask`, `chmod` after `open`, `mkstemp`), framework debug consoles and actuator endpoints, OpenAPI documents describing internal routes, and client bundles that inline environment variables.
+- **Proof:** show the configuration or build step that places the file or value on a public path, or a secret/backup/export file created with permissive `umask` or `chmod`-after-write races under a shared or served directory, and what it contains: a live credential, a signing key, internal routes that lack authorization. A secret in a bundle needs the variable's prefix rule or inlining step cited, such as `NEXT_PUBLIC_` or a `define` block.
 - **False-positive traps:**
   - Publishable keys (maps, analytics, payment publishable keys) restricted by origin or scope are meant to be public; the finding is a missing restriction, not the key itself.
   - Source maps for open-source code reveal nothing new.
+  - Sensitive files are created atomically with `0600` permissions at open time inside a private directory (`0700`) with inherited ACLs cleared.
   - The debug endpoint is bound to localhost or a management port with its own authentication.
   - Scanner hits on example, test or revoked values.
-- **Fix:** exclude maps, dotfiles and backups at the build or server config, gate debug endpoints by profile and network, and move secrets to server-only configuration. Rotate any key that shipped.
+- **Fix:** exclude maps, dotfiles and backups at the build or server config, create sensitive files exclusively with restrictive mode and owner at open time on randomized temp paths before atomic rename, gate debug endpoints by profile and network, and move secrets to server-only configuration. Rotate any key that shipped.
 
 ## Source
 
-Adapted from Claude-BugHunter by elementalsouls (https://github.com/elementalsouls/Claude-BugHunter at 9ba66b1b3a7d84c501202a527cdc22b2051c5711; code MIT, content CC BY 4.0), rewritten for read-only source review. Licence: [claude-bughunter-LICENSE.txt](claude-bughunter-LICENSE.txt).
+Adapted from Claude-BugHunter by elementalsouls (https://github.com/elementalsouls/Claude-BugHunter at 9ba66b1b3a7d84c501202a527cdc22b2051c5711; code MIT, content CC BY 4.0), rewritten for read-only source review (licence: [claude-bughunter-LICENSE.txt](claude-bughunter-LICENSE.txt)), with redirect credential stripping, headless subresources, binary IP/DNS pinning, Win32/UNC paths, and atomic file creation permissions reviewed for ideas from [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) (MIT).

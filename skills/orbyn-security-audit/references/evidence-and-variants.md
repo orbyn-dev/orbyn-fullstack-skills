@@ -48,7 +48,9 @@ Name what the signal can and cannot show:
 
 A class with no factual check from source alone stays `needs_validation` with the
 missing fact named. It is not demoted to `rejected` or promoted to `confirmed` to make
-the report look finished.
+the report look finished. When reporting `NEEDS-VALIDATION` leads, group related
+hypotheses by the deciding owner check or question so owners can resolve linked
+items in a single verification step.
 
 ## Keep secrets and personal data out of evidence
 
