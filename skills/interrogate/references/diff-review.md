@@ -60,6 +60,10 @@ PR diff reviews, read any target threat model or security baseline from the
 **base ref** (`<merge_base>`) rather than the head branch so a change cannot
 weaken or exclude its own review scope.
 
+For range or PR diffs, `skills/orbyn-security-audit/scripts/audit_helpers.py diff-packet`
+builds a read-only, secret-filtered diff packet pinned to the base threat model,
+and `verify-citations` checks reported file/line anchors (optionally emitting SARIF 2.1.0).
+
 Open a ledger with one row per remaining file, keyed by `(path, status, layer)`,
 where `layer` is `staged`, `unstaged` or `untracked` in workspace mode and `commit`
 otherwise. A workspace can list one path twice: a staged and an unstaged edit, or a
