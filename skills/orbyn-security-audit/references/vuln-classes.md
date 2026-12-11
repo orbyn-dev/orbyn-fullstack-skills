@@ -22,5 +22,6 @@ and the fix at the owning boundary.
 | [availability and resources](vuln-classes/availability-and-resources.md) | Superlinear parsing, query and GraphQL fan-out, buffering and handle leaks, pre-auth and frame abuse, quotas and pool starvation, panics and deadlocks, retry storms, inference spend and teardown |
 | [data isolation and lifecycle](vuln-classes/data-isolation-and-lifecycle.md) | Pagination cursor binding, secondary references and polymorphic resolvers, composite keys and name reuse, metadata and staging leaks, crash dumps, policy tags and residency, warm snapshots, migration drift |
 | [desktop, mobile, and local IPC](vuln-classes/desktop-mobile-ipc.md) | Electron and WebView isolation, mobile intents and exported components, deep links and URI grants, mobile credentials and backups, biometrics and pinning, IPC peer auth, URL-scheme helpers, local discovery |
+| [memory safety and binary](vuln-classes/memory-safety-and-binary.md) | Bounds, integer arithmetic and representation, lifetime and concurrency, FFI/ABI seams, binary loading and runtime, WebAssembly/WASI hosts, OS kernel and privileged interfaces |
 
 `vuln-classes/` combines Claude-BugHunter adaptations (MIT code, CC BY 4.0 content) and clean-room guides reviewed for ideas from `cloudflare/security-audit-skill` (MIT); see each file's source note.

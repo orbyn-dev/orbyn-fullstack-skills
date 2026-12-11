@@ -4177,6 +4177,13 @@
           "effort": "default",
           "date": "2026-12-10",
           "scope": "Added execution-economy guidance for verify-once, boundary review, decision reporting, goal-directed order, tool selection, context budgets, run pacing and proportional checks"
+        },
+        {
+          "tool": "OpenCode",
+          "model": "gemini-4-hydrogen, gemini-4-neon",
+          "effort": "medium",
+          "date": "2026-12-11",
+          "scope": "Document Orbyn Team-mode Chief of Staff crew_delegate precedence over native engine subagents"
         }
       ]
     },
@@ -5425,6 +5432,13 @@
           "effort": "medium",
           "date": "2026-12-11",
           "scope": "Added offline mechanical audit and diff helpers (scripts/audit_helpers.py: deps, seeds, diff-packet, verify-citations [--sarif]), protocol.md documentation, and black-box tests"
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen (worker)",
+          "effort": "medium",
+          "date": "2026-12-11",
+          "scope": "Add clean-room memory-safety-and-binary vuln-class guide and original native-binary threat-model architecture checks; wire threat-boundaries, architecture-selector, vuln-classes index, grim-prompter manifest sha256, and security workflow tests"
         }
       ]
     },

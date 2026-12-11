@@ -13,7 +13,7 @@
       "relationship": "maintained-adaptation"
     },
     "references/threat-model/architecture-selector.md": {
-      "sha256": "6d74a1ff8332b1274d1a1e98bfbbef0e44b8fbedd268144de7a557b959c349ed",
+      "sha256": "4ca655ef77ddea1c6bb7582e2615da5aab750283fe1b7bbd44ba1f7ac606c98e",
       "source_path": "helpers/architecture-selector.md",
       "original_sha256": "cc77d0149be7a611982d07b81f80cd2bb03c29c8ce624923c88f390c705c1761",
       "relationship": "maintained-adaptation",
