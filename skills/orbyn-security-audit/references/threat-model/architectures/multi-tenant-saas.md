@@ -12,6 +12,8 @@ Use for tenant identity, shared services, data partitions, support access and te
 6. Tenant configuration against shared behaviour: trace a tenant setting to its consumers. Influence on another tenant needs a concrete shared dependency.
 7. Shared bottlenecks: queue depth, concurrency, expensive reports, storage. Ingress rate limits do not show worker fairness. Mark a quota implemented only on implementation evidence, and effective only on a passed, executed check.
 8. Onboarding, revocation, offboarding, retention and restore across records, caches, queued work and exports. A shared backup is not a leak by itself.
+9. Pagination cursors, composite keys and name reuse: bind cursors to tenant, principal, filter and sort across page 2+; encode cache/lock/storage keys unambiguously with resource type and tenant; and purge stale grants and caches before deleted slugs or tenant names can be reused.
+10. Warm workers and resumed snapshots: verify that pooled or snapshot-restored instances capture snapshots before tenant/secret init and reseed CSPRNGs, wipe scratch/memory caches and reload current policy before serving a new tenant.
 
 ## Scenario families
 

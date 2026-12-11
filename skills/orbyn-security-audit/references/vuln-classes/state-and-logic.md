@@ -46,6 +46,16 @@ Use during an explicitly requested local source audit ([audit protocol](../proto
   - Sandbox-only code paths excluded from production builds.
 - **Fix:** verify signatures and fetch authoritative state from the provider, apply each event idempotently, and write balance changes and ledger entries in one transaction.
 
+## Search oracles, outbound messaging, and aggregate read limits
+
+- **Where it lives:** search, filter, and sort handlers (`ORDER BY`, dynamic filters); SMS, email, push, and invitation senders; and list, profile, or export routes returning bulk records.
+- **Proof:** at `path:line`, a filter or sort over a hidden field reveals secret values or existence via result membership or ordering (search/sort oracle); a lower-trust route sends SMS/email/invites without checking recipient consent/verification or a cumulative per-actor, recipient, and template cap before enqueue across equivalent endpoints; or list/profile endpoints lack server-side page-size caps and cumulative per-actor bulk-read limits across equivalent routes.
+- **False-positive traps:**
+  - Queries filter and sort strictly over fields the caller is authorized to read.
+  - Outbound senders enforce verified recipient opt-in and a canonical per-actor/recipient cumulative budget before queuing.
+  - List endpoints enforce shared per-actor aggregate read quotas and identical minimized field projections across routes.
+- **Fix:** restrict search, filter, and sort fields to caller-authorized properties; check recipient consent and canonical per-actor/recipient caps before queuing messages; and enforce shared aggregate read budgets across equivalent list routes.
+
 ## Source
 
-Adapted from Claude-BugHunter by elementalsouls (https://github.com/elementalsouls/Claude-BugHunter at 9ba66b1b3a7d84c501202a527cdc22b2051c5711; code MIT, content CC BY 4.0), rewritten for read-only source review. Licence: [claude-bughunter-LICENSE.txt](claude-bughunter-LICENSE.txt).
+Adapted from Claude-BugHunter by elementalsouls (https://github.com/elementalsouls/Claude-BugHunter at 9ba66b1b3a7d84c501202a527cdc22b2051c5711; code MIT, content CC BY 4.0), rewritten for read-only source review (licence: [claude-bughunter-LICENSE.txt](claude-bughunter-LICENSE.txt)), with search-oracle, outbound-message, and aggregate-read-cap enrichments reviewed for ideas from [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) (MIT).

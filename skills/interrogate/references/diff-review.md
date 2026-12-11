@@ -53,6 +53,13 @@ Exclude a file only for one of these reasons, and record the reason:
 | `deleted` | Removed. Not reviewed, but its old side stays available as context, because a removed interface can still break callers. |
 | `too-large` | Too big to read at once. Write the diff to a file outside the repository with `--output=<absolute path>`, read it all in chunks, then delete it. If Git fails or times out, retry, then mark the row `skipped: <error>`. |
 
+Keep security steering files in scope—never drop `.github/` workflows (excluding
+issue and PR templates), `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `SKILL.md` or
+`CODEOWNERS` under generic documentation or configuration exclusions. In range or
+PR diff reviews, read any target threat model or security baseline from the
+**base ref** (`<merge_base>`) rather than the head branch so a change cannot
+weaken or exclude its own review scope.
+
 Open a ledger with one row per remaining file, keyed by `(path, status, layer)`,
 where `layer` is `staged`, `unstaged` or `untracked` in workspace mode and `commit`
 otherwise. A workspace can list one path twice: a staged and an unstaged edit, or a

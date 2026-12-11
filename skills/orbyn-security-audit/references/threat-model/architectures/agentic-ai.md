@@ -12,6 +12,8 @@ Use for a system where a model plans, remembers, delegates, calls tools and caus
 6. **External effects and recovery.** Tell apart: proposed, accepted, failed before effect, completed with lost response, unknown. Check repeats of the same intent, changed intent, concurrent recovery and cancellation races. An unknown result is not permission to retry.
 7. **Receiving API.** Tool-call authority differs from the API's resource authorization under the execution credential.
 8. **Protection.** Say what a sandbox, human review or tool protocol constrains for this path. None is a universal guarantee.
+9. **Compaction and filter parity.** Verify that history summarization, compaction, and provider adapters preserve segment provenance and untrusted labels, and that deterministic filters and tool policies apply across streaming, retry, and fallback-model paths.
+10. **Workspace configuration.** Check whether repository or workspace hooks, settings, and MCP server definitions run processes, widen capabilities, or alter endpoints/credentials prior to an explicit user trust decision.
 
 ## Scenario families
 

@@ -4,6 +4,8 @@ Use during an explicitly requested local source audit ([audit protocol](../proto
 
 ## GraphQL
 
+See also [protocols and messaging](protocols-and-messaging.md#graphql-dataloader-keys-and-federation-boundaries) and [query and GraphQL fan-out](availability-and-resources.md#query-and-graphql-fan-out).
+
 - **Where it lives:** resolvers, field and type directives (`@auth`), schema-level middleware, DataLoader batching, and server setup for introspection, depth, complexity and batching limits.
 - **Proof:** show a resolver for a sensitive field or mutation that loads by an argument id without checking the caller owns it, or that relies on a parent resolver's check that does not run on another path to the same type (a nested edge, a node lookup, a different query). For cost, show no depth or complexity limit and a resolver whose work grows with the query. For rate limits, show that a limit counted per HTTP request lets aliases or batched operations make many login, OTP or reset attempts in one request.
 - **False-positive traps:**
@@ -14,6 +16,8 @@ Use during an explicitly requested local source audit ([audit protocol](../proto
 - **Fix:** authorize in the data-access layer every resolver uses, and set depth, complexity and batch limits in server config.
 
 ## gRPC
+
+See also [protocols and messaging](protocols-and-messaging.md#rpc-interceptor-parity-and-streaming-authorization).
 
 - **Where it lives:** service implementations, interceptors, `.proto` files, reflection and health registration, grpc-gateway or JSON transcoding config, and proxies that set identity metadata.
 - **Proof:** show a method with side effects or sensitive reads that no auth interceptor covers (interceptors often apply per server or by method-name match), or a backend that trusts identity metadata a client or gateway can set.
@@ -35,60 +39,43 @@ Use during an explicitly requested local source audit ([audit protocol](../proto
 
 ## LLM and RAG features
 
-- **Where it lives:** prompt assembly, tool and function definitions, agent loops, retrieval queries against vector stores, ingestion pipelines, and code that renders or executes model output.
-- **Proof:** trace attacker-controlled text (a document, page, email, tool result) into the model context, then to a tool call or sink with an effect: a write, a fetch to a model-chosen URL, a Markdown image loading an external URL, unsanitized HTML, a shell or SQL string. For retrieval, show the query not filtered by tenant or document permissions. Use [tool credential boundaries](../threat-model/tool-credential-boundaries.md) for tool authority and the [RAG](../threat-model/architectures/rag.md) and [agentic AI](../threat-model/architectures/agentic-ai.md) checks.
-- **False-positive traps:**
-  - The model saying something it should not, with no tool, data or sink behind it.
-  - A "leaked system prompt" in a test transcript is usually made up; check the prompt source.
-  - Retrieval filtered by an ACL at query time in the store client.
-  - Output rendered as plain text.
-- **Fix:** enforce authorization in tools and retrieval, not in the prompt; treat model output as untrusted input at each sink.
+Moved to [AI and LLM systems](ai-and-llm.md); also pair with [RAG](../threat-model/architectures/rag.md), [agentic AI](../threat-model/architectures/agentic-ai.md), and [tool credential boundaries](../threat-model/tool-credential-boundaries.md).
 
 ## CI/CD
 
-- **Where it lives:** workflow files (`.github/workflows`, `.gitlab-ci.yml`, Jenkinsfiles), reusable actions, self-hosted runner config, OIDC trust policies, cache and artifact steps.
-- **Proof:** show fork or issue input reaching a privileged context: `pull_request_target` or `workflow_run` running PR code with secrets or a write token, or `${{ github.event.* }}` expanded into a `run:` script. Also: actions pinned by tag, not SHA, in jobs with secrets; broad `permissions`; secrets in logs or artifacts; OIDC trust accepting any branch.
-- **False-positive traps:**
-  - `pull_request_target` that checks out only the base ref and never builds, installs or runs PR code is safe; the trigger alone is not a finding.
-  - `pull_request` from forks runs without secrets.
-  - The expression is passed through `env:` and quoted in the shell.
-  - Untrusted fields used only in an `if:` condition.
-  - Masked, protected variables available only to protected branches.
-- **Fix:** split untrusted build from privileged steps, pass event data via environment variables, pin actions by SHA, and set least `permissions`. See [CI/CD supply chain](../threat-model/architectures/cicd-supply-chain.md).
+Moved to [supply chain and release](supply-chain-and-release.md); also pair with [CI/CD supply chain](../threat-model/architectures/cicd-supply-chain.md).
 
 ## Kubernetes and cloud config
 
-- **Where it lives:** manifests, Helm charts, Terraform and CloudFormation, IAM and bucket policies, RBAC roles and bindings, network policies.
-- **Proof:** cite the granting resource: a role with wildcard verbs or `secrets` access bound to a workload service account, privileged pods or a `hostPath` mount of the container socket, a public bucket principal, IAM wildcards on sensitive actions, or metadata reachable without IMDSv2 from a workload that fetches URLs.
-- **False-positive traps:**
-  - Read-only public buckets meant for public assets.
-  - A sample or dev overlay not used in deployment; cite which overlay ships.
-  - The token is not mounted (`automountServiceAccountToken: false`).
-  - An organization-level policy denies what the local file allows.
-- **Fix:** narrow the grant in the IaC that owns it, block public access at account level, require IMDSv2 and default-deny network policy.
+Moved to [cloud and deployment](cloud-and-deployment.md).
 
 ## Framework pitfalls
 
-Exposed debug endpoints, actuators and client-bundled environment variables belong to [source and secret leaks](server-fetch-and-files.md#source-and-secret-leaks).
+Exposed debug endpoints, actuators and client-bundled environment variables belong to [source and secret leaks](server-fetch-and-files.md#source-and-secret-leaks). Verify exact defaults against the lockfile or container image version before confirming.
 
-- **Where it lives:** Next.js server actions, route handlers and `images.remotePatterns`; Node object merges, `child_process` and Express `trust proxy`; Spring SpEL; Laravel `$fillable` or `$guarded`; ASP.NET ViewState and machine keys.
-- **Proof:** attacker input reaching the feature: a server action with no auth of its own (middleware-only checks miss other paths); request data merged so `__proto__` reaches shared state; a shell string built from input; `trust proxy` wide enough to spoof an IP check; SpEL parsed from input; `$guarded = []` on a model saved from the request; ViewState without MAC or with a committed machine key.
+- **Where it lives:** framework and proxy configuration files alongside route handlers:
+  - **Next.js / Node / Express / Vite:** Next.js server actions and `images.remotePatterns`; Express with `NODE_ENV` unset (dev stack traces), default `MemoryStore` sessions, `cors({origin: true})`, and broad `trust proxy`; Vite `import.meta.env.DEV`/`PROD` vs `--mode` mismatches and `VITE_` public env inlining.
+  - **Django / Flask:** Django `ALLOWED_HOSTS=['*']`, `PickleSerializer` cookie sessions, `SECURE_PROXY_SSL_HEADER`, and `'autoescape': False`; Flask default/committed `SECRET_KEY`, `SESSION_COOKIE_SAMESITE=None` (omits `SameSite` by default), extension-gated autoescape (`.html`/`.htm`/`.xml`/`.xhtml`/`.svg` only), unbounded `MAX_CONTENT_LENGTH`, and over-counting `ProxyFix`.
+  - **Rails / Spring Boot / Laravel:** Rails `config.hosts` disabled in production, `:marshal` cookie serializer (`load_defaults < 7.0`), and `ActionController::API` lacking CSRF; Spring Boot Actuator `management.endpoints.web.exposure.include`, `spring.h2.console.enabled`, `csrf().disable()`, `server.forward-headers-strategy`, and SpEL evaluation; Laravel `$guarded = []`.
+  - **nginx / Caddy / Envoy:** nginx `alias` missing trailing `/` (parent traversal), decoded `$uri` CRLF injection, `location` `add_header` dropping parent security headers, and `proxy_pass` with vs without URI normalization; Caddy directive sort order outside `route`, case-insensitive `path` matching, and unauthenticated `:2019` admin API; Envoy `normalize_path`/`merge_slashes` off by default, `ext_authz` `failure_mode_allow: true`, and `headers_with_underscores_action` admitting `x_user` alongside `x-user`.
+- **Proof:** attacker input or request routing reaching the unsafe default or misconfigured feature at `path:line`, pinned to the deployed framework/proxy version.
 - **False-positive traps:**
-  - The pattern sits in code no route reaches.
-  - The framework version pinned in the lockfile already closes it; check the version, not the docs you remember.
-  - A schema or DTO picks fields before the merge or save.
-- **Fix:** close it in the framework's config or one shared helper: auth inside each action, a null-prototype or schema-validated merge, argument arrays instead of shell strings, an exact proxy count, explicit `$fillable`, and a secret machine key with MAC on.
+  - The pattern sits in code no route reaches, or a dev overlay excluded from production.
+  - The framework or proxy version pinned in the lockfile/image already closes the default; verify the version in tree.
+  - A schema, DTO, or upstream proxy normalizes and enforces the invariant before the framework layer.
+- **Fix:** lock down the framework/proxy defaults in one central config file (pinned hosts, strict path normalization, fail-closed `ext_authz`, safe serializers, exact proxy hop counts) and verify deployed versions.
 
 ## TLS and network config
 
-- **Where it lives:** HTTP clients, TLS server config, reverse proxy and ingress settings, cookie flags, HSTS headers, mTLS, internal service settings, and custom or relayed ephemeral DH/X25519 handshakes.
-- **Proof:** show a client that turns off certificate or hostname checks (`verify=False`, `rejectUnauthorized: false`, an accept-all trust manager) on a path carrying credentials or data, a service that terminates mTLS and trusts a client-cert header the edge does not strip, or an unauthenticated ephemeral DH/X25519 key exchange — or one lacking mutual authentication when peers are not authenticated inside the channel — allowing active MITM or peer impersonation.
+- **Where it lives:** HTTP clients, TLS server config, reverse proxy and ingress settings, SNI virtual-host routing, session-ticket/resumption caches, 0-RTT early-data handlers, cookie flags, HSTS headers, mTLS, internal service settings, and custom or relayed ephemeral DH/X25519 handshakes.
+- **Proof:** show a client that turns off certificate or hostname checks (`verify=False`, `rejectUnauthorized: false`, an accept-all trust manager) on a path carrying credentials or data, a service that terminates mTLS and trusts a client-cert header the edge does not strip, TLS SNI or session-ticket resumption crossing tenant/host boundaries without binding the validated host/tenant, 0-RTT early data reaching non-idempotent state changes, or an unauthenticated ephemeral DH/X25519 key exchange — or one lacking mutual authentication when peers are not authenticated inside the channel — allowing active MITM or peer impersonation.
 - **False-positive traps:**
   - A missing header or older cipher with no reachable attacker position is hardening, not a finding.
   - Disabled verification only in tests or a local tool.
   - TLS terminated by a managed load balancer configured elsewhere; mark it unknown.
-- **Fix:** keep verification on in shared client setup, set HSTS and secure cookies at the edge, strip identity headers from clients, and prefer standard authenticated protocols (TLS, Noise) over custom key exchange — or mutually sign the full handshake transcript (domain separator, both ephemeral keys, peer identities, and a fresh nonce or timestamp checked against bounded clock skew) with pinned long-term identity keys (e.g., Ed25519).
+  - Early data (`0-RTT`) is gated strictly to replay-safe idempotent reads.
+- **Fix:** keep verification on in shared client setup, bind SNI and resumed TLS sessions to the target tenant/host, block 0-RTT on state-changing routes, set HSTS and secure cookies at the edge, strip identity headers from clients, and prefer standard authenticated protocols (TLS, Noise) over custom key exchange — or mutually sign the full handshake transcript (domain separator, both ephemeral keys, peer identities, and a fresh nonce or timestamp checked against bounded clock skew) with pinned long-term identity keys (e.g., Ed25519).
 
 ## Source
 
-Adapted from Claude-BugHunter by elementalsouls (https://github.com/elementalsouls/Claude-BugHunter at 9ba66b1b3a7d84c501202a527cdc22b2051c5711; code MIT, content CC BY 4.0), rewritten for read-only source review. Licence: [claude-bughunter-LICENSE.txt](claude-bughunter-LICENSE.txt).
+Adapted from Claude-BugHunter by elementalsouls (https://github.com/elementalsouls/Claude-BugHunter at 9ba66b1b3a7d84c501202a527cdc22b2051c5711; code MIT, content CC BY 4.0), rewritten for read-only source review (licence: [claude-bughunter-LICENSE.txt](claude-bughunter-LICENSE.txt)), with framework-default and TLS enrichments reviewed for ideas from [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) (MIT).
