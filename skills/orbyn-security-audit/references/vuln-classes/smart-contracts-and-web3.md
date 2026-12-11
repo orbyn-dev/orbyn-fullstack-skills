@@ -5,7 +5,7 @@ Use during an explicitly requested local source audit of on-chain contracts, cro
 ## Signature domain separation and replay
 
 - **Where it lives:** `EIP-712` domain separators, `permit`/meta-transaction verifiers, multi-sig threshold loops, and `ecrecover` wrappers.
-- **Proof:** at `path:line`, a signed digest omits `block.chainid`, `address(this)`, a signer-scoped nonce, or expiry, reuses nonces across functions or chains, accepts `ecrecover` returning `address(0)` or un-checked `s`/`v` malleability, or lets duplicate signers satisfy a multi-sig threshold.
+- **Proof:** at `path:line`, a signed digest omits `block.chainid`, `address(this)`, a signer-scoped nonce, or expiry, reuses nonces across functions or chains, accepts `ecrecover` returning `address(0)` or unchecked `s`/`v` malleability, or lets duplicate signers satisfy a multi-sig threshold.
 - **False-positive traps:**
   - The contract hashes a cached `EIP712` domain separator refreshed on chain-ID change, marks the signer's nonce consumed atomically, and enforces canonical `s` bounds and non-zero recovered addresses.
   - Threshold verification requires strictly ascending unique signer addresses (`signer > lastSigner`) checked against active signers.
@@ -17,10 +17,10 @@ Use during an explicitly requested local source audit of on-chain contracts, cro
 - **Where it lives:** ERC-4626 vaults, share mint/redeem math, fee/reward distributors, and internal balance ledgers (`totalAssets`, `convertToShares`).
 - **Proof:** at `path:line`, share pricing reads `token.balanceOf(address(this))` instead of tracked accounting (allowing a first depositor or donor to inflate share value and round subsequent deposits to zero shares), divides before multiplying, skips decimal scaling, or rounds in favor of the caller on deposit/mint/withdraw/redeem.
 - **False-positive traps:**
-  - The vault uses virtual offset shares/assets (or dead initial shares), tracks deposited reserves internally so direct token transfers do not skew share price, and rounds down on mint/withdraw and up on deposit/redeem.
+  - The vault uses virtual offset shares/assets (or dead initial shares), tracks deposited reserves internally so direct token transfers do not skew share price, and rounds down on deposit/redeem and up on mint/withdraw.
   - Multiply-before-divide (`mulDiv`) preserves full precision with explicit token-decimal normalization.
   - Zero-share mints or zero-asset withdrawals revert explicitly.
-- **Fix:** price shares from internally tracked reserves or virtual offsets, multiply before dividing, round against the caller on entry and exit, and revert on zero-value conversions.
+- **Fix:** price shares from internally tracked reserves or virtual offsets, multiply before dividing, round in favor of the vault on deposit, mint, withdraw, and redeem, and revert on zero-value conversions.
 
 ## Authorization and upgradeable proxy storage
 
@@ -37,7 +37,7 @@ Use during an explicitly requested local source audit of on-chain contracts, cro
 - **Where it lives:** native ETH transfers (`.call{value: ...}`), ERC-777/ERC-721/ERC-1155 callback hooks, flash-loan callbacks, low-level `.call`, and batch/push payout loops.
 - **Proof:** at `path:line`, state updates or balance decrements occur *after* an external call or token hook (enabling single-function or cross-function reentrancy), a read-only `view` pricing function reads mutable pool state mid-callback while another contract consumes it (read-only reentrancy), an unchecked `.call` return value silently drops failed transfers, or an unbounded push loop lets one reverting recipient cause gas-griefing or revert blocking for all payouts.
 - **False-positive traps:**
-  - All state transitions finish before external calls (checks-effects-interactions) and a shared `nonReentrant` guard protects both mutators and cross-contract state views.
+  - All state transitions finish before external calls (checks-effects-interactions) and a shared reentrancy lock guards mutators while cross-contract state views check that the lock is unset.
   - Token transfers use `SafeERC20` / checked return values, and payouts use pull-over-push withdrawal patterns.
   - External targets are verified immutable protocol contracts with zero untrusted hooks.
 - **Fix:** apply checks-effects-interactions with reentrancy locks covering shared state views, check every low-level call or use `SafeERC20`, and switch push loops to pull withdrawals.

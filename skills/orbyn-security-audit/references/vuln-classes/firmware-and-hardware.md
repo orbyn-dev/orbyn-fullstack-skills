@@ -15,11 +15,11 @@ Use during an explicitly requested local source audit of embedded, IoT, or hardw
 ## Fault-injection and glitch resistance
 
 - **Where it lives:** secure-boot image verifiers, PIN/password lockout counters, fuse-read checks, and security-state branch guards in C/C++/Rust firmware.
-- **Proof:** at `path:line`, a critical security decision relies on a single `if (verified == 1)` or zero/one boolean branch, resets or decrements a retry counter only after verification fails (leaving it intact if interrupted), or uses variable-time secret comparisons (`memcmp`) vulnerable to timing or voltage/clock glitching.
+- **Proof:** at `path:line`, a critical security decision relies on a single `if (verified == 1)` or zero/one boolean branch, increments a lockout counter or decrements a retry counter only after verification fails (leaving it intact if interrupted), or uses variable-time secret comparisons (`memcmp`) vulnerable to timing or voltage/clock glitching.
 - **False-positive traps:**
   - Security verdicts use high-Hamming-distance multi-bit constants, initialize to failure, and re-verify the result redundantly across separate instructions or execution stages.
   - Lockout counters increment or burn monotonically in non-volatile storage *before* checking the candidate PIN/secret.
-  - Hardware fault detectors or constant-time comparison primitives guard every secret-bearing branch.
+  - Constant-time comparison primitives eliminate timing leaks on secret comparisons, and hardware glitch/fault detectors back up redundant software checks on critical branches.
 - **Fix:** default security state to fail-closed, persist retry counters before evaluating secrets, use redundant non-trivial state encodings on critical branches, and compare secrets in constant time.
 
 ## Hardware safety interlocks and physical-actuation bounds
@@ -35,7 +35,7 @@ Use during an explicitly requested local source audit of embedded, IoT, or hardw
 ## OTA firmware update verification order
 
 - **Where it lives:** OTA downloaders, bootloader image parsers, A/B slot swap logic, rollback-counter checks, and flash-writer state machines.
-- **Proof:** at `path:line`, firmware flashes or boots an image before verifying a cryptographic signature over the full header and payload, accepts an unauthenticated or plaintext transport without end-to-end payload signing, omits an anti-rollback monotonic version floor check, or commits an unverified slot non-atomically.
+- **Proof:** at `path:line`, firmware overwrites the active slot, extracts, or boots an image before verifying a cryptographic signature over the full header and payload, accepts an unauthenticated or plaintext transport without end-to-end payload signing, omits an anti-rollback monotonic version floor check, or commits an unverified slot non-atomically.
 - **False-positive traps:**
   - The bootloader validates the signature and monotonic security-version floor in RAM or staging flash before marking the slot bootable or incrementing the eFuse counter.
   - A/B partition swaps remain atomic with automatic fallback to the prior verified slot if self-test or health confirmation fails.
