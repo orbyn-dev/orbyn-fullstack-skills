@@ -5418,6 +5418,13 @@
           "effort": "medium",
           "date": "2026-12-11",
           "scope": "Refresh Cloudflare audit validators to b76cf16b with --skill-opt-in ledger adaptation; expand vuln-classes (8 new guides and updates to existing guides/platforms.md), threat-model/architectures, protocol.md, evidence-and-variants.md and test_security_workflow.py"
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen (worker)",
+          "effort": "medium",
+          "date": "2026-12-11",
+          "scope": "Add clean-room memory-safety-and-binary vuln-class guide and original native-binary threat-model architecture checks; wire threat-boundaries, architecture-selector, vuln-classes index, grim-prompter manifest sha256, and security workflow tests"
         }
       ]
     },
