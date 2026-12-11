@@ -4170,6 +4170,13 @@
           "effort": "default",
           "date": "2026-12-10",
           "scope": "Added execution-economy guidance for verify-once, boundary review, decision reporting, goal-directed order, tool selection, context budgets, run pacing and proportional checks"
+        },
+        {
+          "tool": "OpenCode",
+          "model": "gemini-4-hydrogen, gemini-4-neon",
+          "effort": "medium",
+          "date": "2026-12-11",
+          "scope": "Document Orbyn Team-mode Chief of Staff crew_delegate precedence over native engine subagents"
         }
       ]
     },

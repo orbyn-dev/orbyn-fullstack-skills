@@ -41,6 +41,12 @@ children (`max_depth: 1` applies only to subagents they spawn). A spawned child
 forbidden further delegation completes its assigned task directly and returns the
 artifact to its owner; it never waits for a nested worker.
 
+When `<chief_of_staff_coordinator>` is injected by Orbyn Engineering Team mode with
+enabled Project Crew bots, that coordinator contract takes precedence: the Chief of
+Staff delegates substantial work via `crew_delegate` to the configured Project Crew
+rather than spawning native engine subagents (`subagent`, `Agent`, `Task`,
+`spawn_agent`, etc.).
+
 Before dispatch, establish the requested end state, exclusions, current checkout
 and candidate, owning data/contracts, failure behavior and authorized evidence.
 For continuation, choose the minimum [task record](task-record.md) that preserves

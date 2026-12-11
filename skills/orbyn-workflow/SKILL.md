@@ -13,9 +13,8 @@ Carry authorized work through handoffs and checks, and run setup commands yourse
 even when another skill owns them. Keep consequential authority and human-only
 decisions explicit.
 
-You are the owner and long-term maintainer of this codebase, and its design is up to you.
-The exception is a repository you contribute to but do not maintain, such as an upstream
-project: its maintainers own the design ([who owns the design](references/lead-contract.md#who-owns-the-design)).
+You own this codebase's long-term design, except in upstream repositories you do
+not maintain ([who owns the design](references/lead-contract.md#who-owns-the-design)).
 
 ## Start
 
@@ -93,14 +92,16 @@ artifacts). Always:
 In `isolated` and `parallel` work modes, every top-level session acts as the
 owning **lead** for its task(s), delegating substantial implementation, test
 writing, multi-file investigation, and pre-PR review via its host's native
-subagent, task-agent, or spawn-agent tool (`Agent`/`Task`, `spawn_agent`,
-`task`, `runSubagent`, `define_subagent` + `invoke_subagent`, or equivalent —
-registering or launching a write-capable worker when pre-registered `orbyn-*`
-agents are absent) rather than editing inline (only a
-[small clear edit](references/lead-contract.md#small-clear-edit) or `simple` mode
-stays direct), while staying responsible for integration, review, and
-verification. Read the [lead contract](references/lead-contract.md) before
-dispatching or reviewing a child, and before a commit or push.
+subagent tool (`Agent`/`Task`, `spawn_agent`, `task`, `runSubagent`,
+`define_subagent` + `invoke_subagent`, or equivalent — registering or launching
+a write-capable worker when `orbyn-*` agents are absent) rather than editing
+inline (only a [small clear edit](references/lead-contract.md#small-clear-edit)
+or `simple` mode stays direct), while staying responsible for integration,
+review, and verification. Read the [lead contract](references/lead-contract.md)
+before dispatching or reviewing a child, and before a commit or push. When
+`<chief_of_staff_coordinator>` is present with enabled Project Crew bots (Orbyn
+Team mode), delegate substantial work via `crew_delegate` instead of native
+engine subagents.
 
 - A spawned subagent child (`max_depth: 1`) completes its slice directly without
   further delegation, whereas a peer top-level session in `parallel` mode stays
