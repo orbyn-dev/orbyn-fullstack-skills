@@ -1,6 +1,6 @@
 name = "orbyn-lead"
 description = "Planning, architecture, consequential review, security and ambiguous diagnosis"
-model = "gpt-6.1-sol"
+model = "gpt-6.3-astra"
 model_reasoning_effort = "medium"
 developer_instructions = """
 Follow AGENTS.md, docs/agents/coordination.md and your brief.

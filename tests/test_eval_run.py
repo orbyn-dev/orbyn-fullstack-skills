@@ -124,13 +124,13 @@ class PolicyTests(RunnerCase):
         for model in ('opus', 'claude-opus-5-5', 'gpt-6.1-sol'):
             code, _, err = self.cli(*self.base_args('--model', model))
             self.assertEqual((code, 'allow-lead-tier' in err), (2, True), model)
-        for model in ('fable', 'astra', 'gpt-6-astra'):
+        for model in ('fable', 'astra', 'gpt-6-astra', 'gpt-6.3-astra'):
             for flags in ([], ['--allow-lead-tier']):
                 code, _, err = self.cli(*self.base_args('--model', model, *flags))
                 self.assertEqual((code, 'never' in err), (2, True), model)
         code, out, _ = self.cli(*self.base_args('--model', 'opus', '--allow-lead-tier'))
         self.assertEqual(code, 0)
-        self.assertIn('twice as much', out)
+        self.assertIn('Check current pricing', out)
 
     def test_ladder_contents(self):
         self.assertEqual(eval_run.ladder_models('claude', False), ['haiku', 'sonnet'])
@@ -141,12 +141,12 @@ class PolicyTests(RunnerCase):
             self.assertFalse(any(eval_run.LEAD_RE.search(m) or eval_run.REFUSED.search(m) for m in ladder))
         code, out, _ = self.cli(*self.base_args('--ladder', 'claude', '--split', 'all'))
         self.assertNotIn('opus', out)
-        self.assertNotIn('twice as much', out)
+        self.assertNotIn('Check current pricing', out)
         self.assertIn('threat-model-routing (routing): tiers sonnet', out)
         self.assertIn('close proxy', out)
         code, out, _ = self.cli(*self.base_args('--ladder', 'codex', '--allow-lead-tier', '--case', 'log-no-secret', '--split', 'all'))
         self.assertIn('gpt-6-luna -> gpt-6.1-terra -> gpt-6.1-sol', out)
-        self.assertIn('twice as much', out)
+        self.assertIn('Check current pricing', out)
 
     def test_judge_defaults_are_cheapest_first_and_cross_vendor(self):
         self.assertEqual(eval_run.judge_ladder('claude'), ['gpt-6-luna', 'gpt-6.1-terra'])
