@@ -45,7 +45,33 @@ LINE_COMMENT = re.compile(r'(?:(?<=[\s,;{}()])|^)//[^\n]*', re.M)
 MARKUP_IN_STRING = re.compile(r"""([=(,:\[]\s*)(?:"[^"\n]*<(?:img|meta|button|a)\b[^"\n]*"|'[^'\n]*<(?:img|meta|button|a)\b[^'\n]*'|`[^`]*<(?:img|meta|button|a)\b[^`]*`)""")
 NEXT_ZOOM = re.compile(r'\buserScalable\s*:\s*false\b|\bmaximumScale\s*:\s*1(?:\.0+)?(?![\d.])')
 SPREAD = re.compile(r'\{\s*\.\.\.|\bv-bind\s*[=:]|\bv-bind\b')
-HIDDEN = re.compile(r'aria-hidden=(?:"true"|\{true\})|\bhidden(?=[\s/>])|tab[iI]ndex=(?:"-1"|\{-1\})')
+# Match whole attributes, consuming quoted and JSX values before looking for the
+# next name. A word inside another attribute value is never a visibility signal.
+VISIBILITY_ATTR = re.compile(
+    r'''([^\s=/>]+)(?:\s*=\s*("[^"]*"|'[^']*'|\{(?:[^{}"']|"[^"]*"|'[^']*'|\{[^{}]*\})*\}|[^\s>]+))?'''
+)
+
+
+def is_hidden(opening, *, control=False):
+    # A hidden attribute hides an element. An aria-hidden control is exempt only
+    # when it is also disabled or removed from sequential keyboard navigation.
+    attributes = re.sub(r'^<[^\s/>]+', '', opening, count=1)
+    aria_hidden = excluded = False
+    for match in VISIBILITY_ATTR.finditer(attributes):
+        name, value = match.group(1).lower(), match.group(2)
+        normalized = value.strip().lower() if value else None
+        if normalized and normalized.startswith('{') and normalized.endswith('}'):
+            normalized = '{' + normalized[1:-1].strip() + '}'
+        if name == 'hidden' and (normalized is None or not normalized.startswith('{') or normalized == '{true}'):
+            return True
+        if name == 'aria-hidden' and normalized in ('"true"', "'true'", '{true}'):
+            aria_hidden = True
+        if name == 'tabindex' and normalized in ('"-1"', "'-1'", '{-1}', '-1'):
+            excluded = True
+        if name == 'disabled' and (normalized is None or not normalized.startswith('{') or normalized == '{true}'):
+            excluded = True
+    return aria_hidden and (not control or excluded)
+
 
 
 def blank(match):
@@ -181,14 +207,14 @@ def check_markup(text):
     found = []
     for name in ('button', 'a'):
         for start, opening, inner in tags(text, name):
-            if inner is None or NAME_ATTRIBUTES.search(opening) or SPREAD.search(opening) or HIDDEN.search(opening) or has_name(inner):
+            if inner is None or NAME_ATTRIBUTES.search(opening) or SPREAD.search(opening) or is_hidden(opening, control=True) or has_name(inner):
                 continue
             if name == 'a' and not attribute('(?:href|:href)').search(opening):
                 continue
             found.append(('control-without-name', start, opening[:60].replace('\n', ' ')))
     for start, opening, _ in tags(text, 'img'):
         if not (ALT.search(opening) or re.search(r'\{alt\}|:alt\s*=', opening) or SPREAD.search(opening)
-                or NAME_ATTRIBUTES.search(opening) or ROLE_NONE.search(opening) or HIDDEN.search(opening)):
+                or NAME_ATTRIBUTES.search(opening) or ROLE_NONE.search(opening) or is_hidden(opening)):
             found.append(('image-without-alt', start, opening[:60].replace('\n', ' ')))
     for start, opening, _ in tags(text, 'div'):
         if re.search(r'\bon[cC]lick\s*=|@click\s*=', opening) and not re.search(r'\b(?:role|tab[iI]ndex)\s*=', opening) \

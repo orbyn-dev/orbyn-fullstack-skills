@@ -153,6 +153,51 @@ class UiCheckTests(unittest.TestCase):
         self.assertEqual(self.rules(a__tsx='<img data-alt="x" src="/a.png" />'), {'image-without-alt': 1})
         self.assertEqual(self.rules(a__tsx='<button data-title="x"><Icon/></button>'), {'control-without-name': 1})
 
+    def test_visible_elements_are_not_hidden_by_unrelated_attributes(self):
+        for source in (
+            '<button tabindex="-1"><Icon/></button>',
+            '<button tabIndex={-1}><Icon/></button>',
+            '<button data-hidden><Icon/></button>',
+            '<button title2="not hidden here"><Icon/></button>',
+            "<button data-note='aria-hidden=\"true\"'><Icon/></button>",
+            '<button hidden={false}><Icon/></button>',
+            '<button aria-hidden="true"><Icon/></button>',
+            '<a href="/x" aria-hidden="true"><Icon/></a>',
+        ):
+            with self.subTest(source=source):
+                self.assertEqual(self.rules(a__tsx=source), {'control-without-name': 1})
+        for source in (
+            '<img tabIndex={-1} src="/a.png" />',
+            '<img data-hidden src="/a.png" />',
+            '<img title2="not hidden here" src="/a.png" />',
+            "<img data-note='aria-hidden=\"true\"' src='/a.png' />",
+            '<img hidden={false} src="/a.png" />',
+        ):
+            with self.subTest(source=source):
+                self.assertEqual(self.rules(a__tsx=source), {'image-without-alt': 1})
+
+    def test_explicit_hidden_elements_remain_exempt(self):
+        for source in (
+            '<button hidden><Icon/></button>',
+            '<button\n hidden><Icon/></button>',
+            '<button hidden=\"\"><Icon/></button>',
+            '<button hidden={true}><Icon/></button>',
+            '<button hidden={ true }><Icon/></button>',
+            "<button aria-hidden = 'true' tabindex='-1'><Icon/></button>",
+            '<button aria-hidden="true" disabled><Icon/></button>',
+            '<img hidden src="/a.png" />',
+            '<img aria-hidden={true} src="/a.png" />',
+            '<a href="/x" aria-hidden="true" tabIndex={-1}><Icon/></a>',
+        ):
+            with self.subTest(source=source):
+                self.assertEqual(self.rules(a__tsx=source), {})
+
+    def test_html_visible_controls_and_images_with_lookalike_attributes(self):
+        source = ('<button tabindex="-1"><i></i></button>'
+                  '<img data-hidden title2="not hidden here" src="/a.png">')
+        self.assertEqual(self.rules(a__html=source),
+                         {'control-without-name': 1, 'image-without-alt': 1})
+
     def test_zoom_forms(self):
         self.assertEqual(self.rules(a__html='<meta content="width=device-width, maximum-scale=1" name="viewport">'), {'zoom-disabled': 1})
         self.assertEqual(self.rules(a__html='<meta name="viewport" content="maximum-scale=1.5">'), {})
