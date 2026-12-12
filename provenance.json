@@ -5969,6 +5969,20 @@
           "effort": "medium",
           "date": "2026-12-09",
           "scope": "Add standalone JS/TS executable packaging policy (measure first, cheapest-first options ladder, compiler stability gate, AOT dynamic-loading and confinement checks) in references/javascript.md and cross-link from references/typescript.md with dated Bun and Node.js primary references."
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.1-terra",
+          "effort": "medium",
+          "date": "2026-12-12",
+          "scope": "verify shell cleanup targets before acting"
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen (worker)",
+          "effort": "medium",
+          "date": "2026-12-12",
+          "scope": "Use ./build in references/shell.md ownership snippet to avoid CDPATH hijacking and stdout leaks, with regression tests."
         }
       ],
       "reviewed_inspiration": [
