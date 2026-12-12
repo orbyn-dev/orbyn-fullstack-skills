@@ -2320,6 +2320,13 @@
           "effort": "medium",
           "date": "2026-12-07",
           "scope": "Add regression-gated skill promotion in references/memory-learning.md and references/evaluations.md, and user-triggered periodic review cadence in references/library-maintenance.md (original project-neutral wording)"
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.1-terra",
+          "effort": "medium",
+          "date": "2026-12-12",
+          "scope": "Distinguish the opt-in Sol evaluation ladder from production routing and test Astra refusal."
         }
       ],
       "reviewed_inspiration": [
@@ -3278,6 +3285,34 @@
           "effort": "medium",
           "date": "2026-12-09",
           "scope": "Independently authored spring settle, library default duration, bounded stagger and loop guidance in references/motion.md, loading indicator rules in references/async-state.md, and opt-in --motion-budget plus baseline motion-token drift in scripts/ui_check.py with black-box tests."
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.1-terra",
+          "effort": "medium",
+          "date": "2026-12-12",
+          "scope": "validate UX audit packages offline"
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen (worker)",
+          "effort": "medium",
+          "date": "2026-12-12",
+          "scope": "Preserve first canonical finding on duplicate IDs, validate finding status, add CSV row diagnostics in ux_audit_check.py, and link it from references/ux-audit.md."
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.1-terra",
+          "effort": "medium",
+          "date": "2026-12-12",
+          "scope": "keep visible controls and images in accessibility checks"
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen (worker)",
+          "effort": "medium",
+          "date": "2026-12-12",
+          "scope": "Use balanced JSX attribute parsing in ui_check.py is_hidden, restrict disabled exclusion to buttons, and add regression tests."
         }
       ]
     },
@@ -4184,6 +4219,13 @@
           "effort": "medium",
           "date": "2026-12-11",
           "scope": "Document Orbyn Team-mode Chief of Staff crew_delegate precedence over native engine subagents"
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.1-terra",
+          "effort": "medium",
+          "date": "2026-12-12",
+          "scope": "Set the Codex lead to GPT-6.3 Astra at medium effort and preserve model selection boundaries."
         }
       ]
     },

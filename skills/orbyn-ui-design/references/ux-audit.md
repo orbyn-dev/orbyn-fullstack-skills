@@ -42,7 +42,10 @@ stay untouched.
    describes: report, findings, coverage, evidence and a proposed fix queue. Keep
    severity apart from confidence, list every supported finding and gap, and state
    the result as complete, partial or blocked against the agreed matrix, never as "no
-   bugs". Automated checks never establish full accessibility conformance.
+   bugs". Automated checks never establish full accessibility conformance. Use
+   [optional inventory validation](ux-audit/findings.md#optional-inventory-validation)
+   (`scripts/ux_audit_check.py`) to check package references and planned coverage
+   offline before handoff.
 7. **Hand back.** Offer finding IDs and acceptance checks for the user to pick from.
    The fix queue is a proposal: it authorises no code change, issue, PR or message.
 

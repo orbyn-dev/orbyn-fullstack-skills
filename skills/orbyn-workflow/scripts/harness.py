@@ -170,6 +170,8 @@ def read_file(path, label, required=False):
 
 
 def is_human_only(model, human_only):
+    if model == 'gpt-6.3-astra':
+        return False
     lowered = model.lower()
     return lowered in {name.lower() for name in human_only} or any(t in lowered for t in HUMAN_ONLY_TOKENS)
 
@@ -217,6 +219,8 @@ def allowed_model_errors(allowed, tier_models, human_only):
                 errors.append(f'{where} must be a list of distinct plain model names')
             elif names[0] != tier_models[provider][tier]['model']:
                 errors.append(f'{where} must start with the tier model {tier_models[provider][tier]["model"]!r}')
+            elif 'gpt-6.3-astra' in names and (provider, tier) != ('codex', 'lead'):
+                errors.append(f'{where} cannot list gpt-6.3-astra outside the Codex lead tier')
             elif any(is_human_only(n, human_only) or is_accelerated(n) for n in names):
                 errors.append(f'{where} lists a human-only or accelerated model')
     return errors
@@ -929,6 +933,20 @@ def resolve(target, hosts, sets=(), workspace=None, slug=None, defaults_path=DEF
                 if need and found < need:
                     warnings.append(f'claude {entry["version"]} is below {".".join(map(str, need))}, the minimum for '
                                     f'{setting["model"]["value"]} ({tier} tier); that tier may be unavailable')
+        if host == 'codex' and found and found < (0, 177, 1):
+            astra_tiers = [tier for tier, setting in tiers.items()
+                           if setting['model']['value'] == 'gpt-6.3-astra']
+            if astra_tiers:
+                warnings.append(
+                    f'codex {entry["version"]} is below 0.177.1; GPT-6.3 Astra with ChatGPT sign-in '
+                    f'requires Codex CLI 0.177.1 or later (selected tiers: {", ".join(astra_tiers)}). '
+                    'Upgrade the CLI or explicitly choose a supported host model and harness lead model. '
+                    'Harness settings do not rewrite the host configuration or named agent models. '
+                    'Other authentication methods may have different requirements.'
+                )
+            elif tiers['lead']['model']['source'].startswith('user instruction'):
+                notices.append('codex lead model was explicitly selected in the harness; this does not rewrite '
+                               'the host configuration or named agent models. Check they use a supported model.')
         if cap == 0:
             entry['host_settings_not_written'] = {'note': 'no host equivalent for max_children 0; policy only'}
         elif host == 'claude':

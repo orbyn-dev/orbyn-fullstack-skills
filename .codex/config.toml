@@ -1,5 +1,5 @@
 # Project defaults; parent permissions, providers and MCP settings apply.
-model = "gpt-6.1-sol"
+model = "gpt-6.3-astra"
 model_reasoning_effort = "medium"
 # Standard processing only.
 service_tier = "default"
