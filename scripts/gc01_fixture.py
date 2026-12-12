@@ -72,15 +72,22 @@ def workspace_fixture(agent_count):
         cache = repo / 'target'
         _write(cache / 'shared.bin', 'shared cache\n')
         agents = []
+        pickup_records = {}
         for index in range(agent_count):
             name = f'agent-{index:02d}'
             tree = root / 'repo' / 'widget-wt' / name
             _git(repo, 'worktree', 'add', '-q', '-b', f'feature/{name}', str(tree), 'HEAD')
             _write(tree / 'source.txt', f'unfinished {name}\n')
+            handoff = f'Continue feature/{name} in its existing worktree.\n'
+            request = f'Finish synthetic task for {name}.\n'
+            _write(root / 'output' / name / 'handoff.txt', handoff)
+            _write(root / 'output' / name / 'request.txt', request)
+            pickup_records[str(tree)] = {'handoff': handoff, 'request': request}
             agents.append(tree)
         yield WorkspaceFixture(root, repo, tuple(agents), cache, {
             'worktree_branches': {str(p): f'feature/{p.name}' for p in agents},
             'protected_worktrees': tuple(agents),
             'shared_cache': cache,
+            'pickup_records': pickup_records,
             'resume_content': {str(p): f'unfinished {p.name}\n' for p in agents},
         })

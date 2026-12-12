@@ -27,10 +27,10 @@ class BenchmarkTests(unittest.TestCase):
                 source.read()
             subprocess.run([sys.executable, '-c', 'pass'], check=True)
         _, metrics = benchmark.measure(operation)
-        self.assertGreaterEqual(metrics['file_visits'], 1)
-        self.assertEqual(metrics['subprocesses'], 1)
+        self.assertGreaterEqual(metrics['python_file_audit_events'], 1)
+        self.assertEqual(metrics['python_direct_subprocesses'], 1)
         self.assertGreater(metrics['peak_python_bytes'], 0)
-        self.assertGreater(metrics['perf_counter_seconds'], 0)
+        self.assertGreater(metrics['elapsed_wall_seconds'], 0)
         with self.assertRaisesRegex(ValueError, 'failure'):
             benchmark.measure(lambda: (_ for _ in ()).throw(ValueError('failure')))
         self.assertIsNone(benchmark._active)
@@ -101,6 +101,25 @@ class BenchmarkTests(unittest.TestCase):
             self.assertIn('switched off', row['reason'])
             self.assertTrue(launches)
             self.assertTrue(all(Path(args[0]).name.lower() in ('git', 'git.exe') for args in launches))
+
+    def test_pickup_recovers_context_and_rejects_mismatch(self):
+        with mock.patch.dict(os.environ, benchmark.git_environment(), clear=True), \
+             benchmark.workspace_fixture(1) as case:
+            benchmark.pickup(case)
+            tree = case.agents[0]
+            handoff = case.root / 'output' / tree.name / 'handoff.txt'
+            original = handoff.read_text(encoding='utf-8')
+            handoff.write_text('wrong task', encoding='utf-8')
+            with self.assertRaisesRegex(RuntimeError, 'handoff mismatch'):
+                benchmark.pickup(case)
+            handoff.write_text(original, encoding='utf-8')
+            handoff.write_text('x' * 4097, encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, 'exceeds'):
+                benchmark.pickup(case)
+            handoff.write_text(original, encoding='utf-8')
+            sys.modules['gc01_fixture']._git(tree, 'add', 'source.txt')
+            with self.assertRaisesRegex(RuntimeError, 'not resumable'):
+                benchmark.pickup(case)
 
     def test_allocated_size_and_hardlink(self):
         with tempfile.TemporaryDirectory() as root:

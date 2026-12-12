@@ -33,9 +33,9 @@ _active = None
 def _audit(event, args):
     if _active is not None:
         if event in ('open', 'os.listdir', 'os.scandir'):
-            _active['file_visits'] += 1
+            _active['python_file_audit_events'] += 1
         elif event == 'subprocess.Popen':
-            _active['subprocesses'] += 1
+            _active['python_direct_subprocesses'] += 1
 
 
 sys.addaudithook(_audit)
@@ -90,7 +90,7 @@ def allocated_bytes(path):
 def measure(operation):
     """Return result and phase metrics, including instrumentation overhead."""
     global _active
-    counts = {'file_visits': 0, 'subprocesses': 0}
+    counts = {'python_file_audit_events': 0, 'python_direct_subprocesses': 0}
     tracemalloc.start()
     try:
         start_memory = tracemalloc.get_traced_memory()[0]
@@ -106,8 +106,37 @@ def measure(operation):
     finally:
         _active = None
         tracemalloc.stop()
-    return result, {**counts, 'process_time_seconds': cpu,
-                    'perf_counter_seconds': elapsed, 'peak_python_bytes': peak}
+    return result, {**counts, 'python_process_cpu_seconds': cpu,
+                    'elapsed_wall_seconds': elapsed, 'peak_python_bytes': peak}
+
+
+def read_pickup_record(path):
+    """Read bounded synthetic task text; reject truncation and malformed UTF-8."""
+    with path.open('rb') as stream:
+        value = stream.read(4097)
+    if len(value) > 4096:
+        raise ValueError('pickup record exceeds 4096 bytes')
+    return value.decode('utf-8').replace('\r\n', '\n')
+
+
+def pickup(case):
+    """Recover synthetic task context and verify the current Git worktree state."""
+    for tree in case.agents:
+        records = case.expected['pickup_records'][str(tree)]
+        for kind in ('handoff', 'request'):
+            path = case.root / 'output' / tree.name / f'{kind}.txt'
+            if read_pickup_record(path) != records[kind]:
+                raise RuntimeError(f'pickup {kind} mismatch')
+        content = (tree / 'source.txt').read_text(encoding='utf-8')
+        def git(*args):
+            return subprocess.check_output(
+                ['git', '-C', str(tree), *args], env=git_environment(), timeout=120)
+        branch = git('branch', '--show-current').decode('utf-8').strip()
+        status = git('status', '--porcelain=v1', '-z', '--untracked-files=all')
+        if (content != case.expected['resume_content'][str(tree)] or
+                branch != case.expected['worktree_branches'][str(tree)] or
+                status != b' M source.txt\0'):
+            raise RuntimeError('feature worktree is not resumable')
 
 
 def run(count):
@@ -132,15 +161,7 @@ def run(count):
                 for tree in case.agents) or str(case.shared_cache) not in rows:
             raise RuntimeError('preview did not protect the expected fixture paths')
 
-        def resume():
-            for tree in case.agents:
-                content = (tree / 'source.txt').read_text(encoding='utf-8')
-                branch = subprocess.check_output(
-                    ['git', '-C', str(tree), 'branch', '--show-current'], text=True,
-                    env=git_environment(), timeout=120).strip()
-                if content != case.expected['resume_content'][str(tree)] or branch != case.expected['worktree_branches'][str(tree)]:
-                    raise RuntimeError('feature worktree is not resumable')
-        _, resumption = measure(resume)
+        _, resumption = measure(lambda: pickup(case))
         disk = allocated_bytes(case.root)
         return {'agents': count, 'allocated_file_bytes': disk,
                 'phases': {'discovery': discovery, 'cleanup_preview': preview,
@@ -151,7 +172,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--counts', type=int, nargs='+', choices=(1, 10, 50), default=[1, 10, 50])
     args = parser.parse_args(argv)
-    print(json.dumps({'scope': 'Python process only; audit events count opens and directory enumeration, including repeats; child operations excluded. Disk is allocated regular file bytes, deduplicated by inode; fixture setup excluded from phases.',
+    print(json.dumps({'scope': 'Phase CPU and traced allocation peak cover only the Python process; audit events count its opens and directory enumeration, including repeats; subprocess count covers its direct launches. Child CPU, memory and file operations are excluded; wall time includes waiting for children. Disk is allocated regular file bytes, deduplicated by inode; fixture setup is excluded from phases.',
                       'results': [run(count) for count in args.counts]}, indent=2))
 
 

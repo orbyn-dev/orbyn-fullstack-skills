@@ -9,18 +9,21 @@ python -m unittest discover -s tests -p "test_gc01_*.py" -v
 
 The default run uses fresh synthetic fixtures with 1, 10 and 50 dirty feature
 worktrees. `--counts 1 10` selects a subset. It checks discovery, a report-only
-cleanup preview and branch/content resumption; it never invokes cleanup. Open
+cleanup preview and a bounded synthetic pickup: read each feature handoff and
+request (at most 4096 bytes each), then check branch, dirty status and content.
+It does not perform a real session pickup or inspect processes; it never invokes cleanup. Open
 application usage and PR lookups are stubbed, including merged-PR checks; no live
 workspaces are inspected. Synthetic Git commands ignore inherited Git overrides
 and global/system Git configuration. The fixture provides an offline
 `origin/main` ref and enabled harness settings. Fixture creation and disposal are outside the timed phases. Results
 are single observations, not a speedup claim or production qualification.
 
-Each phase reports `process_time_seconds` (Python process CPU),
-`perf_counter_seconds` (elapsed wall time), `peak_python_bytes` (incremental
-peak traced Python allocations), `file_visits` (Python open, listdir and scandir
-audit events, including repeats) and direct `subprocesses`. Instrumentation
-adds overhead; subprocess CPU, memory and file activity are excluded. The disk
+Each phase reports `python_process_cpu_seconds` (Python process CPU),
+`elapsed_wall_seconds` (wall time, including child waits), `peak_python_bytes`
+(incremental peak traced Python allocations), `python_file_audit_events` (Python
+open, listdir and scandir events, including repeats) and
+`python_direct_subprocesses` (direct launches). Instrumentation adds overhead;
+child CPU, memory, file activity and their subprocesses are excluded. The disk
 value is measured once after the phases for regular fixture files, including Git
 metadata, deduplicated by inode and excluding symlinks and directory allocation.
 Unix uses `st_blocks`; Windows uses `FileStandardInfo.AllocationSize`. File
