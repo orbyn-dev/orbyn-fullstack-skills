@@ -5934,6 +5934,13 @@
           "effort": "medium",
           "date": "2026-12-12",
           "scope": "verify shell cleanup targets before acting"
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen (worker)",
+          "effort": "medium",
+          "date": "2026-12-12",
+          "scope": "Use ./build in references/shell.md ownership snippet to avoid CDPATH hijacking and stdout leaks, with regression tests."
         }
       ],
       "reviewed_inspiration": [

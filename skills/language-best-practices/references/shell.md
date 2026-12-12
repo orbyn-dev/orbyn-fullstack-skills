@@ -31,8 +31,8 @@ request. The callback is a harmless inspection supplied by the caller.
     cd -P "$trusted_root" || exit 1
     actual_root=$(pwd -P) || exit 1
     [ "$actual_root" = "$trusted_root" ] || exit 1
-    [ -d build ] && [ ! -L build ] || exit 1
-    cd -P build || exit 1
+    [ -d ./build ] && [ ! -L ./build ] || exit 1
+    cd -P ./build || exit 1
     actual_build=$(pwd -P) || exit 1
     [ "$actual_build" = "$trusted_root/build" ] || exit 1
     inspect_owned_build "$actual_build" || exit 1

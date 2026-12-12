@@ -27,9 +27,11 @@ class ShellOwnershipTests(unittest.TestCase):
         section = text.split('## Check an owned build location', 1)[1].split('## Worked failure', 1)[0]
         self.script = section.split('```sh\n', 1)[1].split('\n```', 1)[0]
 
-    def invoke(self, root, requested):
+    def invoke(self, root, requested, extra_env=None):
         env = dict(os.environ, trusted_root=str(root), requested_parent=str(requested),
                    record_path=str(self.record))
+        if extra_env:
+            env.update(extra_env)
         preamble = 'inspect_owned_build() { printf "%s" "$1" > "$record_path"; }\n'
         result = subprocess.run(['sh', '-c', preamble + self.script], cwd=self.base,
                                 env=env, text=True, capture_output=True)
@@ -66,6 +68,17 @@ class ShellOwnershipTests(unittest.TestCase):
         (self.owned / 'build').symlink_to(self.external, target_is_directory=True)
         self.assertNotEqual(self.invoke(self.owned, self.owned).returncode, 0)
         self.assertFalse(self.record.exists())
+
+    def test_cdpath_does_not_hijack_or_pollute_stdout(self):
+        other_parent = self.base / 'other_parent'
+        (other_parent / 'build').mkdir(parents=True)
+        for cdpath in (f'{other_parent}:.', '.'):
+            with self.subTest(cdpath=cdpath):
+                self.record.unlink(missing_ok=True)
+                result = self.invoke(self.owned, self.owned, extra_env={'CDPATH': cdpath})
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(result.stdout, '')
+                self.assertEqual(self.record.read_text(encoding='utf8'), str(self.owned / 'build'))
 
 
 if __name__ == '__main__':
