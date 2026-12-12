@@ -66,9 +66,10 @@ top model.
 
 For ChatGPT sign-in, use Codex CLI 0.177.1 or later for GPT-6.3 Astra
 ([OpenAI compatibility](https://help.openai.com/en/articles/12003714-chatgpt-business-models-and-limits)).
-On older clients, explicitly select `gpt-6.1-sol` for the Codex lead with the harness
-`--set` option, or upgrade the CLI. Confirm the actual installed host supports
-the model before starting work.
+On older clients, upgrade the CLI or explicitly select a supported host model and
+select `gpt-6.1-sol` for the Codex lead with the harness `--set` option. The
+harness selection does not rewrite generated host configuration. Confirm that
+the actual host supports its configured model before starting work.
 
 ### Why the worker tier is cheaper (our routing decision)
 

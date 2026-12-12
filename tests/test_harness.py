@@ -107,6 +107,10 @@ class DefaultsAndPrecedence(HarnessCase):
         self.assertIn('.gemini/agents/*.md', gemini_entry['host_settings_not_written']['note'])
         self.assertIn('policy only', gemini_entry['host_settings_not_written']['note'])
 
+    def test_codex_user_can_select_sol_for_older_client(self):
+        result = self.resolve('--set', 'tiers.codex.lead.model=gpt-6.1-sol', host='codex')
+        self.assertEqual(result['hosts']['codex']['tiers']['lead']['model']['value'], 'gpt-6.1-sol')
+
     def test_precedence_shows_the_source_of_each_key(self):
         self.write_local(valid(delegation={'max_children': 3, 'max_depth': 2}, routing={'mechanical': 'worker'}))
         self.write_target(valid(delegation={'max_children': 1}, tiers={'claude': {'scout': {'effort': 'low'}}}))
