@@ -45,7 +45,110 @@ LINE_COMMENT = re.compile(r'(?:(?<=[\s,;{}()])|^)//[^\n]*', re.M)
 MARKUP_IN_STRING = re.compile(r"""([=(,:\[]\s*)(?:"[^"\n]*<(?:img|meta|button|a)\b[^"\n]*"|'[^'\n]*<(?:img|meta|button|a)\b[^'\n]*'|`[^`]*<(?:img|meta|button|a)\b[^`]*`)""")
 NEXT_ZOOM = re.compile(r'\buserScalable\s*:\s*false\b|\bmaximumScale\s*:\s*1(?:\.0+)?(?![\d.])')
 SPREAD = re.compile(r'\{\s*\.\.\.|\bv-bind\s*[=:]|\bv-bind\b')
-HIDDEN = re.compile(r'aria-hidden=(?:"true"|\{true\})|\bhidden(?=[\s/>])|tab[iI]ndex=(?:"-1"|\{-1\})')
+def _iter_tag_attrs(opening):
+    """Yield (lowercased_name, raw_value_or_None) for attributes in an opening tag."""
+    end = len(opening)
+    if opening.endswith('/>'):
+        end -= 2
+    elif opening.endswith('>'):
+        end -= 1
+    at = 0
+    while at < end and opening[at].isspace():
+        at += 1
+    if at < end and opening[at] == '<':
+        at += 1
+        while at < end and not opening[at].isspace():
+            at += 1
+    while at < end:
+        while at < end and opening[at].isspace():
+            at += 1
+        if at >= end:
+            break
+        if opening[at] == '/':
+            at += 1
+            continue
+        if opening[at] == '{':
+            expr_end = brace_end(opening, at, end)
+            at = expr_end if expr_end >= 0 else end
+            continue
+        name_start = at
+        while at < end and not opening[at].isspace() and opening[at] != '=':
+            at += 1
+        name = opening[name_start:at].lower()
+        pos = at
+        while pos < end and opening[pos].isspace():
+            pos += 1
+        if pos < end and opening[pos] == '=':
+            pos += 1
+            while pos < end and opening[pos].isspace():
+                pos += 1
+            if pos >= end:
+                if name:
+                    yield name, ''
+                break
+            ch = opening[pos]
+            if ch in ('"', "'"):
+                val_start = pos
+                pos += 1
+                while pos < end and opening[pos] != ch:
+                    pos += 1
+                if pos < end:
+                    pos += 1
+                val = opening[val_start:pos]
+            elif ch == '{':
+                val_start = pos
+                expr_end = brace_end(opening, pos, end)
+                pos = expr_end if expr_end >= 0 else end
+                val = opening[val_start:pos]
+            else:
+                val_start = pos
+                while pos < end and not opening[pos].isspace() and opening[pos] != '>':
+                    pos += 1
+                val = opening[val_start:pos]
+            if name:
+                yield name, val
+            at = pos
+        else:
+            if name:
+                yield name, None
+            at = pos
+
+
+def _is_truthy_bool_attr(value):
+    if value is None:
+        return True
+    norm = value.strip().lower()
+    if not norm.startswith('{'):
+        return True
+    if norm.endswith('}'):
+        return norm[1:-1].strip() in ('true', '"true"', "'true'")
+    return False
+
+
+def _attr_matches(value, target):
+    if value is None:
+        return False
+    norm = value.strip().lower()
+    if norm.startswith('{') and norm.endswith('}'):
+        norm = norm[1:-1].strip()
+    return norm in (target, f'"{target}"', f"'{target}'")
+
+
+def is_hidden(opening, *, control=False, can_disable=False):
+    # A hidden attribute hides an element. An aria-hidden control is exempt only
+    # when it is also disabled (where valid) or removed from sequential keyboard navigation.
+    aria_hidden = excluded = False
+    for name, value in _iter_tag_attrs(opening):
+        if name == 'hidden' and _is_truthy_bool_attr(value):
+            return True
+        if name == 'aria-hidden' and _attr_matches(value, 'true'):
+            aria_hidden = True
+        if name == 'tabindex' and _attr_matches(value, '-1'):
+            excluded = True
+        if can_disable and name == 'disabled' and _is_truthy_bool_attr(value):
+            excluded = True
+    return aria_hidden and (not control or excluded)
+
 
 
 def blank(match):
@@ -218,14 +321,14 @@ def check_markup(text):
     found = []
     for name in ('button', 'a'):
         for start, opening, inner in tags(text, name):
-            if inner is None or NAME_ATTRIBUTES.search(opening) or SPREAD.search(opening) or HIDDEN.search(opening) or has_name(inner):
+            if inner is None or NAME_ATTRIBUTES.search(opening) or SPREAD.search(opening) or is_hidden(opening, control=True, can_disable=(name == 'button')) or has_name(inner):
                 continue
             if name == 'a' and not attribute('(?:href|:href)').search(opening):
                 continue
             found.append(('control-without-name', start, opening[:60].replace('\n', ' ')))
     for start, opening, _ in tags(text, 'img'):
         if not (ALT.search(opening) or re.search(r'\{alt\}|:alt\s*=', opening) or SPREAD.search(opening)
-                or NAME_ATTRIBUTES.search(opening) or ROLE_NONE.search(opening) or HIDDEN.search(opening)):
+                or NAME_ATTRIBUTES.search(opening) or ROLE_NONE.search(opening) or is_hidden(opening)):
             found.append(('image-without-alt', start, opening[:60].replace('\n', ' ')))
     for start, opening, _ in tags(text, 'div'):
         if re.search(r'\bon[cC]lick\s*=|@click\s*=', opening) and not re.search(r'\b(?:role|tab[iI]ndex)\s*=', opening) \
@@ -772,15 +875,22 @@ def in_js_string_on_line(text, pos):
     return bool(quote)
 
 
-def brace_end(text, start):
-    depth, quote, escape, at = 0, '', False, start
-    while at < len(text):
+def brace_end(text, start, end=None):
+    limit = len(text) if end is None else end
+    depth, quote, escape, tmpl_stack, at = 0, '', False, [], start
+    while at < limit:
         ch = text[at]
         if escape:
             escape = False
         elif quote:
             if ch == '\\':
                 escape = True
+            elif quote == '`' and ch == '$' and at + 1 < limit and text[at + 1] == '{':
+                tmpl_stack.append(depth)
+                quote = ''
+                depth += 1
+                at += 2
+                continue
             elif ch == quote:
                 quote = ''
         elif ch in ('"', "'", '`'):
@@ -789,7 +899,10 @@ def brace_end(text, start):
             depth += 1
         elif ch == '}':
             depth -= 1
-            if depth == 0:
+            if tmpl_stack and depth == tmpl_stack[-1]:
+                tmpl_stack.pop()
+                quote = '`'
+            elif depth == 0:
                 return at + 1
         at += 1
     return -1

@@ -151,9 +151,11 @@ What keeps the cost down:
 - **Tier ladder.** `--ladder claude` is haiku then sonnet and `--ladder codex` is luna then terra. A case
   climbs only on failure and records the cheapest tier that passed. Routing cases start at sonnet or terra;
   in real work the lead tier makes the routing call, so the result is a close proxy, not identical.
-- **Never the lead tier by default.** Opus and Sol run only with `--allow-lead-tier`, which adds them as a
-  last rung and prints a warning that they cost about twice as much. `--model` refuses opus, sol, fable and
-  astra without that flag, and fable and astra are refused outright.
+- **Optional evaluation rung.** Opus and Sol run only with `--allow-lead-tier`, which adds them as a
+  last rung and prints a pricing warning. The Codex rung remains `gpt-6.1-sol` even when the production
+  lead uses `gpt-6.3-astra`; it is an evaluation policy, not the current production model.
+  Fable and all Astra models, including `gpt-6.3-astra`, are refused outright, even with that flag.
+  Check current provider pricing before authorizing an evaluation.
 - **Cached baseline.** `without` results are cached by case, host, model, CLI version, the case files and, for Claude, the trial policy
   (allowed and denied tools, setting sources), and reused unless `--refresh-baseline`. The cache lives in the ignored `output/eval-cache`.
 - **Small fixtures, run only on change.** Keep fixtures under about 150 lines (the navigation pair is the exception). Skip cases a recorded run

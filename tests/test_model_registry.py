@@ -61,13 +61,13 @@ class ModelRegistryTests(unittest.TestCase):
         self.run_sync('--write')
         loaded = tomllib.loads(config.read_text())
         self.assertEqual((loaded['model'],loaded['model_reasoning_effort'],loaded['service_tier']),
-                         ('gpt-6.1-sol','medium','default'))
+                         ('gpt-6.3-astra','medium','default'))
         self.assertEqual(loaded['projects']['fixture']['trust_level'],'trusted')
         self.assertFalse(loaded['features']['fast_mode'])
         self.assertFalse(loaded['features']['ultrafast_mode'])
         self.assertEqual(set(loaded['agents'])-{'max_concurrent_threads_per_session'},
                          {'orbyn-lead','orbyn-worker','orbyn-scout'})
-        for name,model,effort in [('lead','gpt-6.1-sol','medium'),('worker','gpt-6.1-terra','medium'),
+        for name,model,effort in [('lead','gpt-6.3-astra','medium'),('worker','gpt-6.1-terra','medium'),
                                   ('scout','gpt-6-luna','medium')]:
             agent = tomllib.loads((self.root/f'.codex/agents/orbyn-{name}.toml').read_text())
             self.assertEqual((agent['model'],agent['model_reasoning_effort']),(model,effort))
@@ -192,7 +192,7 @@ class ModelRegistryTests(unittest.TestCase):
     def test_accelerated_or_human_only_model_in_any_tier_is_rejected_atomically(self):
         original=self.source.read_bytes()
         for name in ['orbyn-lead','orbyn-worker','orbyn-scout']:
-            for provider,model in [('codex','gpt-6-astra'),('codex','gpt-6.1-terra-fast'),
+            for provider,model in [('codex','gpt-6-astra'),('codex','gpt-6.3-astra-alias'),('codex','gpt-6.1-terra-fast'),
                                    ('codex','priority-model'),('gemini','gemini-4-carbon')]:
                 with self.subTest(name=name,provider=provider,model=model):
                     self.source.write_bytes(original)
@@ -335,6 +335,7 @@ class ModelRegistryTests(unittest.TestCase):
         mutations = [lambda d: d['allowed_models']['claude']['worker'].reverse(),
                      lambda d: d['allowed_models']['claude']['worker'].append('fable'),
                      lambda d: d['allowed_models']['codex']['scout'].append('gpt-6.1-luna-fast'),
+                     lambda d: d['allowed_models']['codex']['worker'].append('gpt-6.3-astra'),
                      lambda d: d['allowed_models']['codex'].pop('lead'),
                      lambda d: d.pop('allowed_models')]
         for index, mutate in enumerate(mutations):

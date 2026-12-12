@@ -50,6 +50,21 @@ class LanguageRoutingTests(unittest.TestCase):
             with self.subTest(path=path), self.assertRaises(ValueError):
                 router.route([path])
 
+    def test_equivalent_paths_are_normalized_before_deduplication(self):
+        result = router.route(['src/./main.ts', 'src/main.ts', 'src//main.ts',
+                               './include/a.h', 'include/a.h', 'docs/./note.md',
+                               'docs/note.md', 'src/Main.ts'])
+        selected = {row['language']: row['paths'] for row in result['guides']}
+        self.assertEqual(selected['typescript'], ['src/Main.ts', 'src/main.ts'])
+        self.assertEqual([row['path'] for row in result['ambiguous']], ['include/a.h'])
+        self.assertEqual(result['unmatched'], ['docs/note.md'])
+
+    def test_directory_endings_and_disguised_traversal_are_rejected(self):
+        for path in ('src/main.ts/', 'src/main.ts/.', 'src/main.ts//.',
+                     'src/./../secret.ts', 'include/a.h/', 'docs/note.md/.'):
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                router.route([path])
+
     def test_paths_are_data_not_commands(self):
         with tempfile.TemporaryDirectory() as folder:
             marker = Path(folder) / 'executed'

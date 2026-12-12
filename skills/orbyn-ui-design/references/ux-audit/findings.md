@@ -75,6 +75,32 @@ A compact synthetic example, with no real account or product data:
 }
 ```
 
+## Optional inventory validation
+
+Use `python3 <orbyn-ui-design>/scripts/ux_audit_check.py PACKAGE --plan PLAN.csv
+--revision REVISION` before handing off. It reads only the supplied files and writes
+nothing. Exit 0 means its listed consistency checks passed, 1 means inconsistencies,
+and 2 means it could not inspect the inputs. It does not perform an audit, inspect
+evidence content, validate prose, establish accessibility conformance, or confirm that
+a chosen revision is the actual build.
+
+For this opt-in interface, write `findings.json` as an array of finding objects
+using the record fields above. The `revision` on each finding must match the
+explicit expected revision. A record whose status is `duplicate` uses
+`duplicate_of` to identify a different non-duplicate canonical finding. Evidence
+is an array of package-relative file paths. Missing evidence may be recorded in
+prose while this array remains empty. In `coverage.csv`, separate multiple evidence
+paths with semicolons. For each `finding` outcome, add a `finding_ids` column
+with one or more semicolon-separated IDs from the finding inventory.
+
+Supply a separate planned CSV with exactly the five named combination columns
+`flow,category,environment,state,input`, with one row per planned combination.
+Extra columns are ignored. The plan must contain at least one row. The checker compares those rows with the recorded
+coverage, checks outcomes and required reasons, checks that coverage finding IDs exist, ensures referenced evidence resolves
+to existing files inside the package, and flags duplicate finding IDs and dangling references in the fix queue. It reads `audit.md` and `fix-queue.md` as UTF-8 but does not
+enforce a Markdown structure or compare revisions in prose. The explicit plan and
+expected revision are inputs chosen by the coordinator, not proof of audit scope.
+
 ## Severity and confidence
 
 Use the product's own severity policy when it has one. Otherwise, severity describes

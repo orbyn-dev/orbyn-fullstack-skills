@@ -88,7 +88,7 @@ class DefaultsAndPrecedence(HarnessCase):
     def test_codex_defaults_and_provider_difference_in_complex_routing(self):
         codex = self.resolve(host='codex')['hosts']['codex']
         self.assertEqual([codex['tiers'][t]['model']['value'] for t in ('lead', 'worker', 'scout')],
-                         ['gpt-6.1-sol', 'gpt-6.1-terra', 'gpt-6-luna'])
+                         ['gpt-6.3-astra', 'gpt-6.1-terra', 'gpt-6-luna'])
         self.assertEqual(codex['routing']['engineer_complex']['value'], 'lead')
         self.assertEqual(codex['routing']['engineer']['value'], 'worker')
         claude = self.resolve(host='claude')['hosts']['claude']
@@ -106,6 +106,10 @@ class DefaultsAndPrecedence(HarnessCase):
         self.assertEqual(gemini_entry['routing']['designer']['value'], 'worker')
         self.assertIn('.gemini/agents/*.md', gemini_entry['host_settings_not_written']['note'])
         self.assertIn('policy only', gemini_entry['host_settings_not_written']['note'])
+
+    def test_codex_user_can_select_sol_for_older_client(self):
+        result = self.resolve('--set', 'tiers.codex.lead.model=gpt-6.1-sol', host='codex')
+        self.assertEqual(result['hosts']['codex']['tiers']['lead']['model']['value'], 'gpt-6.1-sol')
 
     def test_precedence_shows_the_source_of_each_key(self):
         self.write_local(valid(delegation={'max_children': 3, 'max_depth': 2}, routing={'mechanical': 'worker'}))
@@ -229,6 +233,12 @@ class Rejections(HarnessCase):
                 self.assert_rejected(valid(tiers={'codex': {'worker': {'model': model}}}), 'human-only')
                 self.assert_rejected(valid(tiers={'gemini': {'worker': {'model': model}}}), 'human-only')
 
+    def test_only_exact_astra_63_is_available_to_codex_lead(self):
+        for tier in ('worker', 'scout'):
+            self.assert_rejected(valid(tiers={'codex': {tier: {'model': 'gpt-6.3-astra'}}}), 'allowlist')
+        for model in ('gpt-6.3-astra-latest', 'GPT-6.3-ASTRA', 'gpt-6.2-astra', 'gpt-6-astra'):
+            self.assert_rejected(valid(tiers={'codex': {'worker': {'model': model}}}), 'human-only')
+
     def test_numeric_ranges_and_types(self):
         cases = [('max_children', v) for v in (9, -1, 1.5, '2', True, None, [2])]
         cases += [('max_depth', v) for v in (0, 4, 1.0, '1', False)]
@@ -265,7 +275,7 @@ class Rejections(HarnessCase):
         self.validate(valid(routing={'designer': {'gemini': 'worker'}}), ok=0)
 
     def test_efforts_above_a_models_cap_are_rejected_for_files(self):
-        for provider, tier, model in [('claude', 'worker', 'sonnet'), ('codex', 'lead', 'gpt-6.1-sol'),
+        for provider, tier, model in [('claude', 'worker', 'sonnet'), ('codex', 'lead', 'gpt-6.3-astra'), ('codex', 'lead', 'gpt-6.1-sol'),
                                       ('codex', 'worker', 'gpt-6.1-terra')]:
             with self.subTest(model=model):
                 for effort in ('high', 'xhigh'):
@@ -639,8 +649,27 @@ class HostVersions(HarnessCase):
         out = probe(CLAUDE_CODE_EXECPATH=str(running))
         self.assertEqual((out['hosts']['claude']['version'], out['warnings']), ('2.1.309', []))
 
-    def test_codex_has_no_claude_minimums_and_a_missing_cli_is_a_warning(self):
-        self.assertEqual(self.resolve('--host-version', '0.166.0', host='codex')['warnings'], [])
+    def test_codex_astra_chatgpt_minimum_warns_without_switching_models(self):
+        for version in ('0.175.0', '0.177.0'):
+            with self.subTest(version=version):
+                out = self.resolve('--host-version', version, host='codex')
+                self.assertEqual(out['hosts']['codex']['tiers']['lead']['model']['value'], 'gpt-6.3-astra')
+                warning = ' '.join(out['warnings'])
+                for fragment in (version, '0.177.1', 'ChatGPT sign-in', 'lead', 'named agent models'):
+                    self.assertIn(fragment, warning)
+        for version in ('0.177.1', '0.177.2', '0.178.0'):
+            self.assertEqual(self.resolve('--host-version', version, host='codex')['warnings'], [])
+        self.assertEqual(self.resolve(host='codex')['warnings'], [])
+
+    def test_old_codex_with_explicit_sol_keeps_host_configuration_notice(self):
+        out = self.resolve('--host-version', '0.175.0', '--set', 'tiers.codex.lead.model=gpt-6.1-sol', host='codex')
+        self.assertEqual(out['hosts']['codex']['tiers']['lead']['model']['value'], 'gpt-6.1-sol')
+        self.assertEqual(out['warnings'], [])
+        notice = ' '.join(out['notices'])
+        self.assertIn('host configuration', notice)
+        self.assertIn('named agent models', notice)
+
+    def test_a_missing_cli_is_a_warning(self):
         env = {k: v for k, v in dict(os.environ, PATH=str(self.base)).items() if k != 'CLAUDE_CODE_EXECPATH'}
         result = subprocess.run([sys.executable, str(TOOL), 'resolve', '--target', str(self.target), '--workspace',
                                  str(self.workspace), '--host', 'claude', '--json'], capture_output=True, text=True, env=env)
@@ -777,7 +806,7 @@ class DriftAndPortableDefaults(HarnessCase):
 
     def test_registry_records_the_owner_decisions(self):
         registry = json.loads(REGISTRY.read_text())
-        self.assertEqual(registry['effort_caps'], {'gpt-6.1-sol': 'medium', 'gpt-6.1-terra': 'medium',
+        self.assertEqual(registry['effort_caps'], {'gpt-6.3-astra': 'medium', 'gpt-6.1-sol': 'medium', 'gpt-6.1-terra': 'medium',
                                                    'sonnet': 'medium', 'fable': 'medium', 'gemini-4-neon': 'high'})
         self.assertEqual(registry['human_only']['claude'], {'model': 'fable', 'effort_cap': 'medium'})
         self.assertEqual(registry['human_only']['gemini'], {'model': 'gemini-4-neon', 'effort': 'xhigh'})
@@ -785,7 +814,7 @@ class DriftAndPortableDefaults(HarnessCase):
         self.assertEqual(registry['escalation'], {'scout': 'worker', 'worker': 'lead'})
         self.assertEqual(registry['claude_minimum_versions'], {'opus': '2.1.280', 'sonnet': '2.1.284', 'haiku': '2.1.293'})
         models = {a[p]['model'] for a in registry['agents'].values() for p in ('codex', 'claude', 'gemini')}
-        self.assertEqual(models, {'gpt-6.1-sol', 'gpt-6.1-terra', 'gpt-6-luna', 'opus', 'sonnet', 'haiku',
+        self.assertEqual(models, {'gpt-6.3-astra', 'gpt-6.1-terra', 'gpt-6-luna', 'opus', 'sonnet', 'haiku',
                                   'gemini-4-neon', 'gemini-4-hydrogen'})
 
 
