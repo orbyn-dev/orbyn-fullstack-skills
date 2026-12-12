@@ -113,6 +113,7 @@ bundled, and they may carry other licences. Generated from `provenance.json` by
 | [Lelekhoa1812/prompt-me](https://github.com/Lelekhoa1812/prompt-me) | Listed in provenance | See source | orbyn-plan |
 | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | Leonxlnx (taste-skill) | MIT | orbyn-ui-design |
 | [Leonxlnx/tastecode](https://github.com/Leonxlnx/tastecode) | Leonxlnx (tastecode) | Apache-2.0 | orbyn-ui-design |
+| [luannn010/orbyn-designer](https://github.com/luannn010/orbyn-designer) | Listed in provenance | See source | orbyn-design-status, orbyn-ui-design |
 | [macro-inc/macro](https://github.com/macro-inc/macro) | Macro contributors | See source | architect, language-best-practices, orbyn-ai-application, orbyn-backend-design, orbyn-ci-design, orbyn-content-design, orbyn-ui-design, orbyn-workflow, tdd |
 | [mattpocock/skills](https://github.com/mattpocock/skills) | Matt Pocock | See source | architect, how, interrogate, orbyn-plan, orbyn-workflow, tdd |
 | [MeLlamoPablo/skills](https://github.com/MeLlamoPablo/skills) | Pablo (MeLlamoPablo), summarize-pr skill | See source | orbyn-workflow |
