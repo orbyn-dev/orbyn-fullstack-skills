@@ -1438,7 +1438,7 @@
     "skills/orbyn-workflow/scripts/bg.sh": "2ee76591f4ae1ae80318ecf3e0a4b791145715eb5243a4908f7aca0168114883",
     "skills/orbyn-workflow/scripts/check_handoff.py": "bc5c15302cc407ed14f427de4f55a1c8803749ed8301da1ee50977b12690eedf",
     "skills/orbyn-workflow/scripts/cost_ledger.py": "1aee5e3dc43ae282ab2b08798c7b0c555b2d33fda5059ada9adbef38ce3bdbe3",
-    "skills/orbyn-workflow/scripts/harness.py": "f5b701af5bcfff4f66b1ced58c46a1e282fa3d1bb189faa481f62b64bf4189f5",
+    "skills/orbyn-workflow/scripts/harness.py": "93ab0f7f5edc43cf8194b034d204d590b810211522d060a0e3a33b21b6d26db0",
     "skills/orbyn-workflow/scripts/outcome_ledger.py": "635d42085a28844476d1dbc22d8972ae88ba553fd8ded590bea14fcf04180aaf",
     "skills/orbyn-workflow/scripts/pr_watch.py": "5fdd56d7d6515e6d652584e2c93e2bed839c9142f54b3ed85f6939297f1ea6e2",
     "skills/orbyn-worktree/LICENSE": "b960a8c01d83aa48ed709780a5c9940f8e2861f2fdcdc8f931fbe3ece90a5e04",

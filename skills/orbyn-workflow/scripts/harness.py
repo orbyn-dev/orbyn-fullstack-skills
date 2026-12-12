@@ -933,6 +933,20 @@ def resolve(target, hosts, sets=(), workspace=None, slug=None, defaults_path=DEF
                 if need and found < need:
                     warnings.append(f'claude {entry["version"]} is below {".".join(map(str, need))}, the minimum for '
                                     f'{setting["model"]["value"]} ({tier} tier); that tier may be unavailable')
+        if host == 'codex' and found and found < (0, 177, 1):
+            astra_tiers = [tier for tier, setting in tiers.items()
+                           if setting['model']['value'] == 'gpt-6.3-astra']
+            if astra_tiers:
+                warnings.append(
+                    f'codex {entry["version"]} is below 0.177.1; GPT-6.3 Astra with ChatGPT sign-in '
+                    f'requires Codex CLI 0.177.1 or later (selected tiers: {", ".join(astra_tiers)}). '
+                    'Upgrade the CLI or explicitly choose a supported host model and harness lead model. '
+                    'Harness settings do not rewrite the host configuration or named agent models. '
+                    'Other authentication methods may have different requirements.'
+                )
+            elif tiers['lead']['model']['source'].startswith('user instruction'):
+                notices.append('codex lead model was explicitly selected in the harness; this does not rewrite '
+                               'the host configuration or named agent models. Check they use a supported model.')
         if cap == 0:
             entry['host_settings_not_written'] = {'note': 'no host equivalent for max_children 0; policy only'}
         elif host == 'claude':

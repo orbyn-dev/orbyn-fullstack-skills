@@ -649,8 +649,27 @@ class HostVersions(HarnessCase):
         out = probe(CLAUDE_CODE_EXECPATH=str(running))
         self.assertEqual((out['hosts']['claude']['version'], out['warnings']), ('2.1.309', []))
 
-    def test_codex_has_no_claude_minimums_and_a_missing_cli_is_a_warning(self):
-        self.assertEqual(self.resolve('--host-version', '0.166.0', host='codex')['warnings'], [])
+    def test_codex_astra_chatgpt_minimum_warns_without_switching_models(self):
+        for version in ('0.175.0', '0.177.0'):
+            with self.subTest(version=version):
+                out = self.resolve('--host-version', version, host='codex')
+                self.assertEqual(out['hosts']['codex']['tiers']['lead']['model']['value'], 'gpt-6.3-astra')
+                warning = ' '.join(out['warnings'])
+                for fragment in (version, '0.177.1', 'ChatGPT sign-in', 'lead', 'named agent models'):
+                    self.assertIn(fragment, warning)
+        for version in ('0.177.1', '0.177.2', '0.178.0'):
+            self.assertEqual(self.resolve('--host-version', version, host='codex')['warnings'], [])
+        self.assertEqual(self.resolve(host='codex')['warnings'], [])
+
+    def test_old_codex_with_explicit_sol_keeps_host_configuration_notice(self):
+        out = self.resolve('--host-version', '0.175.0', '--set', 'tiers.codex.lead.model=gpt-6.1-sol', host='codex')
+        self.assertEqual(out['hosts']['codex']['tiers']['lead']['model']['value'], 'gpt-6.1-sol')
+        self.assertEqual(out['warnings'], [])
+        notice = ' '.join(out['notices'])
+        self.assertIn('host configuration', notice)
+        self.assertIn('named agent models', notice)
+
+    def test_a_missing_cli_is_a_warning(self):
         env = {k: v for k, v in dict(os.environ, PATH=str(self.base)).items() if k != 'CLAUDE_CODE_EXECPATH'}
         result = subprocess.run([sys.executable, str(TOOL), 'resolve', '--target', str(self.target), '--workspace',
                                  str(self.workspace), '--host', 'claude', '--json'], capture_output=True, text=True, env=env)
