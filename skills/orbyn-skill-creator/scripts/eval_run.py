@@ -53,8 +53,8 @@ HINT_KEY = {'claude': 'claude', 'codex': 'codex'}
 JUDGE_LADDERS = {'claude': ['gpt-6-luna', 'gpt-6.1-terra'], 'codex': ['haiku', 'sonnet']}  # other vendor, cheapest first
 REFUSED = re.compile(r'fable|astra', re.I)
 LEAD_RE = re.compile(r'opus|(^|[-_/.])sol($|[-_/.])', re.I)
-LEAD_WARNING = ('WARNING: the lead tier (opus or sol) is allowed; it costs about twice as much as sonnet or terra. '
-                'Use it only when the cheaper tiers cannot answer the question.')
+LEAD_WARNING = ('WARNING: the optional Opus or Sol eval rung is allowed. '
+                'Check current pricing and use it only when cheaper tiers cannot answer the question.')
 ROUTING_NOTE = ('Routing cases start at sonnet or terra. In real work the lead tier makes the routing call, '
                 'so this result is a close proxy, not identical.')
 
@@ -1229,7 +1229,7 @@ def build_parser():
     p.add_argument('--condition', choices=['with', 'without', 'both'], default='with')
     p.add_argument('--model', help='model id or alias (comma-separated for several); opus, sol, fable, astra are refused')
     p.add_argument('--ladder', choices=['claude', 'codex'], help='climb haiku->sonnet or luna->terra on failure')
-    p.add_argument('--allow-lead-tier', action='store_true', help='also allow opus or sol (about twice the cost); fable and astra never')
+    p.add_argument('--allow-lead-tier', action='store_true', help='also allow opus or sol; fable and astra never')
     p.add_argument('--trials', default='auto', help='auto (1 run, repeat up to 3 only when unclear) or a number')
     p.add_argument('--cases-dir', type=Path, default=evaluate.EXECUTABLE)
     p.add_argument('--case', action='append', default=[])

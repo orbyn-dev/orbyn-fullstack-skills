@@ -309,7 +309,8 @@ def main():
         for name, agent in agents.items():
             setting = agent[host]
             require(isinstance(setting['model'], str) and bool(setting['model'].strip()) and setting['effort'] in efforts, f'Invalid model/effort: {name}/{host}')
-            require(not any(x in setting['model'].lower() for x in ['astra', 'fable', 'gemini-4-carbon', 'fast', 'priority', 'ultra']), f'Manual-only or accelerated automatic model: {name}/{host}')
+            approved_astra = host == 'codex' and name == 'orbyn-lead' and setting['model'] == 'gpt-6.3-astra'
+            require(approved_astra or not any(x in setting['model'].lower() for x in ['astra', 'fable', 'gemini-4-carbon', 'fast', 'priority', 'ultra']), f'Manual-only or accelerated automatic model: {name}/{host}')
             if 'effort' not in human[host]:
                 require(setting['model'] != human[host]['model'], f'Human-only model in automatic tier: {name}')
             limit = caps.get(setting['model'])
