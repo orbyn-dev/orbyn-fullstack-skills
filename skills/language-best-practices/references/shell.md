@@ -8,9 +8,41 @@ Resolve the shebang, actual shell/version and OS utilities. POSIX sh, Bash and z
 
 - Pass arguments as separate quoted words or native arrays, and preserve `"$@"`. Never treat JSON escaping as shell quoting or eval untrusted text.
 - Inspect every external effect and its exit status. `set -e` has conditional and pipeline exceptions. POSIX.1-2024 adds `pipefail`, but check the deployed shell rather than assuming every sh provides it.
-- Own temporary paths with `mktemp`, and trap cleanup only for resources you created. Validate destructive destinations: `rm -rf "${dir:?}/build"` stops on an empty value. Check `cd` too: `cd "$dir" || exit 1`.
+- Own temporary paths with `mktemp`, and trap cleanup only for resources you created. A nonempty-variable guard such as `"${dir:?}"` prevents an empty value, not a root, wrong workspace, or symlink. Verify the destination and its ownership before any destructive action, and check every `cd`.
 - Do not reset or clean arbitrary Git work, or remove a user's or another worker's output, to make a retry succeed.
 - Keep credentials out of traces, logs and command-substitution output. Use structured APIs or body files for multiline content.
+
+## Check an owned build location
+
+This POSIX example checks a fixed `build` child. The caller establishes
+`trusted_root` independently from the request and confirms it is the canonical,
+absolute directory owned by this task. `requested_parent` comes from the caller's
+request. The callback is a harmless inspection supplied by the caller.
+
+```sh
+(
+    case ${trusted_root-} in
+        /*) ;;
+        *) exit 1 ;;
+    esac
+    [ "$trusted_root" != / ] || exit 1
+    [ "${requested_parent-}" = "$trusted_root" ] || exit 1
+    [ ! -L "$trusted_root" ] || exit 1
+    cd -P "$trusted_root" || exit 1
+    actual_root=$(pwd -P) || exit 1
+    [ "$actual_root" = "$trusted_root" ] || exit 1
+    [ -d ./build ] && [ ! -L ./build ] || exit 1
+    cd -P ./build || exit 1
+    actual_build=$(pwd -P) || exit 1
+    [ "$actual_build" = "$trusted_root/build" ] || exit 1
+    inspect_owned_build "$actual_build" || exit 1
+)
+```
+
+This demonstrates path checks, not authorization to remove data. For deletion,
+use the project's approved cleanup operation and revalidate ownership and the
+target at the point of action. Shell path checks alone cannot eliminate races
+when another process can replace directories or symlinks between checks and use.
 
 ## Worked failure and correction
 

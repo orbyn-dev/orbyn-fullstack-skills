@@ -1356,6 +1356,13 @@
           "effort": "medium",
           "date": "2026-12-07",
           "scope": "Added synthetic contact safety (.example only, no invented street numbers, IDs, coordinates, or phone numbers), no live open-now claims on assumed schedules, cross-section wording consistency, and self-contained link/heading copy rules in SKILL.md."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen (worker)",
+          "effort": "medium",
+          "date": "2026-12-13",
+          "scope": "Scope button arrows to directional/external navigation and reject staccato slogan chains, middot feature chains, and hollow quiet/real filler in SKILL.md while preserving literal UI terms."
         }
       ]
     },
@@ -3303,6 +3310,27 @@
           "model": "gpt-6.1-terra",
           "effort": "medium",
           "date": "2026-12-12",
+          "scope": "scope zoom detection to viewport content"
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.1-terra",
+          "effort": "medium",
+          "date": "2026-12-12",
+          "scope": "validate UX audit packages offline"
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen (worker)",
+          "effort": "medium",
+          "date": "2026-12-12",
+          "scope": "Preserve first canonical finding on duplicate IDs, validate finding status, add CSV row diagnostics in ux_audit_check.py, and link it from references/ux-audit.md."
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.1-terra",
+          "effort": "medium",
+          "date": "2026-12-12",
           "scope": "keep visible controls and images in accessibility checks"
         },
         {
@@ -3311,6 +3339,13 @@
           "effort": "medium",
           "date": "2026-12-12",
           "scope": "Use balanced JSX attribute parsing in ui_check.py is_hidden, restrict disabled exclusion to buttons, and add regression tests."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen (worker)",
+          "effort": "medium",
+          "date": "2026-12-13",
+          "scope": "Close AI-slop visual and motion tell gaps in references/visual-direction.md and references/motion.md (defaults, Instrument Serif habit, arrows, eyebrows, single-italic-word clichés, middot chains, left borders, sparkle cross-reference, opacity-0 scroll reveals, and static pulsing status dots) while preserving intentional brand archetypes."
         },
         {
           "tool": "Claude Code",
@@ -5142,6 +5177,13 @@
           "effort": "default",
           "date": "2026-12-10",
           "scope": "Added reasoning narration to the short-by-default exclusions"
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen (worker)",
+          "effort": "medium",
+          "date": "2026-12-13",
+          "scope": "Add hollow quiet/real modifiers, staccato two-word slogan chains, and decorative middot tagline chains to references/sentence-patterns.md while preserving literal UI terms and compact metadata pairs."
         }
       ]
     },
@@ -5982,6 +6024,27 @@
           "effort": "medium",
           "date": "2026-12-09",
           "scope": "Add standalone JS/TS executable packaging policy (measure first, cheapest-first options ladder, compiler stability gate, AOT dynamic-loading and confinement checks) in references/javascript.md and cross-link from references/typescript.md with dated Bun and Node.js primary references."
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.1-terra",
+          "effort": "medium",
+          "date": "2026-12-12",
+          "scope": "normalize file names before routing guides"
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.1-terra",
+          "effort": "medium",
+          "date": "2026-12-12",
+          "scope": "verify shell cleanup targets before acting"
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen (worker)",
+          "effort": "medium",
+          "date": "2026-12-12",
+          "scope": "Use ./build in references/shell.md ownership snippet to avoid CDPATH hijacking and stdout leaks, with regression tests."
         }
       ],
       "reviewed_inspiration": [

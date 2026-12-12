@@ -113,18 +113,23 @@ Match code complexity to the look: restraint needs precise spacing and type, ric
 the matching motion and layering.
 
 Treat the unexamined defaults as signals to revisit: a purple gradient on white, the stock
-sans at stock sizes, evenly weighted cards in a grid, an accent applied everywhere. Pick
-differently from your last design for similar content. An established product keeps its
-own direction and the house style stays the starting point for a new app without one;
-for thirteen original, contrast-verified visual families beyond that monochrome
+sans at stock sizes, evenly weighted cards in a grid, an accent applied everywhere,
+unmotivated warm-cream editorial clones (outside intentional paper/editorial brands),
+blurry radial-gradient hero glows or floating orbs (outside deliberate layered atmosphere),
+and gratuitous retro dither, halftone, or noise hero grounds without a brand or material
+rationale. Pick differently from your last design for similar content. An established product
+keeps its own direction and the house style stays the starting point for a new app without
+one; for thirteen original, contrast-verified visual families beyond that monochrome
 baseline, see [design archetypes](archetypes/README.md).
 If the user explicitly requests generated raster imagery or video rather than code-drawn visuals, see [media prompts](media-prompts.md).
 
 - **Business-kind restraint:** match visual grammar to the subject. Technical and
   developer products may use live UI fragments, structured diagrams, or restrained
-  canvas/shader grounds; calm place, local service, and non-technical product sites
-  belong on flat grounds with real photography—no shader, grain, dither, or duotone
-  overlays on top of photos, and no automatic dark-moody hero.
+  canvas/shader grounds—though retro dither, halftone, and noise grounds still need an
+  explicit brand or material rationale rather than acting as filler; calm place, local
+  service, and non-technical product sites belong on flat grounds with real photography—no
+  shader, grain, dither, or duotone overlays on top of photos, and no automatic
+  dark-moody hero.
 - **Anchor-first multi-reference coherence:** when consulting multiple layout
   references, designate **one anchor** that owns palette, typography, radii,
   spacing, and card/button language; let secondary references inform macro layout
@@ -137,9 +142,11 @@ Reviewed inspiration, observed 2026-11-09: [Anthropic frontend-design](https://g
 Choose type for the content, not from a favourite list. Shortlist two or three faces
 in the class the idea calls for and judge them on the real headline set on the page,
 by shape and colour; a name, reputation or subject association is not a reason. A
-face every first answer reaches for (generic UI sans, default serif) is fine when the
-project already uses it or the user asked; otherwise state why it fits. Confirm the
-licence before using a non-free face; a font file keeps its own licence.
+face every first answer reaches for by habit (generic UI sans, default serif, or
+overused display picks like `Instrument Serif`) is fine when the project already uses
+it, the user asked, or the content genuinely fits it; otherwise choose for the subject
+and state why. Confirm the licence before using a non-free face; a font file keeps its
+own licence.
 
 - One display and one body face, or one family; an extra face carries one role, such
   as a wordmark. A wordmark set in the plain body weight reads as un-branded unless
@@ -202,11 +209,19 @@ bigger visual, a statement, or a merge with its neighbour.
 - **Controls and copy hygiene:** use native selection controls (segmented toggle,
   tabs, radios, switches, `<select>`) instead of bordered button clusters ("button
   walls"). Avoid decorative non-interactive chips or badges above headings or over
-  photography (reserve bordered pills for interactive controls or real status cells).
+  photography (reserve bordered pills for interactive controls or real status cells),
+  and avoid stacking tiny uppercase tracked eyebrow labels above every section heading.
   Skip fake `01`/`02` heading prefixes without a real sequence, fake `"LIVE"` dots,
-  and redundant `"SCROLL"` cues. Prefer benefit-led headings over raw specs, avoid
-  `<br><em>` italic headline splits, and keep em-dashes out of generated microcopy
-  where plain punctuation reads cleaner (while preserving user-supplied text verbatim).
+  redundant `"SCROLL"` cues, and generic sparkle icons as default AI or feature decoration
+  (see [AI experience](ux-rules.md#ai-experience)). Reserve button arrows (`→`, `↗`, `←`)
+  for directional, step-navigation, or external-link semantics rather than appending an
+  arrow to every CTA. Avoid slapping colored left border stripes (`border-l-4` accent bars)
+  onto every feature or stat card—reserve left rules for genuine blockquotes or semantic
+  callouts. Prefer benefit-led headings over raw specs, skip `<br><em>` italic headline
+  splits and single-italic-word emphasis clichés in display headlines, avoid decorative
+  middle-dot tagline chains (`Fast · Simple · Secure`) in hero or feature copy (keep `·`
+  for compact metadata pairs), and keep em-dashes out of generated microcopy where plain
+  punctuation reads cleaner (while preserving user-supplied text verbatim).
 
 Reviewed inspiration, observed 2026-12-07: `google-gemini/demolab` `skills/gemini-frontend-design` at `6a5e364114af46a31afd64f833a41e3d83271da6` (Apache-2.0; independently written hero staging, type scale, and anti-clutter guidance; no upstream text imported).
 Reviewed inspiration, observed 2026-12-07: `Leonxlnx/taste-skill@952435f63acece7d2fcb4b4d3c1786c1c43603e0` (MIT) and `Leonxlnx/tastecode@746b8787142ecdc717da0a8d0d6c8c631aa2bea0` (Apache-2.0) — independently written; zero bundled upstream assets, icons, or photos.

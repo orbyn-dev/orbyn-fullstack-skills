@@ -98,7 +98,10 @@ position/velocity tolerance. A glossary helps feedback without restricting langu
 
 ## Scroll reveal on server-rendered pages
 
-Hidden-until-revealed content must stay indexable and readable without JS.
+Do not default to fading every below-the-fold section from `opacity: 0` on scroll;
+keep ordinary reading sections visible at rest and reserve scroll reveals for
+deliberate focal transitions. Hidden-until-revealed content must stay indexable and
+readable without JS.
 
 - Hide content only under a root attribute the script sets (`html[data-js]`) and
   `prefers-reduced-motion: no-preference`. Drive it with data attributes
@@ -156,7 +159,9 @@ toasts are the usual exceptions (up to about 500 ms), and first-run or marketing
 moments may take longer. These are starting values, not laws. Animated or staggered
 hero typography must stay visible and legible at rest (never stranded at
 `opacity: 0`); prefer crisp ease-out responses (`140–240ms`) over sluggish
-`ease-in` on interactive controls, and skip idle floating or bobbing loops.
+`ease-in` on interactive controls, and skip idle floating or bobbing loops as well
+as decorative pulsing or pinging status dots (`animate-ping` / `animate-pulse`
+micro-dots) on static badges or eyebrows when nothing is actually live or streaming.
 
 ### Budgets, springs and loops
 
