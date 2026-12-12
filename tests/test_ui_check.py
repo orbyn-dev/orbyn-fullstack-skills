@@ -639,5 +639,32 @@ class UiCheckTests(unittest.TestCase):
                              ['cubic-bezier(0.4, 0, 0.2, 1)'])
 
 
+    def test_viewport_uses_real_attributes_and_directive_names(self):
+        locked = (
+            '<meta name = "viewport" content="user-scalable=no">',
+            '<META NAME="VIEWPORT" CONTENT="USER-SCALABLE=NO">',
+            "<meta CONTENT='width=device-width, MAXIMUM-SCALE = 1.0' NAME='VIEWPORT'>",
+            '<meta content=user-scalable=0 name=viewport>',
+            '<meta name=viewport content=user-scalable=no/>',
+            '<meta name={"viewport"} content={"width=device-width, user-scalable=no"} />',
+        )
+        quiet = (
+            '<meta data-name="viewport" content="user-scalable=no">',
+            '<meta name="viewport" data-example="maximum-scale=1" content="width=device-width">',
+            '<meta name="viewport" content="maximum-scale=1.5">',
+            '<meta name="viewport" content="x-user-scalable=no">',
+            '<meta name="viewport" content="initial-scale=1, foo=maximum-scale=1">',
+            '<meta name="viewport" content="user-scalable=yes" title="maximum-scale=1">',
+            "<meta data-example='name=viewport user-scalable=no' content='width=device-width'>",
+        )
+        for source in locked:
+            with self.subTest(source=source):
+                self.assertEqual(self.rules(a__html=source), {'zoom-disabled': 1})
+        for source in quiet:
+            with self.subTest(source=source):
+                self.assertEqual(self.rules(a__html=source), {})
+
+
+
 if __name__ == '__main__':
     unittest.main()

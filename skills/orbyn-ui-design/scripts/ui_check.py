@@ -85,9 +85,9 @@ def tag_end(text, start):
     return -1
 
 
-def tags(text, name):
+def tags(text, name, flags=0):
     """Yield (start, opening tag text, inner text) for each element called name."""
-    for match in re.finditer(rf'<{name}(?=[\s/>])', text):
+    for match in re.finditer(rf'<{name}(?=[\s/>])', text, flags):
         end = tag_end(text, match.end())
         if end < 0:
             continue
@@ -177,6 +177,43 @@ def check_classes(text):
     return found
 
 
+# Consume complete attribute values so examples in unrelated strings are not
+# interpreted as viewport attributes. Dynamic JSX expressions stay unknown.
+META_ATTR = re.compile(
+    r'''([^\s=/>]+)(?:\s*=\s*("[^"]*"|'[^']*'|\{\s*(?:"[^"]*"|'[^']*')\s*\}|\{[^{}]*\}|[^\s>]+))?'''
+)
+
+
+def viewport_zoom_locked(opening):
+    attributes = re.sub(r'^<meta(?=[\s/>])', '', opening, count=1, flags=re.I)
+    values = {}
+    for match in META_ATTR.finditer(attributes):
+        key, value = match.group(1).lower(), match.group(2)
+        if value is None or key not in ('name', 'content') or key in values:
+            continue
+        if opening.endswith('/>') and value.endswith('/') and match.end() == len(attributes) - 1:
+            value = value[:-1]
+        if value.startswith('{') and value.endswith('}'):
+            value = value[1:-1].strip()
+            if len(value) < 2 or value[0] not in "\"'" or value[-1] != value[0]:
+                continue
+        if len(value) >= 2 and value[0] in "\"'" and value[-1] == value[0]:
+            value = value[1:-1]
+        values[key] = value.strip().lower()
+    if values.get('name') != 'viewport':
+        return False
+    for directive in re.split(r'[,;]', values.get('content', '')):
+        key, separator, value = directive.partition('=')
+        if not separator:
+            continue
+        key, value = key.strip(), value.strip()
+        if key == 'user-scalable' and value in ('no', '0'):
+            return True
+        if key == 'maximum-scale' and re.fullmatch(r'1(?:\.0+)?', value):
+            return True
+    return False
+
+
 def check_markup(text):
     found = []
     for name in ('button', 'a'):
@@ -194,10 +231,8 @@ def check_markup(text):
         if re.search(r'\bon[cC]lick\s*=|@click\s*=', opening) and not re.search(r'\b(?:role|tab[iI]ndex)\s*=', opening) \
                 and not SPREAD.search(opening):
             found.append(('clickable-div', start, opening[:60].replace('\n', ' ')))
-    for start, opening, _ in tags(text, 'meta'):
-        viewport = re.search(r'name=["\']viewport["\']', opening)
-        locked = re.search(r'user-scalable\s*=\s*(?:no|0)\b|maximum-scale\s*=\s*1(?:\.0+)?(?![\d.])', opening)
-        if viewport and locked:
+    for start, opening, _ in tags(text, 'meta', flags=re.I):
+        if viewport_zoom_locked(opening):
             found.append(('zoom-disabled', start, opening[:60]))
     found += [('zoom-disabled', m.start(), m.group(0)) for m in NEXT_ZOOM.finditer(text)]
     found += [('positive-tabindex', m.start(), m.group(0)) for m in POSITIVE_TAB.finditer(text)]
