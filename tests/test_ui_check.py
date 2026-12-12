@@ -163,6 +163,10 @@ class UiCheckTests(unittest.TestCase):
             '<button hidden={false}><Icon/></button>',
             '<button aria-hidden="true"><Icon/></button>',
             '<a href="/x" aria-hidden="true"><Icon/></a>',
+            '<a href="/x" aria-hidden="true" disabled><Icon/></a>',
+            '<button onClick={() => { if (x) { const hidden = 1; } }}><Icon/></button>',
+            '<button onClick={() => { const s = \'aria-hidden="true"\'; if (a) { if (b) { return hidden; } } }}><Icon/></button>',
+            '<button aria-hidden="true" disabled={false}><Icon/></button>',
         ):
             with self.subTest(source=source):
                 self.assertEqual(self.rules(a__tsx=source), {'control-without-name': 1})
@@ -183,10 +187,18 @@ class UiCheckTests(unittest.TestCase):
             '<button hidden=\"\"><Icon/></button>',
             '<button hidden={true}><Icon/></button>',
             '<button hidden={ true }><Icon/></button>',
+            '<button hidden={"true"}><Icon/></button>',
+            "<button hidden={ 'True' }><Icon/></button>",
             "<button aria-hidden = 'true' tabindex='-1'><Icon/></button>",
             '<button aria-hidden="true" disabled><Icon/></button>',
+            '<button aria-hidden="true" disabled={"true"}><Icon/></button>',
+            '<button aria-hidden=true tabindex=-1><Icon/></button>',
+            '<button aria-hidden={"true"} tabIndex={-1}><Icon/></button>',
+            "<button aria-hidden={ 'true' } tabIndex={ \"-1\" }><Icon/></button>",
             '<img hidden src="/a.png" />',
             '<img aria-hidden={true} src="/a.png" />',
+            '<img aria-hidden=true src="/a.png"/>',
+            '<img aria-hidden={"true"} src="/a.png" />',
             '<a href="/x" aria-hidden="true" tabIndex={-1}><Icon/></a>',
         ):
             with self.subTest(source=source):
