@@ -3285,6 +3285,20 @@
           "effort": "medium",
           "date": "2026-12-09",
           "scope": "Independently authored spring settle, library default duration, bounded stagger and loop guidance in references/motion.md, loading indicator rules in references/async-state.md, and opt-in --motion-budget plus baseline motion-token drift in scripts/ui_check.py with black-box tests."
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.1-terra",
+          "effort": "medium",
+          "date": "2026-12-12",
+          "scope": "keep visible controls and images in accessibility checks"
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen (worker)",
+          "effort": "medium",
+          "date": "2026-12-12",
+          "scope": "Use balanced JSX attribute parsing in ui_check.py is_hidden, restrict disabled exclusion to buttons, and add regression tests."
         }
       ]
     },
