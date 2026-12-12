@@ -3291,6 +3291,13 @@
           "model": "gpt-6.1-terra",
           "effort": "medium",
           "date": "2026-12-12",
+          "scope": "scope zoom detection to viewport content"
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.1-terra",
+          "effort": "medium",
+          "date": "2026-12-12",
           "scope": "validate UX audit packages offline"
         },
         {
