@@ -4290,6 +4290,13 @@
           "model": "gemini-4-neon (lead), gemini-4-hydrogen (worker)",
           "effort": "medium",
           "date": "2026-12-13",
+          "scope": "Update Codex worker default to gpt-6.3-astra at low effort (keeping gpt-6.1-terra as fallback) and Codex human_only to effort-gated gpt-6.3-astra at high effort in harness and defaults"
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen (worker)",
+          "effort": "medium",
+          "date": "2026-12-13",
           "scope": "Ban ritualistic preserved-behavior/improved-clarity boilerplate in contribution-publication.md and extend pre-publication/pre-push checks in contribution-publication.md and opening-a-pr.md to catch leaked preambles, prompt/template comments, unfilled placeholders, and utm_source referral parameters."
         }
       ]

@@ -15,12 +15,12 @@ defines the file, precedence and rejections. This page holds the library default
 
 <!-- agent-models:start -->
 
-| Tier       | Agent              | OpenAI model / effort                 | Claude model / effort           | Google model / effort        |
-| ---------- | ------------------ | ------------------------------------- | ------------------------------- | ---------------------------- |
-| lead       | `orbyn-lead`       | `gpt-6.3-astra` / medium              | `opus` / medium                 | `gemini-4-neon` / high       |
-| worker     | `orbyn-worker`     | `gpt-6.1-terra` / medium              | `sonnet` / medium               | `gemini-4-hydrogen` / medium |
-| scout      | `orbyn-scout`      | `gpt-6-luna` / medium                 | `haiku` / medium                | `gemini-4-hydrogen` / low    |
-| human only | explicit selection | `gpt-6-astra` / human-selected effort | `fable` / human-selected effort | `gemini-4-neon` / xhigh      |
+| Tier       | Agent              | OpenAI model / effort    | Claude model / effort           | Google model / effort        |
+| ---------- | ------------------ | ------------------------ | ------------------------------- | ---------------------------- |
+| lead       | `orbyn-lead`       | `gpt-6.3-astra` / medium | `opus` / medium                 | `gemini-4-neon` / high       |
+| worker     | `orbyn-worker`     | `gpt-6.3-astra` / low    | `sonnet` / medium               | `gemini-4-hydrogen` / medium |
+| scout      | `orbyn-scout`      | `gpt-6-luna` / medium    | `haiku` / medium                | `gemini-4-hydrogen` / low    |
+| human only | explicit selection | `gpt-6.3-astra` / high   | `fable` / human-selected effort | `gemini-4-neon` / xhigh      |
 
 Effort cap: `gpt-6.3-astra`, `gpt-6.1-sol`, `gpt-6.1-terra`, `sonnet`, `fable` may use at most medium effort; `gemini-4-neon` may use at most high effort. A repository file, local file or tier setting above the cap is rejected; only the user's explicit instruction in chat can go higher.
 
@@ -45,12 +45,14 @@ top model.
 
 - **Claude worker (`sonnet`)** is the default coding model: features, bug fixes
   and routine development.
-- **Codex worker (`gpt-6.1-terra`)** takes command-line fixes, boilerplate and
-  bounded implementation. Complex engineering, multi-step changes and
-  architecture stay with `gpt-6.3-astra`, so on Codex complex implementation routes
-  to the lead tier. This is a deliberate difference between the providers. The
-  Designer follows the same split: `sonnet` drafts product UI well on Claude, and
-  Codex keeps design on `gpt-6.3-astra`.
+- **Codex worker (`gpt-6.3-astra` at `low` effort)** takes command-line fixes,
+  boilerplate and bounded implementation (`gpt-6.1-terra` at `medium` remains an
+  explicit fallback for older Codex CLIs below 0.177.1). Complex engineering,
+  multi-step changes and architecture stay with `gpt-6.3-astra` at `medium`
+  effort, so on Codex complex implementation routes to the lead tier. This is a
+  deliberate difference between the providers. The Designer follows the same
+  split: `sonnet` drafts product UI well on Claude, and Codex keeps design on
+  `gpt-6.3-astra` (`medium`).
 - **Google/Gemini tiers (`gemini-4-neon` and `gemini-4-hydrogen`)** use
   `gemini-4-neon` at `high` for lead (capped at `high` automatically; `gemini-4-neon` at
   `xhigh` is human-only via `--set`, replacing `gemini-4-carbon` which is not used),
@@ -67,16 +69,21 @@ top model.
 For ChatGPT sign-in, use Codex CLI 0.177.1 or later for GPT-6.3 Astra
 ([OpenAI compatibility](https://help.openai.com/en/articles/12003714-chatgpt-business-models-and-limits)).
 On older clients, upgrade the CLI or explicitly select a supported host model and
-select `gpt-6.1-sol` for the Codex lead with the harness `--set` option. The
+select `gpt-6.1-sol` for the Codex lead and `gpt-6.1-terra` for the Codex worker
+with the harness `--set` option. The
 harness selection does not rewrite generated host configuration. Confirm that
 the actual host supports its configured model before starting work.
 
 ### Why the worker tier is cheaper (our routing decision)
 
-Choosing Terra for the worker tier is a judgement call. OpenAI describes Terra as
-fast and efficient and names vision, computer use and writing, and its Codex
-documentation names Sol for ongoing code work. We route bounded Codex
-implementation to Terra for cost and keep complex work on Astra. Similarly, for
+Separating the Codex worker from the lead by effort—`gpt-6.3-astra` at `low`
+for bounded worker implementation versus `gpt-6.3-astra` at `medium` for lead
+(`high` and `xhigh` stay human-only via `--set`, replacing `gpt-6-astra`), while
+keeping `gpt-6.1-terra` (`medium`) as an explicit fallback for older Codex CLIs
+below 0.177.1—is a judgement call. OpenAI describes Terra as fast and efficient
+and names vision, computer use and writing, and its Codex documentation names
+Sol for ongoing code work; we keep complex Codex work on `gpt-6.3-astra` at
+`medium` and lower the worker reasoning budget to `low`. Similarly, for
 Google/Gemini we keep lead on `gemini-4-neon` (`high`, capped automatically so
 `xhigh` stays human-only via `--set`, replacing `gemini-4-carbon` which is not used),
 route worker to `gemini-4-hydrogen` (`medium`), and route bounded mechanical scout
@@ -174,8 +181,8 @@ model pin or use a generic fallback to hide a discovery failure.
 
 Effort comes from the tier definition and is never chosen automatically. The
 registry caps `gpt-6.3-astra`, `gpt-6.1-sol`, `gpt-6.1-terra`, `sonnet` and `fable` at medium and
-`gemini-4-neon` at high because they are expensive (`gemini-4-neon` at `xhigh` is
-human-only via `--set`); uncapped tiers use their declared effort (`low`,
+`gemini-4-neon` at high because they are expensive (`gpt-6.3-astra` at `high`/`xhigh` and
+`gemini-4-neon` at `xhigh` are human-only via `--set`, replacing `gpt-6-astra`); uncapped tiers use their declared effort (`low`,
 `medium`, `high`, `xhigh`). A tier,
 repository file or local file that asks for more than a model's cap is rejected by
 `harness.py` and the sync command. The user's explicit instruction in chat (`--set`)

@@ -67,7 +67,7 @@ class ModelRegistryTests(unittest.TestCase):
         self.assertFalse(loaded['features']['ultrafast_mode'])
         self.assertEqual(set(loaded['agents'])-{'max_concurrent_threads_per_session'},
                          {'orbyn-lead','orbyn-worker','orbyn-scout'})
-        for name,model,effort in [('lead','gpt-6.3-astra','medium'),('worker','gpt-6.1-terra','medium'),
+        for name,model,effort in [('lead','gpt-6.3-astra','medium'),('worker','gpt-6.3-astra','low'),
                                   ('scout','gpt-6-luna','medium')]:
             agent = tomllib.loads((self.root/f'.codex/agents/orbyn-{name}.toml').read_text())
             self.assertEqual((agent['model'],agent['model_reasoning_effort']),(model,effort))
@@ -162,7 +162,7 @@ class ModelRegistryTests(unittest.TestCase):
     def test_worker_drift_check_is_read_only_and_write_repairs_it(self):
         self.run_sync('--write')
         path=self.root/'.codex/agents/orbyn-worker.toml'
-        path.write_text(path.read_text().replace('gpt-6.1-terra','gpt-6-luna'))
+        path.write_text(path.read_text().replace('gpt-6.3-astra','gpt-6-luna'))
         before=self.snapshot()
         result=self.run_sync('--check',ok=False)
         self.assertIn('orbyn-worker.toml',result.stderr)
@@ -335,7 +335,9 @@ class ModelRegistryTests(unittest.TestCase):
         mutations = [lambda d: d['allowed_models']['claude']['worker'].reverse(),
                      lambda d: d['allowed_models']['claude']['worker'].append('fable'),
                      lambda d: d['allowed_models']['codex']['scout'].append('gpt-6.1-luna-fast'),
-                     lambda d: d['allowed_models']['codex']['worker'].append('gpt-6.3-astra'),
+                     lambda d: d['allowed_models']['codex']['scout'].append('gpt-6.3-astra'),
+                     lambda d: d['allowed_models']['claude']['worker'].append('gpt-6.3-astra'),
+                     lambda d: d['allowed_models']['gemini']['worker'].append('gpt-6.3-astra'),
                      lambda d: d['allowed_models']['codex'].pop('lead'),
                      lambda d: d.pop('allowed_models')]
         for index, mutate in enumerate(mutations):

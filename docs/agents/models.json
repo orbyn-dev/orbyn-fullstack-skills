@@ -33,8 +33,8 @@
       "tier": "worker",
       "purpose": "Assigned implementation, tests and cleanup",
       "codex": {
-        "model": "gpt-6.1-terra",
-        "effort": "medium"
+        "model": "gpt-6.3-astra",
+        "effort": "low"
       },
       "claude": {
         "model": "sonnet",
@@ -131,6 +131,7 @@
         "gpt-6.1-sol"
       ],
       "worker": [
+        "gpt-6.3-astra",
         "gpt-6.1-terra"
       ],
       "scout": [
@@ -164,7 +165,8 @@
   },
   "human_only": {
     "codex": {
-      "model": "gpt-6-astra"
+      "model": "gpt-6.3-astra",
+      "effort": "high"
     },
     "claude": {
       "model": "fable",

@@ -1,7 +1,7 @@
 name = "orbyn-worker"
 description = "Assigned implementation, tests and cleanup"
-model = "gpt-6.1-terra"
-model_reasoning_effort = "medium"
+model = "gpt-6.3-astra"
+model_reasoning_effort = "low"
 developer_instructions = """
 Follow AGENTS.md and your brief. Read other library files only when the brief, this definition or AGENTS.md requires them.
 Read skills/orbyn-workflow/SKILL.md in full before work, including its linked principles index. Load the relevant principle leaf when applying it. Reuse this agent for the same ongoing Orbyn assignment instead of spawning a duplicate.
