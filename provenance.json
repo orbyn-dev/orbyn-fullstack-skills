@@ -4247,6 +4247,13 @@
           "effort": "medium",
           "date": "2026-12-12",
           "scope": "Set the Codex lead to GPT-6.3 Astra at medium effort and preserve model selection boundaries."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen (worker)",
+          "effort": "medium",
+          "date": "2026-12-13",
+          "scope": "Update Codex worker default to gpt-6.3-astra at low effort (keeping gpt-6.1-terra as fallback) and Codex human_only to effort-gated gpt-6.3-astra at high effort in harness and defaults"
         }
       ]
     },
@@ -5516,13 +5523,6 @@
           "effort": "medium",
           "date": "2026-12-11",
           "scope": "Add clean-room memory-safety-and-binary vuln-class guide and original native-binary threat-model architecture checks; wire threat-boundaries, architecture-selector, vuln-classes index, grim-prompter manifest sha256, and security workflow tests"
-        },
-        {
-          "tool": "Antigravity",
-          "model": "gemini-4-neon (lead), gemini-4-hydrogen (worker)",
-          "effort": "medium",
-          "date": "2026-12-13",
-          "scope": "Update Codex worker default to gpt-6.3-astra at low effort (keeping gpt-6.1-terra as fallback) and Codex human_only to effort-gated gpt-6.3-astra at high effort in harness and defaults"
         }
       ]
     },
