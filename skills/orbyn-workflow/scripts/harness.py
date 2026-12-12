@@ -219,8 +219,8 @@ def allowed_model_errors(allowed, tier_models, human_only):
                 errors.append(f'{where} must be a list of distinct plain model names')
             elif names[0] != tier_models[provider][tier]['model']:
                 errors.append(f'{where} must start with the tier model {tier_models[provider][tier]["model"]!r}')
-            elif 'gpt-6.3-astra' in names and (provider, tier) != ('codex', 'lead'):
-                errors.append(f'{where} cannot list gpt-6.3-astra outside the Codex lead tier')
+            elif 'gpt-6.3-astra' in names and (provider != 'codex' or tier not in ('lead', 'worker')):
+                errors.append(f'{where} cannot list gpt-6.3-astra outside the Codex lead or worker tier')
             elif any(is_human_only(n, human_only) or is_accelerated(n) for n in names):
                 errors.append(f'{where} lists a human-only or accelerated model')
     return errors

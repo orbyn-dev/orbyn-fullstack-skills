@@ -22,8 +22,8 @@
         "effort": "medium"
       },
       "worker": {
-        "model": "gpt-6.1-terra",
-        "effort": "medium"
+        "model": "gpt-6.3-astra",
+        "effort": "low"
       },
       "scout": {
         "model": "gpt-6-luna",
@@ -119,6 +119,7 @@
         "gpt-6.1-sol"
       ],
       "worker": [
+        "gpt-6.3-astra",
         "gpt-6.1-terra"
       ],
       "scout": [
@@ -154,9 +155,7 @@
     "claude": [
       "fable"
     ],
-    "codex": [
-      "gpt-6-astra"
-    ],
+    "codex": [],
     "gemini": []
   }
 }
