@@ -7,6 +7,13 @@ Use the existing task record, plan or tracker for goal, exclusions, endpoint,
 items/dependencies, current owners, exact candidate heads, evidence, resources and
 pending human decisions. Preserve the requested completion predicate through stalls.
 
+Budget the run before dispatch: estimate tokens and wall-clock time, keep a
+checkpoint with the current goal, candidate heads, evidence and next action, and
+continue through a permitted handoff before either limit
+([execution economy](../references/execution-economy.md#budget-the-context)). Near
+the time limit, stop starting new slices and report unfinished items instead of
+truncating the work.
+
 ## Select ready work
 
 **Pre-run readiness.** Before dispatching a multi-unit queue, run a read-only
@@ -101,6 +108,11 @@ worsen as `N` grows from merge conflicts and reviewer load.
 - **Graduated rollout ladder.** Step up work modes only once the current step
   holds `T ≥ 0.8`: `simple` → `isolated` (lead + 1 worker + separate reviewer) →
   `parallel` (multiple disjoint station workers + reviewer + scout).
+
+Use the [landing steward](landing-steward.md) to measure the queue before scaling:
+it defines the delivery-flow metrics and walks a new gate through
+observe → advise → block → retire. Harness caps stay user-owned; no queue reading
+raises them.
 
 **Multi-agent readiness checklist** (10 checks for multi-unit or `parallel` runs;
 skip for small single tasks):

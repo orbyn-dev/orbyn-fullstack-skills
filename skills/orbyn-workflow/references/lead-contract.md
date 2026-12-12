@@ -41,6 +41,12 @@ children (`max_depth: 1` applies only to subagents they spawn). A spawned child
 forbidden further delegation completes its assigned task directly and returns the
 artifact to its owner; it never waits for a nested worker.
 
+When `<chief_of_staff_coordinator>` is injected by Orbyn Engineering Team mode with
+enabled Project Crew bots, that coordinator contract takes precedence: the Chief of
+Staff delegates substantial work via `crew_delegate` to the configured Project Crew
+rather than spawning native engine subagents (`subagent`, `Agent`, `Task`,
+`spawn_agent`, etc.).
+
 Before dispatch, establish the requested end state, exclusions, current checkout
 and candidate, owning data/contracts, failure behavior and authorized evidence.
 For continuation, choose the minimum [task record](task-record.md) that preserves
@@ -483,12 +489,25 @@ before scaling parallel workers.
   independent.
 - **Rounds.** Fix or answer every `important` finding, then re-review only the new
   diff; stop after three rounds.
+- **Proportional review.** Review finished work at the boundaries named in
+  [execution economy](execution-economy.md#review-at-boundaries), not every tool
+  call.
+
+## Tool selection
+
+For an ordinary read, search or edit, use the host's general tool unless a
+specialized tool enforces a permission, approval or structured-output boundary, the
+workflow requires it, or the project's search guidance prefers it. A tool that only
+wraps the same action in ceremony is not required. This section changes no
+delegation, verification, review or accounting step.
 
 ## Verify
 
 The lead performs verification proportional to the changed contract and inspects
-its results. An implementation request includes appropriate local checks unless
-explicitly excluded; respect consumer limits and separate external effects.
+its results. Verify the finished artifact once at its delivered head
+([execution economy](execution-economy.md#verify-once-at-the-head)). An
+implementation request includes appropriate local checks unless explicitly
+excluded; respect consumer limits and separate external effects.
 Documentation needs document/link checks rather than product builds. When runtime
 or surface evidence is unavailable or excluded, report that limit explicitly.
 

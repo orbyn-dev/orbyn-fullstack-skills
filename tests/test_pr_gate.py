@@ -15,6 +15,7 @@ authoring = module('check_authoring', ROOT/'scripts/check-authoring.py')
 GOOD = """## Problem and resulting behavior
 
 Agents had no owner for this.
+- Decision: none
 
 ## Agent disclosure
 
@@ -56,6 +57,7 @@ class CheckTests(unittest.TestCase):
         for title in ('Problem and resulting behavior', 'Agent disclosure', 'Evidence',
                       'Attribution and publication boundary'):
             self.assertIsNotNone(gate.section(template, title), title)
+        self.assertIn('Decision:', template)
 
     def test_each_disclosure_field_is_required(self):
         for name in gate.DISCLOSURE_FIELDS:

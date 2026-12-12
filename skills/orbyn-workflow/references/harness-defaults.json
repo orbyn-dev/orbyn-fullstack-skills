@@ -18,7 +18,7 @@
     },
     "codex": {
       "lead": {
-        "model": "gpt-6.1-sol",
+        "model": "gpt-6.3-astra",
         "effort": "medium"
       },
       "worker": {
@@ -115,6 +115,7 @@
     },
     "codex": {
       "lead": [
+        "gpt-6.3-astra",
         "gpt-6.1-sol"
       ],
       "worker": [
@@ -137,6 +138,7 @@
     }
   },
   "effort_caps": {
+    "gpt-6.3-astra": "medium",
     "gpt-6.1-sol": "medium",
     "gpt-6.1-terra": "medium",
     "sonnet": "medium",

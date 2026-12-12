@@ -37,6 +37,11 @@ A pre-action hook runs on every matching call, so measure its time and keep it s
 
 Write the recurring invalid state and identify the representation that permits it. Move the invariant into that owner and migrate its producers and consumers together.
 
+A high risk class caused by blast radius is a design signal, not only a review
+burden: isolate the risky path, shrink the entrypoint or startup surface and handle
+errors normally so a failure stays local. Track a recurring hotspot as a refactor
+candidate ([approval policy](../../../orbyn-workflow/references/approval-policy.md)).
+
 Concrete check: Replacing two lifecycle booleans requires updating persisted readers as well as the type. Keep a compatibility path for old stored data until it is deliberately retired.
 
 Return the changed invariant, its owning location and the observation or evidence

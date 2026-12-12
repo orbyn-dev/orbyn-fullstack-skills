@@ -44,6 +44,19 @@ Primary context: [Google SRE canary releases](https://sre.google/workbook/canary
 and [Azure safe deployment practices](https://learn.microsoft.com/en-us/azure/well-architected/operational-excellence/safe-deployments).
 These are background links; the local method and consumer runbooks remain usable offline.
 
+## Lower-approval lanes and break-glass
+
+A lane that needs fewer approvals than the
+[approval policy](../../orbyn-workflow/references/approval-policy.md#optional-low-risk-lane)
+requires a named monitor for the affected outcome and a current baseline before it
+opens. When reverts or incidents attributable to the lane exceed the baseline,
+restore the prior approval policy; the project names the threshold and window.
+
+A [break-glass](../../orbyn-workflow/references/approval-policy.md#break-glass) hotfix
+records the incident id, incident owner, each relaxed rule by name, an expiry and the
+post-hoc review date. Never relax a human-only security or compliance approval
+without its owner.
+
 ## Incident coordination and aftercare
 
 For an active incident, use the service's severity/escalation rules and identify

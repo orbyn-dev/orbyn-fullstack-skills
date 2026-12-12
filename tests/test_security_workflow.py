@@ -32,7 +32,8 @@ NODE = shutil.which('node')
 REVISION = '2a94457c7bc63ffbc4a44ea50ae645ab8cee26bf'
 PINNED = ROOT/'orbyn-references/grim-prompter'/REVISION
 ARCHITECTURES = ['web', 'api', 'multi-tenant-saas', 'agentic-ai', 'rag', 'cicd-supply-chain',
-                 'cli-developer-tools', 'desktop', 'mobile', 'serverless', 'microservices', 'data-platform']
+                 'cli-developer-tools', 'desktop', 'mobile', 'serverless', 'microservices', 'data-platform',
+                 'native-binary']
 HELPERS = ['architecture-selector', 'method-selector', 'evidence-guide', 'model-challenger',
            'change-reviewer', 'tool-credential-boundaries', 'artifact-contract', 'method-notes',
            'privacy', 'privacy-gdpr', 'privacy-ccpa-cpra']
@@ -259,9 +260,12 @@ class RecordTests(unittest.TestCase):
     def test_manifest_lists_every_maintained_file_with_both_hashes(self):
         manifest = json.loads((RECORDS/'source-manifest.json').read_text())
         self.assertEqual(manifest['revision'], REVISION)
+        orbyn_original_bundle = {'references/threat-model/architectures/native-binary.md'}
         maintained = {p.relative_to(AUDIT).as_posix() for p in BUNDLE.rglob('*') if p.is_file()}
-        maintained |= {'references/threat-model.md', 'scripts/check_threat_model.py'}
+        maintained = (maintained | {'references/threat-model.md', 'scripts/check_threat_model.py'}) - orbyn_original_bundle
         self.assertEqual(set(manifest['files']), maintained)
+        for path in orbyn_original_bundle:
+            self.assertNotIn(path, manifest['files'])
         for name, entry in manifest['files'].items():
             self.assertEqual(sha256(AUDIT/name), entry['sha256'], name)
             if entry['relationship'] == 'maintained-adaptation':
@@ -789,6 +793,104 @@ class HandoffTests(unittest.TestCase):
         snapshot = json.loads((AUDIT_RECORDS/'snapshot.json').read_text())
         for name, entry in snapshot['files'].items():
             self.assertEqual(sha256(AUDIT_RECORDS/name), entry['sha256'], name)
+
+    @unittest.skipUnless(NODE, 'node is not available')
+    def test_findings_validator_repo_checks_paths_and_lines(self):
+        def run_findings(findings):
+            path = self.dir/'repo-findings.json'
+            path.write_text(json.dumps(findings))
+            return subprocess.run(
+                [NODE, str(AUDIT_RECORDS/'validate-findings.cjs'), '--repo', str(self.target), str(path)],
+                capture_output=True, text=True)
+        base = {
+            'verdict': 'needs_validation', 'fingerprint': 'tm:T1/stream-check',
+            'title': 'Revoked link keeps streaming',
+            'description': 'A connected recipient may keep receiving after revocation.',
+            'claimed_root_cause': 'The stream reads the link once at connect.',
+            'trace': [{'kind': 'entrypoint', 'file': 'src/share/stream.ts', 'line': 12, 'scope': 'connect',
+                       'description': 'The link is read once.'}],
+            'evidence': [{'file': 'src/share/stream.ts', 'line': 12, 'description': 'No later recheck was found.'}],
+            'blockers': ['The transport middleware was not supplied.'],
+            'validation_plan': {'local': 'Open a stream, revoke, read frames.', 'deployment': 'Repeat in an approved test deployment.'},
+        }
+        self.assertEqual(run_findings([base]).returncode, 0)
+
+        out_of_range = json.loads(json.dumps(base))
+        out_of_range['evidence'][0]['line'] = 999
+        failed_line = run_findings([out_of_range])
+        self.assertEqual(failed_line.returncode, 1)
+        self.assertIn('past the last line', failed_line.stderr)
+
+        outside = self.dir/'outside.ts'
+        outside.write_text('outside\n')
+        (self.target/'src/share/escape.ts').symlink_to(outside)
+        escaped = json.loads(json.dumps(base))
+        escaped['trace'][0]['file'] = 'src/share/escape.ts'
+        escaped['trace'][0]['line'] = 1
+        failed_escape = run_findings([escaped])
+        self.assertEqual(failed_escape.returncode, 1)
+        self.assertIn('outside the repository', failed_escape.stderr)
+
+    @unittest.skipUnless(NODE, 'node is not available')
+    def test_ledger_validator_checks_local_artifacts_and_cross_checks(self):
+        units = self.run_ok()
+        units[0].update(
+            ordinary_attack_class_block='vuln-classes/access-control.md#Object ownership',
+            status='candidate',
+            agent_id='hunter-1',
+            reviewed_paths=['src/share/stream.ts'],
+            local_checks=[{
+                'agent_id': 'hunter-1',
+                'reviewed_paths': ['src/share/stream.ts'],
+                'invariant': 'Revoked links stop streaming.',
+                'method': 'local',
+                'result': 'Fixture kept streaming.',
+                'artifact': 'agents/hunter-1/artifacts/check.txt',
+            }],
+            result_fingerprints=['tm:T1'],
+            unresolved=['Transport middleware was not supplied.'],
+        )
+        ledger_path = self.dir/'cross-ledger.json'
+        ledger_path.write_text(json.dumps(units))
+        findings_path = self.dir/'cross-findings.json'
+        findings_path.write_text(json.dumps([{'fingerprint': 'tm:T1'}]))
+
+        def run_ledger(*extra):
+            return subprocess.run(
+                [NODE, str(AUDIT_RECORDS/'validate-coverage-ledger.cjs'), *extra, str(ledger_path)],
+                capture_output=True, text=True)
+
+        # Missing local artifact fails.
+        missing = run_ledger()
+        self.assertEqual(missing.returncode, 1)
+        self.assertIn('does not exist in the ledger directory', missing.stderr)
+
+        # Symlinked local artifact fails.
+        artifacts_dir = self.dir/'agents/hunter-1/artifacts'
+        artifacts_dir.mkdir(parents=True)
+        outside_artifact = self.dir/'outside-check.txt'
+        outside_artifact.write_text('ok\n')
+        artifact = artifacts_dir/'check.txt'
+        artifact.symlink_to(outside_artifact)
+        symlinked = run_ledger()
+        self.assertEqual(symlinked.returncode, 1)
+        self.assertIn('symlink', symlinked.stderr)
+
+        # Regular local artifact passes without --skill (accepting Orbyn vuln-classes block refs) and with cross-checks.
+        artifact.unlink()
+        artifact.write_text('ok\n')
+        self.assertEqual(run_ledger().returncode, 0)
+        ok = run_ledger('--repo', str(self.target), '--findings', str(findings_path), '--parent', 'lead-1')
+        self.assertEqual(ok.returncode, 0, ok.stderr)
+
+        # Cross-checks enforce --parent, --findings, and --repo when supplied.
+        self.assertEqual(run_ledger('--parent', 'hunter-1').returncode, 1)
+        findings_path.write_text(json.dumps([]))
+        self.assertEqual(run_ledger('--findings', str(findings_path)).returncode, 1)
+        units[0]['reviewed_paths'] = ['src/share/missing.ts']
+        units[0]['local_checks'][0]['reviewed_paths'] = ['src/share/missing.ts']
+        ledger_path.write_text(json.dumps(units))
+        self.assertEqual(run_ledger('--repo', str(self.target)).returncode, 1)
 
     def test_the_documents_give_the_real_commands_and_the_exact_id_rule(self):
         skill = (AUDIT/'SKILL.md').read_text()

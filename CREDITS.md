@@ -58,6 +58,7 @@ bundled, and they may carry other licences. Generated from `provenance.json` by
 | [google/eng-practices](https://github.com/google/eng-practices) | Google Engineering Practices contributors | See source | orbyn-workflow, unslop |
 | [google/skills](https://github.com/google/skills) | Google LLC (google/skills, migrate-to-rust) | Apache-2.0 | rust-migration |
 | https://aclanthology.org/2024.eacl-demo.16/ | RAGAs, EACL 2024 | See source | orbyn-ai-application |
+| https://claude.dev/blog/our-prs-doubled-every-45-days/ | Mohamed Hegazy (claude.dev) | See source | architect, interrogate, orbyn-ci-design, orbyn-security-remediation, orbyn-workflow, reflect |
 | https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-nano-banana | Google Cloud (Nano Banana prompting guide) | See source | orbyn-ui-design |
 | https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-veo-3-1 | Google Cloud (Veo 3.1 prompting guide) | See source | orbyn-ui-design |
 | https://design-system.service.gov.uk/components/back-link/ | GOV.UK back link | Unverified; review only, no copied material | orbyn-ui-design |
@@ -121,5 +122,6 @@ bundled, and they may carry other licences. Generated from `provenance.json` by
 | [obra/superpowers](https://github.com/obra/superpowers) | Jesse Vincent (obra/superpowers) | MIT | how, orbyn-workflow, tdd |
 | [opengrep/opengrep](https://github.com/opengrep/opengrep) | Opengrep contributors (opengrep/opengrep, forked from Semgrep Inc.) | LGPL-2.1 | orbyn-opengrep |
 | [opengrep/opengrep-rules](https://github.com/opengrep/opengrep-rules) | Opengrep contributors (opengrep/opengrep-rules, a fork of Semgrep Inc.'s semgrep-rules) | LGPL-2.1 with Commons Clause | orbyn-opengrep |
+| Screenshot supplied in chat, 2026-12-10; no author or licence stated | Not stated (user-supplied screenshot) | Not stated | orbyn-workflow, unslop |
 | [Subhan-code/Amicro--Micro-transitions-](https://github.com/Subhan-code/Amicro--Micro-transitions-) | Subhan-code (Amicro) | MIT | orbyn-ui-design |
 | [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) | VoltAgent (awesome-design-md) | MIT | orbyn-ui-design |

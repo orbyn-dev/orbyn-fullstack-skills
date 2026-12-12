@@ -12,6 +12,8 @@ Use for producers, ingestion, transformations, analytical stores, notebooks and 
 6. **Correction, replay, recovery.** Late records, duplicates, changed versions, failed transformations, backfills. Which version does a consumer see, and how does a correction reach derived copies and past decisions?
 7. **Retention and governance.** Ownership, purpose, classification, revocation and retention through intermediate data, notebook outputs, exports and restores. Policy is not evidence it was applied.
 8. **AI boundary.** With an ML system, model the shared feature or dataset boundary once, with one owner; keep source integrity, consumer decisions and serving authority distinct.
+9. **Policy tags and residency routing.** Trace classification, consent, purpose, retention and region tags into search, analytics and export sinks, and verify that regional unavailability fails closed rather than routing restricted records to a fallback region.
+10. **Cursors and secondary references.** Bind continuation cursors to principal, tenant, filter and sort on every page, and verify that secondary dataset, attachment or lineage IDs are authorized independently from the primary record.
 
 ## Scenario families
 

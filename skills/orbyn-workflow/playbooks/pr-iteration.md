@@ -16,6 +16,7 @@ Resolve host, repository, PR number, base, fork/branch and full head SHA. Read t
 owned diff and target instructions. Preserve dirty files and reuse the task branch
 under [worktree ownership](../../orbyn-worktree/SKILL.md). A PR number alone is
 not a repository identity. Reconcile local, remote and PR heads before editing.
+Do not spend review effort on a draft PR unless the user asks.
 
 Read review summaries, inline threads and conversation feedback, following
 pagination to completion. If access is partial, report what is missing rather
@@ -135,6 +136,16 @@ it after the branch was cut. Test that first: rebase onto the current base and r
 the repository's own check locally on the rebased tip. If it passes, push the rebased
 tip as the target's rules and your authorization allow, and report which revision was
 tested ([rebase evidence](../references/contribution-publication.md)).
+
+## Approval continuity
+
+Record the approval receipt from the [approval policy](../references/approval-policy.md#reapproval):
+head SHA, intent, scope paths, risk class, conditions, approver and date. Reapprove
+when the approval policy marks the approval stale: a new path or purpose, a higher
+risk class, a public contract or schema change, a scope expansion, an unmet condition
+or a new dependency ([reapproval](../references/approval-policy.md#reapproval)).
+A fix that answers prior review comments inside that scope needs no new approval.
+A new push still needs fresh CI at its own head.
 
 ## Bound the loop and preserve progress
 

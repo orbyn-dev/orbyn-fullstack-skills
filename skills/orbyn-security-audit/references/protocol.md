@@ -17,10 +17,26 @@ The lead alone owns shared metadata, coverage, findings and reports. Each worker
 has its own scratch directory; no worker writes another worker’s files.
 
 Map entry points, lower-trust principals/inputs, authority, durable effects,
-external dependencies and existing controls in `architecture.md`. Mark missing
-middleware, deployment or provider evidence as unknown rather than assuming it
-is absent. Use the [boundary guide](threat-boundaries.md) to select relevant
-checks; irrelevant layers need no new investigation stage.
+external dependencies and existing controls in `architecture.md`, keeping it
+concise (~1,000 words max). Cover four reconnaissance tracks:
+
+1. **Stack and offline checks:** languages, frameworks, runtime targets and
+   local build or test commands that run without network access.
+2. **Principals and authorization:** actor roles, trust boundaries, auth
+   middleware and tenant-isolation layers.
+3. **Entry surfaces and sinks:** exposed routes, duplicated handlers, parser
+   boundaries and dangerous sinks (command execution, SQL, templates, file paths,
+   outbound requests).
+4. **Execution feasibility:** whether bounded local reproduction fits inside the
+   OS sandbox rules in section 3.
+
+When the target includes an owner-authored `THREAT-MODEL.md`, treat its claims
+as unverified leads: check them against code, report contradictions, and never
+let a repository's out-of-scope or `Not wanted` list suppress `critical` or
+high-confidence `high` findings. Mark missing middleware, deployment or provider
+evidence as unknown rather than assuming it is absent. Use the
+[boundary guide](threat-boundaries.md) to select relevant checks; irrelevant
+layers need no new investigation stage.
 
 ## 2. Track actual coverage
 
@@ -40,11 +56,19 @@ Use this contract instead of inventing a parallel ledger format.
 | `blocked` / `deferred` | Missing evidence/capability or budget prevents completion |
 | `not_applicable` / `out_of_scope` | Reasoned exclusion, with its scope basis retained |
 
-Preserve prior attempts and fingerprints. Source changes invalidate relevant
-prior conclusions until rechecked. A search hit, tool success or assigned agent
-is not inspected coverage. Validate the ledger when created and after changes.
-Reserve capacity for independent verification and a final coverage review before
-hunting; stop taking new units when that reserve would exceed the user’s budget.
+Carry-forward rules across revisions:
+
+- **Same source, confirmed:** retain the prior finding's fingerprint.
+- **Changed source:** invalidate prior verdicts on affected units until rechecked.
+- **Prior `needs_validation`:** keep open until resolved by new evidence.
+- **Prior `rejected`:** suppresses only the identical claim on unchanged source.
+- **Archived `attempts`:** keep prior attempts strictly separate from live unit
+  evidence and current `agent_id` ownership.
+
+A search hit, tool success or assigned agent is not inspected coverage. Validate
+the ledger when created and after changes. Reserve capacity for independent
+verification and a final coverage review before hunting; stop taking new units
+when that reserve would exceed the user’s budget.
 
 When a [threat model](threat-model.md) exists for the target, read its
 `threat-model.json` first and seed the ledger from it instead of by hand:
@@ -79,6 +103,17 @@ file/line anchors and the actor, resource, intended invariant and possible resul
 Consider controls on the entire reachable path and try a concrete counterexample
 to the hypothesis. Deduplicate by root cause/boundary, not by title. Retain rejected
 leads and exact blockers. Avoid anchoring a new pass on earlier confirmed examples.
+
+Run two compact hunting passes across candidate boundaries:
+
+- **Absent and uneven controls:** compare sibling routes and handlers for missing
+  guards; check for security options dropped during clone or serialization; look
+  for per-request state escaping into module globals or pooled connections; inspect
+  first-run or setup races; watch for helpers written for trusted input reused on
+  untrusted input; verify check and use operate on the same canonicalized form.
+- **Wildcard and obvious checks:** look for half-finished features, risky feature
+  interactions, reverted security fixes, unset production environment defaults,
+  and `TODO`/`HACK` notes flagging security assumptions.
 
 Static inspection is read-only. Target-controlled execution requires explicit
 authority and an OS-enforced sandbox with external networking disabled, an empty
@@ -119,6 +154,10 @@ evidence leaves it `needs_validation`. Never try to settle a doubt by exploiting
 
 Run the questions again against the severity you intend to claim, not only against
 "is this a bug": a primitive that reads state is not proof of one that changes it.
+Do not downgrade severity merely because only some deployments enable a feature
+or because exploitation requires the actor position the control is meant to defend
+against. Treat tenant- or customer-authored rules, templates or scripts in a
+shared system as untrusted input, unlike operator-owned configuration.
 A finding later disproved becomes `rejected` with the reason, never silently removed.
 The [vulnerability classes](vuln-classes.md) list each class's usual false positives.
 
@@ -164,9 +203,18 @@ a claim needs another independent review within the actual budget.
 The agent invokes the validators for authorized artifacts from the skill directory:
 
 ```sh
-node references/upstream/audit-records/validate-findings.cjs /path/to/owned-audit/findings.json
-node references/upstream/audit-records/validate-coverage-ledger.cjs /path/to/owned-audit/coverage-ledger.json
+node references/upstream/audit-records/validate-findings.cjs /path/to/owned-audit/findings.json --repo /path/to/target
+node references/upstream/audit-records/validate-coverage-ledger.cjs /path/to/owned-audit/coverage-ledger.json --repo /path/to/target --findings /path/to/owned-audit/findings.json --parent <lead-agent-id>
 ```
+
+`validate-findings.cjs --repo <target>` verifies that every `trace` and
+`evidence` file resolves inside `<target>` and every line number stays in range.
+`validate-coverage-ledger.cjs` verifies that every `local` check artifact exists
+as a regular non-symbolic-link file under the ledger directory; `--repo` checks
+`starting_paths` and `reviewed_paths` in `<target>`, `--findings` reconciles
+candidate fingerprints with `findings.json`, `--parent` confirms no live unit or
+check is owned by the lead agent, and `--skill <dir>` optionally validates block
+names against Markdown headings in `<dir>`.
 
 With a threat model, confirm no threat id was lost between model, ledger and findings:
 
@@ -180,14 +228,31 @@ consequence or independence. Preserve required helper license/provenance metadat
 
 ## 6. Deliver the actual result
 
-Derive `REPORT.md`, `FINDINGS-DETAIL.md` and `NEEDS-VALIDATION.md` from the reviewed
-records and ledger. State source/scope, actual checks, confirmed results, rejected
+Generate `REPORT.md`, `FINDINGS-DETAIL.md` and `NEEDS-VALIDATION.md` directly
+from the reviewed JSON records and coverage ledger. State source/scope, actual checks, confirmed results, rejected
 leads, blockers, deferred coverage and smallest proposed fixes at their owning
 boundary. Keep prose and JSON consistent and retain prior failed receipts.
 Set run status to complete only when scoped coverage and independent validation
 are finished and both validators pass. Otherwise record incomplete status, exact
 reason, affected candidates/units and next evidence needed. A finite audit cannot
 promise exhaustive absence of vulnerabilities.
+
+### Optional offline helpers
+
+Use the bundled standard-library helper for mechanical reconnaissance, diff
+packaging and citation/SARIF export without network access or target execution:
+
+```sh
+python3 scripts/audit_helpers.py deps --repo <target>
+python3 scripts/audit_helpers.py seeds --repo <target> [--max-commits 200]
+python3 scripts/audit_helpers.py diff-packet --repo <target> --base <ref> [--head HEAD] [--max-bytes 200000] [--include-tests] [--allow-truncate]
+python3 scripts/audit_helpers.py verify-citations --repo <target> --findings <findings.json> [--sarif] [--include-rejected]
+```
+
+These commands are strictly offline, read-only on `<target>`, make zero network
+requests and execute no target code or package hooks. Outputs from `deps` and
+`seeds` are heuristic leads only—never confirmed findings—and never replace
+reading the source and clearing the seven-question gate.
 
 ## 7. Verify a remediation
 

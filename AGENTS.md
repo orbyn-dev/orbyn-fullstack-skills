@@ -58,7 +58,10 @@ changes, user data and configuration.
   worker when pre-registered `orbyn-*` agents are not present) rather than
   editing inline (only a small clear edit — a few lines in 1–2 files with no new
   test or behavior — or `simple` mode stays direct); a spawned child completes
-  its assigned slice directly and follows its brief.
+  its assigned slice directly and follows its brief. When running as Chief of
+  Staff in Orbyn Team mode (`<chief_of_staff_coordinator>` is present with enabled
+  Project Crew bots), delegate substantial work via `crew_delegate` to the
+  configured Project Crew instead of spawning native engine subagents.
 - Read only the skills relevant to the task; never load every skill or install a
   runtime provider merely because a skill mentions it. Implementation goes through
   [language guidance](skills/language-best-practices/SKILL.md); a requested
