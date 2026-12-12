@@ -3285,6 +3285,13 @@
           "effort": "medium",
           "date": "2026-12-12",
           "scope": "validate UX audit packages offline"
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen (worker)",
+          "effort": "medium",
+          "date": "2026-12-12",
+          "scope": "Preserve first canonical finding on duplicate IDs, validate finding status, add CSV row diagnostics in ux_audit_check.py, and link it from references/ux-audit.md."
         }
       ]
     },

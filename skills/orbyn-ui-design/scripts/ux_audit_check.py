@@ -9,6 +9,7 @@ import sys
 
 KEYS = ('flow', 'category', 'environment', 'state', 'input')
 OUTCOMES = {'pass', 'finding', 'blocked', 'not_tested', 'not_applicable'}
+STATUSES = {'open', 'resolved', 'deferred', 'rejected', 'duplicate'}
 ID = re.compile(r'UX-[0-9]{3,}')
 ID_IN_TEXT = re.compile(r'(?<![A-Za-z0-9-])UX-[0-9]{3,}(?![A-Za-z0-9-])')
 
@@ -75,6 +76,7 @@ def validate(root, plan, revision):
     if not planned:
         errors.append('planned coverage: no combinations')
     ids = {}
+    valid_entries = []
     for index, finding in enumerate(findings, 1):
         label = f'finding {index}'
         fid = finding.get('id')
@@ -83,7 +85,12 @@ def validate(root, plan, revision):
             continue
         if fid in ids:
             errors.append(f'{label}: duplicate id {fid}')
-        ids[fid] = finding
+        else:
+            ids[fid] = finding
+        valid_entries.append((label, fid, finding))
+        status = finding.get('status')
+        if not isinstance(status, str) or status not in STATUSES:
+            errors.append(f'{label} ({fid}): invalid status')
         if finding.get('revision') != revision:
             errors.append(f'{fid}: revision differs from expected revision')
         evidence = finding.get('evidence', [])
@@ -92,39 +99,45 @@ def validate(root, plan, revision):
         else:
             for item in evidence:
                 evidence_path(root, item, errors, fid)
-    for fid, finding in ids.items():
+    for label, fid, finding in valid_entries:
         if finding.get('status') == 'duplicate':
             canonical = finding.get('duplicate_of')
             if not isinstance(canonical, str) or canonical not in ids or canonical == fid or ids[canonical].get('status') == 'duplicate':
-                errors.append(f'{fid}: duplicate_of must name another non-duplicate finding')
+                errors.append(f'{label} ({fid}): duplicate_of must name another non-duplicate finding')
     for fid in sorted(set(ID_IN_TEXT.findall(queue)) - ids.keys()):
         errors.append(f'fix-queue.md: unknown finding {fid}')
     expected = set()
-    for row in planned:
+    for row_num, row in enumerate(planned, 2):
         item = key(row)
-        if not all(item) or item in expected:
-            errors.append('planned coverage: blank or duplicate combination')
+        if not all(item):
+            errors.append(f'planned coverage row {row_num}: blank combination')
+            continue
+        if item in expected:
+            errors.append(f'planned coverage row {row_num} ({"/".join(item)}): duplicate combination')
         expected.add(item)
     observed = set()
-    for row in covered:
+    for row_num, row in enumerate(covered, 2):
         item = key(row)
-        if not all(item) or item in observed:
-            errors.append('coverage.csv: blank or duplicate combination')
+        if not all(item):
+            errors.append(f'coverage.csv row {row_num}: blank combination')
+            continue
+        if item in observed:
+            errors.append(f'coverage.csv row {row_num} ({"/".join(item)}): duplicate combination')
         observed.add(item)
         outcome = (row.get('outcome') or '').strip()
         if outcome not in OUTCOMES:
-            errors.append('coverage.csv: invalid outcome')
+            errors.append(f'coverage.csv row {row_num}: invalid outcome')
         references = [part.strip() for part in (row.get('finding_ids') or '').split(';') if part.strip()]
         if outcome == 'finding' and not references:
-            errors.append('coverage.csv: finding outcome requires finding_ids')
+            errors.append(f'coverage.csv row {row_num}: finding outcome requires finding_ids')
         for fid in references:
             if fid not in ids:
-                errors.append(f'coverage.csv: unknown finding {fid}')
+                errors.append(f'coverage.csv row {row_num}: unknown finding {fid}')
         if outcome in {'blocked', 'not_tested', 'not_applicable'} and not (row.get('reason') or '').strip():
-            errors.append('coverage.csv: outcome requires a reason')
+            errors.append(f'coverage.csv row {row_num}: outcome requires a reason')
         for path in (row.get('evidence') or '').split(';'):
             if path.strip():
-                evidence_path(root, path.strip(), errors, 'coverage.csv')
+                evidence_path(root, path.strip(), errors, f'coverage.csv row {row_num}')
     missing = expected - observed
     extra = observed - expected
     if missing:

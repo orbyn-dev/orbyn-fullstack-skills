@@ -46,6 +46,7 @@ class AuditPackageCheckTests(unittest.TestCase):
                               '--revision', 'r1'], text=True, capture_output=True)
         self.assertEqual(run.returncode, status, run.stdout + run.stderr)
         self.assertIn(message, run.stdout + run.stderr)
+        return run.stdout + run.stderr
 
     def test_blocked_with_reason_is_valid_without_product_access(self):
         before = {p: p.read_bytes() for p in self.root.rglob('*') if p.is_file()}
@@ -65,6 +66,42 @@ class AuditPackageCheckTests(unittest.TestCase):
         self.check(1, 'duplicate id')
         self.check(1, 'duplicate_of')
         self.check(1, 'unknown finding UX-999')
+
+    def test_duplicate_id_first_invalid_duplicate_not_masked_by_second_open(self):
+        self.findings = [
+            {'id': 'UX-001', 'revision': 'r1', 'status': 'duplicate', 'duplicate_of': 'UX-999'},
+            {'id': 'UX-001', 'revision': 'r1', 'status': 'open'},
+        ]
+        self.write_findings()
+        out = self.check(1, 'duplicate id')
+        self.assertIn('duplicate_of', out)
+
+    def test_duplicate_id_preserves_first_canonical_for_other_duplicates(self):
+        self.findings = [
+            {'id': 'UX-001', 'revision': 'r1', 'status': 'open'},
+            {'id': 'UX-001', 'revision': 'r1', 'status': 'duplicate', 'duplicate_of': 'UX-001'},
+            {'id': 'UX-002', 'revision': 'r1', 'status': 'duplicate', 'duplicate_of': 'UX-001'},
+        ]
+        self.write_findings()
+        out = self.check(1, 'duplicate id UX-001')
+        self.assertIn('finding 2 (UX-001): duplicate_of', out)
+        self.assertNotIn('UX-002', out)
+
+    def test_invalid_status_is_rejected(self):
+        for bad_status in ('in_progress', None):
+            self.findings[0]['status'] = bad_status
+            self.write_findings()
+            self.check(1, 'invalid status')
+
+    def test_blank_coverage_row_reports_row_without_unplanned_count(self):
+        blank_row = dict(zip(KEYS, ['', '', '', '', '']), outcome='blocked', reason='blank', evidence='')
+        self.write_coverage([
+            dict(self.row, outcome='blocked', reason='sandbox unavailable', evidence=''),
+            blank_row,
+        ])
+        out = self.check(1, 'row 3')
+        self.assertIn('blank', out)
+        self.assertNotIn('unplanned combination(s)', out)
 
     def test_stale_revision_and_escaping_path(self):
         self.findings[0].update(revision='r0', evidence=['../outside.png'])
