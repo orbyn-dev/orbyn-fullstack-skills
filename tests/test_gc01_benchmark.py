@@ -1,0 +1,122 @@
+"""Focused contracts for the disposable GC-01 measurement runner."""
+import contextlib
+import importlib.util
+import io
+import json
+import os
+import tempfile
+from pathlib import Path
+import sqlite3
+import shutil
+import subprocess
+import sys
+import unittest
+from unittest import mock
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts'))
+spec = importlib.util.spec_from_file_location('gc01_benchmark', ROOT / 'scripts/gc01_benchmark.py')
+benchmark = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(benchmark)
+
+
+class BenchmarkTests(unittest.TestCase):
+    def test_measure_counts_and_restores_after_failure(self):
+        def operation():
+            with open(__file__, encoding='utf-8') as source:
+                source.read()
+            subprocess.run([sys.executable, '-c', 'pass'], check=True)
+        _, metrics = benchmark.measure(operation)
+        self.assertGreaterEqual(metrics['file_visits'], 1)
+        self.assertEqual(metrics['subprocesses'], 1)
+        self.assertGreater(metrics['peak_python_bytes'], 0)
+        self.assertGreater(metrics['perf_counter_seconds'], 0)
+        with self.assertRaisesRegex(ValueError, 'failure'):
+            benchmark.measure(lambda: (_ for _ in ()).throw(ValueError('failure')))
+        self.assertIsNone(benchmark._active)
+
+    def test_cli_report_dirty_and_clean_control(self):
+        with mock.patch.dict(os.environ, benchmark.git_environment(), clear=True), \
+             benchmark.workspace_fixture(1) as case:
+            control = case.agents[0].parent / 'clean-control'
+            benchmark_git = sys.modules['gc01_fixture']._git
+            benchmark_git(case.repository, 'worktree', 'add', '-q', '-b', 'feature/clean', str(control), 'HEAD')
+            which = shutil.which
+            with mock.patch.object(benchmark.retire, 'open_paths', return_value=set()), \
+                 mock.patch.object(benchmark.retire, 'usage_reason', return_value=None), \
+                 mock.patch.object(benchmark.retire, 'open_prs', return_value=[]), \
+                 mock.patch.object(shutil, 'which', side_effect=lambda cmd, *a, **kw: None if cmd == 'gh' else which(cmd, *a, **kw)):
+                expected = benchmark.retire.report(case.root, 'origin/main')
+                with contextlib.redirect_stdout(io.StringIO()) as output:
+                    code = benchmark.retire.main(['--base', 'origin/main', 'report', '--workspace', str(case.root), '--json'])
+                actual = json.loads(output.getvalue())
+            self.assertEqual(code, 0)
+            self.assertEqual(actual['faults'], [])
+            rows = {item['path']: item for item in actual['items']}
+            expected_rows = {item['path']: item for item in expected['items']}
+            for path in (case.agents[0], control):
+                self.assertEqual(rows[str(path)]['status'], expected_rows[str(path)]['status'])
+                self.assertEqual(rows[str(path)]['reason'], expected_rows[str(path)]['reason'])
+            self.assertIn('uncommitted or untracked changes', rows[str(case.agents[0])]['reason'])
+            self.assertNotIn('uncommitted or untracked changes', rows[str(control)]['reason'])
+
+    def test_git_environment_and_sentinel(self):
+        with tempfile.TemporaryDirectory() as directory:
+            sentinel = Path(directory) / 'sentinel'
+            sentinel.mkdir()
+            fixture = sys.modules['gc01_fixture']
+            fixture._git(sentinel, 'init', '-q', '-b', 'main')
+            marker = sentinel / 'marker'
+            marker.write_text('untouched', encoding='utf-8')
+            before = fixture._git(sentinel, 'status', '--porcelain')
+            hostile = {'GIT_DIR': str(sentinel / '.git'), 'GIT_WORK_TREE': str(sentinel),
+                       'GIT_INDEX_FILE': str(sentinel / '.git' / 'index'),
+                       'GIT_CONFIG_COUNT': '1', 'GIT_CONFIG_KEY_0': 'core.bare', 'GIT_CONFIG_VALUE_0': 'true'}
+            with mock.patch.dict(os.environ, hostile):
+                result = benchmark.run(1)
+            self.assertEqual(result['agents'], 1)
+            self.assertEqual(marker.read_text(encoding='utf-8'), 'untouched')
+            self.assertEqual(fixture._git(sentinel, 'status', '--porcelain'), before)
+            self.assertFalse((sentinel / '.git' / 'HEAD').read_text().strip() != 'ref: refs/heads/main')
+
+    def test_disabled_report_without_sqlite_or_service_launch(self):
+        with mock.patch.dict(os.environ, benchmark.git_environment(), clear=True), \
+             benchmark.workspace_fixture(1) as case:
+            (case.root / '.orbyn/harness.json').write_text('{"schema_version":1,"cleanup":{"enabled":false}}', encoding='utf-8')
+            launches = []
+            original = subprocess.Popen
+            def launch(args, *a, **kw):
+                launches.append(args)
+                return original(args, *a, **kw)
+            with mock.patch.object(sqlite3, 'connect', side_effect=AssertionError('database used')), \
+                 mock.patch.object(subprocess, 'Popen', side_effect=launch), \
+                 mock.patch.object(benchmark.retire, 'open_paths', return_value=set()), \
+                 contextlib.redirect_stdout(io.StringIO()) as output:
+                code = benchmark.retire.main(['report', '--workspace', str(case.root), '--json'])
+            self.assertEqual(code, 0)
+            report = json.loads(output.getvalue())
+            self.assertEqual(report['faults'], [])
+            row = next(item for item in report['items'] if item['path'] == str(case.agents[0]))
+            self.assertEqual(row['status'], 'held')
+            self.assertIn('switched off', row['reason'])
+            self.assertTrue(launches)
+            self.assertTrue(all(Path(args[0]).name.lower() in ('git', 'git.exe') for args in launches))
+
+    def test_allocated_size_and_hardlink(self):
+        with tempfile.TemporaryDirectory() as root:
+            file = Path(root) / 'one-byte'
+            file.write_bytes(b'x')
+            expected = (benchmark.windows_allocation(file) if os.name == 'nt'
+                        else file.stat().st_blocks * 512)
+            self.assertGreater(expected, 1)
+            self.assertEqual(benchmark.allocated_bytes(root), expected)
+            os.link(file, Path(root) / 'hardlink')
+            self.assertEqual(benchmark.allocated_bytes(root), expected)
+
+    def test_invalid_count(self):
+        with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+            benchmark.main(['--counts', '2'])
+
+
+if __name__ == '__main__':
+    unittest.main()

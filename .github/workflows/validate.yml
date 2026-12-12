@@ -27,6 +27,27 @@ jobs:
         env:
           ORBYN_TEST_RECYCLE: '1'
         run: python -m unittest discover -s tests -p test_worktree_retire_windows.py -v
+  gc01-baseline:
+    name: Disposable workspace baseline (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+      # The Linux validate job already runs these tests.
+      - name: Fixture and compatibility tests
+        if: matrix.os != 'ubuntu-24.04'
+        run: python -m unittest discover -s tests -p "test_gc01_*.py" -v
+      - name: Measure disposable workspace baseline
+        run: python scripts/gc01_benchmark.py
   statechart-compiler:
     name: Statechart compiler (${{ matrix.os }})
     # Runs the opt-in adapter contracts and the real compiler against the pinned TLC jar on Windows and Linux. Advisory:
