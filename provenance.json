@@ -5975,6 +5975,13 @@
           "model": "gpt-6.1-terra",
           "effort": "medium",
           "date": "2026-12-12",
+          "scope": "normalize file names before routing guides"
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.1-terra",
+          "effort": "medium",
+          "date": "2026-12-12",
           "scope": "verify shell cleanup targets before acting"
         },
         {
