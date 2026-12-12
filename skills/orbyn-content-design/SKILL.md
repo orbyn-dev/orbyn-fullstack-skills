@@ -28,8 +28,9 @@ Marketing drafts do not change app copy.
   consequences visible where the decision happens. Concision cannot conceal a
   material consequence or turn uncertain usage into a verified amount.
 - Separate information by purpose: identity/title, status/value, action, optional
-  detail. Avoid several equal-weight paragraphs or a card inside another card
-  just to explain a single setting.
+  detail. Avoid several equal-weight paragraphs, `- **Bold Label:**` micro-essays
+  inside Settings or help cards, or a card inside another card just to explain a
+  single setting.
 - Routine Settings/Admin/task surfaces need no welcome essay, motivational quote,
   feature list or marketing footer. Public landing pages can tell the product
   story, in deliberate sections instead of repeated benefit prose.

@@ -1343,6 +1343,15 @@
           "relationship": "reviewed-inspiration; source-based outcome and recovery questions, no rendered qualification or source/runtime import"
         }
       ],
+      "reviewed_inspiration": [
+        {
+          "credit": "Wikipedia contributors (Wikipedia:Signs of AI writing)",
+          "source": "https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing",
+          "revision": "1391119908 (observed 2026-12-13)",
+          "license": "CC-BY-SA-4.0",
+          "relationship": "reviewed-inspiration (observed 2026-12-13); independently authored Settings/help card inline-header bold-label micro-essay warning; ideas only, zero text copied"
+        }
+      ],
       "authoring": [
         {
           "tool": "unrecorded",
@@ -1363,6 +1372,13 @@
           "effort": "medium",
           "date": "2026-12-13",
           "scope": "Scope button arrows to directional/external navigation and reject staccato slogan chains, middot feature chains, and hollow quiet/real filler in SKILL.md while preserving literal UI terms."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen (worker)",
+          "effort": "medium",
+          "date": "2026-12-13",
+          "scope": "Warn against inline-header bold-label micro-essays inside Settings or help cards in SKILL.md."
         }
       ]
     },
@@ -1526,6 +1542,13 @@
           "credit": "GOV.UK Agile delivery community",
           "source": "https://www.gov.uk/service-manual/agile-delivery/how-the-alpha-phase-works",
           "relationship": "reviewed-inspiration; original synthesis, no source text or code imported"
+        },
+        {
+          "credit": "Wikipedia contributors (Wikipedia:Signs of AI writing)",
+          "source": "https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing",
+          "revision": "1391119908 (observed 2026-12-13)",
+          "license": "CC-BY-SA-4.0",
+          "relationship": "reviewed-inspiration (observed 2026-12-13); independently authored citation-integrity guidance (primary-URL tracing, AI referral parameter stripping, URL/DOI/page-reference verification, dropping orphaned links); ideas only, zero text copied"
         }
       ],
       "authoring": [
@@ -1548,6 +1571,13 @@
           "effort": "medium",
           "date": "2026-11-29",
           "scope": "Upstream corrections: brand-file read, outlier scoring against an account's own median, Chinese-platform note; landscape, weak-spots and launch-radar teardown methods"
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen (worker)",
+          "effort": "medium",
+          "date": "2026-12-13",
+          "scope": "Add citation-integrity checks in SKILL.md: trace through search-results pages to primary URLs, strip AI referral query parameters, verify URL/DOI/page-reference matches against cited title and claim, and drop orphaned links."
         }
       ],
       "incorporated_material": [
@@ -3440,6 +3470,13 @@
           "source": "Screenshot supplied in chat, 2026-12-10; no author or licence stated",
           "relationship": "reviewed-inspiration (observed 2026-12-10); independently authored execution-economy guidance; ideas only, no text imported",
           "license": "Not stated"
+        },
+        {
+          "credit": "Wikipedia contributors (Wikipedia:Signs of AI writing)",
+          "source": "https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing",
+          "revision": "1391119908 (observed 2026-12-13)",
+          "license": "CC-BY-SA-4.0",
+          "relationship": "reviewed-inspiration (observed 2026-12-13); independently authored PR boilerplate bans and pre-publication/pre-push checks for leaked preambles, prompt/template comments, placeholders, and AI referral parameters; ideas only, zero text copied"
         }
       ],
       "incorporated_material": [
@@ -4254,6 +4291,13 @@
           "effort": "medium",
           "date": "2026-12-13",
           "scope": "Update Codex worker default to gpt-6.3-astra at low effort (keeping gpt-6.1-terra as fallback) and Codex human_only to effort-gated gpt-6.3-astra at high effort in harness and defaults"
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen (worker)",
+          "effort": "medium",
+          "date": "2026-12-13",
+          "scope": "Ban ritualistic preserved-behavior/improved-clarity boilerplate in contribution-publication.md and extend pre-publication/pre-push checks in contribution-publication.md and opening-a-pr.md to catch leaked preambles, prompt/template comments, unfilled placeholders, and utm_source referral parameters."
         }
       ]
     },
@@ -4638,6 +4682,22 @@
           "effort": "medium",
           "date": "2026-11-29",
           "scope": "Upstream corrections: brand-file read, outlier scoring against an account's own median, Chinese-platform note; landscape, weak-spots and launch-radar teardown methods"
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen (worker)",
+          "effort": "medium",
+          "date": "2026-12-13",
+          "scope": "Reject formulaic Awards-and-recognition praise padding and active-digital-presence bio fluff in SKILL.md."
+        }
+      ],
+      "reviewed_inspiration": [
+        {
+          "credit": "Wikipedia contributors (Wikipedia:Signs of AI writing)",
+          "source": "https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing",
+          "revision": "1391119908 (observed 2026-12-13)",
+          "license": "CC-BY-SA-4.0",
+          "relationship": "reviewed-inspiration (observed 2026-12-13); independently authored guidance rejecting formulaic Awards-and-recognition praise padding and active-digital-presence bio fluff; ideas only, zero text copied"
         }
       ],
       "reviewed_sources": [
@@ -5066,6 +5126,13 @@
           "source": "Screenshot supplied in chat, 2026-12-10; no author or licence stated",
           "relationship": "reviewed-inspiration (observed 2026-12-10); independently authored short-by-default reasoning-narration guidance; ideas only, no text imported",
           "license": "Not stated"
+        },
+        {
+          "credit": "Wikipedia contributors (Wikipedia:Signs of AI writing)",
+          "source": "https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing",
+          "revision": "1391119908 (observed 2026-12-13)",
+          "license": "CC-BY-SA-4.0",
+          "relationship": "reviewed-inspiration (observed 2026-12-13); independently authored AI-writing tells and PR/reply boilerplate guidance; ideas only, zero text copied"
         }
       ],
       "reviewed_sources": [
@@ -5164,6 +5231,13 @@
           "effort": "medium",
           "date": "2026-12-13",
           "scope": "Add hollow quiet/real modifiers, staccato two-word slogan chains, and decorative middot tagline chains to references/sentence-patterns.md while preserving literal UI terms and compact metadata pairs."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen (worker)",
+          "effort": "medium",
+          "date": "2026-12-13",
+          "scope": "Add false-positive/living-heuristic guardrails, high-density editorial clusters, expanded is-in-disguise verbs and role circumlocutions, all three negative-parallelism frames, significance puffery, defensive hedging, and formatting/artifact checks in references/sentence-patterns.md; add compliance-theater/preserved-padding and review-reply rules in references/short-by-default.md."
         }
       ]
     },

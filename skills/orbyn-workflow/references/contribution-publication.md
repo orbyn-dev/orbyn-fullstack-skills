@@ -45,9 +45,10 @@ under about 150 words outside required template fields, in bullets and fragments
 Size by the reviewer's decision, not the length of the investigation. An issue gives
 the problem in one line, the smallest reproduction, expected and actual, and the
 version. A PR gives what changes, checks CI does not show, and what is not tested.
-Leave out repair rounds, retries, CI results the page already shows and local test
-counts. Preserve required template fields, and use more space only when a decision
-needs it, such as a migration's recovery plan.
+Leave out repair rounds, retries, CI results the page already shows, local test
+counts, and ritualistic "preserved existing behavior/structure" or "improved
+clarity/compliance" boilerplate. Preserve required template fields, and use more
+space only when a decision needs it, such as a migration's recovery plan.
 
 Keep full source traces, experiment matrices, chronology, alternatives and process
 receipts in existing supporting evidence unless they change that decision. Do not
@@ -109,8 +110,10 @@ state its basis and limit: it was not executed on the new head. Neither a clean
 rebase nor green checks on an older head qualifies the current candidate by itself.
 
 Before an authorized publication, read the final payload as the recipient: right
-destination and purpose, supported claims, correctly labeled evidence and no
-private context. Preserve unrelated existing discussion. After publication, read
+destination and purpose, supported claims, correctly labeled evidence, no
+private context, and no leaked chatbot preambles/closers, unfilled placeholders
+(`[link]`, `YYYY-XX-XX`), or AI referral parameters (`utm_source=`, `referrer=`)
+in added links. Preserve unrelated existing discussion. After publication, read
 back the actual contents and attachment references when supported. Upload success
 alone does not prove the right image was attached or rendered; report the
 observed check. Recover a partial update before retrying rather than duplicating it.

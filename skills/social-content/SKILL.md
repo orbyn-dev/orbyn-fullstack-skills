@@ -38,8 +38,10 @@ Open with the concrete event, problem or observation. Explain what happened,
 why it matters to this reader, and the relevant evidence or limitation. Choose a
 natural ending: the takeaway, a useful link, or a question the author actually
 wants answered. Avoid invented drama, exaggerated launches, generic inspiration,
-forced contrarian hooks and requests for empty engagement. Apply
-[unslop](../unslop/SKILL.md) for a prose pass while retaining the author's voice.
+forced contrarian hooks, requests for empty engagement, formulaic
+"Awards and recognition" praise padding, and "maintains an active digital
+presence" bio fluff. Apply [unslop](../unslop/SKILL.md) for a prose pass while
+retaining the author's voice.
 
 Offer distinct angles when the user is exploring; when they request one finished
 post, deliver one. Adapt the substance for each platform instead of mechanically
