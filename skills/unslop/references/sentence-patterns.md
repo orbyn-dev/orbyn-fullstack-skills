@@ -19,6 +19,10 @@ and exact product or API names stay as written.
   name means a new thing.
 - **Adverbs doing a number's job.** "Runs significantly faster" becomes the
   measured number, or is cut if there is none. Never invent the number.
+- **Hollow modifiers ("quiet", "real").** Cut marketing filler such as "quietly
+  powers", "quiet confidence", "real impact", "real results", "real-world", or
+  "for real teams" when no concrete fact follows. Keep literal domain or UI
+  terms such as "Quiet hours", "real device", or "real-time".
 
 ## Sentences
 
@@ -34,7 +38,11 @@ and exact product or API names stay as written.
 - **Forced threes.** Use the number of items there are.
 - **False range.** "From X to Y" only when X and Y sit on a real scale.
 - **Mannered prose.** Aphorisms, personified code ("the parser wants"), rhetorical
-  fragments. Use the literal phrase.
+  fragments, staccato two-word slogan chains ("Ship faster. Sleep better. Zero
+  friction."), and decorative middot tagline chains ("Fast · Simple · Secure") in
+  headlines, hero subheads, or product copy. Use the literal phrase, keeping chat
+  or bullet fragments ([short by default](short-by-default.md)) and compact
+  metadata pairs (`·`) intact.
 
 ## Over-compression
 
