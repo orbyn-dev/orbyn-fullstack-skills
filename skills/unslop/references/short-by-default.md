@@ -10,6 +10,11 @@ line that mattered is missed.
 - **Fragments and bullets are fine.** Full sentences are not required. One fact per bullet.
 - **Only what the reader needs to act.** Leave out how you got there: chronology,
   repair rounds, retries, tool calls, alternatives you dropped, reasoning narration.
+- **No compliance theater or "preserved" padding.** Cut meta-assertions such as
+  "revised for clarity, flow, and consistency", "while preserving existing behavior
+  and structure", or "updated with verified details". Name the concrete change and
+  verification result instead of claiming you followed rules or left unrelated
+  code untouched.
 - **Do not repeat what the page already shows.** CI results, the diff, commit lists,
   the title, the template's own questions.
 - **Numbers and names over adjectives.** "3 tests fail on Windows", not "some
@@ -29,13 +34,17 @@ migration's recovery plan.
 | Issue | Under 150 words |
 | Checklist item | One line, under 12 words |
 
-## Chat replies
+## Chat and review replies
 
 - First line: what happened or the answer. Then only what the user needs: what
   changed, what is left, what they must decide.
 - No recap of steps the user watched, and no restating the question.
 - A table only for comparing several items. No headings in a short reply.
 - At most one question, at the end.
+- In review replies, drop clerk-like filler and empty apologies ("I have
+  carefully reviewed...", "apologies for any inconvenience", "please point out
+  specific issues"); answer directly with the verified fix or evidence-backed
+  finding.
 
 ## PR descriptions
 
