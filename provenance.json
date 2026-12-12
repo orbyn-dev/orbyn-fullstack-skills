@@ -1343,6 +1343,15 @@
           "relationship": "reviewed-inspiration; source-based outcome and recovery questions, no rendered qualification or source/runtime import"
         }
       ],
+      "reviewed_inspiration": [
+        {
+          "credit": "Wikipedia contributors (Wikipedia:Signs of AI writing)",
+          "source": "https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing",
+          "revision": "1391119908 (observed 2026-12-13)",
+          "license": "CC-BY-SA-4.0",
+          "relationship": "reviewed-inspiration (observed 2026-12-13); independently authored Settings/help card inline-header bold-label micro-essay warning; ideas only, zero text copied"
+        }
+      ],
       "authoring": [
         {
           "tool": "unrecorded",
@@ -1533,6 +1542,13 @@
           "credit": "GOV.UK Agile delivery community",
           "source": "https://www.gov.uk/service-manual/agile-delivery/how-the-alpha-phase-works",
           "relationship": "reviewed-inspiration; original synthesis, no source text or code imported"
+        },
+        {
+          "credit": "Wikipedia contributors (Wikipedia:Signs of AI writing)",
+          "source": "https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing",
+          "revision": "1391119908 (observed 2026-12-13)",
+          "license": "CC-BY-SA-4.0",
+          "relationship": "reviewed-inspiration (observed 2026-12-13); independently authored citation-integrity guidance (primary-URL tracing, AI referral parameter stripping, URL/DOI/page-reference verification, dropping orphaned links); ideas only, zero text copied"
         }
       ],
       "authoring": [
@@ -3454,6 +3470,13 @@
           "source": "Screenshot supplied in chat, 2026-12-10; no author or licence stated",
           "relationship": "reviewed-inspiration (observed 2026-12-10); independently authored execution-economy guidance; ideas only, no text imported",
           "license": "Not stated"
+        },
+        {
+          "credit": "Wikipedia contributors (Wikipedia:Signs of AI writing)",
+          "source": "https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing",
+          "revision": "1391119908 (observed 2026-12-13)",
+          "license": "CC-BY-SA-4.0",
+          "relationship": "reviewed-inspiration (observed 2026-12-13); independently authored PR boilerplate bans and pre-publication/pre-push checks for leaked preambles, prompt/template comments, placeholders, and AI referral parameters; ideas only, zero text copied"
         }
       ],
       "incorporated_material": [
@@ -4661,6 +4684,15 @@
           "scope": "Reject formulaic Awards-and-recognition praise padding and active-digital-presence bio fluff in SKILL.md."
         }
       ],
+      "reviewed_inspiration": [
+        {
+          "credit": "Wikipedia contributors (Wikipedia:Signs of AI writing)",
+          "source": "https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing",
+          "revision": "1391119908 (observed 2026-12-13)",
+          "license": "CC-BY-SA-4.0",
+          "relationship": "reviewed-inspiration (observed 2026-12-13); independently authored guidance rejecting formulaic Awards-and-recognition praise padding and active-digital-presence bio fluff; ideas only, zero text copied"
+        }
+      ],
       "reviewed_sources": [
         {
           "credit": "Corey Haines (marketingskills)",
@@ -5093,7 +5125,7 @@
           "source": "https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing",
           "revision": "1391119908 (observed 2026-12-13)",
           "license": "CC-BY-SA-4.0",
-          "relationship": "reviewed-inspiration (observed 2026-12-13); independently authored AI-writing tells, citation hygiene, and PR boilerplate guidance; ideas only, zero text copied"
+          "relationship": "reviewed-inspiration (observed 2026-12-13); independently authored AI-writing tells and PR/reply boilerplate guidance; ideas only, zero text copied"
         }
       ],
       "reviewed_sources": [

@@ -34,14 +34,14 @@ migration's recovery plan.
 | Issue | Under 150 words |
 | Checklist item | One line, under 12 words |
 
-## Chat replies
+## Chat and review replies
 
 - First line: what happened or the answer. Then only what the user needs: what
   changed, what is left, what they must decide.
 - No recap of steps the user watched, and no restating the question.
 - A table only for comparing several items. No headings in a short reply.
 - At most one question, at the end.
-- **Review replies.** Drop clerk-like filler and empty apologies ("I have
+- In review replies, drop clerk-like filler and empty apologies ("I have
   carefully reviewed...", "apologies for any inconvenience", "please point out
   specific issues"); answer directly with the verified fix or evidence-backed
   finding.

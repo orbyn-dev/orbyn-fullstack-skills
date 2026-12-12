@@ -59,8 +59,8 @@ the PR or accepting CI evidence. A pushed baseline is not a delivered fix.
 
 Before pushing, read the commit's file list (`git show --stat HEAD`) and diff:
 a stray backup or scratch file, leaked prompt/template comment, unfilled
-placeholder, or `utm_source=` tracking parameter in docs or PR links passes CI
-and lands in the PR.
+placeholder, or AI referral parameters (`utm_source=`, `referrer=`) in docs or
+PR links passes CI and lands in the PR.
 
 Every published commit builds and passes its own checks, so a bisect never lands on
 a broken tree. When work in progress was committed in steps that do not build alone,

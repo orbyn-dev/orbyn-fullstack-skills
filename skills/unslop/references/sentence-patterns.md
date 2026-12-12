@@ -5,7 +5,7 @@ pass/fail list. Fix a match only when it makes the sentence worse for its reader
 and read the whole result afterwards for meaning. Quoted text, user-authored voice
 and exact product or API names stay as written. Single words, formal transitions
 ("Additionally"), mixed registers, or non-native synonym shifts appear in ordinary
-human writing—judge **clusters and clarity**, never automated detectors or
+human writing—rely on **clusters and clarity**, never automated detectors or
 single-word bans. Model habits also drift over time (for example, heavy em-dash
 flourishes shifting to flat short period/comma cadence), so treat these as living
 heuristics rather than a fixed word filter.
