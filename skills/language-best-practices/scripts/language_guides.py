@@ -12,11 +12,16 @@ def route(paths):
     if config.get('schema_version') != 1:
         raise ValueError('Unsupported language routing schema')
     selected, ambiguous, unmatched = {}, [], []
-    for raw in sorted(set(paths)):
+    canonical = set()
+    for raw in paths:
         path = PurePosixPath(raw)
         if (not raw or '\x00' in raw or '\\' in raw or ':' in raw
+                or raw.endswith(('/', '/.'))
                 or path.is_absolute() or '..' in path.parts or not path.parts):
             raise ValueError('Use repository-relative file names without traversal')
+        canonical.add(path.as_posix())
+    for raw in sorted(canonical):
+        path = PurePosixPath(raw)
         suffix = path.suffix
         if suffix in config['ambiguous_extensions']:
             ambiguous.append({'path': raw, 'candidates': config['ambiguous_extensions'][suffix]})
