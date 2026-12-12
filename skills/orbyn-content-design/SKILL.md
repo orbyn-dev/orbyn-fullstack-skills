@@ -55,7 +55,8 @@ clipping text.
 
 - Buttons name the outcome: “Add provider”, “Connect account”, “Retry”. Context
   must identify the target when several actions exist; icon-only actions need
-  accessible names. Keep vocabulary consistent across clients.
+  accessible names. Keep vocabulary consistent across clients; reserve arrows
+  (`→`) for directional or external navigation, not every button.
 - Status gives the fact: “Off”, “Connected”, “Loading models…”, “Waiting for you”.
   Show each progress sentence in one visible place. Keep needed live-region
   announcements accessible without creating duplicate visual copy.
@@ -63,7 +64,9 @@ clipping text.
   For example: “Couldn't load models. Try again.” Preserve drafts. Put request
   IDs and technical diagnostics in a revealable detail, not the headline.
 - Empty states give a short fact and one useful action: “No providers yet” with
-  “Add provider”. Avoid generic promises such as “Give your ideas a home”.
+  “Add provider”. Avoid generic promises (“Give your ideas a home”), staccato
+  two-word slogan chains, middot feature chains, and hollow “quiet”/“real”
+  filler in headings and copy (keep literal terms like “Quiet hours”, “real-time”).
 - Preserve distinctions that affect the user's destination or authority. In Orbyn,
   for example, inference providers differ from MCP/Connected agents and interactive
   chat differs from Background and Overnight. Other products use their own

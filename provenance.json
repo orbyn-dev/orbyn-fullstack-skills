@@ -1356,6 +1356,13 @@
           "effort": "medium",
           "date": "2026-12-07",
           "scope": "Added synthetic contact safety (.example only, no invented street numbers, IDs, coordinates, or phone numbers), no live open-now claims on assumed schedules, cross-section wording consistency, and self-contained link/heading copy rules in SKILL.md."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen (worker)",
+          "effort": "medium",
+          "date": "2026-12-13",
+          "scope": "Scope button arrows to directional/external navigation and reject staccato slogan chains, middot feature chains, and hollow quiet/real filler in SKILL.md while preserving literal UI terms."
         }
       ]
     },
@@ -3320,6 +3327,13 @@
           "effort": "medium",
           "date": "2026-12-12",
           "scope": "Use balanced JSX attribute parsing in ui_check.py is_hidden, restrict disabled exclusion to buttons, and add regression tests."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen (worker)",
+          "effort": "medium",
+          "date": "2026-12-13",
+          "scope": "Close AI-slop visual and motion tell gaps in references/visual-direction.md and references/motion.md (defaults, Instrument Serif habit, arrows, eyebrows, single-italic-word clichés, middot chains, left borders, sparkle cross-reference, opacity-0 scroll reveals, and static pulsing status dots) while preserving intentional brand archetypes."
         }
       ]
     },
@@ -5136,6 +5150,13 @@
           "effort": "default",
           "date": "2026-12-10",
           "scope": "Added reasoning narration to the short-by-default exclusions"
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen (worker)",
+          "effort": "medium",
+          "date": "2026-12-13",
+          "scope": "Add hollow quiet/real modifiers, staccato two-word slogan chains, and decorative middot tagline chains to references/sentence-patterns.md while preserving literal UI terms and compact metadata pairs."
         }
       ]
     },
