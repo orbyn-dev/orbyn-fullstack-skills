@@ -6,9 +6,11 @@ to the work; they never lower a required gate, a human approval or the evidence 
 ## Verify once at the head
 
 Check the finished artifact against the task's completion criteria at the head that
-will be delivered. A check that already passed at that head is evidence; do not run
-it again. Re-run when the head, the environment or a result changes, or when the
-earlier evidence does not cover the current case.
+will be delivered. Inspect the command, selected cases and result before reusing
+a worker's evidence. A handoff alone does not justify repeating an expensive run.
+Repeat when required (including independent verification), when the candidate,
+inputs, environment or result changes, or when evidence is missing or incomplete.
+During iteration, run affected checks and reserve broad optional runs for integration.
 
 ## Review at boundaries
 

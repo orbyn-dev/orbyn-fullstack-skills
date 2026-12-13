@@ -151,10 +151,11 @@ For substantial work, write the [answer key](answer-key.md) before implementatio
 the commands that prove success, the expected end state and the protected paths. The
 worker's brief names the outcome, not the key; a separate verifier checks the
 committed candidate from a clean copy. Protected files are restored to their base before the
-checks run (adding tests is welcome), unless the key marks a path strict, where any change fails.
-Choose tests with tdd's [rule](../../tdd/SKILL.md#choose-the-test-black-box-first)
-(black-box cases first, unit tests rarely) and record the choice in one line
-(`Tests: black-box, 3 cases` or `Tests: none, docs only`).
+checks run, unless the key marks a path strict, where any change fails.
+Use [tdd](../../tdd/SKILL.md#choose-the-test-black-box-first) to choose coverage.
+In the existing evidence summary, distinguish permanent cases added and removed
+from checks run or repeated. For example, “Added one denial case, removed none.
+Reran the existing API suite.” Count cases from the diff, never from runner totals.
 
 ## Delegate within the current session
 
@@ -206,6 +207,10 @@ worktree where its first copy may still be running.
 - **Paths that cannot land elsewhere.** Give absolute paths, or `git -C <clone>`
   commands. A relative `../<repo>-wt/<purpose>` run from the wrong directory
   creates the worktree under another repository's root.
+- **Coverage and checks.** Pass along known coverage, required gates and who runs
+  each expensive check. Have the writer inspect nearby cases and fixtures first,
+  then distinguish what needs verification now from any gap worth a lasting test.
+  Preserve required coverage and name the distinct failure each extra layer catches.
 - **Long gates in the background.** A build or test gate likely to pass the host's
   foreground limit runs in the background with its output in a log
   ([wait without polling](waiting.md)). Time spent queued behind a shared build

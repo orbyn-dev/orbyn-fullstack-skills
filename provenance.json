@@ -900,6 +900,13 @@
           "effort": "medium (lead and reviewer), low (worker)",
           "date": "2026-12-13",
           "scope": "Distinguish incomplete review coverage from clean results and report verified findings."
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.3-astra (lead, worker, separate reviewer)",
+          "effort": "medium (lead and reviewer), low (worker)",
+          "date": "2026-12-14",
+          "scope": "Review changed tests and flag duplicate and implementation-bound assertions."
         }
       ],
       "incorporated_material": [
@@ -2399,6 +2406,13 @@
           "effort": "medium (lead and reviewer), low (workers)",
           "date": "2026-12-13",
           "scope": "Exercise UI design choices, evidence limits and scope boundaries using original synthetic development cases."
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.3-astra (lead, worker, separate reviewer)",
+          "effort": "medium (lead and reviewer), low (worker)",
+          "date": "2026-12-14",
+          "scope": "Add development scenarios for review coverage, check reuse and browser verification."
         }
       ],
       "reviewed_inspiration": [
@@ -4386,6 +4400,20 @@
           "effort": "medium (lead and reviewer), low (workers)",
           "date": "2026-12-13",
           "scope": "Compare independently changing layers and inspect masks on owned or licensed reference designs."
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.3-astra (lead, worker, separate reviewer)",
+          "effort": "medium (lead and reviewer), low (worker)",
+          "date": "2026-12-14",
+          "scope": "Pass existing coverage and check ownership into assignments and report test growth separately from reruns."
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.3-astra (lead, worker, separate reviewer)",
+          "effort": "medium (lead and reviewer), low (worker)",
+          "date": "2026-12-14",
+          "scope": "Add optional offline tracked-diff test growth estimates and configurable advisory review thresholds."
         }
       ]
     },
@@ -6855,6 +6883,13 @@
           "effort": "medium",
           "date": "2026-11-09",
           "scope": "New skill wrapping pinned Anthropic sources for every host"
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.3-astra (lead, worker, separate reviewer)",
+          "effort": "medium (lead and reviewer), low (worker)",
+          "date": "2026-12-14",
+          "scope": "Distinguish exploratory walkthroughs from permanent browser regressions."
         }
       ]
     },
