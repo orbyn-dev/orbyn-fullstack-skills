@@ -51,7 +51,10 @@ Exclude a file only for one of these reasons, and record the reason:
 | `extension` | Not a source, config, query, markup or build file. |
 | `default-path` | Test files (C and C++ included: `*_test`, `*_tests`, `*_unittest`, `*_benchmark` with a `.c`, `.cc`, `.cpp` or `.cxx` extension, and `test/`, `tests/`, `unittests/`, `bench/` and `benchmarks/` trees of C and C++ sources and headers, so a CUDA kernel under `tests/` stays in), snapshots, fixtures and `testdata/`; generated code (`*.generated.*`, `*.pb.go`, `*.gen.go`, minified bundles); dependency and build output (`node_modules/`, `vendor/`, `dist/`, `target/`, `.venv/`, `Pods/`, framework caches); lockfiles. Review tests only when the user or project includes them. |
 | `deleted` | Removed. Not reviewed, but its old side stays available as context, because a removed interface can still break callers. |
-| `too-large` | Too big to read at once. Write the diff to a file outside the repository with `--output=<absolute path>`, read it all in chunks, then delete it. If Git fails or times out, retry, then mark the row `skipped: <error>`. |
+
+Size never excludes a file. For a large patch, use a private temporary file
+outside the repository with `--output=<absolute path>`, read it in chunks and
+remove it afterwards. If Git still fails after retry, record `skipped: <error>`.
 
 Keep security steering files in scope—never drop `.github/` workflows (excluding
 issue and PR templates), `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `SKILL.md` or
@@ -217,9 +220,17 @@ anyone. On a small diff, run the same check yourself.
 
 ## 8. Report
 
-1. **Coverage:** `total_files`, `reviewed_files`, `skipped_files` and
-   `coverage_rate`, with every skip and exclusion and its reason. Check the ledger
-   first: no row may be open.
+Give a verdict for the requested scope. **Incomplete** takes precedence if a
+required input was missing, any in-scope row was skipped, a patch was truncated
+or a required assessment remains unfinished. Name what would close the gap and
+still report verified findings. Otherwise use **findings** for confirmed defects
+or **clean** when none remain. If everything was intentionally excluded, report
+“no in-scope changes” and explain why. Never promote a failed read to an exclusion.
+
+1. **Coverage** — count ledger rows for `total_files`, `reviewed_files` and
+   `skipped_files`. Compute `coverage_rate` as reviewed over total, or unavailable
+   for zero rows. List skips and intentional exclusions separately with reasons.
+   Account for every row before declaring the review complete.
 2. **Findings by severity.** Report critical and high always; medium with its
    context; low only when clearly worth it.
 3. **Behaviour changes:** a material change in what a caller or user sees, even an

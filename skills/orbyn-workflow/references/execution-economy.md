@@ -27,10 +27,8 @@ and [delivery](lead-contract.md#deliver) own the reporting shape and evidence li
 
 ## Start from the goal
 
-Work from the goal, the reasons behind it and the completion criteria. Treat a
-playbook as the default order, not a fixed script: skip or merge a step when no
-dependency or gate requires it. Keep the order where a later artifact, approval or
-effect depends on an earlier step.
+Use the [task brief](task-record.md#task-brief) to size optional work. Skip or
+combine playbook steps when no dependency, approval or required check needs them.
 
 ## Budget the context
 

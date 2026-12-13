@@ -893,6 +893,13 @@
           "effort": "medium",
           "date": "2026-12-11",
           "scope": "Documented optional mechanical diff-packet and verify-citations helpers in references/diff-review.md"
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.3-astra (lead, worker, reviewer)",
+          "effort": "medium (lead and reviewer), low (worker)",
+          "date": "2026-12-13",
+          "scope": "Distinguish incomplete review coverage from clean results and report verified findings."
         }
       ],
       "incorporated_material": [
@@ -2364,6 +2371,13 @@
           "effort": "medium",
           "date": "2026-12-12",
           "scope": "Distinguish the opt-in Sol evaluation ladder from production routing and test Astra refusal."
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.3-astra (lead, worker, reviewer)",
+          "effort": "medium (lead and reviewer), low (worker)",
+          "date": "2026-12-13",
+          "scope": "Audit instruction ownership and evaluate portable task and review behavior."
         }
       ],
       "reviewed_inspiration": [
@@ -4298,6 +4312,13 @@
           "effort": "medium",
           "date": "2026-12-13",
           "scope": "Ban ritualistic preserved-behavior/improved-clarity boilerplate in contribution-publication.md and extend pre-publication/pre-push checks in contribution-publication.md and opening-a-pr.md to catch leaked preambles, prompt/template comments, unfilled placeholders, and utm_source referral parameters."
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.3-astra (lead, worker, reviewer)",
+          "effort": "medium (lead and reviewer), low (worker)",
+          "date": "2026-12-13",
+          "scope": "Define portable briefs, quality preferences, constraint handling and assignment continuity."
         }
       ]
     },

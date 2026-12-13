@@ -169,8 +169,16 @@ provider. Library model presets are optional; consumer-owned policy wins. The mo
 a host allows for children can change during a session: check the host's list before
 a batch, and when the model the user named is gone, ask before using another.
 
-Give each child its role, outcome, source/candidate, owned files, allowed effects,
-exclusions, relevant pointers and stopping condition. Reuse matching children; separate concurrent writers into isolated worktrees with
+Give each child a self-contained [task brief](task-record.md#task-brief), its role,
+source/candidate, owned files and relevant pointers. Include the public check
+command when known and keep the lead's answer key private. Reuse matching children
+for corrections and follow-ups on the same assignment. Start a fresh context for
+unrelated orders or a separate review. If the worker loses context, reconcile
+its work and transfer the brief, latest evidence and remaining action before
+replacing it. If isolation is unavailable, disclose that limit and never claim
+independence.
+
+Separate concurrent writers into isolated worktrees with
 disjoint `owned_paths` (`SingleWriteLease`), and when a host limit requires sharing
 one checkout, serialize writers (never run concurrent overlapping writers in the same
 worktree) with non-overlapping `owned_paths` and instruct them to preserve others'
@@ -225,8 +233,8 @@ in the target repository for the purpose: no shared skill is installed there.
 - **The stated bar is the whole bar.** Name the done condition once. A child adds no
   check, gate, sign-off or review round above it. With no bar stated, the change is
   no worse than its base and passes its own tests.
-- **Block only for what breaks.** Hold or block for a failing run at this head or a
-  bug a user would hit. A problem the base already had gets one line in the report.
+- **Report unmet constraints.** Follow the [blocked return](task-record.md#when-a-constraint-binds)
+  for an unsatisfied requirement. Note unrelated pre-existing failures in one line.
 - **Undoable choices are made, not asked.** Pick one, say what and why in the report.
   Stop and ask for what only the person can authorize: publication, merge, deploy,
   deleting data, rewriting a shared branch, a message to someone outside the run, and
@@ -469,7 +477,9 @@ before scaling parallel workers.
   [make review rounds converge](engineering-scope.md#make-review-rounds-converge),
   not your own verdict. For a code diff it follows the
   [diff review](../../interrogate/references/diff-review.md) and reports its file
-  coverage. It reads and reports; it never edits, posts or merges. Run it
+  coverage. An incomplete review leaves the review requirement open. Recover the
+  missing inputs and finish that scope or report the limitation. The reviewer
+  reads and reports. It never edits, posts or merges. Run it
   in the foreground when its verdict is your next step. With `reviewer_children` 0
   or `max_children` 0, the lead reviews and the PR says so.
 - **Read the branch, not a checkout.** Another agent can switch or rebase a shared
