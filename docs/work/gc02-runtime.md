@@ -22,7 +22,7 @@ in the operator-owned store.
 Pass the real checkout explicitly for options that select the workspace.
 
 For a controller-managed launch, pass the same local preference files used by
-[guided setup](gc03-preferences.md) and rollout eligibility.
+[guided setup](gc03-preferences.md) and [rollout eligibility](gc04-staged-rollout.md).
 Put the preference options before the helper name. `--shared` and `--repository`
 are optional and require `--host-dir`.
 
