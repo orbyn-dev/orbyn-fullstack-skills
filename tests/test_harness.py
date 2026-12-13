@@ -622,6 +622,40 @@ class ExitCodes(HarnessCase):
 
 
 class HostVersions(HarnessCase):
+    def test_portable_host_keeps_policy_without_provider_routing(self):
+        self.write_target(valid(delegation={'max_children': 0}))
+        out = self.resolve('--capability', 'native_subagents=available', host='portable')
+        self.assertEqual(out['hosts'], {})
+        self.assertEqual(out['read_only_cap'], 0)
+        self.assertEqual(out['runtime']['native_subagents']['state'], 'available')
+        self.assertEqual(out['runtime']['persistent_execution']['state'], 'unknown')
+        self.assertIn('checkpoint', out['runtime']['persistent_execution']['fallback'])
+        limited = self.resolve('--capability', 'independent_contexts=available',
+                               '--capability', 'large_context=unavailable', host='portable')['runtime']
+        self.assertEqual(limited['independent_contexts']['state'], 'available')
+        self.assertEqual(limited['independent_review']['state'], 'unknown')
+        self.assertIn('small self-contained assignments', limited['large_context']['fallback'])
+        result = self.run_tool('resolve', '--target', str(self.target), '--host', 'portable',
+                               '--capability', 'independent_review=unavailable')
+        self.assertIn('independent_review: unavailable', result.stdout)
+        self.assertIn('required review stays open', result.stdout)
+        self.assertNotIn('routing (', result.stdout)
+
+    def test_runtime_observations_are_ephemeral_and_strict(self):
+        for host in ('codex', 'claude', 'gemini'):
+            original = self.resolve(host=host)
+            observed = self.resolve('--capability', 'adjustable_reasoning=unavailable', host=host)
+            self.assertEqual(observed.pop('runtime')['adjustable_reasoning']['state'], 'unavailable')
+            self.assertEqual(observed['hosts'], original['hosts'])
+            self.assertEqual(observed['delegation'], original['delegation'])
+            self.assertNotIn('runtime', self.resolve(host=host))
+        for args in [('--capability', 'fake=available'), ('--capability', 'native_subagents=yes'),
+                     ('--capability', 'background_jobs=unknown', '--capability', 'background_jobs=available'),
+                     ('--host-version', '2.1.0')]:
+            self.resolve(*args, host='portable', ok=2)
+        self.write_target(valid(runtime={'native_subagents': 'available'}))
+        self.resolve(host='portable', ok=1)
+
     def test_old_claude_warns_without_failing(self):
         out = self.resolve('--host-version', '2.1.150')
         warnings = ' '.join(out['warnings'])

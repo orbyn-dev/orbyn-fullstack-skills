@@ -323,9 +323,10 @@ Cursor, Copilot, Antigravity and more) can run children too. On every host, take
    and in the foreground when its result is your next step. Never poll it
    ([wait without polling](waiting.md)).
 5. **Limits.** `max_children`, `max_depth`, `read_only_children_extra` and `reviewer_children` hold on every
-   host. On a host without its own provider entry, run `harness.py resolve` with one
-   of the configured `--host` values: its delegation limits, work mode and cleanup
-   apply, and step 2 picks the model.
+   host. For Cursor, GitHub Copilot, OpenCode and other unlisted hosts, use
+   [`--host portable`](harness-settings.md#runtime-observations). Shared limits,
+   work mode and verification still apply. Follow step 2 for the actual host
+   without probing or borrowing another provider's model settings.
 
 Children and scripts that call the same model or API share its rate limit and quota.
 Cap how many run at once and stagger their starts, since a burst of rate-limit errors

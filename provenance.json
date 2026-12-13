@@ -1830,6 +1830,13 @@
           "effort": "medium",
           "date": "2026-12-07",
           "scope": "Add readiness and rollout ladder cross-links in SKILL.md and a 3-question gate in references/project-skills.md before adding project-local agents (original project-neutral wording)"
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.3-astra (lead, worker, reviewer)",
+          "effort": "medium (lead and reviewer), low (worker)",
+          "date": "2026-12-13",
+          "scope": "Select portable harness resolution during setup for unlisted hosts."
         }
       ],
       "reviewed_inspiration": [
@@ -2378,6 +2385,13 @@
           "effort": "medium (lead and reviewer), low (worker)",
           "date": "2026-12-13",
           "scope": "Audit instruction ownership and evaluate portable task and review behavior."
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.3-astra (lead, worker, reviewer)",
+          "effort": "medium (lead and reviewer), low (worker)",
+          "date": "2026-12-13",
+          "scope": "Add development scenarios for capability fallbacks and resuming a constrained run."
         }
       ],
       "reviewed_inspiration": [
@@ -4319,6 +4333,13 @@
           "effort": "medium (lead and reviewer), low (worker)",
           "date": "2026-12-13",
           "scope": "Define portable briefs, quality preferences, constraint handling and assignment continuity."
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.3-astra (lead, worker, reviewer)",
+          "effort": "medium (lead and reviewer), low (worker)",
+          "date": "2026-12-13",
+          "scope": "Resolve portable capabilities and validate resumable run state, deadlines and steering."
         }
       ]
     },

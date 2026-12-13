@@ -4,7 +4,7 @@ The harness is the set of tiers, delegation limits and routing an agent follows 
 one repository. It differs per repository, so resolve it before anything else:
 
 ```sh
-python3 <orbyn-workflow skill directory>/scripts/harness.py resolve --target <target path> --host <claude|codex|gemini> --explain
+python3 <orbyn-workflow skill directory>/scripts/harness.py resolve --target <target path> --host <claude|codex|gemini|portable> --explain
 ```
 
 Run the `harness.py` in the directory of the loaded `orbyn-workflow` skill, by
@@ -15,6 +15,38 @@ a file lists. Exit 0 is success. Exit 1 is an invalid file or drift: report the
 file and message to the user and stop; do not guess a value. Exit 2 means the tool
 could not run (bad target, bad `--set`, unreadable defaults or arguments): fix the
 invocation or report the message. It never means "use the defaults".
+
+## Runtime observations
+
+On a local or unlisted runtime use `--host portable`. This resolves shared policy,
+including work mode, delegation ceilings and verification, without probing a
+provider or selecting a model. Omitting `--host` still lists all registered providers.
+
+For any one host, report capabilities observed in the current session. For example:
+
+```sh
+python3 /path/to/orbyn-workflow/scripts/harness.py resolve --target . --host portable \
+  --capability native_subagents=unavailable --capability filesystem_access=available
+```
+
+Accepted states are `available`, `unavailable`
+and `unknown`. Portable mode or any observation prints all capabilities and
+their fallback guidance (JSON `runtime` includes a fallback for each). Unspecified
+features remain unknown. Check actual tools before relying on them. If support
+cannot be established, use the displayed fallback where permitted or report
+the unmet requirement. Never substitute self-review for required independent
+review. A missing requested model calls for the user's decision before switching.
+
+A separate context (`independent_contexts`) does not establish independent
+review (`independent_review`). When `large_context` is unavailable or unknown,
+use small self-contained assignments with explicit evidence pointers and
+checkpoint before handoff. Disclose any context shared with the implementer.
+
+The adapter or agent supplies observations from the active tool surface. Version
+strings, model names, prompts and repository files cannot establish support.
+Refresh after a host or session change. Observations are temporary and grant no
+authority to spawn, spend, install, change settings, write files or lower checks.
+Even an available capability remains subject to resolved policy and user scope.
 
 ## Precedence, highest first
 
