@@ -2,7 +2,7 @@
 """Resolve per-repository agent harness settings (read-only; standard library only).
 
 Commands
-  resolve --target PATH [--host claude|codex|gemini] [--json] [--explain]
+  resolve --target PATH [--host claude|codex|gemini|portable] [--capability NAME=STATE] [--json] [--explain]
   setup --target PATH --mode simple|isolated|parallel [--max-active N]
   validate FILE
   check [--root DIR]
@@ -993,6 +993,11 @@ def render_text(result, explain):
                     for old in field['overridden']:
                         lines.append(f'           overridden: {old["value"]} from {old["source"]}')
     lines.append('')
+    if 'runtime' in result:
+        lines.append('Runtime observations only. Current permissions, limits and required checks still apply.')
+        for name, item in result['runtime'].items():
+            hint = f' - {item["fallback"]}' if item['state'] != 'available' else ''
+            lines.append(f'  {name}: {item["state"]}{hint}')
     lines.append('delegation')
     for key, item in result['delegation'].items():
         lines.append(f'  {key:<26}{item["value"]}   [{item["source"]}]')
@@ -1350,8 +1355,40 @@ def command_setup(args):
     return 0
 
 
+RUNTIME_FALLBACKS = {
+    'native_subagents': 'verify support before dispatch, otherwise work sequentially where permitted',
+    'independent_contexts': 'isolate each assignment in a self-contained brief and disclose shared context',
+    'large_context': 'use small self-contained assignments and checkpoint before the context limit',
+    'independent_review': 'disclose self-review where allowed, required review stays open',
+    'persistent_execution': 'checkpoint for pickup without promising background progress',
+    'adjustable_reasoning': 'vary investigation depth within the current model and cost limits',
+    'structured_output': 'validate a plain-text result against the same criteria',
+    'filesystem_access': 'use supplied inputs and identify unverified files or edits',
+    'background_jobs': 'use foreground work or hand off at the next safe boundary',
+}
+
+
+def runtime_observations(items):
+    observed = {}
+    for item in items:
+        name, _, state = item.partition('=')
+        if name not in RUNTIME_FALLBACKS or state not in ('available', 'unavailable', 'unknown'):
+            raise CannotRun(f'invalid --capability {item!r}, use NAME=available|unavailable|unknown')
+        if name in observed:
+            raise CannotRun(f'duplicate --capability {name}')
+        observed[name] = state
+    return {name: {'state': observed.get(name, 'unknown'), 'fallback': fallback}
+            for name, fallback in RUNTIME_FALLBACKS.items()}
+
+
 def command_resolve(args):
     hosts = [args.host] if args.host else list(PROVIDERS)
+    if args.host == 'portable':
+        hosts = []
+        if args.host_version:
+            raise CannotRun('--host-version requires a named provider')
+    if args.capability and not args.host:
+        raise CannotRun('--capability needs one --host')
     versions = None
     if args.host_version:
         if not args.host:
@@ -1362,6 +1399,8 @@ def command_resolve(args):
         versions = {args.host: found}
     result = resolve(args.target, hosts, sets=args.set, workspace=args.workspace, slug=args.slug,
                      defaults_path=args.defaults, versions=versions, probe=not args.no_probe)
+    if args.capability or args.host == 'portable':
+        result['runtime'] = runtime_observations(args.capability)
     if args.json:
         print(json.dumps(result, indent=2))
     else:
@@ -1374,7 +1413,9 @@ def build_parser():
     sub = parser.add_subparsers(dest='command', required=True)
     res = sub.add_parser('resolve', help='print effective settings with the source of every value')
     res.add_argument('--target', required=True)
-    res.add_argument('--host', choices=PROVIDERS)
+    res.add_argument('--host', choices=(*PROVIDERS, 'portable'))
+    res.add_argument('--capability', action='append', default=[], metavar='NAME=STATE',
+                     help='current host observation only (available, unavailable, unknown): ' + ', '.join(RUNTIME_FALLBACKS))
     res.add_argument('--json', action='store_true')
     res.add_argument('--explain', action='store_true')
     res.add_argument('--set', action='append', default=[], metavar='PATH=JSON',

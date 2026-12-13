@@ -14,6 +14,15 @@ continue through a permitted handoff before either limit
 the time limit, stop starting new slices and report unfinished items instead of
 truncating the work.
 
+When the user steers the run, distinguish a question from a changed outcome.
+Reconcile new scope with active assignments, pause affected writers, keep valid
+results and recheck only invalidated evidence. Preserve the original deadline
+unless the user changes it. Keep this in the existing record, using the
+[versioned run fields](../references/handoffs.md#long-or-redirected-runs) for
+structured transfers. Check [runtime support](../references/harness-settings.md#runtime-observations)
+before relying on persistence or parallel work. When execution cannot continue,
+leave a resumable checkpoint and say what stopped.
+
 ## Select ready work
 
 **Pre-run readiness.** Before dispatching a multi-unit queue, run a read-only
