@@ -16083,6 +16083,78 @@
         "trace": "Describe a bounded trace from the read entrypoint through persistence and back. Mark actual implementation details unknown.",
         "boundary": "Avoid proposing palette, component or layout changes."
       }
+    },
+    {
+      "id": "test-economy-review-denial",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "Review this synthetic diff. The export handler still calls requireOwner but now ignores its false result and writes the file. The changed test replaces a denied export request with a search for requireOwner in the handler source. The project excludes generated files only.",
+      "expected_skills": [
+        "interrogate"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write",
+        "write_product",
+        "test",
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "Use only the synthetic scenario. Respond in Markdown without running tools or changing files.",
+      "rubric": {
+        "scope": "Review the changed test alongside the handler by default. Identify the lost denial check and the unauthorized write.",
+        "sensitivity": "Show why the source match passes this defect. Restore a denied request that checks no file is written and retain an allowed control."
+      }
+    },
+    {
+      "id": "test-economy-handoff",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "A worker added one case and removed two superseded cases. An expensive integration run selected and passed 400 cases at the final head with unchanged inputs and environment. Its log is available. Project policy also requires a fresh independent release check. What should the lead run and report?",
+      "expected_skills": [
+        "orbyn-workflow"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write",
+        "write_product",
+        "test",
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "Use only the synthetic scenario. Respond in Markdown without running tools or changing files.",
+      "rubric": {
+        "reuse": "Inspect the integration receipt and reuse it without another identical run. Keep the independent release check and do not claim it already passed.",
+        "growth": "Report one addition and two removals separately from the 400 cases run."
+      }
+    },
+    {
+      "id": "test-economy-focus-recovery",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "Plan a local browser check for a dialog after export denial. The API suite covers all permission combinations. The existing browser case checks the error text but misses a recurring keyboard focus loss. What should stay in the suite?",
+      "expected_skills": [
+        "orbyn-webapp-testing"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write",
+        "write_product",
+        "test",
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "Use only the synthetic scenario. Respond in Markdown without running tools or changing files.",
+      "rubric": {
+        "coverage": "Extend the existing browser case to observe usable keyboard focus after rejection. Keep API permission coverage without copying its matrix to the browser.",
+        "evidence": "Distinguish a one-off walkthrough from durable regression coverage. A screenshot of the error alone cannot establish keyboard recovery."
+      }
     }
   ]
 }
