@@ -29,6 +29,26 @@ future-dated observations hold that host. Reports bind the revision, host
 decisions and measurements to a digest consumed by the
 [GC-09 approval gate](gc09-retirement-gate.md).
 
+## Summarize evidence and build pressure
+
+For a read-only review, supply the saved checkpoint, its exact revision and its
+ordered host roster to `workspace_pilot_summary.py`. The optional private
+budget JSON maps each host to a list of GC-10 `BuildBudget.pressure(generation)`
+results collected on that host. Collect one reading per volume, since each
+reading already includes that volume's reservations and queue.
+
+```sh
+python scripts/workspace_pilot_summary.py --checkpoint <pilot.json> --revision <revision> --host <first-host> --host <second-host> --budget-pressure <pressure.json>
+```
+
+The summary prints an unchanged `shadow_report` and separate `budget_pressure`
+lists. An empty list means no pressure reading was supplied for that host.
+`null` free bytes means the physical measurement was unavailable. Pressure
+provides context for review and carries no recovered-space estimate. The
+embedded `shadow_report` retains the GC-08 digest and host evidence decisions
+used by [GC-09](gc09-retirement-gate.md). GC-09 independently checks owner
+authorization and live conditions before retirement.
+
 Run `python -m unittest discover -s tests -p 'test_workspace_shadow.py' -v` to
 exercise the windows on a simulated clock and the read-only index on disposable
 fixtures.

@@ -53,6 +53,7 @@ supervised build. An injected executor must wait for the child and surface
 failure by raising or returning a `CompletedProcess`.
 
 GC-02 packages this Python module with the pinned runtime. The feature caller
-imports it from its pinned revision.
+imports it from its pinned revision. Budget admission can precede a build or
+resume through [GC-10](gc10-build-budgets.md).
 
 Run `python -B -m unittest discover -s tests -p test_workspace_build.py -v`.
