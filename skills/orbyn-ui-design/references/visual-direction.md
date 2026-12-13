@@ -28,6 +28,13 @@ or screenshot cannot establish implemented functionality. Check each external
 asset's own license and required attribution; a repository's MIT license does not
 automatically cover linked photography, fonts, marks or third-party artwork.
 
+On mixed screens, decide what each region helps the person do. In a work
+area, keep familiar controls and navigation predictable. In a reading area,
+give the text a comfortable measure and put visual character in the surrounding
+frame. At a decision point, lead with the evidence, trade-offs and next action.
+A pricing comparison may invite exploration while its checkout form stays
+familiar.
+
 ## Make the composition specific
 
 For a consequential new direction, sketch two or three genuinely different
@@ -39,6 +46,13 @@ competition. Record a short rationale with the prototype or existing design note
 - Chosen idea and why this content benefits from it.
 - Type roles, color roles, spacing/density, grid and motion behavior.
 - Existing contracts to preserve and the view/state that will test the choice.
+
+Separate identity from composition. If the look is open, compare directions
+by what the audience recognizes and how clearly each explains the product.
+If the look is settled but the layout is open, keep type, palette and real
+content constant. Try different starting points, such as a timeline or an
+exception list. At the intended viewport, can someone tell what to do from
+the screen alone?
 
 For a service page, the primary action may be booking an available appointment;
 for an operations screen, it may be resolving one failed job without losing its
@@ -67,6 +81,11 @@ semantic color, typography and spacing roles; do not create competing global
 token files. Carry the same roles across routes. Vary composition with content,
 not the brand palette on each page. Choose readable line lengths and a clear
 type hierarchy; preserve the project's dense or spacious task requirements.
+
+Before extracting a shared component, compare what each instance does, its
+states and how it should change over time. A filter chip and a read-only
+status badge can share shape tokens while keeping separate behavior and
+accessibility semantics.
 
 Give groups an explicit relationship through alignment, spacing, type or a
 surface. Remove nested boxes, redundant labels and competing actions where they

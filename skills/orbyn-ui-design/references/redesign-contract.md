@@ -4,6 +4,19 @@ Use when modifying an existing UI's appearance or composition. Adapted from
 Hallmark's redesign method, with Orbyn's ownership and verification boundaries;
 see the [source record](hallmark-source.md) and [MIT notice](hallmark-LICENSE.txt).
 
+## Translate the requested change
+
+- **Bolder** — make one meaningful element lead. Check whether the new grouping
+  or scale still directs attention when you blur the detail.
+- **Quieter** — reduce competing accents and motion. Keep the identifying cue,
+  selected state, focus and error signals easy to spot.
+- **Simpler** — remove repetition first. Walk the less common path afterward
+  to catch lost choices or recovery steps.
+
+For type changes, inspect phrase breaks across widths and check that real
+mixed-case labels look centered beside icons at each affected control size.
+Compare the fallback and loaded faces before adjusting spacing.
+
 ## Establish the before state
 
 Resolve audit, polish, restyle or redesign scope using the
