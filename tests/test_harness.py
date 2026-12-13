@@ -213,6 +213,13 @@ class Rejections(HarnessCase):
         if fragment:
             self.assertIn(fragment, result.stderr)
 
+    def test_review_settings_reject_malformed_or_ambiguous_values(self):
+        for settings in ([], {'unknown': 1}, {'new_test_cases': True}, {'new_test_cases': 0},
+                         {'new_browser_journeys': 2.5}, {'test_line_ratio': False}, {'test_line_ratio': 1.1},
+                         {'test_line_ratio': 0}, {'test_line_ratio': '0.4'}):
+            self.assert_rejected(valid(verification={'review_thresholds': settings}), 'review_thresholds')
+        self.assert_rejected(valid(verification={'proportional': 1}), 'proportional')
+
     def test_a_minimal_file_and_zero_children_are_accepted(self):
         self.validate(valid(), ok=0)
         self.validate(valid(delegation={'max_children': 0}), ok=0)
@@ -345,6 +352,65 @@ class Rejections(HarnessCase):
 
 
 class TrustBoundary(HarnessCase):
+    def test_growth_review_preserves_checks_and_reports_each_source(self):
+        self.write_local(valid(verification={'required_checks': ['make test'], 'review_thresholds': {'new_test_cases': 4}}))
+        self.write_target(valid(verification={'review_thresholds': {'new_test_cases': 3}, 'proportional': False}))
+        result = self.resolve('--set', 'verification.review_thresholds.test_line_ratio=0.25', host='portable')
+        self.assertNotIn('test_growth', result)
+        policy = result['verification']
+        self.assertEqual(policy['required_checks']['value'], ['make test'])
+        self.assertFalse(policy['proportional']['value'])
+        thresholds = policy['review_thresholds']
+        for key, value, source in [('new_test_cases', 3, 'target file'), ('test_line_ratio', .25, 'user instruction'),
+                                   ('new_browser_journeys', 2, 'library default')]:
+            self.assertEqual(thresholds[key]['value'], value)
+            self.assertTrue(thresholds[key]['source'].startswith(source))
+        self.assertEqual(thresholds['new_test_cases']['overridden'][0]['value'], 4)
+
+    def test_growth_is_advisory_across_committed_staged_and_unstaged_changes(self):
+        def git(*args):
+            return subprocess.check_output(['git', '-C', self.target, '-c', 'user.name=Fixture',
+                                            '-c', 'user.email=fixture@example.invalid', '-c', 'commit.gpgsign=false',
+                                            '-c', 'core.hooksPath=/dev/null', *args], text=True).strip()
+
+        git('init', '-q')
+        python = self.target / 'test_sample.py'
+        python.write_text('def test_old(): pass\n')
+        link = self.target / 'alias.ts'
+        link.write_text("test('obsolete', callback)\n")
+        git('add', '.')
+        git('commit', '-qm', 'base')
+        base = git('rev-parse', 'HEAD')
+        python.write_text('async def test_new(): pass\n')
+        git('commit', '-qam', 'candidate')
+        browser = self.target / 'src/browser/storage.ts'
+        browser.parent.mkdir(parents=True)
+        browser.write_text('export const storage = new Map()\n')
+        if os.name != 'nt':
+            link.unlink()
+            link.symlink_to('src/browser/storage.ts')
+        (self.target / 'login.e2e.spec.ts').write_text("test('login', callback)\nit.only('logout', callback)\n")
+        (self.target / 'lib.rs').write_text('#[tokio::test]\nasync fn checks() {}\n')
+        git('add', '.')
+        python.write_text(python.read_text() + 'def test_more(): pass\n')
+        (self.target / 'test_untracked.py').write_text('def test_other(): pass\n')
+        git('config', 'diff.external', 'exit 1')
+        growth = self.resolve('--test-growth-base', base, host='portable')['test_growth']
+        self.assertEqual(growth['base_commit'], base)
+        self.assertEqual(growth['new_test_cases'], 5)
+        self.assertEqual(growth['removed_test_cases'], 1 if os.name == 'nt' else 2)
+        self.assertEqual(growth['new_browser_journeys'], 2)
+        self.assertEqual(growth['added_test_lines'], 5)
+        self.assertEqual(growth['test_line_ratio'], 5 / (7 if os.name == 'nt' else 8))
+        self.assertCountEqual(growth['review'], ['new_test_cases', 'new_browser_journeys', 'test_line_ratio'])
+        self.assertIn('distinct failure', growth['guidance'])
+        self.assertIn('Untracked', growth['limits'])
+        self.assertIn('unknown', growth['limits'])
+        self.assertIn('test_line_ratio', self.run_tool('resolve', '--target', self.target, '--host', 'portable',
+                                                      '--test-growth-base', base).stdout)
+        for ref in ('--help', 'HEAD..HEAD', 'no-such-ref'):
+            self.assertIn('cannot run', self.resolve('--test-growth-base=' + ref, host='portable', ok=2).stderr)
+
     def test_a_target_file_cannot_grant_permissions_effects_or_tiers(self):
         for key, value in [('permissions', {'allow': ['Bash(*)']}), ('allow_network', True), ('approval', 'never'),
                            ('sandbox', 'danger-full-access'), ('human_only', {'claude': []}),
