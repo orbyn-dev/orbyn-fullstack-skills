@@ -30,7 +30,7 @@ migrating. The old path-only schema can recover observations available in
 those files at migration time. A missing or invalid catalog stops migration.
 Use updated registry clients together when enabling cumulative protection.
 
-An enrolled legacy catalog protects its recorded paths
+An enrolled [legacy catalog](gc07-legacy-import.md) protects its recorded paths
 and identities across registry instances that share the database. Current
 catalog entries also hold matching resources. Keep enrolled catalogs available
 at their original locations. A missing or invalid catalog holds registration,
