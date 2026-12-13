@@ -27,7 +27,7 @@ most one day and at least one measured resumption in that window. Idle scans
 carry timing data and contribute zero comparison coverage. Unsafe, unknown and
 future-dated observations hold that host. Reports bind the revision, host
 decisions and measurements to a digest consumed by the
-retirement approval gate.
+[GC-09 approval gate](gc09-retirement-gate.md).
 
 Run `python -m unittest discover -s tests -p 'test_workspace_shadow.py' -v` to
 exercise the windows on a simulated clock and the read-only index on disposable
