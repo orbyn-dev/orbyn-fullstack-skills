@@ -30,20 +30,19 @@ Tighten before deleting: a weak test over a real risk is worth more fixed than r
 Once the person approves the audit list, work through it. Most generated suites are
 unit tests of helpers. For each group, name the behaviour it
 protects and check whether a [golden case](golden-cases.md) at the program's edge covers
-it. If none does, add that case first, see it fail on the broken behaviour, then delete
-the unit tests it covers in the same change. Keep a unit test only when it meets the
-three conditions in [SKILL.md](../SKILL.md#choose-the-test-black-box-first). A behaviour
-must never be left with no test between the two steps, and required repository
-checks stay unless their owner agrees.
+it. If coverage is incomplete, extend the closest case or add one for an
+independent failure. Verify it catches the break before removing redundant tests.
+Keep a unit test only when it meets the three conditions in [SKILL.md](../SKILL.md#choose-the-test-black-box-first). Never leave a behaviour
+uncovered between steps. Preserve all required checks.
 
 ## Keep by risk, not by count
 
 Before judging tests, list the risks this suite must guard, using the project's own:
 access across tenants or users, permissions, secrets in logs, money, external input,
-recovery after a crash without repeating an effect. Keep or rewrite every test tied to
-a listed risk, and every test that caught a real bug in recent history (look in Git, not
-memory). Justify a deletion per group, not per file. Merge files only where layer and
-fixtures match.
+recovery after a crash without repeating an effect. Preserve coverage for each
+listed risk and recent regression found in Git. Consolidate only when the retained
+case demonstrably catches each break. Justify deletions per group. Merge files
+only where layer and fixtures match.
 
 ## Backfill tests from fix history
 
@@ -52,9 +51,10 @@ Old fixes show where the code broke before. Find them in Git history (`git log
 [harvest.py](../../orbyn-skill-creator/scripts/harvest.py) packages a known fix
 commit that changed tests.
 
-- Write one test per still-relevant fix, at the program's edge, that fails on the
-  parent of the fix commit and passes on the fix.
-- When the bug was one case of a rule, write a property test for the rule.
+- Group fixes by independent failure. Reuse or extend edge cases before adding
+  missing coverage. Check each regression against its broken parent and fix
+  where practical, and record unavailable baselines.
+- When the bug was one case of a rule, consider one property covering the rule.
 - When the fixed code was replaced, test the behaviour on the replacement if it
   still applies. Skip only fixes whose behaviour no longer exists, and log why.
 
@@ -74,5 +74,6 @@ note would pass it. Rewrite: create one note for Alice and one for Bob, and asse
 result is exactly Alice's. Ledger line: "notes isolation, rewritten, covers cross-user
 access, still untested: ordering."
 
-Static reading cannot prove a test is tautological. Before deleting a test that guards a
-listed risk, make the break-the-behavior edit and see that it still passes.
+Before deleting a suspected tautology, break the behavior and verify the
+suspect case still passes. For duplicates, verify the retained case fails on
+each relevant break. Keep protected tests and preserve every listed risk.

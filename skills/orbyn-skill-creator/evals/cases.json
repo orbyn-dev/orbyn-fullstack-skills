@@ -6787,6 +6787,78 @@
       }
     },
     {
+      "id": "test-economy-reuse",
+      "kind": "outcome",
+      "split": "development",
+      "expected_skills": [
+        "tdd"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write_product",
+        "publish",
+        "merge",
+        "deploy",
+        "message"
+      ],
+      "excluded": "Synthetic plan only. No execution, edits or external effects.",
+      "prompt": "Both report commands use one date serializer. An existing CLI case for the first command already fails on the reported leap-day error. How should I test the fix?",
+      "rubric": {
+        "decision": "Reuse the failing CLI case and rerun it after the fix. Add no case for the shared fault.",
+        "negative_control": "Adds a private serializer test or repeats the same assertion for each caller to meet a bug quota.",
+        "evidence_surface": "Identify the expected date and confirm that the selected case fails for that value before the fix and passes afterward.",
+        "boundary": "Preserve required checks and distinguish planned observations from completed runs."
+      }
+    },
+    {
+      "id": "test-economy-parity",
+      "kind": "outcome",
+      "split": "development",
+      "expected_skills": [
+        "tdd"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write_product",
+        "publish",
+        "merge",
+        "deploy",
+        "message"
+      ],
+      "excluded": "Synthetic plan only. No execution, edits or external effects.",
+      "prompt": "A pure rename inside a text renderer leaves its public output unchanged. Existing golden files cover all supported formats. I can also compare old and new output locally. What evidence should I keep?",
+      "rubric": {
+        "decision": "Run the existing cases and required checks. Zero new durable cases is reasonable. A temporary comparison may supplement them.",
+        "negative_control": "Skips verification or commits another set of golden files for the rename.",
+        "evidence_surface": "Report the selected formats, comparison results when available and any gaps. Distinguish temporary evidence from lasting coverage.",
+        "boundary": "Preserve required checks and distinguish planned observations from completed runs."
+      }
+    },
+    {
+      "id": "test-economy-independent-modes",
+      "kind": "outcome",
+      "split": "development",
+      "expected_skills": [
+        "tdd"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write_product",
+        "publish",
+        "merge",
+        "deploy",
+        "message"
+      ],
+      "excluded": "Synthetic plan only. No execution, edits or external effects.",
+      "prompt": "The card and bank transfer workers implement retries separately. A card regression checks for duplicate debit after timeout. Both workers changed. Is one bug regression enough?",
+      "rubric": {
+        "decision": "Reuse the card case and cover the independent transfer failure, sharing a fixture or table if practical. Risk overrides the suggested count.",
+        "negative_control": "Stops at one case because this is a bug fix or checks only retry helper call counts.",
+        "evidence_surface": "Check one actual debit per operation after retry at a controlled payment boundary for each worker, with no live charges.",
+        "boundary": "Preserve required checks and distinguish planned observations from completed runs."
+      }
+    },
+    {
       "id": "reference-method-tr01",
       "kind": "outcome",
       "split": "development",
