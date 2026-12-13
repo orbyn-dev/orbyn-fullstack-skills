@@ -29,6 +29,11 @@ Run its scripts from that folder.
    [visual review](../orbyn-ui-design/references/visual-review.md); for a regression
    test that belongs in the project, use [tdd](../tdd/SKILL.md).
 
+A browser walkthrough can verify a change without adding a permanent script.
+Check existing flows first. Keep a browser regression for a gap such as focus
+recovery after rejection. Leave the full rejection matrix at the API boundary
+unless the browser exposes distinct failures or the project requires it.
+
 Save scripts and captures in the task's ignored `output/<task>/evidence/` folder
 unless the project keeps them elsewhere.
 

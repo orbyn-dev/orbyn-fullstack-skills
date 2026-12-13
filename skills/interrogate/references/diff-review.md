@@ -49,8 +49,14 @@ Exclude a file only for one of these reasons, and record the reason:
 | `secret` | The old or new path is a credential file: `.env` or `.env.*` (but not `.env.example`, `.env.sample` or `.env.template`), `.ssh/`, `id_rsa`, `id_dsa`, `id_ecdsa`, `id_ed25519`, `.netrc`, `_netrc`, `.npmrc`, `.pypirc`, `.dockercfg`. No include rule admits it, because a credential's content must not reach a reviewer, a finding or a log. Never open it. |
 | `user-excluded` | Matches a pattern the user or project gave. An explicit include beats the next two rules. |
 | `extension` | Not a source, config, query, markup or build file. |
-| `default-path` | Test files (C and C++ included: `*_test`, `*_tests`, `*_unittest`, `*_benchmark` with a `.c`, `.cc`, `.cpp` or `.cxx` extension, and `test/`, `tests/`, `unittests/`, `bench/` and `benchmarks/` trees of C and C++ sources and headers, so a CUDA kernel under `tests/` stays in), snapshots, fixtures and `testdata/`; generated code (`*.generated.*`, `*.pb.go`, `*.gen.go`, minified bundles); dependency and build output (`node_modules/`, `vendor/`, `dist/`, `target/`, `.venv/`, `Pods/`, framework caches); lockfiles. Review tests only when the user or project includes them. |
+| `default-path` | Generated code (`*.generated.*`, `*.pb.go`, `*.gen.go`, minified bundles), dependency and build output (`node_modules/`, `vendor/`, `dist/`, `target/`, `.venv/`, `Pods/`, framework caches), lockfiles. |
 | `deleted` | Removed. Not reviewed, but its old side stays available as context, because a removed interface can still break callers. |
+
+Include changed tests and benchmarks by default. Include changed fixtures,
+snapshots and test data that determine expected behavior even under unusual
+extensions. Respect secret, binary and user or project exclusions. For deleted
+tests, check the old side for lost protection under the removed-check rule.
+Read unchanged tests only as needed to assess the diff.
 
 Size never excludes a file. For a large patch, use a private temporary file
 outside the repository with `--output=<absolute path>`, read it in chunks and
@@ -112,7 +118,10 @@ this default:
 - **Tests:** do critical paths and boundary conditions have tests? Does each
   changed test pass the [two-edit check](../../tdd/references/test-strategy.md#judge-a-test-by-two-edits):
   it fails when the behavior breaks and still passes when only internals change?
-  Ask to rewrite a failing test so its checks on still-required results stay.
+  Check what distinct failure each added layer catches. Flag a source-text match
+  that survives broken behavior or fails on a harmless rename, unless the source
+  form itself is the contract. Ask for an observable assertion that preserves
+  still-required results.
   Delete it only when no such check would be lost: it checks only internals or
   removed behavior, or another test keeps those checks.
 
@@ -258,6 +267,6 @@ disprove; removed guards are reportable, with old-side lines, where OCR keeps
 deleted code as context only; commit mode diffs against the first parent so a
 merge commit's changes are not hidden by a combined diff. The native pipeline
 drops a too-large file; we use the delegation skill's chunked read instead.
-The C and C++ test and benchmark globs and the secret-path reason follow the same
-project at commit `d4f568f` (`internal/config/allowlist`, `selection.go` docs);
-the globs are restated as prose rules, not copied as a pattern file.
+The secret-path reason follows the same project at commit `d4f568f`
+(`internal/config/allowlist`, `selection.go` docs). Orbyn includes changed tests
+and benchmarks in review by default.
