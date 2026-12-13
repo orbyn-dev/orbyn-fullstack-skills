@@ -1,7 +1,7 @@
 """Measure retirement discovery, report and resume on disposable GC-01 fixtures.
 
 Metrics cover this Python process only: traced Python allocation peak, process CPU,
-Python audit events for opens/directory enumeration, and direct subprocess launches.
+Python file audit events, directory entries visited and direct subprocess launches.
 Child CPU, memory and file operations are excluded. Fixture setup is excluded.
 """
 import argparse
@@ -66,15 +66,23 @@ def windows_allocation(file):
 
 def allocated_bytes(path):
     """Sum regular file allocation once per hardlink; never follow links."""
+    def is_link_or_reparse(path):
+        info = path.lstat()
+        return (stat.S_ISLNK(info.st_mode) or
+                bool(getattr(info, 'st_file_attributes', 0) &
+                     getattr(stat, 'FILE_ATTRIBUTE_REPARSE_POINT', 0x400)))
+
+    if is_link_or_reparse(Path(path)):
+        return 0
     total = 0
     seen = set()
     def fail(error):
         raise error
     for directory, dirs, files in os.walk(path, followlinks=False, onerror=fail):
-        dirs[:] = [name for name in dirs if not (Path(directory) / name).is_symlink()]
+        dirs[:] = [name for name in dirs if not is_link_or_reparse(Path(directory) / name)]
         for name in files:
             file = Path(directory) / name
-            if file.is_symlink():
+            if is_link_or_reparse(file):
                 continue
             info = file.stat()
             if not stat.S_ISREG(info.st_mode):
@@ -87,10 +95,47 @@ def allocated_bytes(path):
     return total
 
 
+class _CountedScandir:
+    """Count only entries consumed, retaining scandir's iterator lifecycle."""
+
+    def __init__(self, iterator, counts):
+        self.iterator = iterator
+        self.counts = counts
+
+    def __iter__(self):
+        return self
+
+    def __next__(self):
+        entry = next(self.iterator)
+        self.counts['python_directory_entries_visited'] += 1
+        return entry
+
+    def close(self):
+        self.iterator.close()
+
+    def __enter__(self):
+        self.iterator.__enter__()
+        return self
+
+    def __exit__(self, *args):
+        return self.iterator.__exit__(*args)
+
+
 def measure(operation):
     """Return result and phase metrics, including instrumentation overhead."""
     global _active
-    counts = {'python_file_audit_events': 0, 'python_direct_subprocesses': 0}
+    counts = {'python_file_audit_events': 0, 'python_direct_subprocesses': 0,
+              'python_directory_entries_visited': 0}
+    original_scandir, original_listdir = os.scandir, os.listdir
+
+    def counted_scandir(*args, **kwargs):
+        return _CountedScandir(original_scandir(*args, **kwargs), counts)
+
+    def counted_listdir(*args, **kwargs):
+        entries = original_listdir(*args, **kwargs)
+        counts['python_directory_entries_visited'] += len(entries)
+        return entries
+
     tracemalloc.start()
     try:
         start_memory = tracemalloc.get_traced_memory()[0]
@@ -98,7 +143,9 @@ def measure(operation):
         cpu = time.process_time()
         elapsed = time.perf_counter()
         _active = counts
-        result = operation()
+        with mock.patch.object(os, 'scandir', counted_scandir), \
+             mock.patch.object(os, 'listdir', counted_listdir):
+            result = operation()
         _active = None
         elapsed = time.perf_counter() - elapsed
         cpu = time.process_time() - cpu
@@ -172,7 +219,14 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--counts', type=int, nargs='+', choices=(1, 10, 50), default=[1, 10, 50])
     args = parser.parse_args(argv)
-    print(json.dumps({'scope': 'Phase CPU and traced allocation peak cover only the Python process; audit events count its opens and directory enumeration, including repeats; subprocess count covers its direct launches. Child CPU, memory and file operations are excluded; wall time includes waiting for children. Disk is allocated regular file bytes, deduplicated by inode; fixture setup is excluded from phases.',
+    scope = (
+        'CPU, traced allocation peak, file audit events and directory visits cover Python only. '
+        'Visits count entries returned by listdir or consumed from scandir, including repeats. '
+        'Subprocess counts cover direct launches. Wall time includes waiting for children. '
+        'Disk counts allocated regular file bytes once per inode, excluding links and reparse points. '
+        'Phases include instrumentation overhead and exclude fixture setup.'
+    )
+    print(json.dumps({'scope': scope,
                       'results': [run(count) for count in args.counts]}, indent=2))
 
 

@@ -21,16 +21,24 @@ are single observations, not a speedup claim or production qualification.
 Each phase reports `python_process_cpu_seconds` (Python process CPU),
 `elapsed_wall_seconds` (wall time, including child waits), `peak_python_bytes`
 (incremental peak traced Python allocations), `python_file_audit_events` (Python
-open, listdir and scandir events, including repeats) and
-`python_direct_subprocesses` (direct launches). Instrumentation adds overhead;
+open, listdir and scandir events, including repeats),
+`python_directory_entries_visited` (each entry returned by `os.listdir` or
+consumed from `os.scandir`, including repeats and directories) and
+`python_direct_subprocesses` (direct launches). A directory scan is one audit
+event regardless of how many entries it yields. Direct file reads during pickup
+can produce zero directory visits. Run the benchmark alone in a fresh process.
+The counters temporarily wrap process-wide directory functions during each
+phase. Instrumentation adds overhead;
 child CPU, memory, file activity and their subprocesses are excluded. The disk
 value is measured once after the phases for regular fixture files, including Git
-metadata, deduplicated by inode and excluding symlinks and directory allocation.
+metadata, deduplicated by inode and excluding symlinks, Windows reparse points and directory allocation.
 Unix uses `st_blocks`; Windows uses `FileStandardInfo.AllocationSize`. File
 allocation excludes directory and filesystem metadata, and shared extents may be
 counted more than once. It is not space recovered.
-The compatibility test exercises the JSON report CLI with cleanup disabled,
-rejects SQLite connections in the test process and records its direct launches.
+Compatibility tests pin the JSON fields, default text output, and hold reasons
+for dirty and clean controls. With cleanup disabled the JSON report must hold
+the worktree, make no SQLite connections in the test process and leave no
+direct child running. Only Git launches are expected.
 It does not observe database or service activity inside child processes and does
 not prove behavior of other CLI modes. The benchmark stubs external host checks.
 

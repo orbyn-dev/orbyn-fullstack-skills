@@ -46,19 +46,37 @@ class BenchmarkTests(unittest.TestCase):
                  mock.patch.object(benchmark.retire, 'usage_reason', return_value=None), \
                  mock.patch.object(benchmark.retire, 'open_prs', return_value=[]), \
                  mock.patch.object(shutil, 'which', side_effect=lambda cmd, *a, **kw: None if cmd == 'gh' else which(cmd, *a, **kw)):
-                expected = benchmark.retire.report(case.root, 'origin/main')
                 with contextlib.redirect_stdout(io.StringIO()) as output:
                     code = benchmark.retire.main(['--base', 'origin/main', 'report', '--workspace', str(case.root), '--json'])
                 actual = json.loads(output.getvalue())
-            self.assertEqual(code, 0)
+                with contextlib.redirect_stdout(io.StringIO()) as text_output:
+                    text_code = benchmark.retire.main(['report', '--workspace', str(case.root)])
+            self.assertEqual((code, text_code), (0, 0))
+            self.assertEqual(set(actual), {'workspace', 'base', 'untrusted', 'disk', 'sizes_estimate',
+                                           'items', 'faults', 'expired_holds'})
+            self.assertEqual(actual['workspace'], str(case.root))
+            self.assertEqual(actual['base'], 'origin/main')
             self.assertEqual(actual['faults'], [])
+            self.assertEqual(actual['expired_holds'], [])
+            self.assertEqual(set(actual['disk']), {'free_percent', 'low'})
+            self.assertIsInstance(actual['sizes_estimate'], bool)
             rows = {item['path']: item for item in actual['items']}
-            expected_rows = {item['path']: item for item in expected['items']}
-            for path in (case.agents[0], control):
-                self.assertEqual(rows[str(path)]['status'], expected_rows[str(path)]['status'])
-                self.assertEqual(rows[str(path)]['reason'], expected_rows[str(path)]['reason'])
-            self.assertIn('uncommitted or untracked changes', rows[str(case.agents[0])]['reason'])
-            self.assertNotIn('uncommitted or untracked changes', rows[str(control)]['reason'])
+            dirty = rows[str(case.agents[0])]
+            clean = rows[str(control)]
+            for row, branch in ((dirty, 'feature/agent-00'), (clean, 'feature/clean')):
+                self.assertEqual(row['class'], 'worktree')
+                self.assertEqual(row['status'], 'held')
+                self.assertEqual(row['branch'], branch)
+                self.assertIn('landing not proven', row['reason'])
+                self.assertIsInstance(row['kb'], int)
+            self.assertIn('uncommitted or untracked changes', dirty['reason'])
+            self.assertNotIn('uncommitted or untracked changes', clean['reason'])
+            text = text_output.getvalue()
+            self.assertTrue(text.startswith(f'Cleanup report for {case.root}'))
+            self.assertIn('worktree\n', text)
+            self.assertIn('uncommitted or untracked changes', text)
+            self.assertIn('Eligible:', text)
+            self.assertIn('would go to the Trash.', text)
 
     def test_git_environment_and_sentinel(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -86,11 +104,16 @@ class BenchmarkTests(unittest.TestCase):
             launches = []
             original = subprocess.Popen
             def launch(args, *a, **kw):
-                launches.append(args)
-                return original(args, *a, **kw)
+                process = original(args, *a, **kw)
+                launches.append((args, process))
+                return process
+            which = shutil.which
             with mock.patch.object(sqlite3, 'connect', side_effect=AssertionError('database used')), \
                  mock.patch.object(subprocess, 'Popen', side_effect=launch), \
                  mock.patch.object(benchmark.retire, 'open_paths', return_value=set()), \
+                 mock.patch.object(benchmark.retire, 'usage_reason', return_value=None), \
+                 mock.patch.object(benchmark.retire, 'open_prs', return_value=[]), \
+                 mock.patch.object(shutil, 'which', side_effect=lambda cmd, *a, **kw: None if cmd == 'gh' else which(cmd, *a, **kw)), \
                  contextlib.redirect_stdout(io.StringIO()) as output:
                 code = benchmark.retire.main(['report', '--workspace', str(case.root), '--json'])
             self.assertEqual(code, 0)
@@ -100,7 +123,9 @@ class BenchmarkTests(unittest.TestCase):
             self.assertEqual(row['status'], 'held')
             self.assertIn('switched off', row['reason'])
             self.assertTrue(launches)
-            self.assertTrue(all(Path(args[0]).name.lower() in ('git', 'git.exe') for args in launches))
+            self.assertTrue(all(Path(args[0]).name.lower() in ('git', 'git.exe') for args, _ in launches))
+            self.assertTrue(all(process.poll() is not None for _, process in launches),
+                            'report left a direct child running')
 
     def test_pickup_recovers_context_and_rejects_mismatch(self):
         with mock.patch.dict(os.environ, benchmark.git_environment(), clear=True), \
