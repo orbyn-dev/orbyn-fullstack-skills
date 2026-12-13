@@ -27,8 +27,8 @@ Only what the entry's numbered steps leave out; the steps and their rules stay t
   [offline resources](offline.md). No map or namespace is required.
 - To tune one repository, the owner may add `.orbyn/harness.json` there (a target
   change needing normal authority) or a local `repo/.harness/<target-slug>.json`.
-  `python3 <orbyn-workflow directory>/scripts/harness.py resolve --target <target>`
-  reports the result. `harness.py setup` writes only the ignored local or in-place
+  `python3 <orbyn-workflow directory>/scripts/harness.py resolve --target <target> --host <claude|codex|gemini|portable>`
+  reports the result. Use `portable` on unlisted hosts. `harness.py setup` writes only the ignored local or in-place
   owner file under `repo/.harness/`.
 - Host model definitions are optional library configuration governed by its model
   policy; use permitted direct work rather than silently substituting models.
