@@ -4340,6 +4340,13 @@
           "effort": "medium (lead and reviewer), low (worker)",
           "date": "2026-12-13",
           "scope": "Resolve portable capabilities and validate resumable run state, deadlines and steering."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen (worker)",
+          "effort": "medium",
+          "date": "2026-12-13",
+          "scope": "Document Orbyn Engineering Co-Authored-By commit trailer and PR attribution line in playbooks/opening-a-pr.md and .github/pull_request_template.md."
         }
       ]
     },
