@@ -4407,6 +4407,13 @@
           "effort": "medium (lead and reviewer), low (worker)",
           "date": "2026-12-14",
           "scope": "Pass existing coverage and check ownership into assignments and report test growth separately from reruns."
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.3-astra (lead, worker, separate reviewer)",
+          "effort": "medium (lead and reviewer), low (worker)",
+          "date": "2026-12-14",
+          "scope": "Add optional offline tracked-diff test growth estimates and configurable advisory review thresholds."
         }
       ]
     },
