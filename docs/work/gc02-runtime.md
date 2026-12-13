@@ -21,6 +21,22 @@ trusted local checkout and a full commit ID. The local inventory detects damage
 in the operator-owned store.
 Pass the real checkout explicitly for options that select the workspace.
 
+For a controller-managed launch, pass the same local preference files used by
+[guided setup](gc03-preferences.md) and rollout eligibility.
+Put the preference options before the helper name. `--shared` and `--repository`
+are optional and require `--host-dir`.
+
+```sh
+python scripts/workspace_runtime.py --store <store> run --task <stable-task-id> --host-dir <private-directory> --shared <owner-choices> --repository <repository-restrictions> harness resolve --target <target> --workspace <library-checkout> --host codex
+```
+
+Before persisting a new pin, the launcher previews `pinned-runtime` using the
+verified release it would pin, including a verified fallback. A disabled or
+incompatible preview stops the launch and leaves the task unpinned. A controller
+can keep using the existing legacy helper paths on hosts that have not opted in.
+An explicit manual `run` with only the store and task keeps the direct-launch
+behavior shown above.
+
 Activation changes the default for new task IDs. To resume, run the launcher
 against the same store with the same task ID. Existing pins continue to use
 their recorded revision when the host preference changes. A child can invoke
