@@ -6,7 +6,6 @@ import json
 import os
 import tempfile
 from pathlib import Path
-import sqlite3
 import shutil
 import subprocess
 import sys
@@ -98,34 +97,46 @@ class BenchmarkTests(unittest.TestCase):
             self.assertFalse((sentinel / '.git' / 'HEAD').read_text().strip() != 'ref: refs/heads/main')
 
     def test_disabled_report_without_sqlite_or_service_launch(self):
-        with mock.patch.dict(os.environ, benchmark.git_environment(), clear=True), \
-             benchmark.workspace_fixture(1) as case:
+        # Exercise the real CLI in a fresh interpreter with only local Git available.
+        offline_report = """
+import os
+from pathlib import Path
+import runpy
+import shlex
+import shutil
+import sys
+
+def audit(event, args):
+    if event in ('sqlite3.connect', 'socket.connect', 'socket.bind', 'os.system', 'os.spawn', 'os.posix_spawn'):
+        raise AssertionError(f'disabled report attempted {event}')
+    if event == 'subprocess.Popen':
+        executable, command, *_ = args
+        if executable is None:
+            # Windows can supply only the rendered command line.
+            executable = shlex.split(command, posix=False)[0].strip('"') if isinstance(command, str) else command[0]
+        executable = Path(os.fsdecode(executable)).name.lower()
+        if executable not in ('git', 'git.exe'):
+            raise AssertionError(f'disabled report launched {executable}')
+
+sys.addaudithook(audit)
+which = shutil.which
+shutil.which = lambda name, *args, **kwargs: None if name in ('gh', 'lsof') else which(name, *args, **kwargs)
+del sys.argv[0]
+runpy.run_path(sys.argv[0], run_name='__main__')
+"""
+        with benchmark.workspace_fixture(1) as case:
             (case.root / '.orbyn/harness.json').write_text('{"schema_version":1,"cleanup":{"enabled":false}}', encoding='utf-8')
-            launches = []
-            original = subprocess.Popen
-            def launch(args, *a, **kw):
-                process = original(args, *a, **kw)
-                launches.append((args, process))
-                return process
-            which = shutil.which
-            with mock.patch.object(sqlite3, 'connect', side_effect=AssertionError('database used')), \
-                 mock.patch.object(subprocess, 'Popen', side_effect=launch), \
-                 mock.patch.object(benchmark.retire, 'open_paths', return_value=set()), \
-                 mock.patch.object(benchmark.retire, 'usage_reason', return_value=None), \
-                 mock.patch.object(benchmark.retire, 'open_prs', return_value=[]), \
-                 mock.patch.object(shutil, 'which', side_effect=lambda cmd, *a, **kw: None if cmd == 'gh' else which(cmd, *a, **kw)), \
-                 contextlib.redirect_stdout(io.StringIO()) as output:
-                code = benchmark.retire.main(['report', '--workspace', str(case.root), '--json'])
-            self.assertEqual(code, 0)
-            report = json.loads(output.getvalue())
+            result = subprocess.run(
+                [sys.executable, '-IB', '-c', offline_report, benchmark.retire.__file__,
+                 'report', '--workspace', str(case.root), '--json'],
+                env=benchmark.git_environment(), cwd=case.root, capture_output=True, text=True, timeout=120,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            report = json.loads(result.stdout)
             self.assertEqual(report['faults'], [])
             row = next(item for item in report['items'] if item['path'] == str(case.agents[0]))
             self.assertEqual(row['status'], 'held')
             self.assertIn('switched off', row['reason'])
-            self.assertTrue(launches)
-            self.assertTrue(all(Path(args[0]).name.lower() in ('git', 'git.exe') for args, _ in launches))
-            self.assertTrue(all(process.poll() is not None for _, process in launches),
-                            'report left a direct child running')
 
     def test_pickup_recovers_context_and_rejects_mismatch(self):
         with mock.patch.dict(os.environ, benchmark.git_environment(), clear=True), \
@@ -156,6 +167,26 @@ class BenchmarkTests(unittest.TestCase):
             self.assertEqual(benchmark.allocated_bytes(root), expected)
             os.link(file, Path(root) / 'hardlink')
             self.assertEqual(benchmark.allocated_bytes(root), expected)
+
+    def test_allocated_size_excludes_linked_directories(self):
+        with tempfile.TemporaryDirectory() as root:
+            measured, outside = Path(root) / 'measured', Path(root) / 'outside'
+            measured.mkdir()
+            outside.mkdir()
+            (outside / 'sentinel').write_bytes(b'x' * 4096)
+            link = measured / 'linked'
+            if os.name == 'nt':
+                junction = subprocess.run(
+                    ['cmd.exe', '/d', '/c', 'mklink', '/J', str(link), str(outside)],
+                    capture_output=True, text=True, timeout=30,
+                )
+                self.assertEqual(junction.returncode, 0, junction.stderr)
+            else:
+                link.symlink_to(outside, target_is_directory=True)
+            self.assertEqual(benchmark.allocated_bytes(measured), 0)
+            with self.assertRaisesRegex(ValueError, 'linked'):
+                benchmark.allocated_bytes(link)
+            self.assertTrue((outside / 'sentinel').is_file())
 
     def test_invalid_count(self):
         with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):

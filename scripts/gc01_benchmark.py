@@ -65,7 +65,7 @@ def windows_allocation(file):
 
 
 def allocated_bytes(path):
-    """Sum regular file allocation once per hardlink; never follow links."""
+    """Sum regular file allocation once per hardlink, skipping links and reparse points."""
     def is_link_or_reparse(path):
         info = path.lstat()
         return (stat.S_ISLNK(info.st_mode) or
@@ -73,7 +73,7 @@ def allocated_bytes(path):
                      getattr(stat, 'FILE_ATTRIBUTE_REPARSE_POINT', 0x400)))
 
     if is_link_or_reparse(Path(path)):
-        return 0
+        raise ValueError('Allocation root is linked')
     total = 0
     seen = set()
     def fail(error):

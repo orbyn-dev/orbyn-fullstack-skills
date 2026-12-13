@@ -43,9 +43,12 @@ jobs:
         with:
           python-version: '3.11'
       # The Linux validate job already runs these tests.
-      - name: Fixture and compatibility tests
+      - name: GC fixture and acceptance tests
         if: matrix.os != 'ubuntu-24.04'
-        run: python -m unittest discover -s tests -p "test_gc01_*.py" -v
+        run: python -m unittest discover -s tests -p "test_gc[0-9][0-9]_*.py" -v
+      - name: Workspace runtime contracts
+        if: matrix.os != 'ubuntu-24.04'
+        run: python -m unittest discover -s tests -p "test_workspace_*.py" -v
       - name: Measure disposable workspace baseline
         run: python scripts/gc01_benchmark.py
   statechart-compiler:

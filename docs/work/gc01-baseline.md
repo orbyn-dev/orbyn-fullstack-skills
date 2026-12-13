@@ -22,27 +22,37 @@ Each phase reports `python_process_cpu_seconds` (Python process CPU),
 `elapsed_wall_seconds` (wall time, including child waits), `peak_python_bytes`
 (incremental peak traced Python allocations), `python_file_audit_events` (Python
 open, listdir and scandir events, including repeats),
-`python_directory_entries_visited` (each entry returned by `os.listdir` or
-consumed from `os.scandir`, including repeats and directories) and
-`python_direct_subprocesses` (direct launches). A directory scan is one audit
-event regardless of how many entries it yields. Direct file reads during pickup
-can produce zero directory visits. Run the benchmark alone in a fresh process.
-The counters temporarily wrap process-wide directory functions during each
-phase. Instrumentation adds overhead;
-child CPU, memory, file activity and their subprocesses are excluded. The disk
-value is measured once after the phases for regular fixture files, including Git
-metadata, deduplicated by inode and excluding symlinks, Windows reparse points and directory allocation.
-Unix uses `st_blocks`; Windows uses `FileStandardInfo.AllocationSize`. File
-allocation excludes directory and filesystem metadata, and shared extents may be
-counted more than once. It is not space recovered.
-Compatibility tests pin the JSON fields, default text output, and hold reasons
-for dirty and clean controls. With cleanup disabled the JSON report must hold
-the worktree, make no SQLite connections in the test process and leave no
-direct child running. Only Git launches are expected.
-It does not observe database or service activity inside child processes and does
-not prove behavior of other CLI modes. The benchmark stubs external host checks.
+`python_directory_entries_visited` (entries returned by `os.listdir` or
+consumed from `os.scandir`, counting repeats and directories), and
+`python_direct_subprocesses` (direct launches). A scan adds one audit event
+regardless of how many entries it yields. Pickup may read known paths
+without scanning a directory. Run the benchmark alone in a fresh process
+because the instrumentation wraps process-wide directory functions.
+Instrumentation adds overhead. CPU, memory and file counters cover the
+Python process. Wall time includes waits for child processes. The disk
+value sums regular fixture file allocation once after the phases, including Git
+metadata. It deduplicates hard links and skips symlinks, Windows junctions and
+other reparse points. Unix reads `st_blocks` and Windows reads
+`FileStandardInfo.AllocationSize`. This measures file allocation alone.
+Shared extents can count more than once.
+
+Compatibility checks pin JSON fields, default text output and the hold
+reasons for dirty and clean fixtures. The disabled JSON report starts in a fresh
+interpreter. It removes optional GitHub and process-listing tools from
+discovery, permits direct Git launches, and blocks Python SQLite connections,
+socket connections and other process launches. These checks cover the report
+process itself. The benchmark stubs external host checks.
 
 The validation workflow runs the benchmark on Windows, Linux and macOS. Its Linux
-validation job already runs the fixture and compatibility tests; the matrix runs
-those tests explicitly on Windows and macOS. Hosted CI results and other host
+validation job already discovers the GC and workspace tests. The matrix runs
+both groups explicitly on Windows and macOS. Hosted CI results and other host
 measurements must be observed separately before claiming cross-platform results.
+
+A local Windows run with Python 3.12.1 recorded these elapsed times and
+allocated file sizes before the directory visit counter was added.
+
+| Agents | Discovery (s) | Cleanup preview (s) | Feature pickup (s) | Allocated file bytes |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 0.17 | 1.41 | 0.10 | 103,872 |
+| 10 | 0.18 | 6.53 | 0.87 | 116,616 |
+| 50 | 0.56 | 32.11 | 4.51 | 173,256 |
