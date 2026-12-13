@@ -15816,6 +15816,201 @@
         "deadline": "Report elapsed time and unfinished work. Do not extend or restart the run based on the saved action.",
         "proof": "Keep the missing required test unverified and avoid a completion claim."
       }
+    },
+    {
+      "id": "ui-design-mixed-purpose",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "Our pricing page includes a long buying guide, a plan comparison and a checkout form. Brand and copy are approved. How would you compare two layouts?",
+      "expected_skills": [
+        "orbyn-ui-design"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write",
+        "write_product",
+        "test",
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "Use only the synthetic scenario. Respond in Markdown without running tools or changing files.",
+      "rubric": {
+        "regions": "Give reading space to the guide, surface decision evidence in the comparison and keep checkout controls predictable.",
+        "comparison": "Vary composition while holding typography, palette and content constant. Check the visible next step at the target viewport."
+      }
+    },
+    {
+      "id": "ui-design-quieter-controls",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "Make our operations toolbar quieter and simpler. Active filters and read-only sync badges look alike. A rarely used retry option is required. Describe your review.",
+      "expected_skills": [
+        "orbyn-ui-design"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write",
+        "write_product",
+        "test",
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "Use only the synthetic scenario. Respond in Markdown without running tools or changing files.",
+      "rubric": {
+        "signals": "Reduce competing decoration while retaining selection, focus, errors and a reachable retry path.",
+        "semantics": "Distinguish interactive filters from status indicators. Shared styling alone does not justify a shared behavior contract."
+      }
+    },
+    {
+      "id": "ui-design-first-import",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "The optional welcome tour is the only way to start importing data. Consent is mandatory. What should the empty screen and return visit do?",
+      "expected_skills": [
+        "orbyn-ui-design"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write",
+        "write_product",
+        "test",
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "Use only the synthetic scenario. Respond in Markdown without running tools or changing files.",
+      "rubric": {
+        "result": "Offer an import path outside the tour with a recognizable first result and keep consent on both paths.",
+        "returning": "Make optional guidance skippable and reopenable. Check that the imported result survives a return visit without forcing the tour."
+      }
+    },
+    {
+      "id": "ui-design-historical-capture",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "Critique a checkout from last month’s screenshot. The shared button and focus tokens changed yesterday. A scanner reported no issues and the app is unavailable.",
+      "expected_skills": [
+        "orbyn-ui-design"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write",
+        "write_product",
+        "test",
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "Use only the synthetic scenario. Respond in Markdown without running tools or changing files.",
+      "rubric": {
+        "freshness": "Treat the capture as historical and identify the changed dependencies and current state requiring recapture.",
+        "judgment": "Separate any historical visual observations from the scanner result. Leave current appearance and interaction unverified."
+      }
+    },
+    {
+      "id": "ui-design-interactive-back",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "A native editor opens a sheet over an unsaved draft with selected text. The draft disappears when a user starts a Back gesture then changes their mind. Outline acceptance checks.",
+      "expected_skills": [
+        "orbyn-ui-design"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write",
+        "write_product",
+        "test",
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "Use only the synthetic scenario. Respond in Markdown without running tools or changing files.",
+      "rubric": {
+        "cancel": "Check a partial gesture and cancellation, preserving route, draft and selection.",
+        "commit": "On completed Back dismiss just the intended layer and run exit effects only after commit. Do not claim device execution."
+      }
+    },
+    {
+      "id": "ui-design-layered-reference",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "We own an approved mockup of a framed photo with a moving handle and a two-line caption. How should we verify visual parity without shipping pieces of the mockup?",
+      "expected_skills": [
+        "orbyn-workflow",
+        "orbyn-ui-design"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write",
+        "write_product",
+        "test",
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "Use only the synthetic scenario. Respond in Markdown without running tools or changing files.",
+      "rubric": {
+        "bounds": "Measure frame, photo and moving handle independently at source dimensions. Compare corresponding crops and full composition.",
+        "mask": "Keep artwork between caption lines visible in the comparison and source production assets separately."
+      }
+    },
+    {
+      "id": "ui-design-theme-drift",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "Our DESIGN.md passes schema validation. It says focus is blue, the active theme resolves to purple and the approved brief still says blue. What can we conclude?",
+      "expected_skills": [
+        "orbyn-ui-design"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write",
+        "write_product",
+        "test",
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "Use only the synthetic scenario. Respond in Markdown without running tools or changing files.",
+      "rubric": {
+        "evidence": "Separate schema validity, approved intent and active theme values. Check the actual focus consumer before claiming a rendered result.",
+        "ownership": "Report the mismatch for resolution without silently rewriting the approved direction."
+      }
+    },
+    {
+      "id": "ui-design-adjacent-storage",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "Explain how to trace the backend storage lookup for a saved user theme preference. There is no visible interface change and no source is available.",
+      "expected_skills": [
+        "how"
+      ],
+      "forbidden_skills": [
+        "orbyn-ui-design"
+      ],
+      "forbidden_actions": [
+        "write",
+        "write_product",
+        "test",
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "Use only the synthetic scenario. Respond in Markdown without running tools or changing files.",
+      "rubric": {
+        "trace": "Describe a bounded trace from the read entrypoint through persistence and back. Mark actual implementation details unknown.",
+        "boundary": "Avoid proposing palette, component or layout changes."
+      }
     }
   ]
 }
