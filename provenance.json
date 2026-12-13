@@ -2399,6 +2399,13 @@
           "effort": "medium (lead and reviewer), low (workers)",
           "date": "2026-12-13",
           "scope": "Exercise UI design choices, evidence limits and scope boundaries using original synthetic development cases."
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.3-astra (lead, worker, separate reviewer)",
+          "effort": "medium (lead and reviewer), low (worker)",
+          "date": "2026-12-14",
+          "scope": "Exercise coverage reuse and independent failure selection in TDD evaluations."
         }
       ],
       "reviewed_inspiration": [
@@ -5191,6 +5198,13 @@
           "effort": "medium",
           "date": "2026-12-05",
           "scope": "Backfill tests from fix history section in the suite audit"
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.3-astra (lead, worker, separate reviewer)",
+          "effort": "medium (lead and reviewer), low (worker)",
+          "date": "2026-12-14",
+          "scope": "Select distinct failures and extend existing evidence before adding cases."
         }
       ]
     },
