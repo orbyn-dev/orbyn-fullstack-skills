@@ -118,6 +118,12 @@ token-system discovery and functional colour grouping).
 
 ## Validate
 
+Check factual drift separately from document structure. Trace changed claims
+to the active theme and its uses, or to observed styles in URL mode.
+For example, a valid export can still name an obsolete focus color. Flag
+differences between approved intent and shipped behavior for the owner,
+preserving the distinction in the document.
+
 Run the format's linter and one export for the chosen target (the reference tool
 is `npx @google/design.md lint` and `... export --format <target>`), then check:
 

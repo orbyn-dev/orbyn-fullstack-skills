@@ -9,7 +9,7 @@ harness rather than installing a new framework by default.
 
 | Changed contract                          | Useful boundary                                                   | What it cannot establish alone              |
 | ----------------------------------------- | ----------------------------------------------------------------- | ------------------------------------------- |
-| Pure transformation or lifecycle decision | Actual production function with representative and invalid inputs | Serialization, database or UI behavior      |
+| Pure transformation or lifecycle decision | Public transformation or lifecycle API with valid and invalid inputs | Serialization, database or UI behavior      |
 | External/persisted input                  | Real parser/schema and error result                               | Current authorization at an effect          |
 | Transaction, lock or stale write          | Actual supported engine in disposable scope                       | Released writer state or production cutover |
 | External protocol adapter                 | Controlled protocol endpoint and bounded failure trace            | Live provider acceptance or account access  |
@@ -164,20 +164,38 @@ oversized request the service rejects before the code under test runs.
 
 ## Cover each behavior once
 
-Agents tend to add too many tests. A behavior needs one test that fails when it breaks,
-at one layer. Before adding a test, look for one that already covers the contract,
-including at another layer, and extend that instead. Do not:
+Find the existing case at the owning boundary before writing. Search other layers
+too. Reuse it if it catches the failure, or extend its fixture, table or assertions
+if it misses part of the outcome. Add a case only when you can name a plausible
+failure that leaves the others green. Apply that question to each table row,
+alternate mode and extra layer. A required check always stays.
 
-- test one contract at unit and end-to-end level when one of them already sees it;
-- write several tests that differ only in input when they cross no new boundary
-  (use one table-driven test, or one case per boundary such as empty, limit, error);
-- add a test for a private helper the behavior test already exercises.
+Optional planning prompts for **new durable cases** follow. These are neither
+minimums nor caps. Stop when the risks are covered, even at zero. Keep going
+when a distinct risk remains.
+
+| Change | Usual starting point |
+| --- | --- |
+| Docs, cosmetic edit or behavior-preserving refactor | 0 |
+| Bug fix | 1 |
+| Small feature | 1–3 |
+| API change | 1–4 |
+| Complex change | 3–8 |
+| Critical behavior | Driven by risk, including denial, recovery and irreversible effects |
+
+For example, a CSV export refactor moves quoting into a shared formatter. The
+existing CLI fixture already checks embedded quotes and commas. Run it and the
+required checks. A temporary before/after file comparison can settle a parity
+question without adding a snapshot. If embedded newlines actually split a row,
+extend that fixture and show the broken output before the fix. Skip helper-call
+assertions and a second copy through the UI.
 
 Write the test at the repository's preferred layer: `verification.test_layer` from
 `harness.py resolve` (unit, integration or end_to_end), or the layer its instructions
 name. Use another layer only when the preferred one cannot observe the behavior (for
 example a pure calculation under an end-to-end preference), and say why in one line.
-With no preference, choose the cheapest layer that observes the behavior.
+With no preference, choose the cheapest public boundary that observes the behavior under the
+[black-box and unit test rules](../SKILL.md#choose-the-test-black-box-first).
 
 A reviewer flags a test that duplicates existing coverage or that repeats a case at a
 second layer, and asks for it to be merged or removed. Fewer tests that each catch a

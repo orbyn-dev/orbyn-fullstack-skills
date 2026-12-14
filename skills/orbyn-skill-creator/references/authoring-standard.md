@@ -16,6 +16,16 @@ to the existing owner or stop.
 | A distinct task with its own useful result | A new skill                                |
 | One project's convention                   | That project's own skill, not this library |
 
+## Audit instructions before adding more
+
+Trace the request through the entrypoint, skill and host guidance. Keep one owner
+for each rule and link to it where needed. Resolve contradictions against the
+active authority and move provider commands or model settings to the host layer.
+For an old workaround, identify the failure it prevented and compare the shorter
+instructions against that case and an adjacent non-trigger. Keep protections when
+evidence is missing. Preserve permission boundaries, architecture constraints and
+regression checks. Record what was tested and where behaviour remains unverified.
+
 ## Write the description for routing
 
 The description is the only text an agent sees when choosing a skill. Keep it as
