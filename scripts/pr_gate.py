@@ -5,11 +5,14 @@
 `apply` is what the workflow runs: it labels the PR and requests review only when the
 disclosure is complete and CI is green. It reads the PR through the GitHub CLI and never
 runs code from the PR. `config-check` lists changes to existing lint, format, type and test
-configuration as a warning; it never blocks. Standard library only.
+configuration as a warning; `size-check` warns on oversized or multi-area PRs;
+neither blocks. Standard library only.
 """
 import argparse
+import importlib.util
 import json
 import os
+from pathlib import Path
 import re
 import subprocess
 import sys
@@ -134,6 +137,57 @@ def config_warnings(changes):
             for status, path in changes]
 
 
+def _pr_labels():
+    """Load scripts/pr_labels.py cleanly regardless of sys.path or working directory."""
+    loaded = sys.modules.get('pr_labels')
+    if loaded is not None:
+        return loaded
+    path = Path(__file__).resolve().with_name('pr_labels.py')
+    spec = importlib.util.spec_from_file_location('pr_labels', path)
+    loaded = importlib.util.module_from_spec(spec)
+    sys.modules['pr_labels'] = loaded
+    spec.loader.exec_module(loaded)
+    return loaded
+
+
+def parse_numstat(numstat):
+    """Parse `git diff --numstat --no-renames` lines into (path, added, deleted) tuples."""
+    rows = []
+    for line in numstat.splitlines():
+        if not line:
+            continue
+        parts = line.split('\t', 2)
+        if len(parts) != 3:
+            continue
+        added_raw, deleted_raw, path = parts
+        added = int(added_raw) if added_raw.isdigit() else 0
+        deleted = int(deleted_raw) if deleted_raw.isdigit() else 0
+        rows.append((path, added, deleted))
+    return rows
+
+
+def size_analysis(numstat, labels_module=None):
+    """Summarize non-generated changed lines, area groups, and advisory warnings."""
+    labels = labels_module or _pr_labels()
+    rows = parse_numstat(numstat)
+    paths = [path for path, _, _ in rows]
+    lines = sum(added + deleted for path, added, deleted in rows if path not in labels.GENERATED)
+    size = next((label for limit, label in labels.SIZES if lines < limit), labels.SIZE_XL)
+    areas = labels.area_labels(paths)
+    warnings = []
+    if lines >= 500:
+        warnings.append(
+            f'PR changes {lines} non-generated lines ({size}). Aim for under 500 lines: '
+            'split independent slices or stack dependent layers, or note why it stays whole.'
+        )
+    if len(areas) >= 3:
+        warnings.append(
+            f'PR touches {len(areas)} distinct areas ({", ".join(areas)}). '
+            'Aim for one concern per PR and split unrelated areas.'
+        )
+    return {'lines': lines, 'size': size, 'areas': areas, 'warnings': warnings}
+
+
 def agent_requested(pr, bot, labels):
     """A bot author, an agent-requested label already set, or a disclosure naming an agent.
 
@@ -217,6 +271,8 @@ def main():
     checking.add_argument('body_file')
     configuring = commands.add_parser('config-check', help='Warn about changed lint, format, type or test config')
     configuring.add_argument('--base', required=True)
+    sizing = commands.add_parser('size-check', help='Warn when a PR is over 500 non-generated lines or mixes 3+ areas')
+    sizing.add_argument('--base', required=True)
     applying = commands.add_parser('apply', help='Label one PR and request review when it is ready')
     applying.add_argument('--pr', default='')
     applying.add_argument('--sha', default='')
@@ -238,6 +294,17 @@ def main():
                 print(f'::warning file={path}::{message}' if annotate else f'warning: {message}')
             if not changes:
                 print('No existing lint, format, type or test configuration changed.')
+            return 0
+        if options.command == 'size-check':
+            diff = subprocess.run(['git', 'diff', '--numstat', '--no-renames', f'{options.base}...HEAD'],
+                                  check=True, capture_output=True, text=True, timeout=60).stdout
+            report = size_analysis(diff)
+            annotate = os.environ.get('GITHUB_ACTIONS') == 'true'
+            for message in report['warnings']:
+                print(f'::warning::{message}' if annotate else f'warning: {message}')
+            if not report['warnings']:
+                area_note = ', '.join(report['areas']) if report['areas'] else 'none'
+                print(f"PR size OK: {report['lines']} non-generated lines ({report['size']}), areas: {area_note}.")
             return 0
         number = options.pr or find_number(options.sha)
         if not number:

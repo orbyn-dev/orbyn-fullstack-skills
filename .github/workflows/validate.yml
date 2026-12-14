@@ -131,6 +131,12 @@ jobs:
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: python3 scripts/pr_gate.py config-check --base "$BASE_SHA"
+      - name: Warn when a PR is over 500 non-generated lines or mixes 3+ areas (advisory)
+        if: github.event_name == 'pull_request'
+        continue-on-error: true
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: python3 scripts/pr_gate.py size-check --base "$BASE_SHA"
       - name: Verify helpers affected by this change, plus the protected set (no model calls)
         if: github.event_name == 'pull_request'
         env:

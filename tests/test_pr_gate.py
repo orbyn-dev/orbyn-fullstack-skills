@@ -1,5 +1,6 @@
 """The PR gate asks for review only when disclosure is complete and CI is green."""
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -368,6 +369,104 @@ class ConfigWeakeningTests(unittest.TestCase):
                                  cwd=tmp, capture_output=True, text=True)
             self.assertEqual(run.returncode, 0, run.stderr)
             self.assertIn('ruff.toml was changed', run.stdout)
+
+
+class SizeCheckTests(unittest.TestCase):
+    def _git_repo(self, tmp):
+        def git(*args):
+            return subprocess.run(['git', '-C', tmp, '-c', 'user.name=t', '-c', 'user.email=t@t', *args],
+                                  check=True, capture_output=True, text=True)
+        git('init', '-q', '-b', 'main')
+        Path(tmp, 'README.md').write_text('base\n')
+        git('add', '.')
+        git('commit', '-q', '-m', 'base')
+        git('checkout', '-q', '-b', 'change')
+        return git
+
+    def _run_size_check(self, tmp, github_actions='false'):
+        env = {**os.environ, 'GITHUB_ACTIONS': github_actions}
+        return subprocess.run(
+            [sys.executable, str(ROOT/'scripts/pr_gate.py'), 'size-check', '--base', 'main'],
+            cwd=tmp, env=env, capture_output=True, text=True,
+        )
+
+    def test_under_limit_and_two_areas_passes_without_warnings(self):
+        numstat = '10\t2\tscripts/pr_gate.py\n5\t0\tAGENTS.md\n-\t-\tassets/logo.png\n'
+        report = gate.size_analysis(numstat)
+        self.assertEqual(report['lines'], 17)
+        self.assertEqual(report['size'], 'size: s')
+        self.assertEqual(report['areas'], ['area: ci', 'area: hosts'])
+        self.assertEqual(report['warnings'], [])
+
+        with tempfile.TemporaryDirectory() as tmp:
+            git = self._git_repo(tmp)
+            Path(tmp, 'AGENTS.md').write_text('updated\n')
+            git('add', '.')
+            git('commit', '-q', '-m', 'small')
+            run = self._run_size_check(tmp)
+            self.assertEqual(run.returncode, 0, run.stderr)
+            self.assertIn('PR size OK:', run.stdout)
+            self.assertNotIn('warning:', run.stdout.lower())
+
+    def test_generated_files_are_excluded_from_line_count(self):
+        numstat = (
+            '4500\t200\tdistribution/manifest.json\n'
+            '1200\t50\tprovenance.json\n'
+            '12\t3\tskills/orbyn-workflow/SKILL.md\n'
+        )
+        report = gate.size_analysis(numstat)
+        self.assertEqual(report['lines'], 15)
+        self.assertEqual(report['size'], 'size: s')
+        self.assertEqual(report['warnings'], [])
+
+    def test_large_and_xl_diffs_warn_and_exit_zero(self):
+        large = gate.size_analysis('500\t0\tskills/orbyn-workflow/SKILL.md\n')
+        self.assertEqual(large['size'], 'size: l')
+        self.assertEqual(len(large['warnings']), 1)
+        self.assertIn('size: l', large['warnings'][0])
+
+        xl = gate.size_analysis('1500\t500\tskills/orbyn-workflow/SKILL.md\n')
+        self.assertEqual(xl['size'], 'size: xl')
+        self.assertEqual(len(xl['warnings']), 1)
+        self.assertIn('size: xl', xl['warnings'][0])
+
+        with tempfile.TemporaryDirectory() as tmp:
+            git = self._git_repo(tmp)
+            Path(tmp, 'notes.md').write_text('\n'.join(f'line {i}' for i in range(520)) + '\n')
+            git('add', '.')
+            git('commit', '-q', '-m', 'large')
+            local = self._run_size_check(tmp, github_actions='false')
+            self.assertEqual(local.returncode, 0, local.stderr)
+            self.assertIn('warning: PR changes 520 non-generated lines (size: l)', local.stdout)
+            actions = self._run_size_check(tmp, github_actions='true')
+            self.assertEqual(actions.returncode, 0, actions.stderr)
+            self.assertIn('::warning::PR changes 520 non-generated lines (size: l)', actions.stdout)
+
+    def test_three_or_more_areas_warns_and_exits_zero(self):
+        numstat = (
+            '5\t0\tdocs/agents/models.json\n'
+            '5\t0\t.github/workflows/validate.yml\n'
+            '5\t0\tAGENTS.md\n'
+        )
+        report = gate.size_analysis(numstat)
+        self.assertEqual(report['areas'], ['area: harness', 'area: ci', 'area: hosts'])
+        self.assertEqual(len(report['warnings']), 1)
+        self.assertIn('3 distinct areas', report['warnings'][0])
+        for area in ('area: harness', 'area: ci', 'area: hosts'):
+            self.assertIn(area, report['warnings'][0])
+
+        with tempfile.TemporaryDirectory() as tmp:
+            git = self._git_repo(tmp)
+            Path(tmp, 'docs/agents').mkdir(parents=True)
+            Path(tmp, 'docs/agents/models.json').write_text('{}\n')
+            Path(tmp, '.github/workflows').mkdir(parents=True)
+            Path(tmp, '.github/workflows/validate.yml').write_text('name: v\n')
+            Path(tmp, 'AGENTS.md').write_text('# Agents\n')
+            git('add', '.')
+            git('commit', '-q', '-m', 'three areas')
+            run = self._run_size_check(tmp, github_actions='true')
+            self.assertEqual(run.returncode, 0, run.stderr)
+            self.assertIn('::warning::PR touches 3 distinct areas', run.stdout)
 
 
 if __name__ == '__main__':

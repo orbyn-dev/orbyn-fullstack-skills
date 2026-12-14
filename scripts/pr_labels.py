@@ -69,6 +69,13 @@ HOSTS = re.compile(r'^(AGENTS?\.md|CLAUDE\.md|GEMINI\.md|\.github/copilot-instru
                    r'scripts/(host_instructions|discovery_links|sync-host-instructions|sync-agent-skills)\.py)')
 CI = re.compile(r'^\.github/(?!copilot-instructions\.md)|^scripts/(run_tests|pr_gate|pr_labels)\.py$')
 DOCS = re.compile(r'^(README\.md|CONTRIBUTING\.md|docs/)')
+AREA_PATTERNS = (
+    ('area: harness', HARNESS),
+    ('area: evals', EVALS),
+    ('area: security', SECURITY),
+    ('area: ci', CI),
+    ('area: hosts', HOSTS),
+)
 SKILL_FILE = re.compile(r'^skills/([^/]+)/SKILL\.md$')
 SKILL_PATH = re.compile(r'^skills/([^/]+)/')
 UPSTREAM = re.compile(r'(^|/)references/upstream/')
@@ -140,21 +147,24 @@ def load_affected():
     return module.affected_cases
 
 
+def area_labels(names):
+    """Distinct area labels matched by changed file paths."""
+    substantive = [n for n in names if n not in GENERATED]
+    areas = [label for label, pattern in AREA_PATTERNS if any(pattern.search(n) for n in names)]
+    if substantive and all(DOCS.search(n) for n in substantive):
+        areas.append('area: docs')
+    return areas
+
+
 def decide(pr, files, affected=None):
     """Labels to add and remove for one PR record and its changed files."""
     names = [f.get('filename', '') for f in files]
-    substantive = [n for n in names if n not in GENERATED and n != 'distribution/manifest.json']
     want = set()
     if added_skills(files):
         want.add('skill: new')
     if updated_skills(files):
         want.add('skill: update')
-    for label, pattern in (('area: harness', HARNESS), ('area: evals', EVALS), ('area: security', SECURITY),
-                           ('area: ci', CI), ('area: hosts', HOSTS)):
-        if any(pattern.search(n) for n in names):
-            want.add(label)
-    if substantive and all(DOCS.search(n) for n in substantive):
-        want.add('area: docs')
+    want.update(area_labels(names))
     if adds_incorporated_material(files):
         want.add('upstream adaptation')
     association = pr.get('author_association') or ''
