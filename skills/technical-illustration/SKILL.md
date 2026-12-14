@@ -18,7 +18,10 @@ models, 3D or animation libraries, stock or downloaded assets, rigs, motion capt
 creative tools. Music videos use no album artwork unless the user asks for it, and an image that is
 used must have its character animated, not just a moving camera. Treat a
 missing asset as code to write. Read the [code-only rule](references/code-only.md) before
-starting a video, and only the user can lift it for a named item.
+starting a video, and only the user can lift it for a named item. Keep code-only
+illustrations in a clean style models execute reliably; for product UI where vetted
+ready-made icon libraries, brand marks, or UI/3D kits are allowed instead of
+hand-crafting weak spots, see [visual direction](../orbyn-ui-design/references/visual-direction.md#commit-to-a-direction-not-a-default).
 
 ## Check the route
 

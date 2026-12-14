@@ -11,13 +11,15 @@ Follow the consuming project's instructions and requested scope; use the
 ## Method
 
 1. **State the decision** in one sentence, and the artifact. Freeze the inputs, hard constraints and a few observable scoring criteria before generating alternatives.
-2. **Build at most two candidates initially,** preferably differing on the uncertain design choice. Give each its own output path and rationale; shared generated files and databases need their own owner. Give both the same task and constraints without steering them toward a preferred answer.
+2. **Build at most two candidates initially** (or 3–5 disposable rough prototypes when a UI or product direction is unclear, below), preferably differing on the uncertain design choice. Give each its own output path and rationale; shared generated files and databases need their own owner. Give both the same task and constraints without steering them toward a preferred answer.
 3. **Compare in a table:** constraint, candidate A evidence, candidate B evidence and remaining uncertainty. A hard constraint disqualifies a candidate before aesthetic or convenience scoring. Judge against requirements and maintainability, not model reputation or agreement count.
 4. **Inspect every returned artifact** and its rationale yourself rather than trusting its author's summary.
 5. **Select one coherent contract,** or report that neither meets the criteria. Incorporate only compatible improvements; never average incompatible assumptions or merge incompatible lifecycles. Preserve useful alternatives and rejected rationale.
 6. **Stop when the decision is supported.** The lead reviews the synthesized diff and performs authorized proportional verification. Return the selected artifact, why it won, rejected ideas, remaining uncertainty and the smallest unresolved check to the architecture or implementation owner.
 
 For a live-update decision, feed both sketches the same reconnect, ordering and resource constraints and the same disconnect, duplicate and out-of-order trace. Compare a concrete failure trace and maintenance consequence alongside the happy-path demo; settle delivery correctness from the trace, not a screenshot.
+
+For an unclear UI or product direction where prose stalls, extend the two-candidate limit to **3–5 quick, disposable rough prototypes** in parallel (each in an isolated worktree or disjoint path within the resolved `max_children` concurrency limits) so the user can react to concrete options instead of abstract prose. Keep the prototypes cheap and throwaway, then retain only the selected direction and discard the rest.
 
 ## Delegation limits
 

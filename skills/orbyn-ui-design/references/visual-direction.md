@@ -153,6 +153,11 @@ If the user explicitly requests generated raster imagery or video rather than co
   references, designate **one anchor** that owns palette, typography, radii,
   spacing, and card/button language; let secondary references inform macro layout
   geometry only.
+- **Use ready-made assets for model weak spots:** choose a clean visual style models
+  execute reliably, and pull vetted ready-made parts—established icon libraries, real
+  vector brand logos, and vetted UI or 3D kits (honoring their licenses)—rather than
+  making the model hand-craft notoriously weak areas from scratch (complex human
+  faces, bespoke icon sets, or custom physics).
 
 Reviewed inspiration, observed 2026-11-09: [Anthropic frontend-design](https://github.com/anthropics/skills/tree/2c5958ecac7cee2b583967a2c4981d0f4a75c579/skills/frontend-design) (Apache-2.0). Independently written; no upstream text imported.
 

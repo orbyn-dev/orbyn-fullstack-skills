@@ -10,6 +10,11 @@ Pin the supplied reference and actual candidate, content fixture, viewport, zoom
 theme and interaction state. Label a conceptual reference rather than presenting
 it as existing product behavior.
 
+When starting from a rough idea with no mockup, find or build one concrete visual
+reference first (within the reference-ownership rules above) so you have a pinned
+target to compare against. On each retry, name the exact visual or behavioral
+mismatch ("why it missed") before editing the owner rather than regenerating blindly.
+
 For a complex approved mockup you own or have licensed, mark the bounds of
 each relevant region at the original image size. Measure children separately
 from their container. Split independently changing layers, such as a photo,

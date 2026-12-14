@@ -530,6 +530,13 @@
           "effort": "medium",
           "date": "2026-11-02",
           "scope": "Harness and security workflow revision"
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-15",
+          "scope": "Add 3-5 disposable rough prototype swarm option for unclear UI or product directions in SKILL.md."
         }
       ]
     },
@@ -1631,6 +1638,13 @@
           "effort": "medium",
           "date": "2026-12-14",
           "scope": "Add pushback-before-building and cost-ranked top-3 assumptions guidance in SKILL.md."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-15",
+          "scope": "Add core-first, polish-second sequencing rule in SKILL.md."
         }
       ]
     },
@@ -3583,6 +3597,13 @@
           "effort": "medium",
           "date": "2026-12-14",
           "scope": "Cross-link side-by-side PR Before/After visual table convention in references/visual-review.md."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-15",
+          "scope": "Add ready-made asset guidance for model weak spots in references/visual-direction.md and user screen-recording/video walkthrough intake in references/visual-review.md."
         }
       ]
     },
@@ -4610,6 +4631,13 @@
           "effort": "medium",
           "date": "2026-12-14",
           "scope": "Add time-box reserve and plan-doubling pause, scope cut under time pressure, mid-run self-challenge with green rollback preserving tests, and pass-twice-from-clean-state rules in playbooks/autonomous-run.md."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-15",
+          "scope": "Add concrete-reference-first and name-exact-mismatch retry loop guidance in playbooks/visual-parity.md."
         }
       ]
     },
@@ -6894,6 +6922,13 @@
           "effort": "medium",
           "date": "2026-12-07",
           "scope": "Cross-linked media-prompts.md in code-only.md strictly for cases where the user explicitly lifts the code-only rule."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-15",
+          "scope": "Cross-link visual-direction ready-made asset guidance for product UI alongside the code-only rule in SKILL.md."
         }
       ]
     },
