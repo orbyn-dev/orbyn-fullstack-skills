@@ -47,6 +47,13 @@ uncovered between steps. Preserve all required checks.
   and add a lint rule with a shrinking legacy allowlist that forbids new
   mock-sprawl (`vi.mock`/monkeypatch soup) while burning down legacy files one
   suite at a time.
+- **Story testing over fragmented mocked units:** Replace dozens of tiny mock-heavy
+  unit tests with one readable multi-step story test driving real wired services
+  with a thin fake only at the outer boundary (transport, process, clock, or
+  external API), then delete the legacy mock-soup tests that the story now covers.
+- **Scheduled low-signal test sweeps:** Run a lightweight periodic (e.g. monthly)
+  sweep to delete low-signal tests that duplicate story or edge coverage, assert
+  implementation trivia, or outlived the migration they guarded.
 
 ## Keep by risk, not by count
 

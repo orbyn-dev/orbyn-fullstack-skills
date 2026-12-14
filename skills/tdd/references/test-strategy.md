@@ -199,7 +199,9 @@ With no preference, choose the cheapest public boundary that observes the behavi
 
 A reviewer flags a test that duplicates existing coverage or that repeats a case at a
 second layer, and asks for it to be merged or removed. Fewer tests that each catch a
-real defect beat a larger suite that costs every later change.
+real defect beat a larger suite that costs every later change. For multi-step
+workflows, prefer one readable story test driving real wired services with a thin
+fake only at the outer edge over fragmented unit mocks (see [suite audit](suite-audit.md#move-behaviour-to-the-edge-then-cut)).
 
 ## Choose data and failures deliberately
 
