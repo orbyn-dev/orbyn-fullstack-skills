@@ -5925,6 +5925,13 @@
           "effort": "medium",
           "date": "2026-12-04",
           "scope": "Receives lead-only rules moved out of the library AGENTS.md so the always-loaded core stays short"
+        },
+        {
+          "tool": "Codex",
+          "model": "GPT-6 (exact variant unavailable)",
+          "effort": "unrecorded",
+          "date": "2026-12-13",
+          "scope": "Add and recheck the GC-09 registered-resource guard at the native Recycle Bin callback"
         }
       ],
       "reviewed_inspiration": [

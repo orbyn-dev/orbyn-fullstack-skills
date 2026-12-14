@@ -228,7 +228,8 @@ class _DeleteProgress:
         if self.guard is not None:
             try:
                 self.guard(source)
-            except (OSError, PlatformRefused):
+            except BaseException:
+                # A Python error or cancellation must veto the foreign callback.
                 self.reason = 'candidate changed or became busy before deletion; deletion vetoed'
                 return -2147467259
         return 0
@@ -396,15 +397,15 @@ def _bin_state(api, volume_root):
     return info.items
 
 
-def recycle(paths):
-    """Recycle local fixed-volume entries, refusing missing or partial proof."""
+def recycle(paths, *, before_move=None):
+    """Recycle local fixed-volume entries, with an optional final owner guard."""
     try:
-        _recycle(paths)
+        _recycle(paths, before_move=before_move)
     except OSError as error:
         raise PlatformRefused('native recycling could not be completed safely') from error
 
 
-def _recycle(paths):
+def _recycle(paths, *, before_move=None):
     api = _win32()
     c, _, kernel, _, _ = api
     checked = []
@@ -440,7 +441,7 @@ def _recycle(paths):
             # Shell from moving it. The callback binds both path and file ID;
             # a replacement at the checked name is never the reviewed item.
             with _handle(api, path, access=0x80010000, share=7) as original:
-                def guard(source):
+                def guard(source, *, shell_boundary=True):
                     if not isinstance(source, str) or ntpath.normcase(source) != ntpath.normcase(path):
                         raise PlatformRefused('Shell source differs from reviewed candidate')
                     if key(_identity(api, original, path)) != expected:
@@ -448,8 +449,15 @@ def _recycle(paths):
                     held = _usage(path, original)
                     if held is None or held:
                         raise PlatformRefused('candidate changed or became busy before recycling')
+                    if shell_boundary and before_move is not None:
+                        try:
+                            before_move(path)
+                        except Exception as error:
+                            raise PlatformRefused(f'retirement guard refused recycling: {error}') from error
+                        if key(_identity(api, original, path)) != expected:
+                            raise PlatformRefused('candidate identity changed during retirement guard')
 
-                guard(path)
+                guard(path, shell_boundary=False)
                 proof = _shell_recycle(path, guard=guard)
             if (not isinstance(proof, dict) or proof.get('result') != 0 or proof.get('aborted', True)
                     or proof.get('reason') or not proof.get('pre_count')

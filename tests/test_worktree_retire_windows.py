@@ -221,6 +221,27 @@ class NativeWindowsContracts(unittest.TestCase):
                 tool.native.recycle([r'\\server\share\candidate'])
             shell.assert_not_called()
 
+    def test_final_owner_guard_can_veto_native_recycling(self):
+        target = self.root/'protected'
+        target.mkdir()
+        for error in (ValueError('registered identity changed'), KeyboardInterrupt()):
+            with self.subTest(error=type(error).__name__):
+                authorizer = mock.Mock(side_effect=error)
+
+                def shell_check(path, guard):
+                    authorizer.assert_not_called()
+                    progress = tool.native._DeleteProgress(guard)
+                    self.assertEqual(progress.pre_delete(0x80, path), -2147467259)
+                    return progress.proof(0, True)
+
+                with mock.patch.object(tool.native, '_bin_state', return_value=1), mock.patch.object(
+                        tool.native, '_shell_recycle', side_effect=shell_check) as shell:
+                    with self.assertRaisesRegex(tool.native.PlatformRefused, 'prove complete recycling'):
+                        tool.native.recycle([target], before_move=authorizer)
+                    shell.assert_called_once()
+                authorizer.assert_called_once_with(str(target))
+        self.assertTrue(target.is_dir())
+
     def disposable_worktree(self):
         repo, tree = self.root/'repo', self.root/'worktree'
         repo.mkdir()
@@ -242,7 +263,8 @@ class NativeWindowsContracts(unittest.TestCase):
             # Simulate a moved folder with an inconclusive result; retain all data.
             shutil.move(str(tree), str(retained))
             return {'result': 0, 'aborted': True, 'reason': None, 'pre_count': 1, 'post_count': 1}
-        with mock.patch.object(tool.native, '_shell_recycle', side_effect=incomplete):
+        with mock.patch.object(tool.native, '_bin_state', return_value=1), mock.patch.object(
+                tool.native, '_shell_recycle', side_effect=incomplete):
             with self.assertRaises(tool.Refused):
                 tool.discard(repo, tree, archive, 'synthetic')
         registered = subprocess.run(['git', '-C', str(repo), 'worktree', 'list', '--porcelain'],
