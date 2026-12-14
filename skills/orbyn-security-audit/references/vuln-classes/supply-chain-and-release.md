@@ -13,6 +13,16 @@ Use during an explicitly requested local source audit ([audit protocol](../proto
   - Event values written to runner files are validated against strict single-line character allowlists before append.
 - **Fix:** isolate untrusted builds from privileged jobs, map expressions into quoted `env:` bindings, use randomized delimiters or reject line breaks on runner files, and set least `permissions`.
 
+## Workflow permissions, credential scoping, and concurrency
+
+- **Where it lives:** `.github/workflows/*.yml` job-level `permissions:`, `secrets.*` references on build/install jobs, and PR workflow `concurrency:` placement.
+- **Proof:** at `path:line`, a CI job omits explicit `permissions:` (inheriting broad defaults), a job running `npm`/`pnpm`/build steps over untrusted project code holds `contents: write` or `secrets.*`, deploy tokens span steps outside the deploy step without `--ignore-scripts`, or a PR workflow sets `concurrency:` at the job level rather than the workflow root, letting a slower older job cancel a newer head's run and post stale labels or checks.
+- **False-positive traps:**
+  - A lightweight static test over CI workflow files asserts every job declares explicit `permissions:` and no job executing untrusted project code holds `contents: write` or `secrets.*`.
+  - Deploy credentials are scoped strictly to the single deploy step after `--ignore-scripts`.
+  - PR workflows declare `concurrency:` at the workflow root so a newer push always cancels older runs rather than risking stale labels or checks.
+- **Fix:** enforce explicit job `permissions:` and credential isolation with a static unit test over CI workflow files, scope deploy tokens to the single deploy step after `--ignore-scripts`, and place `concurrency:` at the workflow root for PR workflows.
+
 ## CI cache poisoning and OIDC federation scope
 
 - **Where it lives:** workflow `actions/cache`, artifact upload/download steps across jobs, reusable-workflow inputs, and cloud IAM OIDC trust policies (`sub`, `aud`, `iss`).
