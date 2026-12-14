@@ -201,6 +201,59 @@ class RolloutTests(unittest.TestCase):
         self.assertIsNone(self.rollout.candidate)
         self.assertEqual(self.driver.activate.call_count, 1)
 
+    def test_critical_replacement_invalidates_queued_pending_offer(self):
+        first = Candidate('first', Risk.RUNTIME)
+        queued = Candidate('queued', Risk.DOCUMENTATION)
+        critical = Candidate('critical', Risk.HELPER)
+        self.rollout.offer(first)
+        self.tick(0)
+        self.rollout.offer(queued)
+        self.assertEqual(self.rollout.pending, queued)
+        self.assertTrue(self.rollout.replace_critical(critical, self.driver, owner_authorized=True))
+        self.assertIsNone(self.rollout.pending)
+        self.assertEqual(self.rollout.candidate.revision, 'critical')
+        self.driver.rollback.assert_called_once_with('canary', first)
+        self.rollout = Rollout.from_checkpoint(self.rollout.checkpoint())
+        self.tick(1)
+        self.tick(25)
+        self.tick(25)
+        self.tick(49)
+        self.assertEqual(self.rollout.completed, 'critical')
+        self.assertIsNone(self.rollout.candidate)
+        self.assertIsNone(self.rollout.pending)
+        self.assertNotIn('queued', [call.args[1].revision for call in self.driver.activate.call_args_list])
+
+    def test_probe_runtime_error_after_activation_holds_and_preserves_unverified_rollback(self):
+        for phase in ('activate', 'observe'):
+            for rollback_result in (PASS, RuntimeError('rollback transport failed')):
+                with self.subTest(phase=phase, rollback=rollback_result):
+                    self.setUp()
+                    self.rollout = Rollout((('canary',), ('later',)), timedelta(hours=1))
+                    candidate = Candidate('first', Risk.HELPER)
+                    self.rollout.offer(candidate)
+                    if phase == 'activate':
+                        self.driver.activate.side_effect = RuntimeError('probe crashed during activation')
+                    else:
+                        self.driver.observe.side_effect = RuntimeError('probe crashed during observation')
+                    self.driver.rollback.side_effect = (
+                        [rollback_result] if isinstance(rollback_result, BaseException) else None
+                    )
+                    if not isinstance(rollback_result, BaseException):
+                        self.driver.rollback.return_value = rollback_result
+                    self.tick(0)
+                    if phase == 'observe':
+                        self.assertIsNone(self.rollout.held)
+                        self.tick(1)
+                    self.driver.rollback.assert_called_once_with('canary', candidate)
+                    self.assertIn('activation or health check failed', self.rollout.held)
+                    if isinstance(rollback_result, BaseException):
+                        self.assertIn('rollback unverified', self.rollout.held)
+                        self.assertIsNotNone(self.rollout.hosts['canary'].activated_at)
+                    else:
+                        self.assertNotIn('rollback unverified', self.rollout.held)
+                        self.assertIsNone(self.rollout.hosts['canary'].activated_at)
+                    self.assertIsNone(self.rollout.completed)
+
 
 class LocalDriverTests(unittest.TestCase):
     def setUp(self):
@@ -279,6 +332,54 @@ class LocalDriverTests(unittest.TestCase):
         retry.tick(START, driver)
         self.assertIsNotNone(retry.held)
         self.assertEqual(self.store.state()['active'], later)
+
+    def test_workload_runtime_error_triggers_hold_and_preserves_unverified_rollback(self):
+        self.git('init', '-q')
+        runtime = self.source / 'scripts'
+        runtime.mkdir()
+        library_scripts = Path(__file__).resolve().parents[1] / 'scripts'
+        for name in ('workspace_preferences.py', 'workspace_runtime.py'):
+            shutil.copyfile(library_scripts / name, runtime / name)
+        for relative in ('skills/orbyn-workflow/references/harness-defaults.json',
+                         'skills/reflect/scripts/fixture.py'):
+            path = self.source / relative
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text('{}\n', encoding='utf-8')
+        previous, next_revision = (self.revision(name) for name in ('previous', 'next'))
+        self.store.install(self.source, previous)
+        self.store.activate(previous)
+        host = self.root / 'host'
+        host.mkdir()
+        (host / 'preferences.json').write_text('{"schema_version":1,"capabilities":{"pinned-runtime":true}}',
+                                              encoding='utf-8')
+        args = ('--host-dir', str(host))
+
+        def crashing_workload(*_):
+            raise RuntimeError('workload probe crashed')
+
+        driver = LocalDriver({'host': LocalTarget(self.store, self.source, args)},
+                             available=lambda _: True, workload=crashing_workload)
+        rollout = Rollout((('host',),), timedelta(hours=1))
+        rollout.offer(Candidate(next_revision, Risk.HELPER))
+        rollout.tick(START, driver)
+        self.assertIn('activation or health check failed', rollout.held)
+        self.assertNotIn('rollback unverified', rollout.held)
+        self.assertEqual(self.store.state()['active'], previous)
+
+        prior_helper = self.store.releases / previous / 'files' / HELPERS['harness']
+
+        def damage_and_crash(*_):
+            prior_helper.write_text('# damaged prior runtime\n', encoding='utf-8')
+            raise RuntimeError('workload probe crashed')
+
+        unverified_driver = LocalDriver({'host': LocalTarget(self.store, self.source, args)},
+                                        available=lambda _: True, workload=damage_and_crash)
+        unverified = Rollout((('host',),), timedelta(hours=1))
+        unverified.offer(Candidate(next_revision, Risk.HELPER))
+        unverified.tick(START, unverified_driver)
+        self.assertIn('activation or health check failed', unverified.held)
+        self.assertIn('rollback unverified', unverified.held)
+        self.assertEqual(self.store.state()['active'], next_revision)
 
 
 if __name__ == '__main__':
