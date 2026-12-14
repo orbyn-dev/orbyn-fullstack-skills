@@ -11,15 +11,8 @@ a worker's evidence. A handoff alone does not justify repeating an expensive run
 Repeat when required (including independent verification), when the candidate,
 inputs, environment or result changes, or when evidence is missing or incomplete.
 During iteration, run affected checks and reserve broad optional runs for integration.
-
-### Isolated-snapshot 2-tier verification
-
-When verifying a busy worktree locally or offloading heavy builds/tests to a remote
-build box while editing continues, snapshot the tree into a clean temp directory
-(`mktemp -d` with a cleanup `trap`) before running checks so live edits never corrupt
-an in-flight build. Split runs into a **fast per-slice loop** (format + lint +
-targeted tests) and a **full milestone gate** (full workspace `--no-fail-fast` +
-doc/integration tests).
+When verifying a busy worktree or offloading heavy checks while edits continue, follow
+[isolated-snapshot 2-tier verification](../../orbyn-ci-design/references/pipeline-structure.md#make-it-fast).
 
 ## Review at boundaries
 

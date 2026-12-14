@@ -492,7 +492,7 @@
           "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
           "effort": "medium",
           "date": "2026-12-15",
-          "scope": "Add four-phase monolith-to-crates sequence in references/folder-refactor.md."
+          "scope": "Add cycle-first monolith modularization (Phases 0-4) sequence in references/folder-refactor.md."
         }
       ]
     },
@@ -632,7 +632,7 @@
           "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
           "effort": "medium",
           "date": "2026-12-15",
-          "scope": "Cross-link large monolith modularization work to architect's cycle-first four-phase sequence in SKILL.md."
+          "scope": "Cross-link large monolith modularization work to architect's cycle-first sequence (Phases 0-4) in SKILL.md."
         }
       ],
       "incorporated_material": [
@@ -4637,7 +4637,7 @@
           "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
           "effort": "medium",
           "date": "2026-12-15",
-          "scope": "Add isolated-snapshot 2-tier verification rule in references/execution-economy.md."
+          "scope": "Cross-link isolated-snapshot 2-tier verification in references/execution-economy.md to orbyn-ci-design."
         }
       ]
     },
