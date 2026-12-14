@@ -12,6 +12,12 @@ the caller can influence them. Parse once at the trust boundary, and retain
 current resource/tenant authority at the committed effect. A valid cursor or ID
 is not an access token.
 
+Enforce byte and row payload budgets in integration tests whose opt-in/config
+objects are typed `Required<Contract>` (or an equivalent exhaustive struct
+check), so any new field added to a wire or API contract must be budgeted and
+tested. Keep bulky raw output (command logs, inline file diffs, full tool
+bodies) off default snapshots and fetch it on demand.
+
 For HTTP, give success and failures deliberate method/status/content semantics.
 Do not turn a denied or stale write into a successful empty result. Keep public
 errors stable enough for recovery without returning stack traces, SQL text or
