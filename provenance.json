@@ -2606,6 +2606,13 @@
           "effort": "medium (lead and reviewer), low (worker)",
           "date": "2026-12-14",
           "scope": "Add development scenarios for review coverage, check reuse and browser verification."
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.3-astra (lead, worker, separate reviewer)",
+          "effort": "medium (lead and reviewer), low (worker)",
+          "date": "2026-12-15",
+          "scope": "Exercise engineering decisions with offline evaluation cases."
         }
       ],
       "reviewed_inspiration": [
