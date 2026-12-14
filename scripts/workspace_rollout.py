@@ -15,7 +15,7 @@ from workspace_runtime import (
 )
 
 
-DRIVER_ERRORS = (OSError, ValueError, subprocess.SubprocessError, BadZipFile)
+DRIVER_ERRORS = (OSError, ValueError, RuntimeError, subprocess.SubprocessError, BadZipFile)
 LOCAL_ERRORS = (KeyError, TypeError, *DRIVER_ERRORS)
 ROLLBACK_UNVERIFIED = '; rollback unverified'
 HOST_TIMES = ('activated_at', 'observed_since', 'next_attempt_at')
@@ -347,6 +347,7 @@ class Rollout:
         """The controller supplies explicit owner authority for this replacement."""
         if owner_authorized is not True:
             raise ValueError('Critical replacement requires owner authorization')
+        self.pending = None
         if self.candidate:
             self.held = 'critical replacement pending rollback'
             self._persist(persist)
@@ -354,8 +355,6 @@ class Rollout:
                 self.held = 'critical replacement held' + ROLLBACK_UNVERIFIED
                 self._persist(persist)
                 return False
-        if self.pending and self.pending.revision == candidate.revision:
-            self.pending = None
         self._start(candidate)
         self._persist(persist)
         return True
