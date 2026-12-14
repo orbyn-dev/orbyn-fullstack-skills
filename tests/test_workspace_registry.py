@@ -1,5 +1,6 @@
 from concurrent.futures import ThreadPoolExecutor
 import json
+import os
 from pathlib import Path
 import sqlite3
 import sys
@@ -235,7 +236,7 @@ class RegistryTests(unittest.TestCase):
             self.registry.protect_legacy_catalog(bad_second)
         with self.registry.connection() as db:
             self.assertEqual([row['path'] for row in db.execute('SELECT path FROM legacy_catalog')],
-                             [str(valid_catalog)])
+                             [os.path.normcase(str(valid_catalog))])
             self.assertEqual([row['path'] for row in db.execute('SELECT path FROM legacy_exclusion')],
                              [str(self.resource)])
         with self.assertRaisesRegex(Held, 'report-only'):
