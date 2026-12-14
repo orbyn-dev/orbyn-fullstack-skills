@@ -19,6 +19,7 @@ START = datetime(2026, 1, 1, tzinfo=UTC)
 PREVIOUS = '1' * 40
 CANDIDATE = '2' * 40
 QUEUED = '3' * 40
+CRITICAL = '4' * 40
 
 
 class RolloutAcceptanceTests(unittest.TestCase):
@@ -41,10 +42,10 @@ class RolloutAcceptanceTests(unittest.TestCase):
         self.workloads = {}
         self.observed_hosts = []
 
-    def add_host(self, name, *, opted_out=False):
+    def add_host(self, name, *, opted_out=False, revisions=(PREVIOUS, CANDIDATE)):
         store = RuntimeStore(self.fixture / name / 'store')
         # Supply already-installed fixture releases so the scheduler uses its real probe and rollback paths.
-        for revision in (PREVIOUS, CANDIDATE):
+        for revision in revisions:
             release = store.releases / revision
             files = release / 'files'
             shutil.copytree(self.legacy, files)
@@ -147,6 +148,68 @@ class RolloutAcceptanceTests(unittest.TestCase):
         self.assertEqual(recovered.pending.revision, QUEUED)
         self.assertEqual(later.state_path.read_bytes(), later_state)
         self.assertEqual(self.observed_hosts, ['canary', 'canary'])
+
+    def test_critical_replacement_invalidates_queued_offer_across_stages(self):
+        canary = self.add_host('canary', revisions=(PREVIOUS, CANDIDATE, QUEUED, CRITICAL))
+        later = self.add_host('later', revisions=(PREVIOUS, CANDIDATE, QUEUED, CRITICAL))
+        rollout = self.begin((('canary',), ('later',)), Risk.RUNTIME)
+        rollout.tick(START, self.driver(), persist=self.persist)
+        self.assertEqual(canary.state()['active'], CANDIDATE)
+        rollout.offer(Candidate(QUEUED, Risk.HELPER))
+        self.persist(rollout.checkpoint())
+
+        restarted = self.restart()
+        self.assertTrue(restarted.replace_critical(Candidate(CRITICAL, Risk.DOCUMENTATION), self.driver(),
+                                                 owner_authorized=True, persist=self.persist))
+        self.assertEqual(canary.state()['active'], PREVIOUS)
+        self.assertIsNone(restarted.pending)
+
+        resumed = self.restart()
+        self.assertIsNone(resumed.pending)
+        resumed.tick(START + timedelta(hours=1), self.driver(), persist=self.persist)
+        resumed.tick(START + timedelta(hours=2), self.driver(), persist=self.persist)
+        finished = self.restart()
+        self.assertEqual(finished.completed, CRITICAL)
+        self.assertIsNone(finished.candidate)
+        self.assertIsNone(finished.pending)
+        self.assertEqual(canary.state()['active'], CRITICAL)
+        self.assertEqual(later.state()['active'], CRITICAL)
+
+    def test_workload_runtime_error_after_activation_holds_and_recovers_rollback(self):
+        canary = self.add_host('canary')
+        later = self.add_host('later')
+        later_state = later.state_path.read_bytes()
+        self.workloads['canary'] = True
+        rollout = self.begin((('canary',), ('later',)), Risk.RUNTIME)
+        rollout.tick(START, self.driver(), persist=self.persist)
+        self.assertEqual(canary.state()['active'], CANDIDATE)
+
+        prior_helper = canary.releases / PREVIOUS / 'files' / HELPERS['harness']
+        original_helper = prior_helper.read_bytes()
+        prior_helper.write_bytes(original_helper + b'# damaged fixture runtime\n')
+
+        def failing_workload(host, _candidate):
+            self.observed_hosts.append(host)
+            raise RuntimeError('workload probe crashed')
+
+        failing_driver = LocalDriver(self.targets, available=lambda _: True, workload=failing_workload)
+        deadline = START + timedelta(hours=48)
+        self.restart().tick(deadline, failing_driver, persist=self.persist)
+        held = self.restart()
+        self.assertIn('activation or health check failed', held.held)
+        self.assertIn('rollback unverified', held.held)
+        self.assertEqual(canary.state()['active'], CANDIDATE)
+        self.assertEqual(later.state_path.read_bytes(), later_state)
+
+        prior_helper.write_bytes(original_helper)
+        self.assertTrue(held.rollback_activated(failing_driver))
+        self.persist(held.checkpoint())
+        recovered = self.restart()
+        self.assertEqual(canary.state()['active'], PREVIOUS)
+        self.assertIn('activation or health check failed', recovered.held)
+        self.assertNotIn('rollback unverified', recovered.held)
+        self.assertIsNone(recovered.completed)
+        self.assertEqual(later.state_path.read_bytes(), later_state)
 
 
 if __name__ == '__main__':
