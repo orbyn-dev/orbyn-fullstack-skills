@@ -88,6 +88,10 @@ connection modes (local/remote):
 - **Expose capabilities as shared service methods.** Keep user-triggered
   operations in service methods reachable by UI, CLI, and tools rather than
   embedding domain logic inside inline UI event handlers.
+- **One shared UI primitive layer and agent-addressable states.** Keep controls
+  in one shared, token-backed primitive layer with clean landmarks, zero hidden
+  duplicate DOM controls, and deterministic addressable routes/modals rather
+  than duplicating surface-specific controls.
 
 ## A small review table
 

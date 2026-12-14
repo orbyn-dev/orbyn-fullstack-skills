@@ -62,6 +62,19 @@ hide one behind a cosmetic request. Document deliberate contract changes.
   selectors from global stylesheets and run an import-graph reachability check from
   real app entrypoints to delete dead files and tests (or flag preview-only
   leftovers for explicit retirement sign-off).
+- **Mandatory Zero-Legacy Sweep final phase:** a redesign or UI migration is not
+  complete when only hero screens look right—run a final codebase sweep across
+  every feature folder and stylesheet verifying **0** leftover legacy bordered
+  pills, **0** raw browser `<select>`/`checkbox` controls, and **0** unmigrated
+  legacy CSS files, backed by a full Light/Dark/Dim before/after screenshot pack
+  before ship sign-off.
+- **Hunt-and-file Performance & Leak gate on every UI PR:** while touching any
+  screen or module, actively check for uncleaned SSE/WebSocket/timer/rAF/terminal
+  handles, unbounded in-memory arrays, wasted streaming/typing re-renders,
+  unvirtualized large lists, layout thrashing, non-composited animations, and
+  waterfall fetches—fix small leaks inline and immediately log deeper ones as
+  tracked `perf(...)` issues (with `file:line`, measured impact, and proposed
+  fix) rather than ignoring them or bloating the PR.
 
 For stateful controls, inspect applicable default, hover, keyboard focus, active,
 disabled, loading, error and success states. Not every element has all states.

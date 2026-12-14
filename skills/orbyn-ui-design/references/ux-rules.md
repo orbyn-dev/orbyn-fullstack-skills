@@ -176,6 +176,38 @@ irreversible, in which case the UI must explain the permanent consequence before
 commitment and require explicit confirmation. Verify the full round trip (enter
 state → observe status → reverse action → confirm restored state).
 
+## Zero-"web-page"-giveaways checklist (Webview Desktop apps)
+
+For desktop webview shells (such as Tauri or Electron), pair real OS shell
+integration with inside-the-window polish so the app feels native rather than an
+embedded web page:
+
+- **OS shell integration:** on macOS, use translucent sidebar vibrancy, unified
+  titlebar traffic-light clearance, native menus/tray/file pickers, and `⌘`
+  shortcut glyphs; on Windows, use Mica/Acrylic backdrop, Snap Layouts support,
+  native tray/dialogs, and `Ctrl` shortcuts.
+- **Inside-the-window polish:** apply `user-select: none` on UI chrome while
+  keeping content, code, diffs, and terminal output selectable; use thin overlay
+  scrollbars; show keyboard focus rings on `:focus-visible` only; render real
+  vector brand logos instead of generic letter chips; and replace raw browser
+  `<select>` and `<input type="checkbox">` elements with native-feel pill toggles,
+  switches, or popovers.
+
+## Dual-audience navigation (Humans + AI Agents)
+
+Build every screen so both human keyboard navigation and automated browser/agent
+verification work reliably without brittle workarounds:
+
+- **Clean landmarks and unique names:** structure every view with semantic ARIA
+  landmarks (`main`, `navigation`, `complementary`, `dialog`) and unique,
+  unambiguous accessible names for regions and controls.
+- **Predictable keyboard flow:** keep tab order coherent, support `⌘K`/`Ctrl+K`
+  quick jump where applicable, and dismiss top layers on `Esc` while restoring
+  focus to the triggering control.
+- **Zero hidden duplicate DOM controls and deterministic states:** never mount
+  hidden duplicate interactive controls (such as parallel mobile/desktop DOM
+  trees) and expose deterministic, addressable routes and modals.
+
 ## Acceptance beyond screenshots
 
 For the changed feature, record an outcome, not just an opened screen:
