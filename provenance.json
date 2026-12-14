@@ -4442,6 +4442,13 @@
           "effort": "medium (lead and reviewer), low (worker)",
           "date": "2026-12-14",
           "scope": "Add optional offline tracked-diff test growth estimates and configurable advisory review thresholds."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-14",
+          "scope": "Allow normal pinned merge (--match-head-commit, without --admin) on agent-requested PRs after a human adds human-reviewed, all required checks pass on that head, and the human explicitly instructs in chat, while preserving all human-review safeguards in AGENTS.md and playbooks/opening-a-pr.md."
         }
       ]
     },
