@@ -29,6 +29,8 @@ For a schema cutover or rollout, record the candidate, the old-reader compatibil
 
 Keep secrets, credentials and private payloads out of logs. Actual checkpoints and raw traces belong to the consumer, outside public skill sync and public library content. Follow its approved locations and retention policy; keep raw output ignored or in approved CI artifacts. Installing the template does not create a log folder or authorize publishing records. Only reviewed reusable methods and synthetic examples belong in the shared skill tree. Commit a report only within delivery scope, and link durable artifacts from a committed report only when that report is in publication scope.
 
+For public or GitHub-tracked multi-PR work, an authorized [Tracking Issue with native Sub-issues](../orbyn-plan/references/github-subissues.md) provides a durable cross-session milestone status trail. Publish only public-safe summaries there; private recovery notes, raw traces, and local environment details remain in the local record.
+
 ## Handoffs and catch-ups
 
 When a transfer or context-loss recovery needs structured validation, use the [versioned continuation contract](../orbyn-workflow/references/handoffs.md) in the same owning task record. Reconcile current HEAD, dirty work and user scope before reusing a completion claim. The optional offline checker catches stale revisions and inconsistent records; inspect actual evidence yourself. A concise status explanation or small task can skip the JSON packet.
