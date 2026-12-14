@@ -126,7 +126,9 @@ act, cancel/return, fail/recover outcomes; the matrix below selects relevant che
 - Reuse theme/radius tokens and the project's shared fields, buttons, menus and
   platform controls. Avoid local palette literals and unrelated CSS overrides.
   Check final styles with shared CSS loaded; a local rule can lose to a later
-  generic rule. Source-only checks must not substitute for computed styles/pixels.
+  generic rule. Source-only checks (`readFileSync` or regex assertions over `.css`
+  files) cannot establish layout, responsive reflow, or motion—reserve them for
+  token/contrast guardrails and verify layout in rendered DOM or browser runs.
 - Keep adequate pointer/touch targets without inflating text or entire cards.
   Use the project's platform target standard. Reserve the target in layout,
   with a smaller visual mark inside when appropriate. Use hit expansion only where surrounding

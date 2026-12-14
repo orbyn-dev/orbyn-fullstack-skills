@@ -65,6 +65,66 @@ class HandoffTests(unittest.TestCase):
             with self.subTest(field=field), self.assertRaises(ValueError):
                 checker.validate(record)
 
+    def add_run(self):
+        self.record.update(schema_version=2, run={
+            'original_goal': 'Prepare the public update.',
+            'deadline': '2099-01-01T09:00:00+11:00',
+            'steering': ['Keep the product pin held.'],
+            'remaining': ['Validate the revised scope.'],
+            'invalidated_evidence': ['old.log'],
+        })
+        return self.record['run']
+
+    def test_steered_run_preserves_unaffected_work_and_rechecks_stale_proof(self):
+        run = self.add_run()
+        checker.validate(self.record)
+        check = self.record['verification'][0]
+        check.update(state='passed', evidence=['old.log'])
+        with self.assertRaisesRegex(ValueError, 'Invalidated'):
+            checker.validate(self.record)
+        check.update(evidence=['fresh.log'])
+        self.record.update(status='complete', next_action=None)
+        with self.assertRaisesRegex(ValueError, 'remaining'):
+            checker.validate(self.record)
+        run['remaining'] = []
+        checker.validate(self.record)
+        for item in [self.record['completed'][0], self.record['delivery']]:
+            item['evidence'].append('old.log')
+            with self.assertRaisesRegex(ValueError, 'Invalidated'):
+                checker.validate(self.record)
+            item['evidence'].pop()
+
+    def test_run_requires_versioned_fields_and_an_absolute_deadline(self):
+        run = self.add_run()
+        for field, value in [('deadline', 'tomorrow'), ('deadline', '2099-01-01T12:00:00'),
+                             ('deadline', '2099-02-30T12:00:00Z'), ('deadline', 123),
+                             ('steering', []), ('remaining', 'work'), ('unknown', True)]:
+            candidate = copy.deepcopy(self.record)
+            candidate['run'][field] = value
+            with self.subTest(field=field, value=value), self.assertRaises(ValueError):
+                checker.validate(candidate)
+        run['deadline'] = None
+        checker.validate(self.record)
+        self.record['schema_version'] = 1
+        with self.assertRaises(ValueError):
+            checker.validate(self.record)
+
+    def test_expired_run_stops_pickup_but_completed_history_remains_readable(self):
+        run = self.add_run()
+        run['deadline'] = '2000-01-01T00:00:00Z'
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'run.json'
+            cli = [sys.executable, str(ROOT/'skills/orbyn-workflow/scripts/check_handoff.py'), str(path)]
+            path.write_text(json.dumps(self.record))
+            stopped = subprocess.run(cli, capture_output=True, text=True)
+            self.assertEqual(stopped.returncode, 1)
+            self.assertIn('Deadline elapsed', stopped.stderr)
+            self.record.update(status='complete', next_action=None)
+            self.record['verification'][0].update(state='passed', evidence=['fresh.log'])
+            run['remaining'] = []
+            path.write_text(json.dumps(self.record))
+            self.assertEqual(subprocess.run(cli, capture_output=True).returncode, 0)
+
     def test_cli_works_offline_and_refuses_stale_or_oversized_input(self):
         cli = [sys.executable, str(ROOT/'skills/orbyn-workflow/scripts/check_handoff.py')]
         self.assertEqual(subprocess.run(cli+[str(EXAMPLE)], capture_output=True).returncode, 0)

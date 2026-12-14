@@ -516,6 +516,21 @@ configuration. A dropped setting, unavailable connector or cloud-to-worktree
 substitution is not equivalent capability. Retain blocked host cells; one host's
 fixture pass cannot close another host's behavior.
 
+### Portable workflow comparison
+
+Freeze the same development cases (IDs starting with `portable-workflow-`) and rubric for
+both revisions before running either. Pair the current baseline and proposed
+workflow in fresh contexts **within each host**, including a constrained runtime
+when available. Hold the model, settings, permissions, clock inputs and fixtures
+fixed within a pair. Use only authorized trials and keep holdouts untouched.
+
+Report per host and condition the scheduled count, verified completions, false
+completion claims, unnecessary clarification turns and previously passing cases
+that regressed. A correct blocked response can pass a reporting case without
+completing the underlying work. Compare elapsed time and observed context use
+where available. Mark missing measurements unknown and keep unsupported trials
+visible. Static case validation cannot establish that a host followed the brief.
+
 ## Mobile applicability and trusted result reuse
 
 Bind a capture to source/lock, skill/harness/scenario hashes, fixture/seed, requested

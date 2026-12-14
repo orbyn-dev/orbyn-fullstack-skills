@@ -31,6 +31,19 @@ Inspect Cargo.toml edition/rust-version, rust-toolchain, Cargo.lock, enabled fea
   directory or formatting durations goes through one helper, not several hand-rolled
   copies. A whole-app move follows the
   [folder refactor playbook](../../architect/references/folder-refactor.md).
+- **Group integration tests by domain.** In Cargo, each top-level `tests/*.rs` file
+  compiles and links as its own binary, recompiling shared test-support modules each
+  time; group integration tests into cohesive domain entrypoints
+  (`tests/<domain>/main.rs` with submodules beside it and one shared helper module)
+  rather than one `tests/*.rs` file per endpoint or bug.
+- **Front doors & facade encapsulation.** Keep internal submodules `mod` (not
+  `pub mod`) with explicit `pub use` re-exports, and avoid exposing raw
+  persistence/store fields on a core facade where transport handlers can query them
+  directly.
+- **Extract inline `mod tests` before splitting.** When a module approaches the
+  file-size cap because of inline `#[cfg(test)] mod tests`, move tests to a sibling
+  `*_tests.rs` (`#[path = ...] mod tests;`) or `tests/` file in its own commit before
+  splitting production code.
 
 ## Worked failure and correction
 
@@ -69,6 +82,13 @@ against allocation.
   `OpenOptions::create_new(true)` with `mode(0o600)`; never write to a predictable
   `.tmp` path and `chmod` later, which leaves a readable race window and
   symlink-overwrite vector; apply equivalent ACL restrictions on Windows).
+- **RAII temp directories.** Never build test or scratch paths directly under
+  `std::env::temp_dir().join(...)` (leaks on panic/early return and collides across
+  parallel tests); own every temp directory with an RAII guard (such as
+  `tempfile::TempDir`) and join background tasks before drop.
+- **Deterministic test waits.** Replace fixed barrier `std::thread::sleep` calls in
+  tests with condition waits (`Notify`, channels, `Condvar`, or paused async time)
+  and bounded polling predicates.
 
 ## Porting into Rust
 
