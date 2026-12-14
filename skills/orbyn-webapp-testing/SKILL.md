@@ -35,14 +35,9 @@ recovery after rejection. Leave the full rejection matrix at the API boundary
 unless the browser exposes distinct failures or the project requires it.
 
 Save scripts and captures in the task's ignored `output/<task>/evidence/` folder
-unless the project keeps them elsewhere.
-
-- **Short, privacy-safe PR demo clips:** When recording a UI or motion clip for
-  a PR, use isolated fictional data (never real user databases, tokens, or
-  private repos), keep the clip short and light (under ~12 seconds and ~1.5 MB,
-  trimming dead thinking pauses), watch the clip and inspect a full-size
-  frame/poster for blank frames or leaked data before sharing, and upload or
-  link it in the PR body without committing it to the repo.
+unless the project keeps them elsewhere. For PR demo clips, follow the
+privacy-safe size and inspection rules in
+[visual review](../orbyn-ui-design/references/visual-review.md#deliver-a-preview-the-human-can-use).
 
 ## Source and updates
 
