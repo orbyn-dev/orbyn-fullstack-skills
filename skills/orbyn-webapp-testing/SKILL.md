@@ -34,6 +34,8 @@ Check existing flows first. Keep a browser regression for a gap such as focus
 recovery after rejection. Leave the full rejection matrix at the API boundary
 unless the browser exposes distinct failures or the project requires it.
 
+- **Persona bug bash:** for broad exploratory testing against an authorized running local app, fan out 3–5 read-only tester subagents with distinct user personas (within harness delegation caps), dedupe bugs, rank by severity, and fix the top findings.
+
 Save scripts and captures in the task's ignored `output/<task>/evidence/` folder
 unless the project keeps them elsewhere. For PR demo clips, follow the
 privacy-safe size and inspection rules in

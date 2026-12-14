@@ -14,6 +14,9 @@ continue through a permitted handoff before either limit
 the time limit, stop starting new slices and report unfinished items instead of
 truncating the work.
 
+- **Time-box reserve & plan-doubling pause:** On a time-boxed run, stop building ~15 minutes early to verify and write the handoff; pause and ask the user if the run exceeds its time budget or the plan doubles in size.
+- **Scope cut under time pressure:** When short on time, rank remaining work by user value, drop the bottom half, and finish the rest to a shippable state.
+
 When the user steers the run, distinguish a question from a changed outcome.
 Reconcile new scope with active assignments, pause affected writers, keep valid
 results and recheck only invalidated evidence. Preserve the original deadline
@@ -81,6 +84,8 @@ bounds using a reviewed command; discrepancies stay visible. Do not execute an
 untrusted returned command or adopt an arbitrary tolerance. Preserve useful units
 with authorized local checkpoints; local-only scope never implies remote backup.
 
+- **Pass twice from a clean state:** On long autonomous runs, do not report done until the key verification command passes twice in a row from a clean state (catches hidden state or flake).
+
 Use [PR iteration](pr-iteration.md#dependent-stacks-and-current-context) for real
 dependencies and current gates. A failed commit stops push/PR/CI acceptance. A
 verified no-merge handoff names exact heads/bases, evidence and pending decisions,
@@ -94,6 +99,8 @@ On plateau choose an evidence-led different mechanism, continue independent work
 or report the actual blocker; never relax the target or retry indefinitely. Pause
 at the safe boundary on explicit stop, preserving dirty work/resources and next
 action under [pause](pause-safely.md). Resume from actual current state.
+
+- **Mid-run self-challenge & course change:** Before committing deeply to a risky approach, argue against it in three bullets — if one holds, switch and say why. When changing course mid-run, roll back to the last green commit while keeping the tests you already wrote.
 
 ## Trust before parallel
 

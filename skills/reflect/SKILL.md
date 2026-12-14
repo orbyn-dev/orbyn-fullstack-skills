@@ -24,6 +24,8 @@ Rank evidence before saving: an incident, revert or reproduced test outranks a r
 
 A workaround reported under the [lead contract](../orbyn-workflow/references/lead-contract.md#report-workarounds) is a lesson with its evidence already attached: the stale instruction, what was true and the working path. Route it to the instruction's owner.
 
+**Run post-mortem → rewrite the offending instruction:** when a run goes off track, pinpoint which line in the prompt or `AGENTS.md` caused the drift and propose the exact rewrite to that instruction.
+
 For a failed sync, identify whether the cause was stale baseline, shared write ownership or an unsafe path, and repair that owner when authorized. For a failed pin update, guard the expected baseline and managed-file hashes. That guard prevents the race, where a generic “always double-check everything” paragraph would fail. One interrupted run does not justify a permanent extra approval phase.
 
 ## Authorization limits

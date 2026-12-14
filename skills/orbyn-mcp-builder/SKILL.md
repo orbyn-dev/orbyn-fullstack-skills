@@ -27,6 +27,7 @@ and the [evaluation guide](references/upstream/anthropic-mcp-builder/reference/e
    side effects follow [orbyn-backend-design](../orbyn-backend-design/SKILL.md) and the
    tool-design guidance in [orbyn-ai-application](../orbyn-ai-application/SKILL.md).
    A tool that writes, sends or deletes says so and needs the user's confirmation path.
+   - **Minimum tool set:** design the smallest tool set for the job and cut any tool that two other tools already cover.
 4. **Secrets stay out of code.** Credentials come from the environment or the host's
    secret store, never from tool arguments or the repository.
 5. **Evaluations cost money.** `scripts/evaluation.py` calls a model. Run it only
