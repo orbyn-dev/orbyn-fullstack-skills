@@ -13,6 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from workspace_budget import RetentionCandidate, rank_candidates
 from workspace_registry import Held, Owner, Process, Registry, directory_identity
 from workspace_retirement import Approval, MoveProof, allowed, guard_tree, reconcile, retire
+from workspace_runtime import atomic_json
 from workspace_shadow import Evidence, Observation, Pilot
 
 
@@ -161,6 +162,45 @@ class RetirementTests(unittest.TestCase):
                     self.assertEqual(usage.call_count, 2)
                 if changed in ('warm', 'pin'):
                     self.assertEqual(policy.call_count, 2)
+
+    def test_final_driver_guard_rechecks_live_legacy_catalog_exclusions(self):
+        catalog = self.root / 'legacy-catalog.json'
+        atomic_json(catalog, {'schema_version': 1, 'observations': {}})
+        self.registry.protect_legacy_catalog(catalog)
+
+        path = self.build.parent / 'newly-protected'
+        path.mkdir()
+        sentinel = path / 'artifact.bin'
+        sentinel.write_bytes(b'protected fixture artifact')
+        generation = self.registry.register(path, Owner('fixture', 'feature', 'agent', 'legacy-update'))
+        report = report_pilot(NOW).report(NOW)
+        approval = Approval(HOST, REVISION, report['digest'], NOW + timedelta(days=2))
+        candidate = RetentionCandidate(generation, 100, 1, NOW, False)
+
+        def move(_path, before_move):
+            atomic_json(catalog, {
+                'schema_version': 1,
+                'observations': {
+                    str(path): {'category': 'build-output', 'identity': directory_identity(path),
+                                'disposition': 'report-only'},
+                },
+            })
+            before_move()
+            self.fail('Final guard allowed the driver to move a newly protected legacy output')
+
+        driver = Mock(move=Mock(side_effect=move))
+        receipt = retire(
+            self.registry, generation, host=HOST, revision=REVISION, report=report,
+            approval=approval, verify_owner=Mock(return_value=True), enabled=lambda: True,
+            legacy_eligible=Mock(return_value=True), check_usage=Mock(return_value=True),
+            driver=driver, lock_dir=self.lock_dir, receipts=self.receipts, clock=lambda: NOW,
+            retention_candidate=Mock(return_value=candidate), free_bytes=Mock(return_value=123),
+        )
+        driver.move.assert_called_once()
+        self.assertEqual(receipt['outcome'], 'held')
+        self.assertIn('report-only legacy observation', receipt['reason'])
+        self.assertIsNone(receipt['physical_free_delta'])
+        self.assertEqual(sentinel.read_bytes(), b'protected fixture artifact')
 
     def test_missing_current_retention_policy_holds_before_calling_any_driver(self):
         report = report_pilot(NOW).report(NOW)

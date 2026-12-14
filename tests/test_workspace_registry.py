@@ -1,4 +1,5 @@
 from concurrent.futures import ThreadPoolExecutor
+import json
 from pathlib import Path
 import sqlite3
 import sys
@@ -9,8 +10,9 @@ from unittest.mock import Mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 
-from workspace_registry import Held, Owner, Process, ProcessState, Registry, directory_identity
-from workspace_runtime import atomic_json
+from workspace_import import Inventory
+from workspace_registry import Held, Owner, Process, ProcessState, Registry, directory_identity, legacy_observations
+from workspace_runtime import RuntimeRefused, atomic_json
 
 
 class RegistryTests(unittest.TestCase):
@@ -182,6 +184,85 @@ class RegistryTests(unittest.TestCase):
             self.assertIsNotNone(self.registry.lookup(db, self.generation))
         with self.assertRaisesRegex(Held, 'migrate'):
             self.registry.claim(self.generation)
+
+    def test_legacy_catalog_rejects_duplicate_keys_before_enrollment_and_preserves_protections(self):
+        protected_entry = json.dumps({
+            str(self.resource): {'category': 'build-output', 'identity': directory_identity(self.resource),
+                                 'disposition': 'report-only'}
+        })
+        second = self.resource.parent / 'second'
+        second.mkdir()
+        second_generation = self.registry.register(second, self.owner)
+        second_identity = directory_identity(second)
+        second_entry = json.dumps({
+            str(second): {'category': 'build-output', 'identity': second_identity,
+                          'disposition': 'report-only'}
+        })
+        ambiguous_catalogs = (
+            ('two-observations-empty-second',
+             f'{{"schema_version": 1, "observations": {protected_entry}, "observations": {{}}}}'),
+            ('two-schema-versions',
+             f'{{"schema_version": 1, "schema_version": 1, "observations": {protected_entry}}}'),
+            ('nested-duplicate-path',
+             f'{{"schema_version": 1, "observations": {{{second_entry[1:-1]}, {second_entry[1:-1]}}}}}'),
+            ('nested-duplicate-field',
+             f'{{"schema_version": 1, "observations": {{{json.dumps(str(second))}: '
+             f'{{"category": "build-output", "category": "source", '
+             f'"identity": {json.dumps(second_identity)}, "disposition": "report-only"}}}}}}'),
+        )
+        for label, payload in ambiguous_catalogs:
+            with self.subTest(case=label):
+                candidate = self.root / f'{label}.json'
+                candidate.write_text(payload, encoding='utf-8')
+                with self.assertRaises(RuntimeRefused):
+                    legacy_observations(candidate)
+                with self.assertRaisesRegex(Held, 'Could not verify registered legacy catalog'):
+                    self.registry.protect_legacy_catalog(candidate)
+        with self.registry.connection() as db:
+            self.assertEqual(db.execute('SELECT path FROM legacy_catalog').fetchall(), [])
+            self.assertEqual(db.execute('SELECT path FROM legacy_exclusion').fetchall(), [])
+
+        valid_catalog = self.root / 'valid-catalog.json'
+        self.write_catalog(valid_catalog, self.resource)
+        self.registry.protect_legacy_catalog(valid_catalog)
+
+        bad_second = self.root / 'bad-second.json'
+        bad_second.write_text(
+            f'{{"schema_version": 1, "observations": {second_entry}, "observations": {{}}}}',
+            encoding='utf-8',
+        )
+        with self.assertRaisesRegex(Held, 'Could not verify registered legacy catalog'):
+            self.registry.protect_legacy_catalog(bad_second)
+        with self.registry.connection() as db:
+            self.assertEqual([row['path'] for row in db.execute('SELECT path FROM legacy_catalog')],
+                             [str(valid_catalog)])
+            self.assertEqual([row['path'] for row in db.execute('SELECT path FROM legacy_exclusion')],
+                             [str(self.resource)])
+        with self.assertRaisesRegex(Held, 'report-only'):
+            self.registry.acquire(self.generation, 'write', self.process, 1)
+        token = self.registry.acquire(second_generation, 'write', self.process, 1)
+        self.registry.release(token)
+
+        ambiguous_existing = f'{{"schema_version": 1, "observations": {second_entry}, "observations": {{}}}}'
+        valid_catalog.write_text(ambiguous_existing, encoding='utf-8')
+        with self.assertRaisesRegex(Held, 'Could not verify registered legacy catalog'):
+            self.registry.protect_legacy_catalog(valid_catalog)
+        with self.assertRaisesRegex(Held, 'Could not verify registered legacy catalog'):
+            self.registry.acquire(self.generation, 'write', self.process, 2)
+        self.write_catalog(valid_catalog)
+        with self.assertRaisesRegex(Held, 'report-only'):
+            self.registry.acquire(self.generation, 'write', self.process, 2)
+
+        legacy_root = self.root / 'legacy-source'
+        legacy_build = legacy_root / 'build'
+        legacy_build.mkdir(parents=True)
+        inventory = Inventory.begin([legacy_root])
+        self.assertTrue(inventory.scan(10))
+        importer_catalog = self.root / 'importer-catalog.json'
+        importer_catalog.write_text(ambiguous_existing, encoding='utf-8')
+        with self.assertRaises(RuntimeRefused):
+            inventory.import_reviewed(importer_catalog, [str(legacy_build)])
+        self.assertEqual(importer_catalog.read_text(encoding='utf-8'), ambiguous_existing)
 
     def test_roots_share_a_database_without_sharing_authority(self):
         second_root = self.root / 'separate-root'
