@@ -25,6 +25,7 @@ fields below. See skills/unslop/references/short-by-default.md. -->
 
 - Static/helper checks: <!-- local checks run and their result -->
 - Recorded host trials: <!-- model and result, or "not run" -->
+- Tests kept: <!-- name the permanent regression test(s) added, or write "none" when an ephemeral proof sufficed -->
 - Not tested: <!-- or "none" -->
 
 ## Attribution and publication boundary

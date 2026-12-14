@@ -1410,6 +1410,13 @@
           "effort": "medium",
           "date": "2026-12-14",
           "scope": "Add alternating A/B benchmarks with noise-floor guards bullet in references/pipeline-structure.md."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-14",
+          "scope": "Add sticky PR report comment and sharded parallel test jobs under changes + Check rollup bullets in references/pipeline-structure.md."
         }
       ]
     },
@@ -3562,6 +3569,13 @@
           "effort": "medium",
           "date": "2026-12-14",
           "scope": "Add short, privacy-safe PR demo clips guidance in references/visual-review.md."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-14",
+          "scope": "Cross-link side-by-side PR Before/After visual table convention in references/visual-review.md."
         }
       ]
     },
@@ -4575,6 +4589,13 @@
           "effort": "medium",
           "date": "2026-12-14",
           "scope": "Add plain-outcome PR title, one-bug-per-PR, and PR-host media rules in playbooks/opening-a-pr.md."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-14",
+          "scope": "Add side-by-side Before/After PR visual table and explicit Tests kept verification line in playbooks/opening-a-pr.md."
         }
       ]
     },
