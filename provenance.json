@@ -1168,6 +1168,13 @@
           "effort": "medium",
           "date": "2026-12-14",
           "scope": "Add Required<Contract> wire-payload budget tests and on-demand bulky output rule in references/service-contracts.md."
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.3-astra (lead, worker, separate reviewer)",
+          "effort": "medium (lead and reviewer), low (worker)",
+          "date": "2026-12-15",
+          "scope": "Measure query plans and payload costs across a full read."
         }
       ],
       "reviewed_inspiration": [
