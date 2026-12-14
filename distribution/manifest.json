@@ -1853,9 +1853,15 @@
     "skills/tdd/references/golden-cases.md": "97bdcdc55a59f6c435ef214c354b8f8fa478e7e0eac6fe5378bc3f58cd3ff282",
     "skills/tdd/references/mobile-verification.md": "a35e20658e921de0316f689da00aa9769ac8c368c2ad22458f0f32b5ca2dcf65",
     "skills/tdd/references/propagated-values.md": "0b21e66b42441082d4af5189c07223491fc629211edf8acfaaf7fb1de1c5ca5e",
+<<<<<<< HEAD
     "skills/tdd/references/suite-audit.md": "353d0b924172d0290e262769a587346fa9a24cdff604b4323972790c83ddc8a7",
     "skills/tdd/references/test-reliability.md": "ca0ea0f439d38fbe47baeed4c5bf07f271d8ed5da8d98290da18c1c12b0c2f40",
     "skills/tdd/references/test-strategy.md": "8e06c3086cff2d0f8746c4eac4875b9f1a9f878698d53595b2848625f5c7441c",
+=======
+    "skills/tdd/references/suite-audit.md": "2754df7467ed27a9fb61655805c79b88a3a6a0eabec8bb7b7328dffdf5b88299",
+    "skills/tdd/references/test-reliability.md": "80fc21b078b2550e7ff6ec7df4a4fe5b26d3c491004ddb6e9046bfeb60b1bc8d",
+    "skills/tdd/references/test-strategy.md": "0b415842991457bb5bc880356af5069073664ee42ba2256a78f2420b5a54e956",
+>>>>>>> origin/main
     "skills/tdd/references/verification-LICENSE.txt": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
     "skills/tdd/references/verification-drift.md": "517dab03a7b3dfb6721021fac7f6737c007bae11c6fb269db5dfe2d26a022f83",
     "skills/tdd/references/verification-source.md": "9ac3bf95f2fc2de3f357238da74959903a454e7601255158e2aad3fdb63fb9ac",

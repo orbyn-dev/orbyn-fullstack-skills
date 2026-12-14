@@ -5401,6 +5401,13 @@
           "effort": "medium",
           "date": "2026-12-14",
           "scope": "Add Test Keep Bar in references/test-strategy.md and quarantine-tracking for skipped tests plus disposable test resources in references/test-reliability.md."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-14",
+          "scope": "Add story testing over fragmented mocked units and scheduled low-signal test sweeps in references/suite-audit.md, and reinforce multi-step real-service story tests in references/test-strategy.md."
         }
       ]
     },
