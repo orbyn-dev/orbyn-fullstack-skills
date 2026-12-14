@@ -486,6 +486,13 @@
           "effort": "medium",
           "date": "2026-12-14",
           "scope": "Add Required<Contract> payload budgets and on-demand bulky output rule in references/maintainable-modules.md."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-15",
+          "scope": "Add shared UI primitive layer and agent-addressable states rule in references/maintainable-modules.md."
         }
       ]
     },
@@ -949,6 +956,13 @@
           "effort": "medium",
           "date": "2026-12-14",
           "scope": "Add path-scoped review rules bullet in references/diff-review.md."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-15",
+          "scope": "Add Performance & Leak hunt reviewer check in references/diff-review.md."
         }
       ],
       "incorporated_material": [
@@ -3583,6 +3597,13 @@
           "effort": "medium",
           "date": "2026-12-14",
           "scope": "Cross-link side-by-side PR Before/After visual table convention in references/visual-review.md."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-15",
+          "scope": "Add desktop webview zero-giveaways checklist and dual-audience Human+Agent navigation rules in references/ux-rules.md, plus Zero-Legacy Sweep and Performance & Leak gate in references/redesign-contract.md."
         }
       ]
     },
