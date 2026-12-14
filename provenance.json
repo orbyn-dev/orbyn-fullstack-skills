@@ -486,6 +486,13 @@
           "effort": "medium",
           "date": "2026-12-14",
           "scope": "Add Required<Contract> payload budgets and on-demand bulky output rule in references/maintainable-modules.md."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-15",
+          "scope": "Add four-phase monolith-to-crates sequence in references/folder-refactor.md."
         }
       ]
     },
@@ -619,6 +626,13 @@
           "effort": "medium",
           "date": "2026-12-14",
           "scope": "Use an authorized GitHub Tracking Issue with native Sub-issues and blockedBy dependencies as a live unit ledger in SKILL.md."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-15",
+          "scope": "Cross-link large monolith modularization work to architect's cycle-first four-phase sequence in SKILL.md."
         }
       ],
       "incorporated_material": [
@@ -1417,6 +1431,13 @@
           "effort": "medium",
           "date": "2026-12-14",
           "scope": "Add sticky PR report comment and sharded parallel test jobs under changes + Check rollup bullets in references/pipeline-structure.md."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-15",
+          "scope": "Add isolated-snapshot 2-tier verification rule in references/pipeline-structure.md."
         }
       ]
     },
@@ -4610,6 +4631,13 @@
           "effort": "medium",
           "date": "2026-12-14",
           "scope": "Add time-box reserve and plan-doubling pause, scope cut under time pressure, mid-run self-challenge with green rollback preserving tests, and pass-twice-from-clean-state rules in playbooks/autonomous-run.md."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-15",
+          "scope": "Add isolated-snapshot 2-tier verification rule in references/execution-economy.md."
         }
       ]
     },

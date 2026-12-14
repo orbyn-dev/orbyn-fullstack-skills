@@ -72,6 +72,16 @@ tune to the project, not fixed numbers. A typical set:
 
 ## 3. Order the units
 
+### Four-phase monolith-to-crates sequence
+
+When extracting workspace packages or crates from a tangled monolith, break cycles and isolate boundaries inside the existing package before moving code across package boundaries:
+
+- **Phase 0 (Measure & break cycles first):** record exact baselines (Tarjan SCC group count, god-object field/impl counts, oversized files, overcrowded flat folders), break upward SCC edges, and lock a group-level dependency-direction guardrail *before* moving files.
+- **Phase 1 (Split in place):** break overcrowded flat folders and giant files into domain folders inside the existing package/crate first (low risk, fast feedback).
+- **Phase 2 (Decouple the god-object):** hide god-struct fields behind narrow domain service facades/traits.
+- **Phase 3 (Extract bottom-up):** extract standalone workspace packages/crates one at a time from the bottom of the dependency DAG up.
+- **Phase 4 (Ratchet):** tighten the recorded baseline counts down to the new numbers so bloat cannot creep back.
+
 Split the move into behaviour-neutral units, each its own PR:
 
 1. Delete unused exports and dead files first; they only add work to every later unit.

@@ -25,6 +25,8 @@ A service or API extraction unit includes shared schema, consumers, routing, con
 A rewrite or port, in the same language or another, closes a unit only when it replays
 the original's recorded behaviour: follow [rewrite parity](references/rewrite-parity.md).
 
+For large monolith modularization, follow the cycle-first [four-phase sequence](../architect/references/folder-refactor.md#four-phase-monolith-to-crates-sequence) before extracting packages or crates.
+
 Port a write path from the current code, not from the commit that first added it.
 Later commits often add the guards that matter, such as refusing to write back a
 truncated read.
