@@ -87,6 +87,10 @@ Measure first: the slowest step, and how long a PR waits to turn green. Then:
   to platform-native changes only while trunk pushes still run the full suite;
   expose one final `Check` rollup job for branch protection that passes when
   every job passed or was legitimately skipped.
+- **Sharded parallel test jobs under the `changes` + `Check` rollup:** For
+  large test suites, shard affected test jobs in parallel (`Test 1..N`) while
+  skipping unaffected platform jobs (for example mobile, native, or relay),
+  rolling every shard and skipped job into the single required `Check` gate.
 - **Shared local/CI `check:changed` graph.** Share one dependency-graph mapper
   between local development and CI so engineers and agents run format, lint,
   typecheck, affected tests, and dead-code checks in parallel bounded by CPU cores
@@ -202,6 +206,13 @@ widely; name that trade-off in the PR.
   above its `main` merge parent (`HEAD^1`) unless a maintainer adds an explicit opt-in
   label (for example, `agent-context-increase`); see
   [prune instructions](../../orbyn-setup/references/prune-instructions.md).
+- **One sticky, self-updating PR report comment:** When CI posts metrics,
+  payload budgets, or test-delta reports on a PR, tag the comment with a stable
+  HTML marker + head SHA (for example `<!-- pr-report -->` /
+  `<!-- pr-report-sha:<sha> -->`) and update that single comment in-place on
+  every push (or delete it when nothing triggers) rather than spamming new
+  comments. Put the top-line `Baseline | This PR | Delta | Ceiling | Status`
+  table at the top and collapse detailed rows inside `<details>`.
 - **Reject committed PR-only media in CI:** add a fast lint/CI check (such as
   `git ls-files` on PR-asset paths) that fails immediately if temporary review
   screenshots or recordings were committed instead of uploaded to the PR host.

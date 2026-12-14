@@ -70,6 +70,13 @@ that needs no patch can be the completed result.
 - **Never commit PR-only review media:** Upload before/after screenshots and
   short motion recordings to the PR host and link them in the PR description —
   never commit temporary review media into the repository.
+- **Side-by-side `| Before | After |` PR visual table:** For UI or user-visible
+  behavior PRs, open the description with a 2–3 sentence plain-English
+  explanation (what was broken, what changed, and any edge case caught) and
+  include a 2-column `| Before | After |` markdown table with descriptive alt
+  text on every screenshot or clip uploaded to the PR host (never committed);
+  see [visual review](../../orbyn-ui-design/references/visual-review.md#deliver-a-preview-the-human-can-use)
+  for clip recording rules.
 
 ## Commit and push gate
 
@@ -128,6 +135,11 @@ co-author trailers or bot/account mentions.
 Every PR says, in a line each, using the target's own template fields when it has them:
 
 - **How to test:** the command, page or steps a reviewer can repeat, and what they show.
+- **Tests kept:** in the PR verification section, separate what you *ran* to
+  prove the fix from what permanent test you *kept* (for example,
+  `Tests kept: 1 regression test for <case>` or `Tests kept: none` when an
+  ephemeral reproduction sufficed; see
+  [regression and scope](../../tdd/references/test-strategy.md#regression-and-scope)).
 - **Risk:** `low`, `medium` or `high`, set by what the change can break, never by who
   wrote it. Low: docs, tests, isolated internals, behind a flag. Medium: ordinary
   behavior change with tests. High: data, money, auth, security, migrations, public

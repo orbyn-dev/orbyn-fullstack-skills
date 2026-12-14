@@ -113,6 +113,9 @@ interaction; a source file or screenshot alone leaves that open.
   trimming dead thinking pauses), watch the clip and inspect a full-size
   frame/poster for blank frames or leaked data before sharing, and upload or
   link it in the PR body without committing it to the repo.
+- **Side-by-side PR visuals:** Present UI or user-visible PR media with the
+  plain-English summary and `| Before | After |` table in
+  [PR delivery](../../orbyn-workflow/playbooks/opening-a-pr.md#keep-prs-small-and-open-drafts-early).
 
 ## Audit an existing surface from evidence
 
