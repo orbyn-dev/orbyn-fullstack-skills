@@ -30,6 +30,25 @@ speedup to its share of the user-visible path rather than claiming the whole flo
 improved by that percentage. Preserve the harness, revision and raw outcomes so
 another agent can assess the same claim.
 
+## Interaction under load
+
+Replay the same update stream, input cadence, viewport and starting position on
+each build. Separate idle, updates to an inactive view, and active typing or
+scrolling. At n and 10n records keep visible work fixed. Compare input delay,
+frame gaps and work per update. Vary nesting depth separately at fixed row count
+to isolate layout cost from list growth.
+
+For example, trace a price change in a hidden watchlist through subscribers,
+renders and browser layout. Which visible rows actually need that change? Change
+a visible price too and verify the new value appears. Quiet traces can also mean
+a disconnected feed. Bound unrelated work as history grows instead of freezing
+an exact framework render count.
+
+Confirm the benchmark drives the shipped client and consumes its current response.
+Label a legacy client as a separate comparison. Introduce a known extra full-list
+scan in a disposable control. If the metric cannot detect it, narrow the claim
+or repair the benchmark before judging that optimization.
+
 ## Sustained optimization
 
 Use this loop only for requested sustained optimization, not every known defect.
@@ -116,16 +135,17 @@ Measure memory per operation, not once per process.
 
 ## Budget tests
 
-Make the win stick: a test that fails when it regresses.
+Reuse existing evidence. Use a temporary probe for diagnosis and add a durable
+check only when a distinct regression risk remains uncovered.
 
-- Assert counts, not time: queries per request, allocations per operation, calls to
-  a remote service. Counts are stable across machines.
-- Assert a complexity class: time the operation at n and 10n and set an upper bound
-  on the ratio for the expected class (near 1 for constant time, about 10 for linear,
-  never near 100). Use sizes large enough to rise above noise.
+- Prefer bounds on meaningful work such as queries per request or allocations
+  per operation. Reserve exact counts for contractual limits.
+- Compare work at n and 10n to investigate growth. Choose sizes above the noise
+  floor and check intermediate sizes before inferring a trend. This experiment
+  need not become a timing assertion.
 - Keep wall-clock thresholds out of CI. If one is needed, run it on a pinned runner
   with repeats and a wide margin, and label it advisory.
-- Prove the test can fail: revert the fix once and watch it go red.
+- Confirm a retained check detects the old behavior on a disposable baseline.
 
 ## Slow screen over a local or HTTP/1.1 service
 
@@ -179,9 +199,9 @@ unchanged tick. A nonzero count is either the poll or another clock, so name whi
 an elapsed-time readout changing once a second looks exactly like a poll that
 rebuilds rows, and optimizing the wrong one shows no gain.
 
-Keep a changed payload working. A test that changes one field and waits for the view
-to show it is as necessary as the identity test, because a cache that never updates
-passes the second one alone.
+Use an existing check or temporary probe to compare unchanged and changed
+payloads. Change one field and confirm the view shows it. A cache that never
+updates can look efficient on unchanged data alone.
 
 ## Build budgets are constraints, not latency results
 

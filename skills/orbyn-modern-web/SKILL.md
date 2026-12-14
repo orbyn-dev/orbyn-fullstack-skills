@@ -75,6 +75,9 @@ let the owner decide; do not write it yourself.
 ## Read when needed
 
 - Chrome extensions or the Chrome Web Store: [orbyn-chrome-extensions](../orbyn-chrome-extensions/SKILL.md).
+- Typing or scrolling stalls during background updates. Trace
+  [interaction under load](../orbyn-workflow/playbooks/perf-issue.md#interaction-under-load)
+  before choosing a rendering or layout fix.
 - A slow page or Core Web Vitals regression to diagnose: the
   [performance playbook](../orbyn-workflow/playbooks/perf-issue.md), then the
   `performance` guides here for the fix.

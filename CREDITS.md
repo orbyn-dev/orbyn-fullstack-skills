@@ -123,6 +123,7 @@ bundled, and they may carry other licences. Generated from `provenance.json` by
 | [opengrep/opengrep](https://github.com/opengrep/opengrep) | Opengrep contributors (opengrep/opengrep, forked from Semgrep Inc.) | LGPL-2.1 | orbyn-opengrep |
 | [opengrep/opengrep-rules](https://github.com/opengrep/opengrep-rules) | Opengrep contributors (opengrep/opengrep-rules, a fork of Semgrep Inc.'s semgrep-rules) | LGPL-2.1 with Commons Clause | orbyn-opengrep |
 | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Paul Bakaus (Impeccable) | Apache-2.0 | orbyn-ui-design, orbyn-workflow |
+| [pingdotgg/t3code](https://github.com/pingdotgg/t3code) | T3 Code contributors | MIT | interrogate, orbyn-ai-application, orbyn-backend-design, orbyn-modern-web, orbyn-skill-creator, orbyn-ui-design, orbyn-webapp-testing, orbyn-workflow, tdd |
 | Screenshot supplied in chat, 2026-12-10; no author or licence stated | Not stated (user-supplied screenshot) | Not stated | orbyn-workflow, unslop |
 | [Subhan-code/Amicro--Micro-transitions-](https://github.com/Subhan-code/Amicro--Micro-transitions-) | Subhan-code (Amicro) | MIT | orbyn-ui-design |
 | [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) | VoltAgent (awesome-design-md) | MIT | orbyn-ui-design |
