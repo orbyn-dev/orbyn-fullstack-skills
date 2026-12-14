@@ -492,6 +492,13 @@
           "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
           "effort": "medium",
           "date": "2026-12-15",
+          "scope": "Add cycle-first monolith modularization (Phases 0-4) sequence in references/folder-refactor.md."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-15",
           "scope": "Add shared UI primitive layer and agent-addressable states rule in references/maintainable-modules.md."
         }
       ]
@@ -626,6 +633,13 @@
           "effort": "medium",
           "date": "2026-12-14",
           "scope": "Use an authorized GitHub Tracking Issue with native Sub-issues and blockedBy dependencies as a live unit ledger in SKILL.md."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-15",
+          "scope": "Cross-link large monolith modularization work to architect's cycle-first sequence (Phases 0-4) in SKILL.md."
         }
       ],
       "incorporated_material": [
@@ -1431,6 +1445,13 @@
           "effort": "medium",
           "date": "2026-12-14",
           "scope": "Add sticky PR report comment and sharded parallel test jobs under changes + Check rollup bullets in references/pipeline-structure.md."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-15",
+          "scope": "Add isolated-snapshot 2-tier verification rule in references/pipeline-structure.md."
         }
       ]
     },
@@ -4631,6 +4652,13 @@
           "effort": "medium",
           "date": "2026-12-14",
           "scope": "Add time-box reserve and plan-doubling pause, scope cut under time pressure, mid-run self-challenge with green rollback preserving tests, and pass-twice-from-clean-state rules in playbooks/autonomous-run.md."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-15",
+          "scope": "Cross-link isolated-snapshot 2-tier verification in references/execution-economy.md to orbyn-ci-design."
         }
       ]
     },
