@@ -80,6 +80,16 @@ Measure first: the slowest step, and how long a PR waits to turn green. Then:
   suite, so a typo fails in seconds rather than after it.
 - **Run only what the change affects** on a PR, and the full suite on the main branch
   and nightly.
+- **Shared local/CI `check:changed` graph.** Share one dependency-graph mapper
+  between local development and CI so engineers and agents run format, lint,
+  typecheck, affected tests, and dead-code checks in parallel bounded by CPU cores
+  and available memory (for example `min(cores/2, availMem/6GiB)`), kill hung steps
+  by process group on timeout, and reuse the last passing summary when the changed
+  file set has not moved.
+- **Content-hashed test cache with hit sampling.** Cache test results by input
+  content hash so unchanged tests skip in milliseconds, paired with random hit
+  verification (for example `--verify-hits N`) that re-runs a sample of cache hits
+  to catch hidden nondeterminism or incomplete cache keys.
 - **Make slow tests cheaper before splitting them.** Build an expensive fixture once
   per class and copy it per test; fake a slow side effect (the system Trash, the
   network, a browser launch) and keep one real end-to-end test for it; inject a clock

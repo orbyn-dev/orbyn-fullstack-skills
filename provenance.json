@@ -1361,6 +1361,13 @@
           "effort": "medium",
           "date": "2026-12-14",
           "scope": "Add agent context-budget CI ratchet, workflow credentials/permissions static test, and run-level PR concurrency guidance in references/pipeline-structure.md."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-14",
+          "scope": "Add shared local/CI check:changed dependency-graph and content-hashed test cache with hit-sampling bullets under Make it fast in references/pipeline-structure.md."
         }
       ]
     },
@@ -1709,6 +1716,13 @@
           "effort": "default",
           "date": "2026-12-10",
           "scope": "Added approval-policy expedited security-fix lane guidance"
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-14",
+          "scope": "Add rule in references/finding-patterns.md to encode recurring security and reliability bugs as millisecond custom lint rules (route/RPC permission guards, redacted secret wrappers, unbounded retries, error causes, and reasoned suppressions)."
         }
       ]
     },
@@ -5359,6 +5373,13 @@
           "effort": "medium",
           "date": "2026-12-14",
           "scope": "Add before/after E2E scenario proof bullet (base: FAIL -> head: PASS) under Regression and scope in references/test-strategy.md."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-14",
+          "scope": "Add rule in references/test-reliability.md to ban slow and flaky test patterns (sleeps, polling loops, raw wall-clock reads, frame waits, and unreasoned skips or timeout bumps) via static lint checks."
         }
       ]
     },
@@ -6404,6 +6425,13 @@
           "effort": "medium",
           "date": "2026-12-14",
           "scope": "Add PID/cwd-verified process-termination safety rule in references/shell.md."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-14",
+          "scope": "Add millisecond custom lint rule patterns in references/typescript.md for route/RPC permission guards, redacted secret/config wrappers, bounded retries, error { cause } chaining, and -- reason lint suppressions."
         }
       ],
       "reviewed_inspiration": [
