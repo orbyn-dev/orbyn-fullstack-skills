@@ -140,9 +140,9 @@ still moving. Report counts per unit against the map's baseline.
   until its baseline entry is removed. A check that only prints a notice lets the fixed
   problem come back unseen.
 - **Enforce immediately with a shrinking baseline.** Reconcile the baseline to exact
-  current violations and enforce the guardrail in CI immediately (`exit 0` on
-  unchanged or smaller, fail on any growth or stale entry) rather than leaving CI
-  disabled or advisory while debt remains.
+  current violations and enforce the guardrail in CI immediately (`exit 0` when
+  matching the baseline; fail on any growth or stale entry until tightened) rather than
+  leaving CI disabled or advisory while debt remains.
 - **Cover every package and harden the check against bypasses.** Include every
   workspace package, sidecar, and host runtime in both the guardrail script and CI
   path filters; prefer compiler/AST-resolved checks over regexes, and test custom

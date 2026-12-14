@@ -13,7 +13,7 @@ none, it is a candidate. Use the [two edits](test-strategy.md#judge-a-test-by-tw
 break the behavior and see whether it fails, change the internals and see whether it
 survives.
 
-## Five weak patterns
+## Six weak patterns
 
 | Pattern | The tell | Fix |
 | --- | --- | --- |
