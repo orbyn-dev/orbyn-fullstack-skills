@@ -149,6 +149,33 @@ not evidence that a product's actions have already passed them.
 
 Reviewed inspiration, observed 2026-12-07: [Google AI-era visual identity](https://design.google/library/google-ai-era-visual-identity) (ideas only; zero article text or brand marks imported).
 
+## Hit every surface
+
+The most common multi-surface defect is a change that works on the one screen
+tested and is missing everywhere else. Before calling UI or feature work done,
+walk every applicable surface in scope and confirm each (or explicitly record
+`"not supported"`):
+
+- **All entry points:** primary view, context/overflow menus, settings,
+  command palette, and keyboard shortcuts (keeping target binding and authority
+  consistent across entry points).
+- **All client surfaces:** web, desktop, and mobile (using platform-appropriate
+  navigation and controls; parity means equivalent supported outcomes rather
+  than identical layouts).
+- **Translations / i18n copy and user-facing docs:** localized strings, labels,
+  empty/error states, and help text updated together so no surface ships stale
+  or untranslated copy.
+
+## No one-way doors (reverse states)
+
+Every state-changing action needs a visible way to see the current state and a
+reachable path back out (for example: archive/unarchive, snooze/unsnooze,
+mute/unmute, close/reopen, pin/unpin). A transition that hides the resulting
+state or leaves no reverse path is a bug—unless the action is intentionally
+irreversible, in which case the UI must explain the permanent consequence before
+commitment and require explicit confirmation. Verify the full round trip (enter
+state → observe status → reverse action → confirm restored state).
+
 ## Acceptance beyond screenshots
 
 For the changed feature, record an outcome, not just an opened screen:

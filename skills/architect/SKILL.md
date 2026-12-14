@@ -39,6 +39,8 @@ When a feature needs both an API and a UI, build the API slice first. A display-
 
 For durable transitions, put the migration owner's concrete writer/admission contract in the design, including stale-writer rejection and current-writer controls. A link to migration guidance alone is not the deliverable.
 
+When a capability spans multiple client surfaces, adapters/providers, or connection modes (local/remote), define one shared contract, account for every adapter (including explicit `"not supported"` branches), and keep user-triggered actions as shared service methods reachable by UI, CLI, and tools ([multi-surface completeness](references/maintainable-modules.md#multi-surface-and-adapter-completeness)). Give every non-terminal state a defined exit or reverse transition and observable representation ([reverse transitions](references/statecharts.md#reverse-transitions-in-statecharts)).
+
 ## Read when needed
 
 - Whole-app folder refactor (giant files, feature cycles, deep imports, duplicated helpers, logic in the transport layer): [folder refactor](references/folder-refactor.md); `scripts/structure-audit.py` ranks what to split first.

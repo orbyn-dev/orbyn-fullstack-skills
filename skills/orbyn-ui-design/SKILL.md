@@ -29,6 +29,9 @@ owns or has licensed; for anyone else's product, measure how it moves and keep o
   AI behavior, and the visual acceptance matrix.
 - Read [UX rules](references/ux-rules.md) when changing navigation, task steps,
   forms, onboarding, feedback, recovery, or explanatory content.
+- Check [multi-surface completeness](references/ux-rules.md#hit-every-surface) and
+  [reversible state transitions](references/ux-rules.md#no-one-way-doors-reverse-states)
+  before calling UI work done.
 - Read [research](references/research.md) when choosing or revising a rule. It
   distinguishes accessibility requirements, research guidance, and Orbyn choices.
 - Inspect the owning screen and shared controls before adding a local override.

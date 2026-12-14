@@ -472,6 +472,13 @@
           "effort": "medium",
           "date": "2026-12-14",
           "scope": "Folder refactor lessons in references/folder-refactor.md: SCC cycle breaking for upward infrastructure imports, root-only mock wiring, leaf-inward front doors and facade encapsulation, extracting inline tests before splitting, immediate shrinking-baseline enforcement, and cross-package/bypass-resistant guardrail checks."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-14",
+          "scope": "Add multi-surface and adapter completeness rules in references/maintainable-modules.md, reverse-transition rules for non-terminal states in references/statecharts.md, and pointers in SKILL.md."
         }
       ]
     },
@@ -3471,6 +3478,13 @@
           "effort": "medium",
           "date": "2026-12-14",
           "scope": "Tighten CSS source-check limits in references/design-rules.md (reserve for token/contrast guardrails, verify layout/motion in rendered DOM or browser) and add orphaned-selector/entrypoint-reachability cleanup on surface retirement in references/redesign-contract.md."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-14",
+          "scope": "Add multi-surface completeness and reversible-state (no one-way doors) subsections in references/ux-rules.md and a pointer in SKILL.md."
         }
       ]
     },

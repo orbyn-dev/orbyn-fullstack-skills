@@ -74,6 +74,15 @@ the detailed trace. A graph budget may omit a chart without preventing a model
 verdict; unavailable projection and checked property are separate fields. See the
 [per-property receipt example](../../tdd/references/formal-verification.md#worked-example-report-each-property-separately).
 
+## Reverse transitions in statecharts
+
+Every non-terminal state entered by a user or system action needs a defined
+exit or reverse transition and an observable representation in the state model.
+Avoid accidental one-way doors where an entity can enter a held state (such as
+archived, snoozed, muted, closed, or pinned) with no corresponding exit event
+or visible status; if a state is intentionally terminal, record that invariant
+and the irreversible-action boundary explicitly.
+
 ## Projection and omission guardrails
 
 A display label can contain several concrete states. Keep per-rule identity:
