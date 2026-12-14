@@ -167,11 +167,11 @@ def parse_numstat(numstat):
 
 
 def size_analysis(numstat, labels_module=None):
-    """Summarize non-generated changed lines, area groups, and advisory warnings."""
+    """Summarize effective non-generated changed lines, area groups, and advisory warnings."""
     labels = labels_module or _pr_labels()
     rows = parse_numstat(numstat)
     paths = [path for path, _, _ in rows]
-    lines = sum(added + deleted for path, added, deleted in rows if path not in labels.GENERATED)
+    lines = labels.effective_line_count((path, added + deleted) for path, added, deleted in rows)
     size = next((label for limit, label in labels.SIZES if lines < limit), labels.SIZE_XL)
     areas = labels.area_labels(paths)
     warnings = []

@@ -79,6 +79,7 @@ AREA_PATTERNS = (
 SKILL_FILE = re.compile(r'^skills/([^/]+)/SKILL\.md$')
 SKILL_PATH = re.compile(r'^skills/([^/]+)/')
 UPSTREAM = re.compile(r'(^|/)references/upstream/')
+TEST_FILE = re.compile(r'(^|/)tests/|(^|/)(?:[^/]+_test\.[^/]+|[^/]+\.test\.[^/]+|test_[^/]+\.py)$')
 
 
 def section(body, title):
@@ -104,9 +105,24 @@ def tool_labels(body):
     return {'human only'} if NO_AGENT.search(tools) else {'built with: other'}
 
 
+def is_test_file(path):
+    """True for test files under tests/, *_test.*, *.test.*, or test_*.py."""
+    return bool(TEST_FILE.search((path or '').replace('\\', '/')))
+
+
+def effective_line_count(entries):
+    """Sum non-generated lines, excluding test files in mixed PRs while sizing test-only PRs normally."""
+    substantive = [(path, count) for path, count in entries if path not in GENERATED]
+    if any(not is_test_file(path) for path, _ in substantive):
+        return sum(count for path, count in substantive if not is_test_file(path))
+    return sum(count for _, count in substantive)
+
+
 def size_label(files):
-    total = sum(int(f.get('additions') or 0) + int(f.get('deletions') or 0)
-                for f in files if f.get('filename') not in GENERATED)
+    total = effective_line_count(
+        (f.get('filename', ''), int(f.get('additions') or 0) + int(f.get('deletions') or 0))
+        for f in files
+    )
     for limit, label in SIZES:
         if total < limit:
             return label

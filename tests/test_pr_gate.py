@@ -468,6 +468,49 @@ class SizeCheckTests(unittest.TestCase):
             self.assertEqual(run.returncode, 0, run.stderr)
             self.assertIn('::warning::PR touches 3 distinct areas', run.stdout)
 
+    def test_mixed_pr_excludes_test_files_from_effective_line_count(self):
+        numstat = (
+            '50\t0\tscripts/pr_gate.py\n'
+            '250\t0\ttests/test_pr_gate.py\n'
+            '150\t0\tpkg/handler_test.go\n'
+            '120\t0\tweb/app.test.tsx\n'
+            '80\t0\tscripts/test_helper.py\n'
+        )
+        report = gate.size_analysis(numstat)
+        self.assertEqual(report['lines'], 50)
+        self.assertEqual(report['size'], 'size: s')
+        self.assertEqual(report['warnings'], [])
+
+        with tempfile.TemporaryDirectory() as tmp:
+            git = self._git_repo(tmp)
+            Path(tmp, 'src').mkdir()
+            Path(tmp, 'src/app.py').write_text('\n'.join(f'x_{i} = {i}' for i in range(50)) + '\n')
+            Path(tmp, 'tests').mkdir()
+            Path(tmp, 'tests/test_app.py').write_text('\n'.join(f'def test_{i}(): pass' for i in range(600)) + '\n')
+            git('add', '.')
+            git('commit', '-q', '-m', 'mixed code and tests')
+            run = self._run_size_check(tmp)
+            self.assertEqual(run.returncode, 0, run.stderr)
+            self.assertIn('PR size OK: 50 non-generated lines (size: s)', run.stdout)
+            self.assertNotIn('warning:', run.stdout.lower())
+
+    def test_test_only_pr_counts_test_lines_normally(self):
+        report = gate.size_analysis('600\t0\ttests/test_pr_gate.py\n1000\t0\tdistribution/manifest.json\n')
+        self.assertEqual(report['lines'], 600)
+        self.assertEqual(report['size'], 'size: l')
+        self.assertEqual(len(report['warnings']), 1)
+        self.assertIn('size: l', report['warnings'][0])
+
+        with tempfile.TemporaryDirectory() as tmp:
+            git = self._git_repo(tmp)
+            Path(tmp, 'tests').mkdir()
+            Path(tmp, 'tests/test_app.py').write_text('\n'.join(f'def test_{i}(): pass' for i in range(600)) + '\n')
+            git('add', '.')
+            git('commit', '-q', '-m', 'test only dump')
+            run = self._run_size_check(tmp)
+            self.assertEqual(run.returncode, 0, run.stderr)
+            self.assertIn('warning: PR changes 600 non-generated lines (size: l)', run.stdout)
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -117,6 +117,30 @@ class SizeAndNeedsTests(unittest.TestCase):
         generated = [file('distribution/manifest.json', additions=5000), file('provenance.json', additions=5000)]
         self.assertEqual(size(10, generated), 'size: s')
 
+    def test_mixed_pr_excludes_test_files_from_size_label(self):
+        mixed = [
+            file('src/app.py', additions=50),
+            file('tests/test_app.py', additions=250),
+            file('pkg/handler_test.go', additions=150),
+            file('web/app.test.tsx', additions=120),
+            file('scripts/test_helper.py', additions=80),
+        ]
+        self.assertEqual(labels.size_label(mixed), 'size: s')
+        self.assertIn('size: s', desired(pr(), mixed))
+
+    def test_test_only_pr_sizes_test_lines_normally(self):
+        test_only = [file('tests/test_app.py', additions=600)]
+        self.assertEqual(labels.size_label(test_only), 'size: l')
+        self.assertIn('size: l', desired(pr(), test_only))
+        with_generated = [*test_only, file('distribution/manifest.json', additions=5000)]
+        self.assertEqual(labels.size_label(with_generated), 'size: l')
+
+    def test_is_test_file_patterns(self):
+        for path in ('tests/test_app.py', 'pkg/tests/helper.ts', 'handler_test.go', 'web/app.test.tsx', 'test_cli.py'):
+            self.assertTrue(labels.is_test_file(path), path)
+        for path in ('src/app.py', 'src/test_utils.ts', 'tests_notes.md', 'test_notes.md'):
+            self.assertFalse(labels.is_test_file(path), path)
+
     def test_eval_run_trigger(self):
         self.assertIn('eval run', desired(pr(), [file('skills/x/a.md')], lambda changed: ['case']))
         self.assertNotIn('eval run', desired(pr(), [file('docs/a.md')], none))

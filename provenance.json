@@ -1354,6 +1354,13 @@
           "effort": "medium",
           "date": "2026-12-14",
           "scope": "Never leave a guardrail workflow disabled for pre-existing debt; enforce exact current violations in a shrinking-only baseline in references/pipeline-structure.md."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-14",
+          "scope": "Add agent context-budget CI ratchet, workflow credentials/permissions static test, and run-level PR concurrency guidance in references/pipeline-structure.md."
         }
       ]
     },
@@ -1879,6 +1886,13 @@
           "effort": "medium (lead and reviewer), low (worker)",
           "date": "2026-12-13",
           "scope": "Select portable harness resolution during setup for unlisted hosts."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-14",
+          "scope": "Add agent context-budget CI ratchet pattern in references/prune-instructions.md."
         }
       ],
       "reviewed_inspiration": [
@@ -5832,6 +5846,13 @@
           "effort": "medium",
           "date": "2026-12-11",
           "scope": "Add clean-room memory-safety-and-binary vuln-class guide and original native-binary threat-model architecture checks; wire threat-boundaries, architecture-selector, vuln-classes index, grim-prompter manifest sha256, and security workflow tests"
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-14",
+          "scope": "Add workflow permissions, credential scoping, and run-level PR concurrency rules in references/vuln-classes/supply-chain-and-release.md."
         }
       ]
     },

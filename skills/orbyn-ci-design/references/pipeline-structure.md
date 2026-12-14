@@ -57,6 +57,12 @@ A selector or script never grants that approval, and a pull request's code never
 with deploy secrets. Promotion stays the deliberate decision in
 [keep CD separate](change-scope.md#keep-cd-separate).
 
+- **Unit-test workflow credentials and permissions.** Add a lightweight static test
+  over CI workflow files asserting that every job declares explicit `permissions:`, no
+  job that installs or executes untrusted project code (`npm`, `pnpm`, or build steps)
+  holds `contents: write` or `secrets.*`, and deploy tokens are scoped to the single
+  deploy step after `--ignore-scripts`.
+
 ## Make it fast
 
 Measure first: the slowest step, and how long a PR waits to turn green. Then:
@@ -83,8 +89,11 @@ Measure first: the slowest step, and how long a PR waits to turn green. Then:
   more workers than cores.
 - **Cache dependencies** by lockfile hash, and build once and reuse the artifact
   downstream.
-- **Cancel superseded runs** on the same branch, and stop a job early only when
-  nothing after it is useful.
+- **Cancel superseded runs with run-level concurrency.** For PR workflows, place
+  `concurrency:` at the workflow root rather than inside a job so a newer push always
+  cancels an older run; job-level concurrency can let an older slow job cancel the newer
+  head's run and post stale labels or checks. Stop a job early only when nothing after it
+  is useful.
 - **Keep a time budget.** Give the PR lane a target, such as five minutes. A run that
   goes over it is a defect: find and fix the slowest step instead of accepting drift.
   Report an overrun as a warning with the slowest jobs named. Do not make time a
@@ -165,6 +174,12 @@ widely; name that trade-off in the PR.
 - Never leave a guardrail workflow disabled because of pre-existing violations;
   baseline exact current debt in a shrinking-only manifest so CI stays green on
   `main` and blocks new regressions on every PR.
+- **Agent context-budget CI ratchet.** Store a tiny checked-in JSON snapshot of
+  always-loaded agent context (`AGENTS.md`, system prompts, skill headers), enforce via
+  unit test that the JSON matches measured sizes, and fail CI when a PR grows any value
+  above its `main` merge parent (`HEAD^1`) unless a maintainer adds an explicit opt-in
+  label (for example, `agent-context-increase`); see
+  [prune instructions](../../orbyn-setup/references/prune-instructions.md).
 
 ## Catch case-only path collisions
 

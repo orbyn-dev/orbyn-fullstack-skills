@@ -98,3 +98,16 @@ Keep what the rule keeps. Revisit when the project or model changes.
 Live runs cost money. Read `evals.max_runs_per_pr` from `harness.py resolve`. With
 no cap set, ask the owner before spending anything. Three sets x 3 trials x 2 tasks
 is 18 runs; plan the count first.
+
+## 6. Ratchet always-loaded context in CI
+
+Once pruned, prevent silent regrowth with an **agent context-budget CI ratchet**
+(see [hold size and structure limits](../../orbyn-ci-design/references/pipeline-structure.md#hold-size-and-structure-limits)):
+
+- Check in a small JSON snapshot of always-loaded agent context (`AGENTS.md`,
+  system prompts, skill headers).
+- Assert in a unit test that the checked-in JSON matches the measured sizes of
+  the current files so edits cannot drift from the snapshot.
+- Fail CI whenever a pull request grows any value above its `main` merge parent
+  (`HEAD^1`), unless a maintainer adds an explicit opt-in label (for example,
+  `agent-context-increase`).
