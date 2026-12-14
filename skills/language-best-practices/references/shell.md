@@ -10,6 +10,7 @@ Resolve the shebang, actual shell/version and OS utilities. POSIX sh, Bash and z
 - Inspect every external effect and its exit status. `set -e` has conditional and pipeline exceptions. POSIX.1-2024 adds `pipefail`, but check the deployed shell rather than assuming every sh provides it.
 - Own temporary paths with `mktemp`, and trap cleanup only for resources you created. A nonempty-variable guard such as `"${dir:?}"` prevents an empty value, not a root, wrong workspace, or symlink. Verify the destination and its ownership before any destructive action, and check every `cd`.
 - Do not reset or clean arbitrary Git work, or remove a user's or another worker's output, to make a retry succeed.
+- **Target only owned PIDs:** Never run `pkill -f`, `pgrep | kill`, or kill by process name, path, or worktree string. Parallel agents share one machine and carry worktree paths in their own `argv`, and other dev servers share the host. Kill only a PID captured at spawn, or the exact listener PID on your owned port after confirming its working directory (`cwd`) belongs to your worktree.
 - Keep credentials out of traces, logs and command-substitution output. Use structured APIs or body files for multiline content.
 
 ## Check an owned build location
