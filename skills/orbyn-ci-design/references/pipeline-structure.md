@@ -80,6 +80,13 @@ Measure first: the slowest step, and how long a PR waits to turn green. Then:
   suite, so a typo fails in seconds rather than after it.
 - **Run only what the change affects** on a PR, and the full suite on the main branch
   and nightly.
+- **Fast fail-open `changes` job + single `Check` rollup gate:** run a
+  lightweight `changes` job using `sparse-checkout` of only workspace manifests
+  (`fetch-depth: 2`) to compute affected jobs in seconds; fail open (run
+  everything) if diff resolution fails; gate expensive runners (such as macOS)
+  to platform-native changes only while trunk pushes still run the full suite;
+  expose one final `Check` rollup job for branch protection that passes when
+  every job passed or was legitimately skipped.
 - **Shared local/CI `check:changed` graph.** Share one dependency-graph mapper
   between local development and CI so engineers and agents run format, lint,
   typecheck, affected tests, and dead-code checks in parallel bounded by CPU cores
@@ -190,6 +197,9 @@ widely; name that trade-off in the PR.
   above its `main` merge parent (`HEAD^1`) unless a maintainer adds an explicit opt-in
   label (for example, `agent-context-increase`); see
   [prune instructions](../../orbyn-setup/references/prune-instructions.md).
+- **Reject committed PR-only media in CI:** add a fast lint/CI check (such as
+  `git ls-files` on PR-asset paths) that fails immediately if temporary review
+  screenshots or recordings were committed instead of uploaded to the PR host.
 
 ## Catch case-only path collisions
 

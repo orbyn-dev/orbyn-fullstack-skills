@@ -56,6 +56,10 @@ or arbitrary per-test timeout bumps (`test.setTimeout` without a measured justif
 or `-- reason`). Turning flake prevention into a millisecond static check catches
 timing assumptions at edit time instead of relying on slow CI retries.
 
+- **Quarantine tracking for skipped tests:** every `.skip` or quarantined test
+  must carry a tracking issue and reason on the line above (for example,
+  `// quarantine: #1234 <why>`), enforced by lint — never silent permanent skips.
+
 ## Isolate each attempt
 
 Create mutable seed/builders per attempt and register mocks/routes before
@@ -67,6 +71,11 @@ Never construct bare shared paths under the OS temp directory (`env::temp_dir()`
 `/tmp/<fixed>`); allocate a per-test RAII or scope-cleaned temp directory
 (`TempDir`, `mkdtempSync` in `finally`) and join child work before teardown removes
 it.
+
+- **Disposable test resources:** acquire mounted UI, spies, timers, and temp
+  fixtures with scoped disposal (`using` / `await using` / context managers /
+  `defer`) in reverse order so failed waits still tear down cleanly, avoiding
+  `beforeEach`/`afterEach` module-level mutable state.
 
 A test that launches a copy of an installed app must not share its identity. A
 single-instance lock, socket or registration keyed on the app identifier can hand

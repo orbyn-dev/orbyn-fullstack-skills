@@ -124,6 +124,10 @@ this default:
   still-required results.
   Delete it only when no such check would be lost: it checks only internals or
   removed behavior, or another test keeps those checks.
+  **Reviewer burden of proof for test requests:** when asking an author to add
+  a test, name the realistic future regression and why existing types, lint, and
+  tests miss it — do not demand permanent tests for exotic edges,
+  cosmetic/focus/threshold tweaks, or optional nits.
 
 Matching rules to files keeps the reviewer's attention on the risks that file can
 have, instead of a generic list on every file.
