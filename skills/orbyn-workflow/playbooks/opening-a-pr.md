@@ -62,6 +62,14 @@ that needs no patch can be the completed result.
   iterating, and mark it ready (`gh pr ready`) only once the slice is complete,
   verified, and pre-PR reviewed. Stay local-only when the user asks for
   local-only work, or when an external or private repo boundary forbids pushing.
+- **Plain-outcome PR title + one bug per PR:** Write the title in plain
+  user-visible outcome words (for example,
+  `fix(web): typing in a draft no longer re-renders the sidebar`), not internal
+  class or helper names. Split related but separate bugs into separate small PRs
+  instead of bundling them into one catch-all fix.
+- **Never commit PR-only review media:** Upload before/after screenshots and
+  short motion recordings to the PR host and link them in the PR description —
+  never commit temporary review media into the repository.
 
 ## Commit and push gate
 

@@ -195,7 +195,12 @@ to the holds a person has written (`HOLD.json`).
 3. **Resources:** inspect ignored output/configuration, previews/processes, running
    tests, containers/volumes, shared mutable dependencies and recovery needs.
    A clean status hides ignored files. An active server or another owner's build
-   can depend on this directory even when its PR merged.
+   can depend on this directory even when its PR merged. When stopping an owned
+   process or dev server, never run `pkill -f`, `pgrep | kill`, or kill by name,
+   path, or worktree string: parallel agents share one machine and carry worktree
+   paths in their own `argv`, and other dev servers share the host. Kill only a
+   PID captured at spawn, or the exact listener PID on your owned port after
+   confirming its working directory (`cwd`) belongs to your worktree.
 4. **Preservation:** copy only approved exact paths to a permitted durable owner
    when needed, including local assets/restart instructions and relevant failed
    evidence. Verify hashes and reopen the retained artifact or verify restore
