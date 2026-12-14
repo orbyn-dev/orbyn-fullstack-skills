@@ -73,7 +73,8 @@ changes, user data and configuration.
 - At task closeout, before creating a worktree and when `harness.py resolve` prints
   `LOW DISK`, follow [clean the workspace](skills/orbyn-worktree/references/task-closeout.md#clean-the-workspace):
   run the `report`, list what stays in `KEEP.txt`, and `apply` only under its rules.
-- Keep replies, PR descriptions and issues short
+- Keep replies, PR descriptions and issues short and plain — explain like talking
+  to a 5-year-old so a human scanning the session gets the answer in seconds
   ([short by default](skills/unslop/references/short-by-default.md)).
 - Before delivery, run the relevant checks in [CONTRIBUTING.md](CONTRIBUTING.md),
   inspect the diff, and report the actual local, committed, pushed, merged or
