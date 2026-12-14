@@ -486,6 +486,20 @@
           "effort": "medium",
           "date": "2026-12-14",
           "scope": "Add Required<Contract> payload budgets and on-demand bulky output rule in references/maintainable-modules.md."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-15",
+          "scope": "Add cycle-first monolith modularization (Phases 0-4) sequence in references/folder-refactor.md."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-15",
+          "scope": "Add shared UI primitive layer and agent-addressable states rule in references/maintainable-modules.md."
         }
       ]
     },
@@ -626,6 +640,13 @@
           "effort": "medium",
           "date": "2026-12-14",
           "scope": "Use an authorized GitHub Tracking Issue with native Sub-issues and blockedBy dependencies as a live unit ledger in SKILL.md."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-15",
+          "scope": "Cross-link large monolith modularization work to architect's cycle-first sequence (Phases 0-4) in SKILL.md."
         }
       ],
       "incorporated_material": [
@@ -956,6 +977,13 @@
           "effort": "medium",
           "date": "2026-12-14",
           "scope": "Add path-scoped review rules bullet in references/diff-review.md."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-15",
+          "scope": "Add Performance & Leak hunt reviewer check in references/diff-review.md."
         }
       ],
       "incorporated_material": [
@@ -1424,6 +1452,13 @@
           "effort": "medium",
           "date": "2026-12-14",
           "scope": "Add sticky PR report comment and sharded parallel test jobs under changes + Check rollup bullets in references/pipeline-structure.md."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-15",
+          "scope": "Add isolated-snapshot 2-tier verification rule in references/pipeline-structure.md."
         }
       ]
     },
@@ -3604,6 +3639,13 @@
           "effort": "medium",
           "date": "2026-12-15",
           "scope": "Add ready-made asset guidance for model weak spots in references/visual-direction.md and user screen-recording/video walkthrough intake in references/visual-review.md."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-15",
+          "scope": "Add desktop webview zero-giveaways checklist and dual-audience Human+Agent navigation rules in references/ux-rules.md, plus Zero-Legacy Sweep and Performance & Leak gate in references/redesign-contract.md."
         }
       ]
     },
@@ -4638,6 +4680,13 @@
           "effort": "medium",
           "date": "2026-12-15",
           "scope": "Add concrete-reference-first and name-exact-mismatch retry loop guidance in playbooks/visual-parity.md."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-15",
+          "scope": "Cross-link isolated-snapshot 2-tier verification in references/execution-economy.md to orbyn-ci-design."
         }
       ]
     },

@@ -129,6 +129,16 @@ main branch's CI is a local-environment problem: say so in the PR rather than ca
 main broken. Where tests are thin, add characterization tests for the area first
 ([tdd](../../tdd/SKILL.md)); a fix found along the way gets its own PR.
 
+### Cycle-first monolith modularization (Phases 0-4)
+
+When extracting standalone packages or crates from a tangled monolith, break cycles and isolate boundaries inside the existing package before moving code across package boundaries:
+
+- **Phase 0 (Measure & break cycles first):** record exact baselines (Tarjan SCC group count, god-object field/impl counts, oversized files, overcrowded flat folders), break upward SCC edges, and lock a group-level dependency-direction guardrail *before* moving files.
+- **Phase 1 (Split in place):** break overcrowded flat folders and giant files into domain folders inside the existing package/crate before cross-package extraction (low risk, fast feedback; within each feature, giant files still split after isolating feature boundaries as in step 3 above).
+- **Phase 2 (Decouple the god-object):** hide god-struct fields behind narrow domain service facades/traits.
+- **Phase 3 (Extract bottom-up):** extract standalone workspace packages/crates one at a time from the bottom of the dependency DAG up.
+- **Phase 4 (Ratchet):** tighten the recorded baseline counts down to the new numbers so bloat cannot creep back.
+
 ## 4. Enforce the rules
 
 Add checks for import direction (no deep imports, no forbidden layers), file size and

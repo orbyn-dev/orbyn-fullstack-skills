@@ -11,6 +11,8 @@ a worker's evidence. A handoff alone does not justify repeating an expensive run
 Repeat when required (including independent verification), when the candidate,
 inputs, environment or result changes, or when evidence is missing or incomplete.
 During iteration, run affected checks and reserve broad optional runs for integration.
+When verifying a busy worktree or offloading heavy checks while edits continue, follow
+[isolated-snapshot 2-tier verification](../../orbyn-ci-design/references/pipeline-structure.md#make-it-fast).
 
 ## Review at boundaries
 

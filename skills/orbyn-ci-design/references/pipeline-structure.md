@@ -125,6 +125,12 @@ Measure first: the slowest step, and how long a PR waits to turn green. Then:
   same host by alternating rounds (`A B`, then `B A`) so thermal or CPU drift
   lands equally on both sides, warn when competing background processes skew the
   run, and refuse to compare `--quick` runs against full runs.
+- **Isolated-snapshot 2-tier verification:** when verifying a busy worktree locally
+  or offloading heavy builds/tests to a remote build box while editing continues,
+  snapshot the tree into a clean temp directory (`mktemp -d` with a cleanup `trap`)
+  before running checks so live edits never corrupt an in-flight build; split runs
+  into a **fast per-slice loop** (format + lint + targeted tests) and a **full
+  milestone gate** (full workspace `--no-fail-fast` + doc/integration tests).
 - **Never retry a failure into green.** A rerun is only for a named infrastructure
   failure outside the code (a download or registry 5xx, a network timeout), after the
   run finishes, with the cause in the PR. A crash or timeout inside a real test is a
