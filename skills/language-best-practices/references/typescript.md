@@ -91,6 +91,16 @@ import. Do not import application code into shared types to repair a cycle.
 
 When changing a run's result shape, update the owning runtime schema, derived shared types, transport and web/mobile consumers together. Keep platform-only presentation state separate. Exhaustive handling should expose an unhandled lifecycle variant without forcing the domain layer to import application components.
 
+## Encode repeat security and correctness bugs as millisecond custom lint rules
+
+Instead of relying on prose reminders, encode recurring security and reliability defects in the project's fast linter (alongside [bug-class lint rules](code-quality.md#turn-a-bug-class-into-a-lint-rule) and [structural learning](../../architect/references/principles/encode-lessons-in-structure.md)):
+
+- **Route and RPC permission guards:** reject handler registrations that omit an explicit auth or permission guard unless marked on a narrow public allowlist.
+- **Redacted secret and config wrappers:** require credentials and sensitive config fields to travel inside redacted wrappers (with safe `toString`, `toJSON`, and custom inspect output) so secrets cannot leak into logs or serialized errors.
+- **Bounded retries:** ban open-ended retry loops without an explicit attempt cap, backoff, or cancellation signal.
+- **Error causal chains:** require `{ cause }` when rethrowing a caught error (`throw new CustomError(..., { cause })`) so upstream context is never silently dropped.
+- **Auditable suppressions:** require an explicit `-- reason` justification on every lint-suppression comment (`eslint-disable*`, `@ts-expect-error`) so exceptions stay grep-able and reviewable.
+
 ## Runtime cost
 
 Virtualize long lists. Do not keep closures or listeners alive past their owner; remove them on teardown. Compare heap snapshots by retained size after repeating one action to find leaks, and stream large payloads rather than buffering them.

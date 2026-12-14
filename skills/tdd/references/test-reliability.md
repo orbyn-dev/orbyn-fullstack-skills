@@ -45,6 +45,17 @@ The timeout test aborts and joins it, then removes the directory and checks no l
 file appears. The negative control omits signal propagation and must demonstrate
 its late write. A longer sleep that occasionally masks it is not the correction.
 
+### Ban slow and flaky test patterns via lint
+
+Enforce deterministic, fast test suites with lint rules in test files that reject
+real-time sleeps/waits (`setTimeout`, `sleep`, `delay`), polling loops (`while` or
+`setInterval` wait loops), raw wall-clock reads (`Date.now()`, `new Date()`,
+`performance.now()` without an injected virtual clock), frame waits
+(`requestAnimationFrame` or arbitrary frame/timeout waits), and unreasoned `.skip`
+or arbitrary per-test timeout bumps (`test.setTimeout` without a measured justification
+or `-- reason`). Turning flake prevention into a millisecond static check catches
+timing assumptions at edit time instead of relying on slow CI retries.
+
 ## Isolate each attempt
 
 Create mutable seed/builders per attempt and register mocks/routes before
