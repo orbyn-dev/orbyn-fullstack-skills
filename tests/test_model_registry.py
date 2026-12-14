@@ -267,6 +267,18 @@ class ModelRegistryTests(unittest.TestCase):
                 self.run_sync('--write')
                 self.assertEqual(path.read_text(), original)
 
+    def test_leads_resolve_only_their_own_host(self):
+        hosts = {'.claude/agents/orbyn-lead.md': 'claude',
+                 '.codex/agents/orbyn-lead.toml': 'codex',
+                 '.gemini/agents/orbyn-lead.md': 'gemini',
+                 **{path: 'portable' for path in PORTABLE if 'orbyn-lead' in path}}
+        self.run_sync('--write')
+        for relative, host in hosts.items():
+            with self.subTest(relative=relative):
+                text = (self.root / relative).read_text()
+                self.assertIn(f'harness.py resolve --target <target Git root> --host {host}.', text)
+                self.assertEqual(text.count('--host '), 1)
+
     def test_portable_hosts_get_subagents_on_the_session_model(self):
         for relative, head in [('.cursor/agents/orbyn-scout.md', 'model: inherit\n'),
                                ('.github/agents/orbyn-scout.agent.md', 'name: orbyn-scout\n'),

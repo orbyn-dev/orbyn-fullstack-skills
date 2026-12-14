@@ -10,6 +10,68 @@ Do not make the human invoke logging, fill out a form or maintain another tracke
 Reuse the existing owning task document and project-approved artifact location.
 Do not create a logging directory merely because these skills were installed.
 
+## Task brief
+
+Derive this from ordinary language. A one-line request can be its own brief.
+For larger work, carry these facts into the existing plan or assignment.
+
+- **Outcome** — what changes for whom, the requested artifact and delivery state.
+- **Scope** — target, exclusions, constraints, permitted actions and decisions reserved for the user.
+- **Proof** — observable acceptance criteria, required checks and evidence to return.
+  For a numeric goal, fix the baseline, workload, units and quality floors before comparing.
+- **Execution** — any quality preference, autonomy and deadline. State what stops the
+  assignment and what to return if it cannot succeed.
+
+Choose implementation details inside those bounds. When challenged, check the premise.
+Explain the evidence for a sound decision, investigate uncertainty or identify and
+correct the specific mistake. A question about a choice alone does not change scope.
+On long tasks, share concise progress at meaningful milestones or when risks change,
+respecting the user's and host's update cadence.
+
+### Quality and time
+
+**Quick** takes the shortest reliable path. **Standard** balances investigation and
+verification for the task's risk. **Thorough** examines alternatives, edge cases
+and wider regressions. Default to standard. A quality preference changes optional
+work only. It never selects a model, increases spending or waives required checks.
+
+Apply [autonomy](../playbooks/autonomous-run.md) separately and only within granted
+authority. Preserve an explicit deadline across workers and handoffs. Resolve
+relative time once against the start and record the time zone. Reserve time for
+verification and [checkpointing](execution-economy.md#pace-the-run). Finish early
+when done. Never infer a deadline from “quick” or promise unattended execution
+without host support.
+
+### When a constraint binds
+
+Try legitimate alternatives within scope and the [loop guard](lead-contract.md#loop-guard).
+Keep the workload, tests, safety and maintainability intact. Never shrink a sample,
+hide a failure or loosen a target to turn a miss into a pass.
+
+- **Complete** requires evidence for the requested endpoint and every required criterion.
+- **Partial** names verified progress, remaining criteria and the next action, such
+  as when the time budget expires. Use `in_progress` in a structured handoff.
+- **Blocked** identifies the incompatible constraints or unavailable dependency,
+  attempts, observed result against the target and smallest decision or input needed.
+  Include any useful verified progress.
+
+A supported blocked report closes that worker's attempt. The lead checks the
+evidence, pursues available alternatives and continues unaffected work before
+escalating a genuine blocker. A partial result alone is no reason to stop early.
+
+### Example requests
+
+- “Quickly explain why the export is empty. Point to the failing condition. Read only.”
+- “Fix duplicate receipts. Replaying the same event must produce one receipt.
+  Preserve the public API and show the regression test.”
+- “Investigate thoroughly. Reduce p95 from 400 ms to 200 ms on the same fixture.
+  Keep response accuracy unchanged and report any measured shortfall.”
+- “Work autonomously until 07:00 Melbourne time tomorrow on the listed fixes.
+  Keep changes local. Preserve verified fixes as priorities change and report
+  remaining work at the cutoff.”
+
+## Checkpoint
+
 A compact checkpoint usually needs only:
 
 - Goal and exclusions.
