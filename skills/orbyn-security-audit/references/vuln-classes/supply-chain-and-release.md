@@ -22,6 +22,7 @@ Use during an explicitly requested local source audit ([audit protocol](../proto
   - Deploy credentials are scoped strictly to the single deploy step after `--ignore-scripts`.
   - PR workflows declare `concurrency:` at the workflow root so a newer push always cancels older runs rather than risking stale labels or checks.
 - **Fix:** enforce explicit job `permissions:` and credential isolation with a static unit test over CI workflow files, scope deploy tokens to the single deploy step after `--ignore-scripts`, and place `concurrency:` at the workflow root for PR workflows.
+- **Fail-closed trusted-SHA policy loading:** any automated PR triage, labeling, or moderation workflow must resolve `refs/heads/main` (or the default branch) to one exact commit SHA per run and load every policy file and exemption allowlist from that single SHA — never read rules from the PR/fork itself, never mix revisions, and fail closed (take no automated action) if any policy or allowlist file is missing or malformed.
 
 ## CI cache poisoning and OIDC federation scope
 

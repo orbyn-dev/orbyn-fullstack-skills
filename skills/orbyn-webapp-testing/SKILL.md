@@ -37,6 +37,13 @@ unless the browser exposes distinct failures or the project requires it.
 Save scripts and captures in the task's ignored `output/<task>/evidence/` folder
 unless the project keeps them elsewhere.
 
+- **Short, privacy-safe PR demo clips:** When recording a UI or motion clip for
+  a PR, use isolated fictional data (never real user databases, tokens, or
+  private repos), keep the clip short and light (under ~12 seconds and ~1.5 MB,
+  trimming dead thinking pauses), watch the clip and inspect a full-size
+  frame/poster for blank frames or leaked data before sharing, and upload or
+  link it in the PR body without committing it to the repo.
+
 ## Source and updates
 
 Bundled from [anthropics/skills](https://github.com/anthropics/skills/tree/2c5958ecac7cee2b583967a2c4981d0f4a75c579/skills/webapp-testing)

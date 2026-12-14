@@ -107,6 +107,13 @@ Use the [artifact lifecycle](../../orbyn-workflow/references/artifact-lifecycle.
 for storage, server lifetime and cleanup. Confirm the human can exercise the
 interaction; a source file or screenshot alone leaves that open.
 
+- **Short, privacy-safe PR demo clips:** When recording a UI or motion clip for
+  a PR, use isolated fictional data (never real user databases, tokens, or
+  private repos), keep the clip short and light (under ~12 seconds and ~1.5 MB,
+  trimming dead thinking pauses), watch the clip and inspect a full-size
+  frame/poster for blank frames or leaked data before sharing, and upload or
+  link it in the PR body without committing it to the repo.
+
 ## Audit an existing surface from evidence
 
 Use for "review/refine/clean up this UI" or a design handoff, not for a change
