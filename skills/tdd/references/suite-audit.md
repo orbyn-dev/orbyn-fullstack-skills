@@ -17,10 +17,11 @@ survives.
 
 | Pattern | The tell | Fix |
 | --- | --- | --- |
-| Tautological | The expected value comes from the same helper, constant or path the code under test uses | Take it from the requirement or a worked example; delete if nothing independent exists |
+| Tautological | The expected value comes from the same helper, constant or path the code under test uses, exercises mock fixtures only against mock helpers without importing production code, mirrors source via `include_str!` / docstrings, or pins prompt-prose substrings | Take it from the requirement or a worked example (for agent prompts, test tool schemas/effects or evaluate whole agent outcomes); delete if nothing independent exists |
 | Empty setup | A boundary test where nothing exists to cross the boundary, such as an empty list for "only my data" | Create an allowed item and a forbidden one; assert both outcomes |
 | Fake unlike the real thing | The mock or fake behaves differently from the real dependency, such as an HTTP error status that makes a fake reject when the real client resolves | Make it return what the real one returns, or check it once against the real one |
 | Structure-sensitive | Asserts class names, call order, private calls or internal counts, so a same-behavior refactor breaks it | Assert the behavior the requirement states, or delete |
+| Raw stylesheet / source regex | Uses `readFileSync` / `include_str!` to match `.css` or source files by regex for layout, responsive reflow, or motion behavior | Keep only token/contrast guardrails; move layout, viewport, and motion assertions to rendered component or browser tests before deleting |
 | Broad error | Any error satisfies it, including a setup failure | Name the type, code or message that is the contract, and confirm setup reaches the behavior |
 
 Tighten before deleting: a weak test over a real risk is worth more fixed than removed.
@@ -34,6 +35,13 @@ it. If coverage is incomplete, extend the closest case or add one for an
 independent failure. Verify it catches the break before removing redundant tests.
 Keep a unit test only when it meets the three conditions in [SKILL.md](../SKILL.md#choose-the-test-black-box-first). Never leave a behaviour
 uncovered between steps. Preserve all required checks.
+
+- Where the runner compiles and links each top-level integration file separately
+  (such as Cargo `tests/*.rs` → `tests/<domain>/main.rs`), merge small per-feature
+  integration files into cohesive domain binaries while keeping test count identical.
+- Deduplicate repeated test-server or client setup into one shared fixture helper per
+  layer, and collapse N× repeated transport/adapter error suites (timeout, size cap,
+  auth, redirect) into one parameterized contract matrix.
 
 ## Keep by risk, not by count
 

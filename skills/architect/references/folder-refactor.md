@@ -41,6 +41,7 @@ revision so later units can show progress.
 | --- | --- | --- |
 | Largest files and sections | Line counts per file; count of top-level types, functions or rules in each | Files that hold several capabilities |
 | Import graph | The compiler's or bundler's resolved imports (for example a dependency-graph tool), per feature | Cycles and deep imports into another feature's internals |
+| Cycle SCCs | Strongly connected components (SCCs) on the resolved module graph | Bottom infrastructure layers (`store`, `host`, `storage`) importing upward into domain modules so the core collapses into one cycle; break upward edges first via parameter, callback, or trait injection so persistence and runtime layers become acyclic leaves |
 | Duplicate helpers | Search by behavior (formatters, key handlers, path lookups, process spawns), then confirm with the call sites; count callers to apply the rule of three | Logic that wants one owner, and its tier |
 | Unused exports | The compiler or a dead-export tool that resolves imports; never a text search. Exclude anything a published package or crate exposes | Code that can go before it is moved |
 | Layer leaks | Business rules found in route handlers, IPC or transport adapters | Logic to move behind its owner |
@@ -65,6 +66,9 @@ tune to the project, not fixed numbers. A typical set:
   panel tab, Dialog = a modal).
 - Transport layers (HTTP handlers, IPC commands) validate, call the owner and map the
   result; they hold no business rules.
+- **Mocks wire only at the bootstrap root.** Feature modules never import mock or
+  fixture modules directly; inject mocks only at the app or preview entrypoint and
+  enforce that direction in the dependency check.
 
 ## 3. Order the units
 
@@ -78,9 +82,15 @@ Split the move into behaviour-neutral units, each its own PR:
 2. Extract shared pieces that break cycles (the shared feature, single helpers for
    each duplicated behavior; helpers that disagree on any input are not duplicates, so
    rename them to say how they differ instead of merging), then move features from the leaves of the import graph
-   inward, so each unit's dependencies are already in place. A giant shared leaf,
+   inward, so each unit's dependencies are already in place. Lock front doors from leaf
+   modules inward (`pub mod` → `mod` + explicit `pub use`, or named exports in
+   `index.ts`) and remove direct `.store` / persistence field exposure from core
+   facades so transport routes cannot bypass domain logic. A giant shared leaf,
    such as a contracts file, can be split early behind re-exports that keep its paths.
-3. Split giant files within each feature last, by the sections the map found.
+3. Split giant files within each feature last, by the sections the map found. When an
+   oversized file has large inline tests (such as Rust `#[cfg(test)] mod tests`), extract
+   the test module to a sibling file in its own commit first so production boundaries
+   are clear before splitting code.
 4. Lock by area: one unit owns a folder while it is open, and parallel work avoids it
    or waits. The lead creates one worktree per unit and gives it to that unit's
    worker; workers do not make their own. Rebase each unit on the latest base before
@@ -129,6 +139,16 @@ still moving. Report counts per unit against the map's baseline.
 - **A baseline may only shrink.** When a known violation is fixed, the check must fail
   until its baseline entry is removed. A check that only prints a notice lets the fixed
   problem come back unseen.
+- **Enforce immediately with a shrinking baseline.** Reconcile the baseline to exact
+  current violations and enforce the guardrail in CI immediately (`exit 0` on
+  unchanged or smaller, fail on any growth or stale entry) rather than leaving CI
+  disabled or advisory while debt remains.
+- **Cover every package and harden the check against bypasses.** Include every
+  workspace package, sidecar, and host runtime in both the guardrail script and CI
+  path filters; prefer compiler/AST-resolved checks over regexes, and test custom
+  guardrail scripts against field-chain bypasses (`facade.store.*`), import aliases
+  (`Command as Alias`), and prod-vs-test file separation so test files are not
+  miscounted as production leaks.
 - **A new guardrail makes every open PR's green check stale.** After it lands, merge
   the base branch into each open PR and rerun its checks before merging.
 
