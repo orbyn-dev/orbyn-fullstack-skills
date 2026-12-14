@@ -598,6 +598,13 @@
           "effort": "medium",
           "date": "2026-12-01",
           "scope": "Port write paths from current code, not the commit that first added them."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-14",
+          "scope": "Use an authorized GitHub Tracking Issue with native Sub-issues and blockedBy dependencies as a live unit ledger in SKILL.md."
         }
       ],
       "incorporated_material": [
@@ -1540,6 +1547,13 @@
           "effort": "medium",
           "date": "2026-12-05",
           "scope": "Sharper words to ask with: example domain terms for naming a problem"
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-14",
+          "scope": "Add references/github-subissues.md and SKILL.md pointer for opt-in GitHub Tracking Issue, native Sub-issues, blocked by DAG recipes, and scoped Closes #<child> PR linkage."
         }
       ]
     },
@@ -4449,6 +4463,13 @@
           "effort": "medium",
           "date": "2026-12-14",
           "scope": "Allow normal pinned merge (--match-head-commit, without --admin) on agent-requested PRs after a human adds human-reviewed, all required checks pass on that head, and the human explicitly instructs in chat, while preserving all human-review safeguards in AGENTS.md and playbooks/opening-a-pr.md."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-14",
+          "scope": "Document scoped Closes #<child> sub-issue linkage in playbooks/opening-a-pr.md and mapping a blocked-by sub-issue DAG onto parallel trunk branches vs stacks in references/pr-stacks.md."
         }
       ]
     },
@@ -4796,6 +4817,13 @@
           "effort": "medium",
           "date": "2026-12-07",
           "scope": "Add consolidated catch-up decision list with settle, snooze and steer triage verbs in SKILL.md (original project-neutral wording)"
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-14",
+          "scope": "Note in SKILL.md that an authorized GitHub Tracking Issue with native Sub-issues provides a public-safe milestone status trail while keeping private recovery notes local."
         }
       ]
     },

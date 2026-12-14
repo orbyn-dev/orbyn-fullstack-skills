@@ -30,6 +30,10 @@ content, tested revisions, readback and reconciliation of an existing delivery
 receipt. A bug issue describes the affected behavior and reproduction; the fix PR
 describes the correction and validation. Keep candidate success out of the issue
 by default unless a proposed-fix discussion is requested or required by the target.
+When a PR implements a child sub-issue of a GitHub tracking issue, include
+`Closes #<child>` in the PR body (never `Closes #<tracking-parent>`) so GitHub's
+Sub-issues progress and `Development` links stay accurate automatically
+([GitHub tracking issues](../../orbyn-plan/references/github-subissues.md)).
 
 For a queue rather than a single PR, use [landing steward](landing-steward.md).
 
