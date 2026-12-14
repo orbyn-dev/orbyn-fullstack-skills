@@ -83,6 +83,19 @@ client may already have answered it. Restore that known result rather than
 reopening approval. Durable UI delivery does not itself keep a job running,
 restore its execution checkpoint or guarantee exactly-once business effects.
 
+### Exercise recovery in arrival order
+
+Choose the race the change can expose. For a guided inspection, pause delivery
+at the named boundary, then compare the visible result with the durable record.
+
+| Interruption | Expected recovery |
+| --- | --- |
+| Request older entries, refresh the inspection, then release the old page. | Reject the superseded page and its cursor together. The next request continues from the refreshed history. |
+| Stop during a partial answer, then receive a final result. | Keep partial text distinguishable. Resolve the run from its authoritative outcome, including completion before stop took effect. Ignore later fragments for a closed attempt. |
+| Start a list read, lose the create response, then learn the inspection committed before the old list arrives. | Reconcile by operation and record identity. Keep the confirmed inspection once, without letting the older snapshot erase it or retrying the create. |
+| Wake with a silent connection and a missed question. | Check transport liveness, retire stale listeners and resume from the last accepted position or repair from a snapshot. Replay must leave one question and no extra submission. |
+| Edit two questions, then replay an acknowledgement for the first. | Scope drafts by inspection and stable question identity. Clear only the acknowledged edit generation. Preserve newer edits and the other answer. |
+
 ## Bound resources and preserve meaningful ordering
 
 Use the selected decoder’s framing/UTF-8 and byte limits, bounded incomplete
