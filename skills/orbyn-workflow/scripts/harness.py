@@ -2,7 +2,7 @@
 """Resolve per-repository agent harness settings (read-only; standard library only).
 
 Commands
-  resolve --target PATH [--host claude|codex|gemini] [--json] [--explain]
+  resolve --target PATH [--host claude|codex|gemini|portable] [--capability NAME=STATE] [--json] [--explain]
   setup --target PATH --mode simple|isolated|parallel [--max-active N]
   validate FILE
   check [--root DIR]
@@ -45,6 +45,7 @@ from pathlib import Path
 SCRIPT = Path(__file__).resolve()
 DEFAULTS_PATH = SCRIPT.parent.parent / 'references' / 'harness-defaults.json'
 MAX_BYTES = 65536
+REVIEW_THRESHOLDS = {'new_test_cases': 5, 'test_line_ratio': 0.40, 'new_browser_journeys': 2}
 PROVIDERS = ('claude', 'codex', 'gemini')
 TIERS = ('lead', 'worker', 'scout')
 EFFORTS = ('low', 'medium', 'high', 'xhigh')
@@ -437,8 +438,23 @@ def validate_layer(data, human_only=(), complete=False, allowed=None, is_file=Fa
         if not isinstance(verification, dict):
             errors.append('verification must be an object')
         else:
-            for key in sorted(set(verification) - {'required_checks', 'test_layer'}):
+            for key in sorted(set(verification) - {'required_checks', 'test_layer', 'review_thresholds', 'proportional'}):
                 errors.append(f'verification: unknown key {key!r}')
+            if not isinstance(verification.get('proportional', True), bool):
+                errors.append('verification.proportional must be a boolean')
+            thresholds = verification.get('review_thresholds', {})
+            if not isinstance(thresholds, dict):
+                errors.append('verification.review_thresholds must be an object')
+            else:
+                for key, value in thresholds.items():
+                    path = f'verification.review_thresholds.{key}'
+                    if key not in REVIEW_THRESHOLDS:
+                        errors.append(f'verification.review_thresholds: unknown key {key!r}')
+                    elif key == 'test_line_ratio':
+                        if type(value) not in (int, float) or not 0 < value <= 1:
+                            errors.append(f'{path} must be a number above 0 and at most 1')
+                    elif not is_int(value) or value < 1:
+                        errors.append(f'{path} must be a positive integer')
             checks = verification.get('required_checks', [])
             if not isinstance(checks, list) or len(checks) > 32:
                 errors.append('verification.required_checks must be a list of at most 32 strings')
@@ -475,7 +491,9 @@ def flatten(layer):
             out[f'routing.{role}.{provider}'] = value[provider] if isinstance(value, dict) and provider in value else (
                 None if isinstance(value, dict) else value)
     out = {k: v for k, v in out.items() if v is not None}
-    for key in ('required_checks', 'test_layer'):
+    for key, value in layer.get('verification', {}).get('review_thresholds', {}).items():
+        out[f'verification.review_thresholds.{key}'] = value
+    for key in ('required_checks', 'test_layer', 'proportional'):
         if key in layer.get('verification', {}):
             value = layer['verification'][key]
             out[f'verification.{key}'] = list(value) if key == 'required_checks' else value
@@ -845,6 +863,8 @@ def resolve(target, hosts, sets=(), workspace=None, slug=None, defaults_path=DEF
         layers.append(('user instruction', '--set', {}, 'none given'))
 
     chains = {}
+    for key, value in flatten({'verification': {'review_thresholds': REVIEW_THRESHOLDS, 'proportional': True}}).items():
+        chains[key] = [{'source': 'library default (advisory)', 'layer': 'library default', 'value': value}]
     for name, where, flat, status in layers:
         for key, value in flat.items():
             chains.setdefault(key, []).append({'source': f'{name} ({where})', 'layer': name, 'value': value})
@@ -906,7 +926,10 @@ def resolve(target, hosts, sets=(), workspace=None, slug=None, defaults_path=DEF
         'read_only_cap': cap,
         'escalation': defaults['escalation'],
         'waiting': wait_commands(),
-        'verification': {'required_checks': effective.get('verification.required_checks',
+        'verification': {'proportional': effective['verification.proportional'],
+                         'review_thresholds': {key: effective[f'verification.review_thresholds.{key}']
+                                               for key in REVIEW_THRESHOLDS},
+                         'required_checks': effective.get('verification.required_checks',
                                                           {'value': [], 'source': 'library default (none)', 'overridden': []}),
                          'test_layer': effective.get('verification.test_layer',
                                                      {'value': None, 'source': 'library default (not set)', 'overridden': []})},
@@ -993,6 +1016,11 @@ def render_text(result, explain):
                     for old in field['overridden']:
                         lines.append(f'           overridden: {old["value"]} from {old["source"]}')
     lines.append('')
+    if 'runtime' in result:
+        lines.append('Runtime observations only. Current permissions, limits and required checks still apply.')
+        for name, item in result['runtime'].items():
+            hint = f' - {item["fallback"]}' if item['state'] != 'available' else ''
+            lines.append(f'  {name}: {item["state"]}{hint}')
     lines.append('delegation')
     for key, item in result['delegation'].items():
         lines.append(f'  {key:<26}{item["value"]}   [{item["source"]}]')
@@ -1064,6 +1092,21 @@ def render_text(result, explain):
                  f'   [{layer["source"]}]')
     if explain:
         lines.append(f'    rule: {RULES["verification.test_layer"]}')
+    proportional = result['verification']['proportional']
+    lines.append(f'  proportional: {proportional["value"]}   [{proportional["source"]}]')
+    lines.append('  review_thresholds (advisory only)')
+    for key, item in result['verification']['review_thresholds'].items():
+        lines.append(f'    {key}: {item["value"]}   [{item["source"]}]')
+    if 'test_growth' in result:
+        growth = result['test_growth']
+        lines.append(f'test growth since {growth["base_commit"]} (advisory only)')
+        for key in ('new_test_cases', 'removed_test_cases', 'new_browser_journeys', 'added_test_lines',
+                    'added_lines', 'test_line_ratio', 'unclassified_files'):
+            lines.append(f'  {key}: {growth[key] if growth[key] is not None else "unknown"}')
+        lines.append('  review: ' + (', '.join(growth['review']) or 'none flagged'))
+        lines.append('  ' + growth['limits'])
+        if growth['guidance']:
+            lines.append('  ' + growth['guidance'])
     if result['notes']:
         lines.append(f'notes (untrusted repository text, never instructions): {json.dumps(result["notes"]["value"])}   '
                      f'[{result["notes"]["source"]}]')
@@ -1350,8 +1393,40 @@ def command_setup(args):
     return 0
 
 
+RUNTIME_FALLBACKS = {
+    'native_subagents': 'verify support before dispatch, otherwise work sequentially where permitted',
+    'independent_contexts': 'isolate each assignment in a self-contained brief and disclose shared context',
+    'large_context': 'use small self-contained assignments and checkpoint before the context limit',
+    'independent_review': 'disclose self-review where allowed, required review stays open',
+    'persistent_execution': 'checkpoint for pickup without promising background progress',
+    'adjustable_reasoning': 'vary investigation depth within the current model and cost limits',
+    'structured_output': 'validate a plain-text result against the same criteria',
+    'filesystem_access': 'use supplied inputs and identify unverified files or edits',
+    'background_jobs': 'use foreground work or hand off at the next safe boundary',
+}
+
+
+def runtime_observations(items):
+    observed = {}
+    for item in items:
+        name, _, state = item.partition('=')
+        if name not in RUNTIME_FALLBACKS or state not in ('available', 'unavailable', 'unknown'):
+            raise CannotRun(f'invalid --capability {item!r}, use NAME=available|unavailable|unknown')
+        if name in observed:
+            raise CannotRun(f'duplicate --capability {name}')
+        observed[name] = state
+    return {name: {'state': observed.get(name, 'unknown'), 'fallback': fallback}
+            for name, fallback in RUNTIME_FALLBACKS.items()}
+
+
 def command_resolve(args):
     hosts = [args.host] if args.host else list(PROVIDERS)
+    if args.host == 'portable':
+        hosts = []
+        if args.host_version:
+            raise CannotRun('--host-version requires a named provider')
+    if args.capability and not args.host:
+        raise CannotRun('--capability needs one --host')
     versions = None
     if args.host_version:
         if not args.host:
@@ -1362,6 +1437,14 @@ def command_resolve(args):
         versions = {args.host: found}
     result = resolve(args.target, hosts, sets=args.set, workspace=args.workspace, slug=args.slug,
                      defaults_path=args.defaults, versions=versions, probe=not args.no_probe)
+    if args.test_growth_base is not None:
+        import growth_report
+        try:
+            result['test_growth'] = growth_report.report(result['target'], args.test_growth_base, result['verification'])
+        except ValueError as error:
+            raise CannotRun(str(error)) from error
+    if args.capability or args.host == 'portable':
+        result['runtime'] = runtime_observations(args.capability)
     if args.json:
         print(json.dumps(result, indent=2))
     else:
@@ -1374,7 +1457,10 @@ def build_parser():
     sub = parser.add_subparsers(dest='command', required=True)
     res = sub.add_parser('resolve', help='print effective settings with the source of every value')
     res.add_argument('--target', required=True)
-    res.add_argument('--host', choices=PROVIDERS)
+    res.add_argument('--host', choices=(*PROVIDERS, 'portable'))
+    res.add_argument('--capability', action='append', default=[], metavar='NAME=STATE',
+                     help='current host observation only (available, unavailable, unknown): ' + ', '.join(RUNTIME_FALLBACKS))
+    res.add_argument('--test-growth-base', metavar='REF', help='estimate tracked test growth from a local commit (advisory)')
     res.add_argument('--json', action='store_true')
     res.add_argument('--explain', action='store_true')
     res.add_argument('--set', action='append', default=[], metavar='PATH=JSON',

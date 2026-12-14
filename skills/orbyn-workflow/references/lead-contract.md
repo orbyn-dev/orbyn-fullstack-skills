@@ -151,10 +151,11 @@ For substantial work, write the [answer key](answer-key.md) before implementatio
 the commands that prove success, the expected end state and the protected paths. The
 worker's brief names the outcome, not the key; a separate verifier checks the
 committed candidate from a clean copy. Protected files are restored to their base before the
-checks run (adding tests is welcome), unless the key marks a path strict, where any change fails.
-Choose tests with tdd's [rule](../../tdd/SKILL.md#choose-the-test-black-box-first)
-(black-box cases first, unit tests rarely) and record the choice in one line
-(`Tests: black-box, 3 cases` or `Tests: none, docs only`).
+checks run, unless the key marks a path strict, where any change fails.
+Use [tdd](../../tdd/SKILL.md#choose-the-test-black-box-first) to choose coverage.
+In the existing evidence summary, distinguish permanent cases added and removed
+from checks run or repeated. For example, “Added one denial case, removed none.
+Reran the existing API suite.” Count cases from the diff, never from runner totals.
 
 ## Delegate within the current session
 
@@ -169,8 +170,16 @@ provider. Library model presets are optional; consumer-owned policy wins. The mo
 a host allows for children can change during a session: check the host's list before
 a batch, and when the model the user named is gone, ask before using another.
 
-Give each child its role, outcome, source/candidate, owned files, allowed effects,
-exclusions, relevant pointers and stopping condition. Reuse matching children; separate concurrent writers into isolated worktrees with
+Give each child a self-contained [task brief](task-record.md#task-brief), its role,
+source/candidate, owned files and relevant pointers. Include the public check
+command when known and keep the lead's answer key private. Reuse matching children
+for corrections and follow-ups on the same assignment. Start a fresh context for
+unrelated orders or a separate review. If the worker loses context, reconcile
+its work and transfer the brief, latest evidence and remaining action before
+replacing it. If isolation is unavailable, disclose that limit and never claim
+independence.
+
+Separate concurrent writers into isolated worktrees with
 disjoint `owned_paths` (`SingleWriteLease`), and when a host limit requires sharing
 one checkout, serialize writers (never run concurrent overlapping writers in the same
 worktree) with non-overlapping `owned_paths` and instruct them to preserve others'
@@ -198,6 +207,10 @@ worktree where its first copy may still be running.
 - **Paths that cannot land elsewhere.** Give absolute paths, or `git -C <clone>`
   commands. A relative `../<repo>-wt/<purpose>` run from the wrong directory
   creates the worktree under another repository's root.
+- **Coverage and checks.** Pass along known coverage, required gates and who runs
+  each expensive check. Have the writer inspect nearby cases and fixtures first,
+  then distinguish what needs verification now from any gap worth a lasting test.
+  Preserve required coverage and name the distinct failure each extra layer catches.
 - **Long gates in the background.** A build or test gate likely to pass the host's
   foreground limit runs in the background with its output in a log
   ([wait without polling](waiting.md)). Time spent queued behind a shared build
@@ -225,8 +238,8 @@ in the target repository for the purpose: no shared skill is installed there.
 - **The stated bar is the whole bar.** Name the done condition once. A child adds no
   check, gate, sign-off or review round above it. With no bar stated, the change is
   no worse than its base and passes its own tests.
-- **Block only for what breaks.** Hold or block for a failing run at this head or a
-  bug a user would hit. A problem the base already had gets one line in the report.
+- **Report unmet constraints.** Follow the [blocked return](task-record.md#when-a-constraint-binds)
+  for an unsatisfied requirement. Note unrelated pre-existing failures in one line.
 - **Undoable choices are made, not asked.** Pick one, say what and why in the report.
   Stop and ask for what only the person can authorize: publication, merge, deploy,
   deleting data, rewriting a shared branch, a message to someone outside the run, and
@@ -315,9 +328,10 @@ Cursor, Copilot, Antigravity and more) can run children too. On every host, take
    and in the foreground when its result is your next step. Never poll it
    ([wait without polling](waiting.md)).
 5. **Limits.** `max_children`, `max_depth`, `read_only_children_extra` and `reviewer_children` hold on every
-   host. On a host without its own provider entry, run `harness.py resolve` with one
-   of the configured `--host` values: its delegation limits, work mode and cleanup
-   apply, and step 2 picks the model.
+   host. For Cursor, GitHub Copilot, OpenCode and other unlisted hosts, use
+   [`--host portable`](harness-settings.md#runtime-observations). Shared limits,
+   work mode and verification still apply. Follow step 2 for the actual host
+   without probing or borrowing another provider's model settings.
 
 Children and scripts that call the same model or API share its rate limit and quota.
 Cap how many run at once and stagger their starts, since a burst of rate-limit errors
@@ -469,7 +483,9 @@ before scaling parallel workers.
   [make review rounds converge](engineering-scope.md#make-review-rounds-converge),
   not your own verdict. For a code diff it follows the
   [diff review](../../interrogate/references/diff-review.md) and reports its file
-  coverage. It reads and reports; it never edits, posts or merges. Run it
+  coverage. An incomplete review leaves the review requirement open. Recover the
+  missing inputs and finish that scope or report the limitation. The reviewer
+  reads and reports. It never edits, posts or merges. Run it
   in the foreground when its verdict is your next step. With `reviewer_children` 0
   or `max_children` 0, the lead reviews and the PR says so.
 - **Read the branch, not a checkout.** Another agent can switch or rebase a shared

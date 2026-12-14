@@ -21,6 +21,22 @@ and the distinction between external guidance and local choices are in
 - Reduce duplicate actions and unnecessary steps. Keep steps that protect an
   informed decision, a destructive action, or a meaningful review boundary.
 
+## Interactive Back
+
+Where the platform supports interactive Back, try cancelling midway and
+then completing the gesture. Cancellation keeps the same route, draft and
+selection. Defer exit effects until navigation commits and verify that a
+completed gesture dismisses exactly one intended layer.
+
+## First use
+
+Choose a first result the person can recognize, such as seeing their first
+imported row. In the empty state, offer the action that produces it. Let people
+skip optional guidance and reopen it in context. Try the flow without the
+tour, then return and repeat the task. Check that the result persists where
+expected and that instructions stay out of the way. Keep required consent
+and safety steps on both paths.
+
 ## Bind an action to its invocation target
 
 For a shared action exposed through toolbar, shortcut or context menu, resolve the
