@@ -13,7 +13,9 @@ investigation and implementation under the parent [workflow](../SKILL.md).
 4. Review the diff, affected consumers and recovery behavior. Return concrete
    fixes to the same child and inspect its changes.
 5. Perform authorized verification of the corrected contract, using the original
-   reproduction when available. Unavailable reproduction remains a limitation.
+   reproduction when available. Check whether an existing case already exposes
+   the defect before turning a reproduction into a permanent regression test.
+   Unavailable reproduction remains a limitation.
 
 6. After the fix, ask whether the bug belongs to a class that happened before or
    could recur (for example, an awaited call missing in a loop). If so, climb the
@@ -21,7 +23,8 @@ investigation and implementation under the parent [workflow](../SKILL.md).
    architecture, types, then a lint rule in the project's existing linter whose
    message names the fix, then a test: a black-box case at the edge, or a unit test
    only under [tdd's three conditions](../../tdd/SKILL.md#choose-the-test-black-box-first).
-   Prove the new check fails on this bug.
+   Show that the selected check catches this bug before the fix and passes after it,
+   or report the evidence gap. Keep required and high-risk regression coverage.
 
 Make the check pass by fixing the code. Never loosen lint, format, type or test
 configuration, or delete or weaken a test, to get green; a needed configuration

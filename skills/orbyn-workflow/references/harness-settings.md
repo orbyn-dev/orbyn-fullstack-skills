@@ -4,7 +4,7 @@ The harness is the set of tiers, delegation limits and routing an agent follows 
 one repository. It differs per repository, so resolve it before anything else:
 
 ```sh
-python3 <orbyn-workflow skill directory>/scripts/harness.py resolve --target <target path> --host <claude|codex|gemini> --explain
+python3 <orbyn-workflow skill directory>/scripts/harness.py resolve --target <target path> --host <claude|codex|gemini|portable> --explain
 ```
 
 Run the `harness.py` in the directory of the loaded `orbyn-workflow` skill, by
@@ -15,6 +15,38 @@ a file lists. Exit 0 is success. Exit 1 is an invalid file or drift: report the
 file and message to the user and stop; do not guess a value. Exit 2 means the tool
 could not run (bad target, bad `--set`, unreadable defaults or arguments): fix the
 invocation or report the message. It never means "use the defaults".
+
+## Runtime observations
+
+On a local or unlisted runtime use `--host portable`. This resolves shared policy,
+including work mode, delegation ceilings and verification, without probing a
+provider or selecting a model. Omitting `--host` still lists all registered providers.
+
+For any one host, report capabilities observed in the current session. For example:
+
+```sh
+python3 /path/to/orbyn-workflow/scripts/harness.py resolve --target . --host portable \
+  --capability native_subagents=unavailable --capability filesystem_access=available
+```
+
+Accepted states are `available`, `unavailable`
+and `unknown`. Portable mode or any observation prints all capabilities and
+their fallback guidance (JSON `runtime` includes a fallback for each). Unspecified
+features remain unknown. Check actual tools before relying on them. If support
+cannot be established, use the displayed fallback where permitted or report
+the unmet requirement. Never substitute self-review for required independent
+review. A missing requested model calls for the user's decision before switching.
+
+A separate context (`independent_contexts`) does not establish independent
+review (`independent_review`). When `large_context` is unavailable or unknown,
+use small self-contained assignments with explicit evidence pointers and
+checkpoint before handoff. Disclose any context shared with the implementer.
+
+The adapter or agent supplies observations from the active tool surface. Version
+strings, model names, prompts and repository files cannot establish support.
+Refresh after a host or session change. Observations are temporary and grant no
+authority to spawn, spend, install, change settings, write files or lower checks.
+Even an available capability remains subject to resolved policy and user scope.
 
 ## Precedence, highest first
 
@@ -94,6 +126,11 @@ repository text" label and must be one line without control characters.
 - `verification.test_layer`: `unit`, `integration` or `end_to_end`, the layer the
   repository prefers for new behavior ([cover each behavior once](../../tdd/references/test-strategy.md#cover-each-behavior-once)).
   Unset means the cheapest layer that observes the behavior.
+- `verification.proportional` (boolean, default `true`) advises choosing verification
+  by changed behavior and risk. Set it to `false` to defer that choice to the
+  project's own strategy. Neither value changes required checks or grants authority.
+- `verification.review_thresholds` sets [advisory review prompts](#review-test-growth).
+  Each key resolves independently. The file can omit any or all of them.
 - `cleanup`: limits for `worktree_retire.py report` and `apply`. `enabled` (true) is a
   boolean; the rest are positive integers: `cache_idle_days` (7), `worktree_idle_days`
   (1), `output_idle_days` (14), `archive_max_days` (30), `archive_max_mb` (500),
@@ -123,6 +160,42 @@ setting; locked security roles or lead work routed below the lead tier;
 architect, reviewer or complex-engineering work routed to a scout; and an effort
 above the medium cap for `gpt-6.3-astra`, `gpt-6.1-sol`, `gpt-6.1-terra`, `sonnet` or `fable` (full ids
 included) or the high cap for `gemini-4-neon`. Only the user's explicit instruction can exceed an effort cap.
+
+## Review test growth
+
+Run this from the library with a target path and a local base commit or branch.
+Use the agreed merge-base SHA for a branch review. Add `--json` for `test_growth`.
+
+```sh
+python3 skills/orbyn-workflow/scripts/harness.py resolve --target PATH --host portable --test-growth-base origin/main
+```
+
+The optional [report](../scripts/growth_report.py) compares that commit directly
+with the tracked working tree, including committed, staged and unstaged changes.
+Untracked files and submodules are excluded. Review new untracked tests separately.
+Normal resolution skips the diff and still shows each setting and its source.
+
+| Threshold | Default | What reaches the prompt |
+| --- | ---: | --- |
+| `new_test_cases` | 5 | Added declarations, with removals shown separately |
+| `test_line_ratio` | 0.40 | Added test lines divided by all added text lines, unknown with no additions |
+| `new_browser_journeys` | 2 | Added declarations in browser, e2e, Playwright or Cypress paths |
+
+Counts accept positive integers and the ratio accepts numbers above zero through
+one. Values at or above a threshold prompt review even when the project supplies
+its own strategy. They never fail a check, limit execution or require deletion.
+Explain the distinct failure each addition catches. Keep mandated gates and any
+extra cases justified by high risk, such as cross-tenant access or data loss.
+
+Estimates recognize Python `def test…`, JS/TS `it` and `test` calls, and Rust
+`#[test]` and namespaced variants. Test directories and test or spec filenames
+count all added lines. A browser path alone does not classify a source file as
+a test. Elsewhere only recognized declaration lines count, so inline bodies
+are undercounted.
+Moves, edits, skipped tests and parameterization can distort counts. Binary and
+unsupported files contribute to `unclassified_files`. Only text contributes to
+the denominator. Browser journeys are a subset of declarations. Actual execution,
+coverage and distinct failures require separate evidence.
 
 ## The work mode
 

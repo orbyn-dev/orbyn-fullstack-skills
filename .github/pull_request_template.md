@@ -32,3 +32,5 @@ fields below. See skills/unslop/references/short-by-default.md. -->
 - [ ] MIT-compatible; notices kept; `provenance.json` has a new `authoring` entry per changed skill.
 - [ ] No private content, credentials or consumer-only files.
 - [ ] Catalog, discovery and manifest are current; no target installation step.
+
+Co-authored with [Orbyn Engineering](https://orbyn.dev/) (@OrbynEngineering)
