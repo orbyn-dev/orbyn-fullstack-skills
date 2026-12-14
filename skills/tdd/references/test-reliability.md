@@ -52,6 +52,10 @@ navigation or action. Join previous work before the next attempt. Identify modul
 registries, import caches, process globals, mock lifetime and build output paths;
 a separate test file or port alone does not isolate these. Do not reuse a cache
 or output whose identity omits changed helpers, candidate or dependencies.
+Never construct bare shared paths under the OS temp directory (`env::temp_dir()` or
+`/tmp/<fixed>`); allocate a per-test RAII or scope-cleaned temp directory
+(`TempDir`, `mkdtempSync` in `finally`) and join child work before teardown removes
+it.
 
 A test that launches a copy of an installed app must not share its identity. A
 single-instance lock, socket or registration keyed on the app identifier can hand

@@ -465,6 +465,13 @@
           "effort": "default",
           "date": "2026-12-10",
           "scope": "Added approval-policy high-blast-radius design guidance"
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen (worker)",
+          "effort": "medium",
+          "date": "2026-12-14",
+          "scope": "Folder refactor lessons in references/folder-refactor.md: SCC cycle breaking for upward infrastructure imports, root-only mock wiring, leaf-inward front doors and facade encapsulation, extracting inline tests before splitting, immediate shrinking-baseline enforcement, and cross-package/bypass-resistant guardrail checks."
         }
       ]
     },
@@ -1326,6 +1333,13 @@
           "effort": "default",
           "date": "2026-12-10",
           "scope": "Added approval-policy change-class, lower-approval monitor and break-glass guidance"
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen (worker)",
+          "effort": "medium",
+          "date": "2026-12-14",
+          "scope": "Never leave a guardrail workflow disabled for pre-existing debt; enforce exact current violations in a shrinking-only baseline in references/pipeline-structure.md."
         }
       ]
     },
@@ -3436,6 +3450,13 @@
           "effort": "medium (lead and reviewer), low (workers)",
           "date": "2026-12-13",
           "scope": "Refine visual hierarchy by task, check first-use and navigation outcomes, and reconcile design claims with current visual evidence."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen (worker)",
+          "effort": "medium",
+          "date": "2026-12-14",
+          "scope": "Tighten CSS source-check limits in references/design-rules.md (reserve for token/contrast guardrails, verify layout/motion in rendered DOM or browser) and add orphaned-selector/entrypoint-reachability cleanup on surface retirement in references/redesign-contract.md."
         }
       ]
     },
@@ -5233,6 +5254,13 @@
           "effort": "medium (lead and reviewer), low (worker)",
           "date": "2026-12-14",
           "scope": "Select distinct failures and extend existing evidence before adding cases."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen (worker)",
+          "effort": "medium",
+          "date": "2026-12-14",
+          "scope": "Suite-audit and test-reliability lessons: mock-only tautologies, prompt-prose pins, raw CSS/source regex tests, domain integration binary consolidation and parameterized adapter error matrices in references/suite-audit.md; per-test RAII/scope-cleaned temp dirs with join-before-teardown in references/test-reliability.md."
         }
       ]
     },
@@ -6229,6 +6257,13 @@
           "effort": "medium",
           "date": "2026-12-12",
           "scope": "Use ./build in references/shell.md ownership snippet to avoid CDPATH hijacking and stdout leaks, with regression tests."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen (worker)",
+          "effort": "medium",
+          "date": "2026-12-14",
+          "scope": "Rust integration-test domain grouping, front-door/facade encapsulation, inline mod-tests extraction, RAII temp dirs, and deterministic waits in references/rust.md; root-only mock wiring in references/typescript.md."
         }
       ],
       "reviewed_inspiration": [
