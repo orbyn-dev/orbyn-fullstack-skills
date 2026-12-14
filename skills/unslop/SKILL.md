@@ -6,8 +6,9 @@ description: "Edit agent prose, chat replies, PR and issue text and documentatio
 # Unslop
 
 Chat replies, PR descriptions, issues and checklists are short by default: answer
-first, fragments and bullets, only what the reader needs to act. Follow
-[short by default](references/short-by-default.md) for the rules and word targets.
+first, plain 5-year-old-simple wording, fragments and bullets, only what the
+reader needs to act. Follow [short by default](references/short-by-default.md)
+for the rules and word targets.
 
 ## Edit the passage
 

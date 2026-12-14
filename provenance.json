@@ -5431,6 +5431,13 @@
           "effort": "medium",
           "date": "2026-12-13",
           "scope": "Add false-positive/living-heuristic guardrails, high-density editorial clusters, expanded is-in-disguise verbs and role circumlocutions, all three negative-parallelism frames, significance puffery, defensive hedging, and formatting/artifact checks in references/sentence-patterns.md; add compliance-theater/preserved-padding and review-reply rules in references/short-by-default.md."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-14",
+          "scope": "Add plain-language / explain-like-talking-to-a-5-year-old rules to SKILL.md and references/short-by-default.md."
         }
       ]
     },
