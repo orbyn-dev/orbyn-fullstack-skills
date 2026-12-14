@@ -5380,6 +5380,13 @@
           "effort": "medium",
           "date": "2026-12-14",
           "scope": "Add rule in references/test-reliability.md to ban slow and flaky test patterns (sleeps, polling loops, raw wall-clock reads, frame waits, and unreasoned skips or timeout bumps) via static lint checks."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-14",
+          "scope": "Add story testing over fragmented mocked units and scheduled low-signal test sweeps in references/suite-audit.md, and reinforce multi-step real-service story tests in references/test-strategy.md."
         }
       ]
     },
