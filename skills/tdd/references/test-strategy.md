@@ -235,6 +235,12 @@ Do not add tests that duplicate an implementation just to increase counts. Do
 not broaden every change to every platform/suite. Use the CI owner's impact
 selection for required checks and retain real evidence limits.
 
+- **Ephemeral repros (`Tests kept: none`):** When a narrow bug fix does not
+  justify maintaining a permanent CI test, verify it with an ephemeral
+  reproduction (red on `main` → green with the fix, or a before/after capture)
+  and record `Tests kept: none` honestly in the PR verification section rather
+  than padding the suite with brittle low-value tests.
+
 For [bulk pipeline failures](../../orbyn-ci-design/references/bulk-failures.md),
 select regressions at confirmed causes with representative failing and passing
 controls across material environment/instance variants. Shared symptoms do not

@@ -42,6 +42,11 @@ uncovered between steps. Preserve all required checks.
 - Deduplicate repeated test-server or client setup into one shared fixture helper per
   layer, and collapse N× repeated transport/adapter error suites (timeout, size cap,
   auth, redirect) into one parameterized contract matrix.
+- **Ban mock soup with a lint ratchet + shared harnesses:** When tests duplicate
+  hand-rolled setup/mock preambles across suites, extract a shared test harness
+  and add a lint rule with a shrinking legacy allowlist that forbids new
+  mock-sprawl (`vi.mock`/monkeypatch soup) while burning down legacy files one
+  suite at a time.
 
 ## Keep by risk, not by count
 
