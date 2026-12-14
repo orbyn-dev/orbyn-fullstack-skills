@@ -1624,6 +1624,13 @@
           "effort": "medium",
           "date": "2026-12-14",
           "scope": "Add references/github-subissues.md and SKILL.md pointer for opt-in GitHub Tracking Issue, native Sub-issues, blocked by DAG recipes, and scoped Closes #<child> PR linkage."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-14",
+          "scope": "Add pushback-before-building and cost-ranked top-3 assumptions guidance in SKILL.md."
         }
       ]
     },
@@ -4596,6 +4603,13 @@
           "effort": "medium",
           "date": "2026-12-14",
           "scope": "Add side-by-side Before/After PR visual table and explicit Tests kept verification line in playbooks/opening-a-pr.md."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-14",
+          "scope": "Add time-box reserve and plan-doubling pause, scope cut under time pressure, mid-run self-challenge with green rollback preserving tests, and pass-twice-from-clean-state rules in playbooks/autonomous-run.md."
         }
       ]
     },
@@ -4837,6 +4851,13 @@
           "effort": "default",
           "date": "2026-12-10",
           "scope": "Added evidence ranking: incidents, reverts and reproduced tests outrank findings and review comments"
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-14",
+          "scope": "Add run post-mortem instruction-rewrite guidance in SKILL.md."
         }
       ]
     },
@@ -6768,6 +6789,13 @@
           "effort": "medium",
           "date": "2026-12-04",
           "scope": "Extract documents into reviewed records: cheapest method first, enforced provenance, confidence-routed review, reversible merges, row-returning tools, capture at intake"
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-14",
+          "scope": "Add starter 10/5/5 eval split guidance in references/evaluations.md."
         }
       ],
       "incorporated_material": [
@@ -7191,6 +7219,13 @@
           "effort": "medium",
           "date": "2026-12-14",
           "scope": "Add short, privacy-safe PR demo clips rule in SKILL.md."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-14",
+          "scope": "Add persona bug bash guidance in SKILL.md."
         }
       ]
     },
@@ -7216,6 +7251,13 @@
           "effort": "medium",
           "date": "2026-11-09",
           "scope": "New skill wrapping pinned Anthropic sources for every host"
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-14",
+          "scope": "Add minimum tool set guidance in SKILL.md."
         }
       ]
     },

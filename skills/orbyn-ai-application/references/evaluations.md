@@ -25,6 +25,8 @@ that cannot be traded away by a strong global average. For actions, check actual
 final state, allowed intermediate effects and receipts; a model's success claim,
 expected wording or correct tool selection alone is not an outcome oracle.
 
+- **Starter eval split (10 / 5 / 5):** start a new agent or model-feature eval set with at least 20 automated cases — 10 normal, 5 edge, and 5 adversarial — each with an input, expected behavior, and an automated pass check.
+
 ## Compare fairly and grade independently
 
 Freeze baseline/candidate bundles and name the intended changed variables. Hold
