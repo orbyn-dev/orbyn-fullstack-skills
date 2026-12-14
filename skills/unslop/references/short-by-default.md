@@ -7,6 +7,11 @@ line that mattered is missed.
 ## Rules
 
 - **Answer first.** The first line is the result, the decision or the question.
+- **Explain like talking to a 5-year-old.** Use simple, everyday words and short
+  sentences so the reader gets the point on the first read. Skip stacked jargon,
+  long parentheticals, and multi-clause explanations; if a technical name or ID
+  is needed, say what happened in plain words first, then stop once the question
+  is answered.
 - **Fragments and bullets are fine.** Full sentences are not required. One fact per bullet.
 - **Only what the reader needs to act.** Leave out how you got there: chronology,
   repair rounds, retries, tool calls, alternatives you dropped, reasoning narration.
@@ -45,6 +50,9 @@ migration's recovery plan.
   carefully reviewed...", "apologies for any inconvenience", "please point out
   specific issues"); answer directly with the verified fix or evidence-backed
   finding.
+- When the user asks "why?" or asks for a short answer, reply in 1–3 plain
+  sentences at a 5-year-old reading level. Do not dump status recaps, commit
+  SHAs, or file lists they did not ask for.
 
 ## PR descriptions
 
