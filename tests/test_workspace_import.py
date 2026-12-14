@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 
 from workspace_import import Inventory, merge_observations
 from workspace_registry import Held
-from workspace_runtime import read_json
+from workspace_runtime import RuntimeRefused, read_json
 
 
 class ImportTests(unittest.TestCase):
@@ -206,6 +206,23 @@ class ImportTests(unittest.TestCase):
         self.assertEqual(empty['observations'], {})
         self.assertEqual(catalog['observations'], selected)
         self.assertFalse(self.catalog.exists())
+
+    def test_import_rejects_duplicate_key_catalog_without_modifying_disk(self):
+        inventory = Inventory.begin([self.source])
+        self.assertTrue(inventory.scan(20))
+        inventory.checkpoint(self.checkpoint)
+        output = str(self.output)
+        selected = json.dumps({output: inventory.reviewed_observation(output)})
+        ambiguous = f'{{"schema_version": 1, "observations": {selected}, "observations": {{}}}}'
+        self.catalog.write_text(ambiguous, encoding='utf-8')
+        with self.assertRaisesRegex(RuntimeRefused, 'Duplicate JSON key'):
+            inventory.import_reviewed(self.catalog, [output])
+        self.assertEqual(self.catalog.read_text(encoding='utf-8'), ambiguous)
+
+        result = self.cli('import', '--catalog', str(self.catalog), '--approve', output)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn('Duplicate JSON key', result.stderr)
+        self.assertEqual(self.catalog.read_text(encoding='utf-8'), ambiguous)
 
 
 if __name__ == '__main__':

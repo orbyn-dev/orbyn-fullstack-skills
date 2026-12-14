@@ -82,10 +82,18 @@ def atomic_json(path, value):
 
 
 def read_json(path):
+    def unique_object(pairs):
+        fields = {}
+        for key, value in pairs:
+            if key in fields:
+                raise RuntimeRefused(f'Duplicate JSON key {key!r} in {path}')
+            fields[key] = value
+        return fields
+
     checked_path(path)
     if not stat.S_ISREG(path.lstat().st_mode):
         raise RuntimeRefused(f'Expected a regular file: {path}')
-    return json.loads(path.read_text(encoding='utf-8'))
+    return json.loads(path.read_text(encoding='utf-8'), object_pairs_hook=unique_object)
 
 
 def inventory(root):
