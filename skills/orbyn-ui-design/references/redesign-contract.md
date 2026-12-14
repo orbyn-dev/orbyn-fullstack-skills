@@ -4,6 +4,19 @@ Use when modifying an existing UI's appearance or composition. Adapted from
 Hallmark's redesign method, with Orbyn's ownership and verification boundaries;
 see the [source record](hallmark-source.md) and [MIT notice](hallmark-LICENSE.txt).
 
+## Translate the requested change
+
+- **Bolder** — make one meaningful element lead. Check whether the new grouping
+  or scale still directs attention when you blur the detail.
+- **Quieter** — reduce competing accents and motion. Keep the identifying cue,
+  selected state, focus and error signals easy to spot.
+- **Simpler** — remove repetition first. Walk the less common path afterward
+  to catch lost choices or recovery steps.
+
+For type changes, inspect phrase breaks across widths and check that real
+mixed-case labels look centered beside icons at each affected control size.
+Compare the fallback and loaded faces before adjusting spacing.
+
 ## Establish the before state
 
 Resolve audit, polish, restyle or redesign scope using the
@@ -44,6 +57,11 @@ override for each symptom. Keep component logic and public contracts unless
 their change is explicitly part of the task. An authorized refactor may move or
 remove code with callers migrated and evidence; do not forbid all deletions or
 hide one behind a cosmetic request. Document deliberate contract changes.
+
+- When a redesign retires or moves a surface, co-locate or remove its orphaned
+  selectors from global stylesheets and run an import-graph reachability check from
+  real app entrypoints to delete dead files and tests (or flag preview-only
+  leftovers for explicit retirement sign-off).
 
 For stateful controls, inspect applicable default, hover, keyboard focus, active,
 disabled, loading, error and success states. Not every element has all states.
