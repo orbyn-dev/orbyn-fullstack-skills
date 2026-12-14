@@ -928,6 +928,13 @@
           "effort": "medium (lead and reviewer), low (worker)",
           "date": "2026-12-14",
           "scope": "Review changed tests and flag duplicate and implementation-bound assertions."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-14",
+          "scope": "Add reviewer burden of proof for test requests in references/diff-review.md."
         }
       ],
       "incorporated_material": [
@@ -1368,6 +1375,13 @@
           "effort": "medium",
           "date": "2026-12-14",
           "scope": "Add shared local/CI check:changed dependency-graph and content-hashed test cache with hit-sampling bullets under Make it fast in references/pipeline-structure.md."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-14",
+          "scope": "Add fast fail-open changes job with single Check rollup gate and reject-committed-PR-media CI check in references/pipeline-structure.md."
         }
       ]
     },
@@ -5380,6 +5394,13 @@
           "effort": "medium",
           "date": "2026-12-14",
           "scope": "Add rule in references/test-reliability.md to ban slow and flaky test patterns (sleeps, polling loops, raw wall-clock reads, frame waits, and unreasoned skips or timeout bumps) via static lint checks."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-14",
+          "scope": "Add Test Keep Bar in references/test-strategy.md and quarantine-tracking for skipped tests plus disposable test resources in references/test-reliability.md."
         }
       ]
     },

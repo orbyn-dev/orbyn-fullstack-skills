@@ -235,6 +235,13 @@ Do not add tests that duplicate an implementation just to increase counts. Do
 not broaden every change to every platform/suite. Use the CI owner's impact
 selection for required checks and retain real evidence limits.
 
+- **Test Keep Bar:** Proof is not automatically a permanent test. Delete
+  temporary proof tests before committing unless **both** hold: (1) the test
+  catches a realistic regression that types, schemas, lint, and existing tests
+  miss, **and** (2) normal users would hit it and warrant a hotfix, or it
+  guards a high-consequence area (security/permissions/secrets, data
+  loss/corruption, stuck/lost runs, protocol correctness, migrations,
+  git/worktree safety, or a documented perf budget).
 - **Ephemeral repros (`Tests kept: none`):** When a narrow bug fix does not
   justify maintaining a permanent CI test, verify it with an ephemeral
   reproduction (red on `main` → green with the fix, or a before/after capture)
