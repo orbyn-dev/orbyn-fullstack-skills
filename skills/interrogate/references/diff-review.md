@@ -123,9 +123,9 @@ Where nothing narrower applies, use this default:
 - **Performance:** N+1 queries, needless loops, resources released.
   **Performance & Leak hunt:** in touched UI or service files, flag uncleaned
   listeners, timers, SSE/WebSocket/terminal handles, unbounded arrays, wasted
-  re-renders, layout thrashing, or waterfall fetches—fix small leaks inline and
-  log deeper ones as tracked `perf(...)` issues with `file:line`, measured
-  impact, and proposed fix.
+  re-renders, layout thrashing, or waterfall fetches with `file:line`, impact,
+  and proposed fix (recommending an inline fix for small leaks or a follow-up
+  `perf(...)` issue for deeper ones).
 - **Maintainability:** clear code, names that say what they mean, the project's
   existing style and architecture.
 - **Tests:** do critical paths and boundary conditions have tests? Does each

@@ -199,8 +199,8 @@ Build every screen so both human keyboard navigation and automated browser/agent
 verification work reliably without brittle workarounds:
 
 - **Clean landmarks and unique names:** structure every view with semantic ARIA
-  landmarks (`main`, `navigation`, `complementary`, `dialog`) and unique,
-  unambiguous accessible names for regions and controls.
+  landmarks (`main`, `navigation`, `complementary`) and dialog roles, plus
+  unique, unambiguous accessible names for regions and controls.
 - **Predictable keyboard flow:** keep tab order coherent, support `⌘K`/`Ctrl+K`
   quick jump where applicable, and dismiss top layers on `Esc` while restoring
   focus to the triggering control.
