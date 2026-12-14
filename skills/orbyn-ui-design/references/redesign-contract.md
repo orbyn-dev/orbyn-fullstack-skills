@@ -58,6 +58,11 @@ their change is explicitly part of the task. An authorized refactor may move or
 remove code with callers migrated and evidence; do not forbid all deletions or
 hide one behind a cosmetic request. Document deliberate contract changes.
 
+- When a redesign retires or moves a surface, co-locate or remove its orphaned
+  selectors from global stylesheets and run an import-graph reachability check from
+  real app entrypoints to delete dead files and tests (or flag preview-only
+  leftovers for explicit retirement sign-off).
+
 For stateful controls, inspect applicable default, hover, keyboard focus, active,
 disabled, loading, error and success states. Not every element has all states.
 Explain unavailable actions, associate errors with fields and keep draft content

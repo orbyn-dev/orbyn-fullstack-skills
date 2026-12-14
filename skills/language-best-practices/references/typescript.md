@@ -77,6 +77,9 @@ import. Do not import application code into shared types to repair a cycle.
   Enforce the direction with a lint rule such as `import/no-restricted-paths` or a
   dependency-graph check in CI. Details: the
   [three tiers](../../architect/references/vertical-codebase.md#three-tiers-for-shared-code).
+- **Mocks wire only at the bootstrap root.** Wire mock implementations and fixtures
+  only at the app or preview entrypoint; `features/*` modules must never import
+  `mock/*` directly.
 - **Co-locate.** A component's styles, tests and data hooks sit beside it. A global
   stylesheet holds tokens and resets, not one feature's selectors.
 - **Size.** Past the project's soft cap (a few hundred lines is a common choice),
