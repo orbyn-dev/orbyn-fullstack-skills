@@ -109,10 +109,11 @@ inspector or handing a preview to a person.
 - Building, restyling or reviewing a screen's hierarchy, amount of data and placement:
   [screen decisions](references/screen-decisions.md). A tactile, layered look when
   asked for or adopted: [tactile theme](references/tactile-theme.md).
-- New visual direction, a requested redesign or a design-quality audit:
+- Choosing a look or composition for a task, redesign or design-quality audit:
   [visual direction](references/visual-direction.md).
 - User-requested generated raster imagery or video: [media prompts](references/media-prompts.md).
-- Changing an existing UI: [redesign contract](references/redesign-contract.md).
+- Changing an existing UI, including requests to make it bolder, quieter or simpler:
+  [redesign contract](references/redesign-contract.md).
 - Substantial workspace composition, collections, editors or review surfaces:
   [workspace composition](references/workspace-composition.md).
 - New application with no design system of its own: start from the

@@ -6,9 +6,11 @@ to the work; they never lower a required gate, a human approval or the evidence 
 ## Verify once at the head
 
 Check the finished artifact against the task's completion criteria at the head that
-will be delivered. A check that already passed at that head is evidence; do not run
-it again. Re-run when the head, the environment or a result changes, or when the
-earlier evidence does not cover the current case.
+will be delivered. Inspect the command, selected cases and result before reusing
+a worker's evidence. A handoff alone does not justify repeating an expensive run.
+Repeat when required (including independent verification), when the candidate,
+inputs, environment or result changes, or when evidence is missing or incomplete.
+During iteration, run affected checks and reserve broad optional runs for integration.
 
 ## Review at boundaries
 
@@ -27,10 +29,8 @@ and [delivery](lead-contract.md#deliver) own the reporting shape and evidence li
 
 ## Start from the goal
 
-Work from the goal, the reasons behind it and the completion criteria. Treat a
-playbook as the default order, not a fixed script: skip or merge a step when no
-dependency or gate requires it. Keep the order where a later artifact, approval or
-effect depends on an earlier step.
+Use the [task brief](task-record.md#task-brief) to size optional work. Skip or
+combine playbook steps when no dependency, approval or required check needs them.
 
 ## Budget the context
 
