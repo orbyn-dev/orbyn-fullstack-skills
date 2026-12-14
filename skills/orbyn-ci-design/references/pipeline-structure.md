@@ -116,6 +116,11 @@ Measure first: the slowest step, and how long a PR waits to turn green. Then:
   Report an overrun as a warning with the slowest jobs named. Do not make time a
   required check: runner speed varies by a minute or two, so it would fail PRs at
   random, and a failing job also turns the run red for every workflow that reacts to it.
+- **Alternating A/B benchmarks with noise-floor guards.** Never trust isolated
+  single-run benchmarks on a shared or loaded machine. Compare two refs on the
+  same host by alternating rounds (`A B`, then `B A`) so thermal or CPU drift
+  lands equally on both sides, warn when competing background processes skew the
+  run, and refuse to compare `--quick` runs against full runs.
 - **Never retry a failure into green.** A rerun is only for a named infrastructure
   failure outside the code (a download or registry 5xx, a network timeout), after the
   run finishes, with the cause in the PR. A crash or timeout inside a real test is a

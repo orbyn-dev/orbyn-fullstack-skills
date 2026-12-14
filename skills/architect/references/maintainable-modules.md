@@ -67,6 +67,12 @@ the intent.
 - **Limit the complete result.** Apply byte, token, item and time limits to the
   final assembled result, not to each part. Parts that fit can still add up to
   too much.
+- **Enforce `Required<Contract>` payload budgets and on-demand bulky output.**
+  Verify byte and row payload budgets in integration tests whose opt-in/config
+  objects are typed `Required<Contract>` (or an equivalent exhaustive struct
+  check) so any new field added to a wire or API contract must be budgeted and
+  tested; keep bulky raw output (command logs, inline file diffs, full tool
+  bodies) off default snapshots and fetch it on demand.
 
 ## Multi-surface and adapter completeness
 

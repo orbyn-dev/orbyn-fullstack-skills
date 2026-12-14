@@ -479,6 +479,13 @@
           "effort": "medium",
           "date": "2026-12-14",
           "scope": "Add multi-surface and adapter completeness rules in references/maintainable-modules.md, reverse-transition rules for non-terminal states in references/statecharts.md, and pointers in SKILL.md."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-14",
+          "scope": "Add Required<Contract> payload budgets and on-demand bulky output rule in references/maintainable-modules.md."
         }
       ]
     },
@@ -935,6 +942,13 @@
           "effort": "medium",
           "date": "2026-12-14",
           "scope": "Add reviewer burden of proof for test requests in references/diff-review.md."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-14",
+          "scope": "Add path-scoped review rules bullet in references/diff-review.md."
         }
       ],
       "incorporated_material": [
@@ -1104,6 +1118,13 @@
           "effort": "medium",
           "date": "2026-12-07",
           "scope": "Service contracts: explicit API 404 routing for bare/trailing-slash prefixes alongside SPA fallbacks, and updated-capacity publication with worker assignment rejections."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-14",
+          "scope": "Add Required<Contract> wire-payload budget tests and on-demand bulky output rule in references/service-contracts.md."
         }
       ]
     },
@@ -1382,6 +1403,13 @@
           "effort": "medium",
           "date": "2026-12-14",
           "scope": "Add fast fail-open changes job with single Check rollup gate and reject-committed-PR-media CI check in references/pipeline-structure.md."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-14",
+          "scope": "Add alternating A/B benchmarks with noise-floor guards bullet in references/pipeline-structure.md."
         }
       ]
     },

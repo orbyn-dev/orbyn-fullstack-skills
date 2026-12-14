@@ -105,8 +105,16 @@ Give each group only the checklist for its file types: the affected guide from
 [language best practices](../../language-best-practices/SKILL.md), the
 [vulnerability classes](../../orbyn-security-audit/references/vuln-classes.md) for
 code that touches input, auth or files, and the project's own review rules. Files
-that share a checklist share one rule group. Where nothing narrower applies, use
-this default:
+that share a checklist share one rule group.
+
+- **Path-scoped review rules:** map exact directory or file globs (for example,
+  `auth/**`, `contracts/**`, `migrations/**`) to their owning architecture or
+  security contract docs (such as `SECURITY.md` or domain design docs), resolved
+  from the base ref, so automated and agent reviewers load only the domain rules
+  for files the PR actually changed — cutting review noise while catching real
+  boundary violations.
+
+Where nothing narrower applies, use this default:
 
 - **Correctness:** is the logic right, are boundary conditions handled, are
   errors handled, is it safe under concurrency?
