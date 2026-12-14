@@ -10,6 +10,14 @@ Pin the supplied reference and actual candidate, content fixture, viewport, zoom
 theme and interaction state. Label a conceptual reference rather than presenting
 it as existing product behavior.
 
+For a complex approved mockup you own or have licensed, mark the bounds of
+each relevant region at the original image size. Measure children separately
+from their container. Split independently changing layers, such as a photo,
+its frame and a moving handle. Compare corresponding crops against the build
+and inspect the full image for gaps or overlaps. Check that a mask around a
+label leaves visible artwork between lines in the comparison. Keep reference
+crops as evidence and source production assets separately.
+
 Compare the changed flow at the requested widths. Inspect hierarchy, reading
 order, content wrapping, focus, reachable actions, overlays and the relevant
 loading/error/empty state. Preserve drafts, authority and recovery; matching a

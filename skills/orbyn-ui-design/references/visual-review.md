@@ -17,6 +17,16 @@ Choose only cases relevant to the named risk, and leave unchanged states and scr
 out of the matrix. Stop when those cases are checked. Verify actual CSS viewport,
 zoom, and screenshot provenance before diagnosing a cropped or scaled image.
 
+Before reusing a capture, identify its build or revision and check for changes
+to the route, shared components and resolved tokens since then. Recapture the
+affected state if its appearance may have changed. If freshness is unknown,
+label the image historical and leave current appearance unverified.
+
+For a critique, first record where your eye lands, what seems actionable and
+where you hesitate. Then compare automated findings with that reading. Check
+disagreements against the rendered state and applicable requirements. Keep
+reproduced issues a tool missed and explain any dismissed warning.
+
 Inspect usability directly: review density, discoverability, and task completion as
 well as containment, because passing builds, DOM dimensions and screenshot metadata
 miss these. Before packaging a web-backed (WebView) desktop build, verify live

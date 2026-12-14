@@ -2,8 +2,8 @@
 
 Research, answering questions, writing, triage, reviews of other people's work: the
 same rules apply as for code. With no target repository, resolve the harness for the
-library itself (`harness.py resolve --target <library>`) to get the tiers, limits and
-work mode.
+library itself using the [host selection rules](../references/harness-settings.md#runtime-observations).
+Use `--host portable` on unlisted hosts to resolve shared limits and work mode.
 
 ## Delegate by volume, not by kind
 
