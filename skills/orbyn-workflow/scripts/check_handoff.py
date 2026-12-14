@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check a versioned continuation record's consistency, never its factual truth."""
 import argparse
+from datetime import datetime, timezone
 import json
 from pathlib import Path
 import re
@@ -23,12 +24,37 @@ def fields(value, expected, field):
         raise ValueError(f'{field} requires exactly: ' + ', '.join(expected))
 
 
+def validate_run(record):
+    run = record['run']
+    fields(run, ['original_goal', 'deadline', 'steering', 'remaining', 'invalidated_evidence'], 'run')
+    text(run['original_goal'], 'run.original_goal')
+    for key in ['steering', 'remaining', 'invalidated_evidence']:
+        texts(run[key], f'run.{key}')
+    if run['original_goal'] != record['goal'] and not run['steering']:
+        raise ValueError('A changed goal requires steering history')
+    if record['status'] == 'complete' and run['remaining']:
+        raise ValueError('Complete cannot have remaining milestones')
+    stale = set(run['invalidated_evidence'])
+    for item in [*record['completed'], *record['verification'], record['delivery']]:
+        if stale.intersection(item['evidence']):
+            raise ValueError('Invalidated evidence cannot support current work')
+    deadline = run['deadline']
+    if deadline is not None:
+        text(deadline, 'run.deadline')
+        if not re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(Z|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9])', deadline):
+            raise ValueError('run.deadline requires a timestamp with Z or a numeric offset')
+        due = datetime.fromisoformat(deadline.replace('Z', '+00:00'))
+        if record['status'] != 'complete' and due <= datetime.now(timezone.utc):
+            raise ValueError('Deadline elapsed. Report unfinished work before any extension.')
+
+
 def validate(record, revision=None, diff_sha256=None):
+    version = record.get('schema_version') if isinstance(record, dict) else None
+    if type(version) is not int or version not in (1, 2):
+        raise ValueError('Unsupported handoff schema_version')
     fields(record, ['schema_version', 'goal', 'excluded', 'allowed_actions', 'checkout',
                     'owner', 'owned_files', 'status', 'completed', 'verification',
-                    'decisions', 'next_action', 'delivery'], 'record')
-    if type(record['schema_version']) is not int or record['schema_version'] != 1:
-        raise ValueError('Unsupported handoff schema_version')
+                    'decisions', 'next_action', 'delivery'] + (['run'] if version == 2 else []), 'record')
     for key in ['goal', 'owner']:
         text(record[key], key)
     for key in ['excluded', 'allowed_actions', 'owned_files', 'decisions']:
@@ -73,6 +99,8 @@ def validate(record, revision=None, diff_sha256=None):
             raise ValueError('Complete requires completed evidence, resolved decisions, no next action and passed required checks')
     else:
         text(record['next_action'], 'next_action')
+    if version == 2:
+        validate_run(record)
     return record
 
 

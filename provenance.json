@@ -465,6 +465,13 @@
           "effort": "default",
           "date": "2026-12-10",
           "scope": "Added approval-policy high-blast-radius design guidance"
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen (worker)",
+          "effort": "medium",
+          "date": "2026-12-14",
+          "scope": "Folder refactor lessons in references/folder-refactor.md: SCC cycle breaking for upward infrastructure imports, root-only mock wiring, leaf-inward front doors and facade encapsulation, extracting inline tests before splitting, immediate shrinking-baseline enforcement, and cross-package/bypass-resistant guardrail checks."
         }
       ]
     },
@@ -591,6 +598,13 @@
           "effort": "medium",
           "date": "2026-12-01",
           "scope": "Port write paths from current code, not the commit that first added them."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-14",
+          "scope": "Use an authorized GitHub Tracking Issue with native Sub-issues and blockedBy dependencies as a live unit ledger in SKILL.md."
         }
       ],
       "incorporated_material": [
@@ -893,6 +907,20 @@
           "effort": "medium",
           "date": "2026-12-11",
           "scope": "Documented optional mechanical diff-packet and verify-citations helpers in references/diff-review.md"
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.3-astra (lead, worker, reviewer)",
+          "effort": "medium (lead and reviewer), low (worker)",
+          "date": "2026-12-13",
+          "scope": "Distinguish incomplete review coverage from clean results and report verified findings."
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.3-astra (lead, worker, separate reviewer)",
+          "effort": "medium (lead and reviewer), low (worker)",
+          "date": "2026-12-14",
+          "scope": "Review changed tests and flag duplicate and implementation-bound assertions."
         }
       ],
       "incorporated_material": [
@@ -1312,6 +1340,13 @@
           "effort": "default",
           "date": "2026-12-10",
           "scope": "Added approval-policy change-class, lower-approval monitor and break-glass guidance"
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen (worker)",
+          "effort": "medium",
+          "date": "2026-12-14",
+          "scope": "Never leave a guardrail workflow disabled for pre-existing debt; enforce exact current violations in a shrinking-only baseline in references/pipeline-structure.md."
         }
       ]
     },
@@ -1512,6 +1547,13 @@
           "effort": "medium",
           "date": "2026-12-05",
           "scope": "Sharper words to ask with: example domain terms for naming a problem"
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-14",
+          "scope": "Add references/github-subissues.md and SKILL.md pointer for opt-in GitHub Tracking Issue, native Sub-issues, blocked by DAG recipes, and scoped Closes #<child> PR linkage."
         }
       ]
     },
@@ -1823,6 +1865,13 @@
           "effort": "medium",
           "date": "2026-12-07",
           "scope": "Add readiness and rollout ladder cross-links in SKILL.md and a 3-question gate in references/project-skills.md before adding project-local agents (original project-neutral wording)"
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.3-astra (lead, worker, reviewer)",
+          "effort": "medium (lead and reviewer), low (worker)",
+          "date": "2026-12-13",
+          "scope": "Select portable harness resolution during setup for unlisted hosts."
         }
       ],
       "reviewed_inspiration": [
@@ -2364,6 +2413,41 @@
           "effort": "medium",
           "date": "2026-12-12",
           "scope": "Distinguish the opt-in Sol evaluation ladder from production routing and test Astra refusal."
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.3-astra (lead, worker, reviewer)",
+          "effort": "medium (lead and reviewer), low (worker)",
+          "date": "2026-12-13",
+          "scope": "Audit instruction ownership and evaluate portable task and review behavior."
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.3-astra (lead, worker, reviewer)",
+          "effort": "medium (lead and reviewer), low (worker)",
+          "date": "2026-12-13",
+          "scope": "Add development scenarios for capability fallbacks and resuming a constrained run."
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.3-astra (lead, workers and separate reviewer)",
+          "effort": "medium (lead and reviewer), low (workers)",
+          "date": "2026-12-13",
+          "scope": "Exercise UI design choices, evidence limits and scope boundaries using original synthetic development cases."
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.3-astra (lead, worker, separate reviewer)",
+          "effort": "medium (lead and reviewer), low (worker)",
+          "date": "2026-12-14",
+          "scope": "Exercise coverage reuse and independent failure selection in TDD evaluations."
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.3-astra (lead, worker, separate reviewer)",
+          "effort": "medium (lead and reviewer), low (worker)",
+          "date": "2026-12-14",
+          "scope": "Add development scenarios for review coverage, check reuse and browser verification."
         }
       ],
       "reviewed_inspiration": [
@@ -3083,6 +3167,15 @@
           "observed": "2026-12-09",
           "watch": true,
           "relationship": "reviewed-inspiration; independently authored spring settle estimate, library default duration, bounded stagger, loop and loading indicator guidance, and the opt-in --motion-budget check. No upstream components, tokens, assets or text imported."
+        },
+        {
+          "credit": "Paul Bakaus (Impeccable)",
+          "source": "https://github.com/pbakaus/impeccable/tree/6a5c946804d4429fbc04662917b5f1d1cd276be9/skill",
+          "revision": "6a5c946804d4429fbc04662917b5f1d1cd276be9",
+          "license": "Apache-2.0",
+          "observed": "2026-12-13",
+          "watch": true,
+          "relationship": "reviewed-inspiration; original Orbyn guidance. Refine visual hierarchy by task, check first-use and navigation outcomes, and reconcile design claims with current visual evidence. No upstream text, code or assets imported."
         }
       ],
       "authoring": [
@@ -3364,6 +3457,20 @@
           "effort": "medium",
           "date": "2026-12-13",
           "scope": "Close AI-slop visual and motion tell gaps in references/visual-direction.md and references/motion.md (defaults, Instrument Serif habit, arrows, eyebrows, single-italic-word clichés, middot chains, left borders, sparkle cross-reference, opacity-0 scroll reveals, and static pulsing status dots) while preserving intentional brand archetypes."
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.3-astra (lead, workers and separate reviewer)",
+          "effort": "medium (lead and reviewer), low (workers)",
+          "date": "2026-12-13",
+          "scope": "Refine visual hierarchy by task, check first-use and navigation outcomes, and reconcile design claims with current visual evidence."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen (worker)",
+          "effort": "medium",
+          "date": "2026-12-14",
+          "scope": "Tighten CSS source-check limits in references/design-rules.md (reserve for token/contrast guardrails, verify layout/motion in rendered DOM or browser) and add orphaned-selector/entrypoint-reachability cleanup on surface retirement in references/redesign-contract.md."
         }
       ]
     },
@@ -3477,6 +3584,15 @@
           "revision": "1391119908 (observed 2026-12-13)",
           "license": "CC-BY-SA-4.0",
           "relationship": "reviewed-inspiration (observed 2026-12-13); independently authored PR boilerplate bans and pre-publication/pre-push checks for leaked preambles, prompt/template comments, placeholders, and AI referral parameters; ideas only, zero text copied"
+        },
+        {
+          "credit": "Paul Bakaus (Impeccable)",
+          "source": "https://github.com/pbakaus/impeccable/tree/6a5c946804d4429fbc04662917b5f1d1cd276be9/skill",
+          "revision": "6a5c946804d4429fbc04662917b5f1d1cd276be9",
+          "license": "Apache-2.0",
+          "observed": "2026-12-13",
+          "watch": true,
+          "relationship": "reviewed-inspiration; original Orbyn guidance. Compare independently changing layers and inspect masks on owned or licensed reference designs. No upstream text, code or assets imported."
         }
       ],
       "incorporated_material": [
@@ -4298,6 +4414,62 @@
           "effort": "medium",
           "date": "2026-12-13",
           "scope": "Ban ritualistic preserved-behavior/improved-clarity boilerplate in contribution-publication.md and extend pre-publication/pre-push checks in contribution-publication.md and opening-a-pr.md to catch leaked preambles, prompt/template comments, unfilled placeholders, and utm_source referral parameters."
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.3-astra (lead, worker, reviewer)",
+          "effort": "medium (lead and reviewer), low (worker)",
+          "date": "2026-12-13",
+          "scope": "Define portable briefs, quality preferences, constraint handling and assignment continuity."
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.3-astra (lead, worker, reviewer)",
+          "effort": "medium (lead and reviewer), low (worker)",
+          "date": "2026-12-13",
+          "scope": "Resolve portable capabilities and validate resumable run state, deadlines and steering."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen (worker)",
+          "effort": "medium",
+          "date": "2026-12-13",
+          "scope": "Document Orbyn Engineering Co-Authored-By commit trailer and PR attribution line in playbooks/opening-a-pr.md and .github/pull_request_template.md."
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.3-astra (lead, workers and separate reviewer)",
+          "effort": "medium (lead and reviewer), low (workers)",
+          "date": "2026-12-13",
+          "scope": "Compare independently changing layers and inspect masks on owned or licensed reference designs."
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.3-astra (lead, worker, separate reviewer)",
+          "effort": "medium (lead and reviewer), low (worker)",
+          "date": "2026-12-14",
+          "scope": "Pass existing coverage and check ownership into assignments and report test growth separately from reruns."
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.3-astra (lead, worker, separate reviewer)",
+          "effort": "medium (lead and reviewer), low (worker)",
+          "date": "2026-12-14",
+          "scope": "Add optional offline tracked-diff test growth estimates and configurable advisory review thresholds."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-14",
+          "scope": "Allow normal pinned merge (--match-head-commit, without --admin) on agent-requested PRs after a human adds human-reviewed, all required checks pass on that head, and the human explicitly instructs in chat, while preserving all human-review safeguards in AGENTS.md and playbooks/opening-a-pr.md."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-14",
+          "scope": "Document scoped Closes #<child> sub-issue linkage in playbooks/opening-a-pr.md and mapping a blocked-by sub-issue DAG onto parallel trunk branches vs stacks in references/pr-stacks.md."
         }
       ]
     },
@@ -4645,6 +4817,13 @@
           "effort": "medium",
           "date": "2026-12-07",
           "scope": "Add consolidated catch-up decision list with settle, snooze and steer triage verbs in SKILL.md (original project-neutral wording)"
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-14",
+          "scope": "Note in SKILL.md that an authorized GitHub Tracking Issue with native Sub-issues provides a public-safe milestone status trail while keeping private recovery notes local."
         }
       ]
     },
@@ -5103,6 +5282,20 @@
           "effort": "medium",
           "date": "2026-12-05",
           "scope": "Backfill tests from fix history section in the suite audit"
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.3-astra (lead, worker, separate reviewer)",
+          "effort": "medium (lead and reviewer), low (worker)",
+          "date": "2026-12-14",
+          "scope": "Select distinct failures and extend existing evidence before adding cases."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen (worker)",
+          "effort": "medium",
+          "date": "2026-12-14",
+          "scope": "Suite-audit and test-reliability lessons: mock-only tautologies, prompt-prose pins, raw CSS/source regex tests, domain integration binary consolidation and parameterized adapter error matrices in references/suite-audit.md; per-test RAII/scope-cleaned temp dirs with join-before-teardown in references/test-reliability.md."
         }
       ]
     },
@@ -6099,6 +6292,13 @@
           "effort": "medium",
           "date": "2026-12-12",
           "scope": "Use ./build in references/shell.md ownership snippet to avoid CDPATH hijacking and stdout leaks, with regression tests."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen (worker)",
+          "effort": "medium",
+          "date": "2026-12-14",
+          "scope": "Rust integration-test domain grouping, front-door/facade encapsulation, inline mod-tests extraction, RAII temp dirs, and deterministic waits in references/rust.md; root-only mock wiring in references/typescript.md."
         }
       ],
       "reviewed_inspiration": [
@@ -6767,6 +6967,13 @@
           "effort": "medium",
           "date": "2026-11-09",
           "scope": "New skill wrapping pinned Anthropic sources for every host"
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.3-astra (lead, worker, separate reviewer)",
+          "effort": "medium (lead and reviewer), low (worker)",
+          "date": "2026-12-14",
+          "scope": "Distinguish exploratory walkthroughs from permanent browser regressions."
         }
       ]
     },

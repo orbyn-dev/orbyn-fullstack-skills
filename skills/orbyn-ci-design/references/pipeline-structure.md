@@ -162,6 +162,10 @@ tests need a private helper, widening its visibility on its existing line (in Ru
 `fn` to `pub(crate) fn`) keeps the file within its limit but exposes the helper more
 widely; name that trade-off in the PR.
 
+- Never leave a guardrail workflow disabled because of pre-existing violations;
+  baseline exact current debt in a shrinking-only manifest so CI stays green on
+  `main` and blocks new regressions on every PR.
+
 ## Catch case-only path collisions
 
 macOS and Windows file systems ignore letter case by default; Linux does not. Two

@@ -35,6 +35,35 @@ python3 /path/to/library/skills/orbyn-workflow/scripts/check_handoff.py \
   for unfinished work and null only for completion. A blocked record still names
   the dependency to resolve. It does not authorize polling or a scheduled job.
 
+## Long or redirected runs
+
+Keep version 1 for ordinary transfers. For a deadline or mid-run change, set
+`schema_version` to `2` and add this `run` object to the same record. The existing
+`goal` is current and `completed` holds milestones with valid evidence.
+
+```json
+{
+  "original_goal": "Prepare a public skill update.",
+  "deadline": "2031-04-15T07:00:00+10:00",
+  "steering": ["Keep the product pin held and review the new scope."],
+  "remaining": ["Verify the revised scope."],
+  "invalidated_evidence": ["checks/previous-scope.log"]
+}
+```
+
+Use `null` for no deadline. Convert a duration once at intake to an absolute
+timestamp with seconds and `Z` or a numeric offset. Retain it across transfers.
+Record steering in order, including any user-approved deadline change. A changed
+goal needs a steering entry. Move affected milestones back to `remaining`, mark
+affected checks unverified, and move obsolete evidence pointers out of all current
+results into `invalidated_evidence`. Preserve unaffected results. Use distinct,
+stable evidence references for reruns. The checker compares exact references only.
+It rejects stale references and completion with pending milestones. An elapsed
+deadline stops pickup of unfinished work. Report progress and outstanding checks
+without extending the window. Completed history remains readable.
+
+## Pickup
+
 On pickup, read user steering and applicable target instructions first. Compare
 current HEAD and retained dirty snapshot with the record (`--revision` and, when
 dirty, `--diff-sha256`). Inspect referenced evidence, available tools and changes
