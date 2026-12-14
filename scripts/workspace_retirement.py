@@ -196,7 +196,7 @@ def retire(registry, generation, *, host, revision, report, approval, verify_own
 
             def check_live():
                 registered_path(registry, row, root_identity)
-                registry.require_current(row)
+                registry.require_build_output(row)
                 guard_tree(path)
                 now = authorization_time()
                 if now is None:
@@ -207,7 +207,7 @@ def retire(registry, generation, *, host, revision, report, approval, verify_own
                 if legacy_eligible(path) is not True or check_usage(path) is not True:
                     raise Held('Current eligibility or exclusive usage is uncertain')
                 registered_path(registry, row, root_identity)
-                registry.require_current(row)
+                registry.require_build_output(row)
 
             def final_guard():
                 nonlocal guard_passed
