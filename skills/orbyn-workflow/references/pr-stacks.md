@@ -10,11 +10,14 @@ merged yet; independent work goes in its own PR from the trunk instead
 
 - One concern per layer, ordered by dependency: shared types and schema lowest, the
   code that uses them above, tests with the layer they test. A layer depends only on
-  its own branch or lower ones, and builds and passes its checks on its own.
+  its own branch or lower ones, builds and passes its checks on its own, and stays
+  under `500` non-generated changed lines (`size: s` or `size: m`; see
+  [keep PRs small and open drafts early](../playbooks/opening-a-pr.md#keep-prs-small-and-open-drafts-early)).
 - A stack at most two PRs deep by default, within the lead's open-PR limit
   ([stack limits](../playbooks/build-while-waiting.md#stack-only-what-depends-on-n)).
-  A third layer (schema, then API, then UI) waits until the bottom one lands, unless
-  the user raises the limit.
+  Never open a 5–10 PR chain all at once: keep at most 2 stacked PRs open and wait
+  for the bottom layer to merge before opening layer 3 (schema, then API, then
+  UI), unless the user explicitly raises the limit.
 - Stacks are linear. Two pieces that both depend on the same base but not on each
   other are two stacks, or one waits.
 - Two PRs that edit the same line or table row of a shared file depend on each other

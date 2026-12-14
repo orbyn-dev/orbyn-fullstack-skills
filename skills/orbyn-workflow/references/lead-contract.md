@@ -554,6 +554,12 @@ the execution and remote-ref checks. Preserve the patch when host metadata is
 blocked. Start a PR, merge, publish, deployment, external message or monitor only
 under explicit authority; delegation and playbooks grant none.
 
+When a task has PR authority on an owned or permitted repo, push the first
+verified working slice as a draft PR early instead of hoarding commits locally
+in a worktree ([keep PRs small and open drafts early](../playbooks/opening-a-pr.md#keep-prs-small-and-open-drafts-early)),
+staying local-only when the user asks or an external or private repo boundary
+forbids pushing.
+
 When a reviewed PR waits on CI or human review, more assigned work is queued and
 the work mode allows another tree, start the next independent item there and return
 to the PR when its watcher wakes ([build while waiting](../playbooks/build-while-waiting.md)).

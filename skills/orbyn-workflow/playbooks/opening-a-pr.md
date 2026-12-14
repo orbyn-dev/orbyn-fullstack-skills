@@ -47,6 +47,22 @@ body proportionate; no new mandatory proposal document is required. Revisit a
 changed premise or excessive fixture burden before publishing. A sound finding
 that needs no patch can be the completed result.
 
+## Keep PRs small and open drafts early
+
+- **Size and scope target:** Aim for under `500` non-generated changed lines
+  (`size: s` or `size: m`) and one area or concern per PR. Before opening a PR
+  over `500` lines or mixing unrelated areas (for example, harness + CI + docs),
+  split independent slices into parallel PRs from `main`, or dependent slices
+  into a 2-PR [stack](../references/pr-stacks.md). Only keep a larger PR whole
+  when splitting would break builds, and explain why in one line.
+- **Draft PR early, not local hoarding:** Once the first working slice passes
+  local checks and the task has PR authority on an owned or permitted repo, push
+  it as a **draft PR** (`gh pr create --draft`) so the human sees progress and CI
+  on GitHub instead of commits piling up in local worktrees. Keep it draft while
+  iterating, and mark it ready (`gh pr ready`) only once the slice is complete,
+  verified, and pre-PR reviewed. Stay local-only when the user asks for
+  local-only work, or when an external or private repo boundary forbids pushing.
+
 ## Commit and push gate
 
 Verification, staging, commit, push and PR/CI actions are dependent steps. Stop

@@ -4470,6 +4470,13 @@
           "effort": "medium",
           "date": "2026-12-14",
           "scope": "Document scoped Closes #<child> sub-issue linkage in playbooks/opening-a-pr.md and mapping a blocked-by sub-issue DAG onto parallel trunk branches vs stacks in references/pr-stacks.md."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-14",
+          "scope": "Add <500-line PR sizing and draft-early guidance in playbooks/opening-a-pr.md and references/lead-contract.md, reinforce <500-line layer sizing and <=2 open stacked PR limit in references/pr-stacks.md, and add advisory pr_gate.py size-check in CI."
         }
       ]
     },
