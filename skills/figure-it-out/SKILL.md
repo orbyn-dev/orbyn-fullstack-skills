@@ -33,4 +33,6 @@ truncated read.
 
 Follow the [workflow lead contract](../orbyn-workflow/SKILL.md). Keep coupled contract/caller edits with one owner, isolate genuinely independent output paths, and stay within the resolved harness `max_children`. Route corrections to the same owner. A child executes its owned unit directly without delegation.
 
+When the work already has an authorized [GitHub tracking issue with native sub-issues](../orbyn-plan/references/github-subissues.md), treat that tree as the live unit ledger instead of maintaining a duplicate checklist: query open sub-issues whose `blockedBy` dependencies are all closed, dispatch one worker and PR per unblocked child, and use `Closes #<child>` on each PR so progress advances automatically on merge.
+
 Use [show-me-your-work](../show-me-your-work/SKILL.md) for decisions that matter later.

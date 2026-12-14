@@ -22,6 +22,21 @@ merged yet; independent work goes in its own PR from the trunk instead
   Opened side by side, they conflict, and whichever merges second undoes the other's
   wording.
 
+## Map a sub-issue DAG to branches or stacks
+
+When a plan uses GitHub native sub-issues with `blocked by` relationships
+([GitHub tracking issues](../../orbyn-plan/references/github-subissues.md)),
+match branch topology to the dependency DAG rather than forcing every slice into
+one linear stack:
+
+- **Independent sub-issues** (no open `blocked by` dependencies and no shared-file
+  conflicts): cut each branch directly from the trunk (`main`) and run parallel PRs
+  within open-PR limits. Unnecessary stacking causes cascading rebases,
+  update-branch cycles, and repeated CI runs whenever a lower PR changes.
+- **Dependent sub-issues** (`B` is `blocked by` unmerged `A`): wait for `A` to
+  merge, or stack `B` on `A` only when `B` genuinely needs `A`'s unmerged code
+  (within the default 2-PR depth limit and shared-file rules above).
+
 ## Choose the mechanism
 
 1. **GitHub native stacks, when available.** GitHub links the PRs as a stack, shows a
