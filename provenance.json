@@ -472,6 +472,13 @@
           "effort": "medium",
           "date": "2026-12-14",
           "scope": "Folder refactor lessons in references/folder-refactor.md: SCC cycle breaking for upward infrastructure imports, root-only mock wiring, leaf-inward front doors and facade encapsulation, extracting inline tests before splitting, immediate shrinking-baseline enforcement, and cross-package/bypass-resistant guardrail checks."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-14",
+          "scope": "Add multi-surface and adapter completeness rules in references/maintainable-modules.md, reverse-transition rules for non-terminal states in references/statecharts.md, and pointers in SKILL.md."
         }
       ]
     },
@@ -3485,6 +3492,13 @@
           "effort": "medium",
           "date": "2026-12-14",
           "scope": "Tighten CSS source-check limits in references/design-rules.md (reserve for token/contrast guardrails, verify layout/motion in rendered DOM or browser) and add orphaned-selector/entrypoint-reachability cleanup on surface retirement in references/redesign-contract.md."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-14",
+          "scope": "Add multi-surface completeness and reversible-state (no one-way doors) subsections in references/ux-rules.md and a pointer in SKILL.md."
         }
       ]
     },
@@ -4491,6 +4505,13 @@
           "effort": "medium",
           "date": "2026-12-14",
           "scope": "Add <500-line PR sizing and draft-early guidance in playbooks/opening-a-pr.md and references/lead-contract.md, reinforce <500-line layer sizing and <=2 open stacked PR limit in references/pr-stacks.md, and add advisory pr_gate.py size-check in CI."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-14",
+          "scope": "Add plain-outcome PR title, one-bug-per-PR, and PR-host media rules in playbooks/opening-a-pr.md."
         }
       ]
     },
@@ -5317,6 +5338,13 @@
           "effort": "medium",
           "date": "2026-12-14",
           "scope": "Suite-audit and test-reliability lessons: mock-only tautologies, prompt-prose pins, raw CSS/source regex tests, domain integration binary consolidation and parameterized adapter error matrices in references/suite-audit.md; per-test RAII/scope-cleaned temp dirs with join-before-teardown in references/test-reliability.md."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-14",
+          "scope": "Add ephemeral-repro (Tests kept: none) rule in references/test-strategy.md and mock-soup lint-ratchet plus shared-harness guidance in references/suite-audit.md."
         }
       ]
     },
@@ -5967,6 +5995,13 @@
           "effort": "unrecorded",
           "date": "2026-12-13",
           "scope": "Add and recheck the GC-09 registered-resource guard at the native Recycle Bin callback"
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-14",
+          "scope": "Add PID/cwd-verified process-termination safety rule in references/task-closeout.md."
         }
       ],
       "reviewed_inspiration": [
@@ -6341,6 +6376,13 @@
           "effort": "medium",
           "date": "2026-12-14",
           "scope": "Rust integration-test domain grouping, front-door/facade encapsulation, inline mod-tests extraction, RAII temp dirs, and deterministic waits in references/rust.md; root-only mock wiring in references/typescript.md."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-14",
+          "scope": "Add PID/cwd-verified process-termination safety rule in references/shell.md."
         }
       ],
       "reviewed_inspiration": [

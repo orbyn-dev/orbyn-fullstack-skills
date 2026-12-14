@@ -68,6 +68,21 @@ the intent.
   final assembled result, not to each part. Parts that fit can still add up to
   too much.
 
+## Multi-surface and adapter completeness
+
+When a capability spans multiple client surfaces, adapters/providers, or
+connection modes (local/remote):
+
+- **Define the shared contract once.** Put the schema, operations, and error
+  meanings in one owning contract rather than duplicating interpretations across
+  clients or transports.
+- **Account for every adapter and provider.** Every implementation of that
+  contract must handle the capability or provide an explicit `"not supported"`
+  branch—never leave an adapter silently ignoring or dropping the operation.
+- **Expose capabilities as shared service methods.** Keep user-triggered
+  operations in service methods reachable by UI, CLI, and tools rather than
+  embedding domain logic inside inline UI event handlers.
+
 ## A small review table
 
 | Question                       | Useful evidence                           | Warning sign                                      |
