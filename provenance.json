@@ -3499,6 +3499,13 @@
           "effort": "medium",
           "date": "2026-12-14",
           "scope": "Add multi-surface completeness and reversible-state (no one-way doors) subsections in references/ux-rules.md and a pointer in SKILL.md."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-14",
+          "scope": "Add short, privacy-safe PR demo clips guidance in references/visual-review.md."
         }
       ]
     },
@@ -5345,6 +5352,13 @@
           "effort": "medium",
           "date": "2026-12-14",
           "scope": "Add ephemeral-repro (Tests kept: none) rule in references/test-strategy.md and mock-soup lint-ratchet plus shared-harness guidance in references/suite-audit.md."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-14",
+          "scope": "Add before/after E2E scenario proof bullet (base: FAIL -> head: PASS) under Regression and scope in references/test-strategy.md."
         }
       ]
     },
@@ -5853,6 +5867,13 @@
           "effort": "medium",
           "date": "2026-12-14",
           "scope": "Add workflow permissions, credential scoping, and run-level PR concurrency rules in references/vuln-classes/supply-chain-and-release.md."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-14",
+          "scope": "Add fail-closed trusted-SHA policy loading rule for automated PR triage/labeling/moderation workflows in references/vuln-classes/supply-chain-and-release.md."
         }
       ]
     },
@@ -7058,6 +7079,13 @@
           "effort": "medium (lead and reviewer), low (worker)",
           "date": "2026-12-14",
           "scope": "Distinguish exploratory walkthroughs from permanent browser regressions."
+        },
+        {
+          "tool": "Antigravity",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen-medium (worker)",
+          "effort": "medium",
+          "date": "2026-12-14",
+          "scope": "Add short, privacy-safe PR demo clips rule in SKILL.md."
         }
       ]
     },

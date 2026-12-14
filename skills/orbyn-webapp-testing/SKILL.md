@@ -35,7 +35,9 @@ recovery after rejection. Leave the full rejection matrix at the API boundary
 unless the browser exposes distinct failures or the project requires it.
 
 Save scripts and captures in the task's ignored `output/<task>/evidence/` folder
-unless the project keeps them elsewhere.
+unless the project keeps them elsewhere. For PR demo clips, follow the
+privacy-safe size and inspection rules in
+[visual review](../orbyn-ui-design/references/visual-review.md#deliver-a-preview-the-human-can-use).
 
 ## Source and updates
 

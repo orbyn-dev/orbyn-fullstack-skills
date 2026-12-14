@@ -23,6 +23,15 @@ Use during an explicitly requested local source audit ([audit protocol](../proto
   - PR workflows declare `concurrency:` at the workflow root so a newer push always cancels older runs rather than risking stale labels or checks.
 - **Fix:** enforce explicit job `permissions:` and credential isolation with a static unit test over CI workflow files, scope deploy tokens to the single deploy step after `--ignore-scripts`, and place `concurrency:` at the workflow root for PR workflows.
 
+## Automated triage and moderation policy loading
+
+- **Where it lives:** PR triage, labeling, and moderation workflows or scripts that load contribution rules, exemption allowlists, or maintainer lists from the repository.
+- **Proof:** at `path:line`, a moderation job reads policy or allowlist files from the PR head/fork, mixes files fetched across different revisions, or treats a missing/malformed policy or allowlist file as empty and proceeds with automated closes, labels, or exemptions.
+- **False-positive traps:**
+  - Every live run resolves `refs/heads/main` (or the default branch) to one exact commit SHA and loads all policy and exemption files from that single SHA.
+  - Missing or malformed policy/allowlist files fail closed and halt automated actions.
+- **Fix:** resolve the default branch to one exact commit SHA per run, load every policy and exemption file exclusively from that SHA (never from PR or fork content), and fail closed whenever any required file is missing or malformed.
+
 ## CI cache poisoning and OIDC federation scope
 
 - **Where it lives:** workflow `actions/cache`, artifact upload/download steps across jobs, reusable-workflow inputs, and cloud IAM OIDC trust policies (`sub`, `aud`, `iss`).

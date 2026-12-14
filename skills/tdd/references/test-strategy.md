@@ -240,6 +240,10 @@ selection for required checks and retain real evidence limits.
   reproduction (red on `main` → green with the fix, or a before/after capture)
   and record `Tests kept: none` honestly in the PR verification section rather
   than padding the suite with brittle low-value tests.
+- **Before/after E2E scenario proof:** For high-value user-flow bug fixes, run
+  one real end-to-end scenario against both `base` (`main`) and `head` (the PR
+  branch) and record the structured `base: FAIL -> head: PASS` outcome as
+  concrete proof that the real user path was broken and is now fixed.
 
 For [bulk pipeline failures](../../orbyn-ci-design/references/bulk-failures.md),
 select regressions at confirmed causes with representative failing and passing
