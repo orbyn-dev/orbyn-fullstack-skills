@@ -46,6 +46,12 @@ therefore checked on the built window, and the window config gets a test.
 To compare a whole set of designs with the built product, run a
 [design drift check](../../architect/references/design-drift.md#designs-against-the-built-product).
 
+- **User screen-recording and walkthrough intake:** accept a short user screen
+  recording or real-world walkthrough video as primary review evidence. Extract key
+  timestamped frames (and spoken or captioned notes) where the user points out what
+  feels right or off, map each timestamp to the owning component or state, confirm the
+  reproduction against source, and fix the verified issues in one targeted pass.
+
 ## Brief an independent inspector
 
 If an independent visual role is requested, use the session/subagent topology in
