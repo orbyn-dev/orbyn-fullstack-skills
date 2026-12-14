@@ -149,7 +149,10 @@ class BuildBudget:
         """Release the reservation after the writer has finished or the request was cancelled."""
         with self.registry.transaction() as db:
             entry = db.execute('SELECT generation, state FROM build_queue WHERE request = ?', (request,)).fetchone()
-            if entry is None or entry['state'] == 'completed':
+            if entry is None:
+                return
+            self.registry.lookup(db, entry['generation'])
+            if entry['state'] == 'completed':
                 return
             if entry['state'] == 'reserved' and db.execute(
                     "SELECT 1 FROM lease WHERE generation = ? AND mode = 'write'", (entry['generation'],),

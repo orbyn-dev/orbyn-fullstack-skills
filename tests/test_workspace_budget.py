@@ -159,6 +159,30 @@ class BudgetTests(unittest.TestCase):
             self.budget.reconcile('first', 0)
         self.assertEqual(self.budget.pressure(second)['unwritten_reserved_bytes'], 20)
 
+    def test_wrong_root_cannot_finish_another_roots_reservation_or_queue_entry(self):
+        first, second, _ = self.generations
+        other_root = self.root / 'other-managed'
+        other_root.mkdir()
+        other_budget = BuildBudget(Registry(self.root / 'registry.sqlite', other_root), self.free)
+        self.assertEqual(self.budget.admit('build-1', first, 60, 0), 'reserved')
+        self.assertEqual(self.budget.admit('build-2', second, 50, 0), 'queued')
+
+        for request in ('build-1', 'build-2'):
+            with self.assertRaisesRegex(Held, 'root'):
+                other_budget.finish(request)
+
+        with self.registry.connection() as db:
+            queue = {row['request']: row['state'] for row in db.execute('SELECT request, state FROM build_queue')}
+            reservations = {row['token']: row['unwritten_bytes']
+                            for row in db.execute('SELECT token, unwritten_bytes FROM reservation')}
+        self.assertEqual(queue, {'build-1': 'reserved', 'build-2': 'queued'})
+        self.assertEqual(reservations, {'budget:build-1': 60, 'budget:build-2': 0})
+        self.assertEqual(self.budget.pressure(first)['unwritten_reserved_bytes'], 60)
+
+        self.budget.finish('build-1')
+        with self.assertRaisesRegex(Held, 'root'):
+            other_budget.finish('build-1')
+
     def test_retention_protects_warm_pinned_and_ineligible_candidates(self):
         now = datetime(2026, 1, 1, tzinfo=UTC)
         candidates = [

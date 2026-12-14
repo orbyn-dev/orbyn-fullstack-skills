@@ -10,7 +10,7 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 
 from workspace_budget import BuildBudget, RetentionCandidate, rank_candidates, retention_order
-from workspace_registry import Owner, Process, Registry
+from workspace_registry import Held, Owner, Process, Registry
 from workspace_shadow import proposals
 
 
@@ -109,6 +109,31 @@ class BuildBudgetAcceptanceTests(unittest.TestCase):
         self.assertEqual(retention_order(candidates, NOW, approved=lambda: False, eligible=lambda _: True), [])
         self.assertEqual(self.budget.pressure(generations['queued'])['physical_free_bytes'], 0)
         self.assertEqual({path: (path.stat().st_mtime_ns, path.read_bytes()) for path in files}, original)
+
+    def test_wrong_root_cannot_release_another_roots_reservation_before_writer_lease(self):
+        other_registry, other_budget = self.client('second root')
+        generation = self.register(self.registry, 'build-1')
+        self.register(other_registry, 'unrelated')
+        self.assertEqual(self.budget.admit('build-1', generation, 50, 0), 'reserved')
+
+        with self.assertRaisesRegex(Held, 'root'):
+            other_budget.finish('build-1')
+
+        with self.registry.connection() as db:
+            self.assertEqual(
+                db.execute("SELECT state FROM build_queue WHERE request = 'build-1'").fetchone()['state'],
+                'reserved',
+            )
+            self.assertEqual(
+                db.execute("SELECT unwritten_bytes FROM reservation WHERE token = 'budget:build-1'")
+                .fetchone()['unwritten_bytes'],
+                50,
+            )
+        self.assertEqual(self.budget.admit('build-1', generation, 50, 0), 'reserved')
+        lease = self.registry.acquire(generation, 'write', self.process, 1)
+        self.registry.release(lease)
+        self.budget.finish('build-1')
+        self.assertEqual(self.budget.pressure(generation)['unwritten_reserved_bytes'], 0)
 
 
 if __name__ == '__main__':
