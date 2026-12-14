@@ -88,7 +88,7 @@ gh api graphql -f query='
         }
       }
     }
-  }' -f owner="{owner}" -f repo="{repo}" -F parent=10
+  }' -F owner="{owner}" -F repo="{repo}" -F parent=10
 ```
 
 ## Scoped PR linkage
