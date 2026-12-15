@@ -73,20 +73,23 @@ Measure first: the slowest step, and how long a PR waits to turn green. Then:
   ([suite audit](../../tdd/references/suite-audit.md)), before tuning caches,
   splitting jobs or paying for faster runners. Required checks stay unless their
   owner agrees.
-- **PRs run one lane.** Run the runtime and platform production uses on PRs, and the
-  full version and OS matrix on the main branch, nightly and before a release. Require
-  only the PR lane, so a PR never waits for a lane that does not run on it.
+- **Scope PR lanes by impact.** Keep every required check. Start with the
+  production runtime and add affected platforms, including indirect consumers
+  of shared code, generators and build inputs. A shared path resolver may need
+  Windows and Linux checks even when no platform directory changed. Run full
+  regression before merge for high-risk or unbounded changes. Run the full
+  suite on trunk and the wider compatibility matrix nightly or before release.
 - **Cheap checks first.** Format, lint, types and static checks run before the test
   suite, so a typo fails in seconds rather than after it.
-- **Run only what the change affects** on a PR, and the full suite on the main branch
-  and nightly.
-- **Fast fail-open `changes` job + single `Check` rollup gate:** run a
-  lightweight `changes` job using `sparse-checkout` of only workspace manifests
-  (`fetch-depth: 2`) to compute affected jobs in seconds; fail open (run
-  everything) if diff resolution fails; gate expensive runners (such as macOS)
-  to platform-native changes only while trunk pushes still run the full suite;
-  expose one final `Check` rollup job for branch protection that passes when
-  every job passed or was legitimately skipped.
+- **Select conservatively.** Resolve the complete comparison against the actual
+  PR base. Fetch missing history when authorized. If history, ownership or
+  dependency evidence remains incomplete, run everything. If selection fails
+  without a verified full fallback, block the gate.
+- **Keep one required result.** Always evaluate the rollup, even after upstream
+  failure. Compare the expected jobs with their actual results. Missing,
+  cancelled, failed or skipped selected jobs block success. Accept an omission
+  only when the selector established that the job was outside scope. A filter
+  matching zero tests does not prove the selected behavior.
 - **Sharded parallel test jobs under the `changes` + `Check` rollup:** For
   large test suites, shard affected test jobs in parallel (`Test 1..N`) while
   skipping unaffected platform jobs (for example mobile, native, or relay),
@@ -95,8 +98,10 @@ Measure first: the slowest step, and how long a PR waits to turn green. Then:
   between local development and CI so engineers and agents run format, lint,
   typecheck, affected tests, and dead-code checks in parallel bounded by CPU cores
   and available memory (for example `min(cores/2, availMem/6GiB)`), kill hung steps
-  by process group on timeout, and reuse the last passing summary when the changed
-  file set has not moved.
+  by process group on timeout. Matching paths can hide changed contents. Reuse
+  a passing summary only for the same candidate, base, selected checks and
+  effective inputs, including dependencies, toolchain, environment and policy.
+  Retain required checks on the exact head even when a local cache hits.
 - **Content-hashed test cache with hit sampling.** Cache test results by input
   content hash so unchanged tests skip in milliseconds, paired with random hit
   verification (for example `--verify-hits N`) that re-runs a sample of cache hits
