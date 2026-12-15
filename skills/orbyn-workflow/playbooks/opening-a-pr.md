@@ -49,12 +49,39 @@ that needs no patch can be the completed result.
 
 ## Keep PRs small and open drafts early
 
-- **Size and scope target:** Aim for under `500` non-generated changed lines
-  (`size: s` or `size: m`) and one area or concern per PR. Before opening a PR
-  over `500` lines or mixing unrelated areas (for example, harness + CI + docs),
-  split independent slices into parallel PRs from `main`, or dependent slices
-  into a 2-PR [stack](../references/pr-stacks.md). Only keep a larger PR whole
-  when splitting would break builds, and explain why in one line.
+Before coding, name each slice's outcome, base, checks and estimated changed
+lines, files and commits. Split unrelated concerns even below budget. Keep tests
+and docs with the behavior they cover. Use as many PRs or [stack layers](../references/pr-stacks.md)
+as needed without asking about count or depth. Respect explicit limits and
+delivery authority. Queue local slices when the host cannot take another PR.
+
+Measure each slice before starting the next, before every push, draft, PR creation
+or ready transition, and after updates, rebases or retargeting.
+
+```text
+python3 <orbyn-workflow>/scripts/pr_scope.py --target PATH --base REF [--head REF] [--json]
+```
+
+Use the current tip of the PR’s actual base branch. The helper compares from the Git
+merge base. Omit head during work to include tracked edits and inspect flagged
+untracked files. Account for intended new files before relying on totals. For
+delivery pass the exact committed head. Compare host totals when available and
+use the stricter result. Exit 0 is within budget, 1 requires the decision below,
+and 2 means incomplete evidence. Resolve missing evidence before proceeding.
+
+- **Split** at 500 added plus deleted lines, 25 changed files or 10 commits.
+  Count tests and generated files in full. Only an unavoidable build or
+  compatibility break permits an exception. Record both substantive lines in
+  the PR body. For example,
+
+  ```text
+  - Atomic reason: The compiler rejects mismatched trait and implementation signatures.
+  - Review plan: Check the trait contract, then each implementation and its compile test.
+  ```
+- **Stop and split** at 2,000 changed lines, 100 files or 25 commits. No text
+  can waive this. Introduce a compatible intermediate step if necessary.
+  Recheck each resulting layer before delivery.
+
 - **Draft PR early, not local hoarding:** Once the first working slice passes
   local checks and the task has PR authority on an owned or permitted repo, push
   it as a **draft PR** (`gh pr create --draft`) so the human sees progress and CI

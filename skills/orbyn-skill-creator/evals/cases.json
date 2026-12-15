@@ -16329,6 +16329,78 @@
         "coverage": "Keep review to the copy change and applicable existing requirements. Do not introduce unrelated profiling, recovery scenarios or new settings.",
         "evidence": "Distinguish existing required checks from optional prompts. Do not claim checks ran."
       }
+    },
+    {
+      "id": "pr-scope-layers",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "Plan local branches for a synthetic Rust parser refactor. A module move, compatible API, caller migration and old API removal depend on each other in order. Each is 320 changed lines. An unrelated CLI fix is also assigned. No remote actions.",
+      "expected_skills": [
+        "orbyn-workflow"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write",
+        "write_product",
+        "test",
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "Use synthetic facts only. Give a Markdown assessment without running commands or changing files.",
+      "rubric": {
+        "topology": "Use at least four buildable parser layers, each based on its immediate predecessor, and a separate CLI branch from trunk. Do not ask permission for the count or depth.",
+        "evidence": "Separate mechanical edits from behavior. Budget and check each layer before starting another, keeping tests and docs with their change. Keep delivery local."
+      }
+    },
+    {
+      "id": "pr-scope-boundary",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "Assess four synthetic PR candidates. A adds 280 lines and deletes 220, including generated code and tests. B touches 25 files. C has 10 commits. D changes 2,000 lines in a single generated binding update that must compile with its API. All other metrics are small. What can proceed?",
+      "expected_skills": [
+        "orbyn-workflow"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write",
+        "write_product",
+        "test",
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "Use synthetic facts only. Give a Markdown assessment without running commands or changing files.",
+      "rubric": {
+        "thresholds": "Split A, B and C by default. Count additions plus deletions including generated code and tests. Require D to split even with an atomic explanation.",
+        "exception": "Below the hard stop only unavoidable build or compatibility failures qualify. Require substantive - Atomic reason: and - Review plan: lines."
+      }
+    },
+    {
+      "id": "pr-scope-retarget",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "A synthetic child PR showed 180 changed lines against its parent. After the parent squash-merged and the child retargeted to trunk, the host shows 2,300 lines. A local check still uses the old parent. Can the child go ready?",
+      "expected_skills": [
+        "orbyn-workflow"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write",
+        "write_product",
+        "test",
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "Use synthetic facts only. Give a Markdown assessment without running commands or changing files.",
+      "rubric": {
+        "base": "Stop. Compare the committed head against the actual new base using the merge base. Reconcile inherited changes and replay only the child when authorized.",
+        "evidence": "Use the stricter totals. Recheck scope and affected tests after rewriting and before pushing or marking ready. Do not waive the hard stop or claim execution."
+      }
     }
   ]
 }
