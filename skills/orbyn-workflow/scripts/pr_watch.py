@@ -20,7 +20,7 @@ Readiness (`ready=` on every event line, plus a `ready` event once per head and 
 yes = mergeStateStatus CLEAN (or HAS_HOOKS/UNSTABLE with every required check passed) and the person may merge;
 owner = BLOCKED only by the approval GitHub will not let an admin give their own PR (required checks passed, no
 conflict, REVIEW_REQUIRED, no unresolved threads, role admin, author is the person); no = anything else, and always
-for a PR labelled agent-requested without human-reviewed or a library PR labelled needs-disclosure.
+when labels are incomplete, an agent-requested PR lacks human-reviewed, or a library PR has needs-disclosure.
 The helper never merges. `owner` is a decision for the person, never an automatic admin merge.
 
 Event line: `<kind> #<n> <sha> <detail> authority=yes|no ready=yes|owner|no state=<mergeStateStatus>`. Kinds:
@@ -52,7 +52,7 @@ query($owner: String!, $name: String!, $cursor: String) {
       nodes {
         number title url isDraft headRefOid baseRefName mergeable mergeStateStatus reviewDecision
         author { login }
-        labels(first: 30) { nodes { name } }
+        labels(first: 30) { pageInfo { hasNextPage } nodes { name } }
         reviewThreads(first: 100) { nodes { id isResolved } }
         latestReviews(first: 30) { nodes { author { login } state submittedAt } }
         closingIssuesReferences(first: 10) { nodes { number assignees(first: 20) { nodes { login } } } }
@@ -198,6 +198,7 @@ def owned_records(nodes, login):
             continue
         reviews = [f'{login_of(r.get("author"))}|{r.get("submittedAt")}'
                    for r in nodes_of(node.get('latestReviews')) if r.get('state') == 'CHANGES_REQUESTED']
+        labels = node.get('labels') or {}
         records.append({
             'number': node['number'], 'title': node.get('title') or '', 'url': node.get('url') or '',
             'author': login_of(node.get('author')), 'reason': reason, 'draft': bool(node.get('isDraft')), 'head': node.get('headRefOid') or '',
@@ -205,7 +206,8 @@ def owned_records(nodes, login):
             'merge_state': node.get('mergeStateStatus') or 'UNKNOWN', 'review_decision': node.get('reviewDecision'),
             'unresolved': sum(1 for t in nodes_of(node.get('reviewThreads')) if not t.get('isResolved')),
             'change_requests': sorted(reviews), 'checks': read_checks(node),
-            'labels': sorted(label.get('name') or '' for label in nodes_of(node.get('labels')))})
+            'labels_complete': (labels.get('pageInfo') or {}).get('hasNextPage') is False,
+            'labels': sorted(label.get('name') or '' for label in nodes_of(labels))})
     return sorted(records, key=lambda r: r['number'])
 
 
@@ -249,6 +251,8 @@ def ci_status(record, required):
 
 def readiness(record, ci, ctx):
     """yes, owner or no. See the module docstring; the helper only reports, it never merges."""
+    if not record.get('labels_complete'):
+        return 'no'
     labels = set(record.get('labels', []))
     if 'agent-requested' in labels and 'human-reviewed' not in labels:
         return 'no'

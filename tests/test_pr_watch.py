@@ -27,6 +27,7 @@ def node(number=1, author=LOGIN, head=HEAD, checks=(), issues=(), threads=(), re
         'number': number, 'title': f'PR {number}', 'url': f'https://x/pull/{number}', 'isDraft': False,
         'headRefOid': head, 'baseRefName': base, 'mergeable': mergeable, 'mergeStateStatus': merge_state,
         'reviewDecision': decision, 'author': {'login': author},
+        'labels': {'nodes': [], 'pageInfo': {'hasNextPage': False}},
         'reviewThreads': {'nodes': [{'id': str(i), 'isResolved': r} for i, r in enumerate(threads)]},
         'latestReviews': {'nodes': [{'author': {'login': a}, 'state': s, 'submittedAt': t} for a, s, t in reviews]},
         'closingIssuesReferences': {'nodes': [{'number': n, 'assignees': {'nodes': [{'login': u} for u in users]}}
@@ -298,12 +299,15 @@ class ReadinessTests(unittest.TestCase):
 
     def test_an_agent_requested_pr_is_never_ready_until_a_human_reviews_it(self):
         clean = node(merge_state='CLEAN', checks=self.CHECKS)
-        clean['labels'] = {'nodes': [{'name': 'agent-requested'}]}
+        clean['labels']['nodes'].append({'name': 'agent-requested'})
         self.assertEqual(self.ready(clean), 'no')
         clean['labels']['nodes'].append({'name': 'human-reviewed'})
         self.assertEqual(self.ready(clean), 'yes')
         for candidate, expected in ((clean, 'yes'), (self.owner_node(), 'owner')):
-            candidate.setdefault('labels', {'nodes': []})['nodes'].append({'name': 'needs-disclosure'})
+            candidate['labels']['pageInfo']['hasNextPage'] = True
+            self.assertEqual(self.ready(candidate), 'no')
+            candidate['labels']['pageInfo']['hasNextPage'] = False
+            candidate['labels']['nodes'].append({'name': 'needs-disclosure'})
             record, ci, context = self.parts(candidate)
             context['repo'] = 'orbyn-dev/orbyn-fullstack-skills'
             self.assertEqual(pw.readiness(record, ci, context), 'no')
