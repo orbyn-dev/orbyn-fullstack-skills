@@ -6959,6 +6959,13 @@
           "effort": "medium",
           "date": "2026-12-14",
           "scope": "Add starter 10/5/5 eval split guidance in references/evaluations.md."
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.3-astra (lead, worker, separate reviewer)",
+          "effort": "medium (lead and reviewer), low (worker)",
+          "date": "2026-12-15",
+          "scope": "Recover drafts and replies when updates arrive out of order."
         }
       ],
       "incorporated_material": [
