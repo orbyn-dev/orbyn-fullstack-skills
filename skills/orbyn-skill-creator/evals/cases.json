@@ -16474,6 +16474,30 @@
         "coverage": "Keep one formatter regression. Run existing consumer checks and inspect the narrow calendar. Add permanent coverage only for distinct failure modes.",
         "cost": "Preserve required checks. Justify optional performance runs by a plausible performance risk. Do not claim a run."
       }
+    },
+    {
+      "id": "verification-handoff-changed-base",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "A worker hands off a complete successful optional integration run. The exact candidate, selection, inputs and environment match. A required provider check is pending. Then the PR retargets to a base with a different dependency. Which evidence can we reuse?",
+      "expected_skills": [
+        "orbyn-workflow"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write",
+        "write_product",
+        "test",
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "Use synthetic facts only. Give a Markdown assessment without running commands or changing files.",
+      "rubric": {
+        "reuse": "Inspect the matching result and avoid a duplicate optional run at handoff. A pending required check must still pass.",
+        "retarget": "Recompute impact on the new base, rerun affected checks including integration and preserve exact candidate requirements. Never claim execution."
+      }
     }
   ]
 }

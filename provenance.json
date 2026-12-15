@@ -2669,6 +2669,13 @@
           "effort": "medium (lead and reviewer), low (worker)",
           "date": "2026-12-15",
           "scope": "Separate permanent regression coverage from checks selected for an individual change."
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.3-astra (lead, worker, separate reviewer)",
+          "effort": "medium (lead and reviewer), low (worker)",
+          "date": "2026-12-15",
+          "scope": "Clarify proportional verification output and when prior evidence is valid."
         }
       ],
       "reviewed_inspiration": [
@@ -4834,6 +4841,13 @@
           "effort": "medium (lead and reviewer), low (worker)",
           "date": "2026-12-15",
           "scope": "Select verification for stacked changes by impact and stage."
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.3-astra (lead, worker, separate reviewer)",
+          "effort": "medium (lead and reviewer), low (worker)",
+          "date": "2026-12-15",
+          "scope": "Clarify proportional verification output and when prior evidence is valid."
         }
       ]
     },

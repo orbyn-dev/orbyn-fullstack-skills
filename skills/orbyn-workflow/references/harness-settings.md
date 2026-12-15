@@ -129,6 +129,8 @@ repository text" label and must be one line without control characters.
 - `verification.proportional` (boolean, default `true`) advises choosing verification
   by changed behavior and risk. Set it to `false` to defer that choice to the
   project's own strategy. Neither value changes required checks or grants authority.
+  The text report suggests a verification scope. It cannot infer dependencies,
+  run checks or certify [prior evidence](execution-economy.md#verify-once-at-the-head).
 - `verification.review_thresholds` sets [advisory review prompts](#review-test-growth).
   Each key resolves independently. The file can omit any or all of them.
 - `cleanup`: limits for `worktree_retire.py report` and `apply`. `enabled` (true) is a
