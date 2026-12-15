@@ -3,7 +3,7 @@
 
 `check` reads a PR description and reports what is missing; it needs no network.
 `apply` is what the workflow runs: it labels the PR and requests review only when the
-disclosure is complete and CI is green. It reads the PR through the GitHub CLI and never
+disclosure and scope checks pass and CI is green. It reads the PR through the GitHub CLI and never
 runs code from the PR. `config-check` lists changes to existing lint, format, type and test
 configuration as a warning; `size-check` warns on oversized or multi-area PRs;
 neither blocks. Standard library only.
@@ -14,6 +14,7 @@ import json
 import os
 from pathlib import Path
 import re
+import runpy
 import subprocess
 import sys
 
@@ -178,7 +179,8 @@ def size_analysis(numstat, labels_module=None):
     if lines >= 500:
         warnings.append(
             f'PR changes {lines} non-generated lines ({size}). Aim for under 500 lines: '
-            'split independent slices or stack dependent layers, or note why it stays whole.'
+            'split independent slices or stack dependent layers. Advisory labels exclude generated files '
+            'and tests in mixed PRs. Run pr_scope.py for the full review limits.'
         )
     if len(areas) >= 3:
         warnings.append(
@@ -199,18 +201,50 @@ def agent_requested(pr, bot, labels):
             or (requested.lower().startswith('human') and bool(RELAYED.search(requested))))
 
 
+def scope_problems(pr):
+    """Read gross GitHub totals. The advisory label count excludes some files."""
+    commits = pr.get('commits')
+    if not isinstance(commits, list) or not all(isinstance(item, dict) for item in commits):
+        return ['Cannot verify the PR commit list. Refresh the PR metadata.']
+    # The gate checks out the default branch. Never load a policy from the PR head.
+    policy = Path(__file__).resolve().parents[1] / 'skills/orbyn-workflow/scripts/pr_scope.py'
+    assess = runpy.run_path(str(policy))['assess']
+    try:
+        report = assess(pr.get('additions'), pr.get('deletions'), pr.get('changedFiles'), len(commits))
+    except ValueError as error:
+        return [f'Cannot verify PR size: {error}. Refresh the PR metadata.']
+    if not commits and any(report['totals'].values()):
+        return ['Cannot verify a changed PR with no commits. Refresh the PR metadata.']
+    if report['decision'] == 'ok':
+        return []
+    reasons = ', '.join(report['reasons'])
+    if report['decision'] == 'oversize':
+        return [f'Split this PR before review ({reasons}). No exception applies.']
+    body = COMMENT.sub('', pr.get('body') or '').partition('<!--')[0]
+    answers = []
+    for name in ('Atomic reason', 'Review plan'):
+        words = re.findall(r'\w+', (field(body, name) or '').casefold())
+        if len(words) < 3 or len(set(words) - EMPTY) < 2 or words in answers:
+            return [f'Split this PR ({reasons}). If inseparable, explain why and how to review it '
+                    'in "- Atomic reason:" and "- Review plan:" (distinct answers, at least three words each).']
+        answers.append(words)
+    return []
+
+
 def decide(pr):
     """Pure decision for one PR record: labels to set, and whether to request review."""
     author = pr.get('author', {}).get('login', '')
     bot = author.endswith('[bot]') or pr.get('author', {}).get('is_bot', False)
     if pr.get('isDraft'):
         return {'state': 'draft', 'problems': [], 'add': [], 'remove': [READY], 'request': False}
-    problems = [] if bot else check(pr.get('body'))
-    if problems:
-        return {'state': 'incomplete', 'problems': problems, 'add': [NEEDS], 'remove': [READY], 'request': False}
     labels = {label.get('name') for label in pr.get('labels', [])}
     agent = agent_requested(pr, bot, labels)
     marks = [AGENT] if agent else []
+    problems = [] if bot else check(pr.get('body'))
+    problems += scope_problems(pr)
+    if problems:
+        return {'state': 'incomplete', 'problems': problems, 'add': [NEEDS] + marks,
+                'remove': [READY], 'request': False}
     held = agent and REVIEWED not in labels  # the gate stays red, whatever CI says
     results = {c.get('name'): c.get('conclusion') for c in pr.get('statusCheckRollup', [])}
     failed = [name for name in REQUIRED_CHECKS if results.get(name) in {'FAILURE', 'CANCELLED', 'TIMED_OUT'}]
@@ -241,7 +275,8 @@ def find_number(sha):
 def apply(number, maintainer, action=''):
     repo = os.environ['GH_REPO']
     pr = json.loads(gh('pr', 'view', number, '--repo', repo, '--json',
-                       'author,body,isDraft,statusCheckRollup,reviewRequests,reviews,labels'))
+                       'author,body,isDraft,statusCheckRollup,reviewRequests,reviews,labels,'
+                       'additions,deletions,changedFiles,commits'))
     labels = {label['name'] for label in pr.get('labels', [])}
     if action == 'synchronize' and REVIEWED in labels:
         # New commits after a human review need a new human review.
@@ -271,7 +306,7 @@ def main():
     checking.add_argument('body_file')
     configuring = commands.add_parser('config-check', help='Warn about changed lint, format, type or test config')
     configuring.add_argument('--base', required=True)
-    sizing = commands.add_parser('size-check', help='Warn when a PR is over 500 non-generated lines or mixes 3+ areas')
+    sizing = commands.add_parser('size-check', help='Advisory label size and area warnings only')
     sizing.add_argument('--base', required=True)
     applying = commands.add_parser('apply', help='Label one PR and request review when it is ready')
     applying.add_argument('--pr', default='')
@@ -304,7 +339,7 @@ def main():
                 print(f'::warning::{message}' if annotate else f'warning: {message}')
             if not report['warnings']:
                 area_note = ', '.join(report['areas']) if report['areas'] else 'none'
-                print(f"PR size OK: {report['lines']} non-generated lines ({report['size']}), areas: {area_note}.")
+                print(f"Advisory label size: {report['lines']} non-generated lines ({report['size']}), areas: {area_note}.")
             return 0
         number = options.pr or find_number(options.sha)
         if not number:

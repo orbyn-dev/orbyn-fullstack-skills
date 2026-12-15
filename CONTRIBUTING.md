@@ -86,7 +86,7 @@ and report the limitation; do not copy shared policy into the target to mask it.
 6. Push your branch and open a PR to `orbyn-dev/orbyn-fullstack-skills:main`, with a
    [short](skills/unslop/references/short-by-default.md) description. The
    [PR gate](.github/workflows/pr-gate.yml) labels it `needs-disclosure` until the
-   description is complete. Once it is complete and CI is green, it is labelled
+   description and [scope](#scope-and-review) checks pass. Once CI is also green, it is labelled
    `ready-for-review` and the maintainer is asked to review. Incomplete PRs are not
    sent for review. Maintainers review routing, authority, portability, evidence and
    licensing. A green check is necessary evidence, not automatic merge approval.
@@ -105,7 +105,7 @@ and report the limitation; do not copy shared policy into the target to mask it.
    | `upstream adaptation` | Adds `incorporated_material` or files under `references/upstream/` |
    | `community`, `first contribution` | Author is not an owner, member or collaborator; first PR |
    | `built with: <tool>`, `human only` | From Tools under Agent disclosure: claude code, codex, cursor, copilot, gemini or other |
-   | `size: s`, `m`, `l`, `xl` | Under 100, 500, 2000 or more changed lines, without generated files |
+   | `size: s`, `m`, `l`, `xl` | Advisory only. Excludes generated files and tests in mixed PRs |
    | `eval run` | Touches what an executable eval case depends on |
    | `agent hand-off` | A draft with an "Open findings" section for a person to take over |
 
@@ -158,6 +158,24 @@ for secrets and redistribution rights before public submission. See
 other sessions' target work and active artifact paths.
 
 ## Scope and review
+
+Check each PR against its actual parent. For a stack, replace `origin/main` with
+the preceding branch. Omit `--head HEAD` to include tracked working changes.
+
+```sh
+python3 skills/orbyn-workflow/scripts/pr_scope.py --target . --base origin/main --head HEAD
+```
+
+The gate counts additions plus deletions, including tests and generated files.
+It checks every non-draft PR, including bot updates, using GitHub's totals.
+The `size-check` command and size labels are advisory only.
+
+- At **500 lines, 25 files or 10 commits**, split independent changes or stack
+  dependent ones. If splitting would break the change, fill both template lines
+  with distinct answers of at least three words each. Use `- Atomic reason:` to explain what breaks
+  and `- Review plan:` to give the reviewer a reading order.
+- At **2,000 lines, 100 files or 25 commits**, always split. Neither an explanation
+  nor a review label waives this limit.
 
 Good contributions improve a concrete engineering decision, behavior, useful
 resource or evidence boundary. Avoid generic prompt collections, unverifiable

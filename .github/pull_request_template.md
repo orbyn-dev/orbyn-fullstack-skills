@@ -8,6 +8,12 @@ fields below. See skills/unslop/references/short-by-default.md. -->
 - How to test, risk (low/medium/high) and how to undo: <!-- one line; usually "revert the squash commit" -->
 - Decision: <!-- none, reversible, or owner decision; see skills/orbyn-workflow/references/approval-policy.md#expedited-paths -->
 
+<!-- Remove these two lines for small PRs. Split at 500 changed lines, 25 files or
+10 commits. For inseparable changes only, give distinct answers
+of at least three words each. At 2,000 lines, 100 files or 25 commits, always split. -->
+- Atomic reason: <!-- What would break if split? -->
+- Review plan: <!-- Which files should a reviewer read first, and why? -->
+
 ## Agent disclosure
 
 <!-- Required and checked. From what actually ran. -->
