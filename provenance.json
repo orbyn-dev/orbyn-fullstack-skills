@@ -3687,6 +3687,13 @@
           "effort": "medium",
           "date": "2026-12-15",
           "scope": "Add desktop webview zero-giveaways checklist and dual-audience Human+Agent navigation rules in references/ux-rules.md, plus Zero-Legacy Sweep and Performance & Leak gate in references/redesign-contract.md."
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.3-astra (lead, worker, separate reviewer)",
+          "effort": "medium (lead and reviewer), low (worker)",
+          "date": "2026-12-15",
+          "scope": "Check chat continuity across streaming, navigation and reconnects."
         }
       ]
     },
@@ -7389,6 +7396,13 @@
           "effort": "medium",
           "date": "2026-12-14",
           "scope": "Add persona bug bash guidance in SKILL.md."
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.3-astra (lead, worker, separate reviewer)",
+          "effort": "medium (lead and reviewer), low (worker)",
+          "date": "2026-12-15",
+          "scope": "Check chat continuity across streaming, navigation and reconnects."
         }
       ],
       "reviewed_inspiration": [

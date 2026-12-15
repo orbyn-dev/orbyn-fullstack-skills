@@ -66,6 +66,13 @@ Keep a labelled submit button and native form semantics where applicable.
 
 ## Respect reading and focus intent
 
+Before redesigning a thread list, trace how people find a group, move keyboard
+focus, select a conversation and open it. Record what each key changes, which
+item stays selected when a group collapses and how a reader returns. Preserve
+the cues and controls for single versus multiple selection. Keep user-defined
+groups together when a thread changes status. Explain any intended changes. Check the result with the
+[conversation walkthrough](../../orbyn-webapp-testing/SKILL.md#conversation-walkthrough).
+
 Follow new content while the person is at the end. When they scroll up, preserve
 their reading position and offer a labelled jump-to-latest control. Preserve the
 visible anchor when older history is prepended or message heights change; use
