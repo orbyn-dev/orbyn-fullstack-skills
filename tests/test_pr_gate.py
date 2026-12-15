@@ -39,8 +39,13 @@ Agents had no owner for this.
 GREEN = [{'name': name, 'conclusion': 'SUCCESS'} for name in gate.REQUIRED_CHECKS]
 
 
+def commits(count):
+    return [{'oid': f'{n + 1:040x}'} for n in range(count)]
+
+
 def pr(body=GOOD, checks=GREEN, **extra):
-    return {'author': {'login': 'someone'}, 'body': body, 'isDraft': False, 'statusCheckRollup': checks, **extra}
+    return {'author': {'login': 'someone'}, 'body': body, 'isDraft': False, 'statusCheckRollup': checks,
+            'additions': 7, 'deletions': 3, 'changedFiles': 1, 'commits': commits(1), **extra}
 
 
 class CheckTests(unittest.TestCase):
@@ -162,6 +167,15 @@ class DecideTests(unittest.TestCase):
         self.assertIn(gate.READY, result['remove'])
         self.assertEqual(gate.decide({**agent, 'labels': [{'name': gate.REVIEWED}]})['state'], 'ready')
 
+    def test_scope_failure_preserves_the_agent_request_after_an_edit(self):
+        body = GOOD.replace('human (the maintainer, in chat)', 'agent: a peer session')
+        for record in (pr(body=body, changedFiles=25), pr(body=body, commits=None),
+                       pr(body=body.split('## Evidence')[0], additions=2000)):
+            blocked = gate.decide(record)
+            self.assertEqual((blocked['state'], blocked['request']), ('incomplete', False))
+            corrected = pr(labels=[{'name': name} for name in blocked['add']])
+            self.assertEqual(gate.decide(corrected)['state'], 'needs-human')
+
     def test_an_agent_label_outlives_editing_the_line_to_human(self):
         labelled = pr(labels=[{'name': gate.AGENT}])
         self.assertEqual(gate.decide(labelled)['state'], 'needs-human')
@@ -182,16 +196,44 @@ class DecideTests(unittest.TestCase):
         self.assertEqual(gate.decide(pr())['state'], 'ready')
 
 
+ATOMIC = '\n- Atomic reason: The parser and its fixtures must change together.\n- Review plan: Read the parser before the fixtures.\n'
+
+
 class ApplyTests(unittest.TestCase):
     def run_apply(self, record, maintainer='kinqsradio'):
         calls = []
         def fake(*args):
             calls.append(args)
+            if args[:2] == ('pr', 'view'):
+                self.assertTrue({'additions', 'deletions', 'changedFiles', 'commits'} <= set(args[-1].split(',')))
             return json.dumps(record) if args[:2] == ('pr', 'view') else ''
         with mock.patch.object(gate, 'gh', side_effect=fake), mock.patch.dict('os.environ', {'GH_REPO': 'o/r'}), \
                 mock.patch('builtins.print'):
             code = gate.apply('7', maintainer)
         return code, [c for c in calls if '--add-reviewer' in c]
+
+    def test_scope_blocks_before_ci_and_for_reviewed_bots(self):
+        for record in (pr(additions=497, checks=[]), pr(changedFiles=25),
+                       pr(commits=commits(10)), pr(additions=1997, body=GOOD + ATOMIC),
+                       pr(author={'login': 'update[bot]'}, labels=[{'name': gate.REVIEWED}],
+                          body=ATOMIC, commits=commits(25))):
+            self.assertEqual(self.run_apply(record), (1, []))
+            self.assertIn(gate.READY, gate.decide(record)['remove'])
+        self.assertEqual(gate.decide(pr(changedFiles=25, body=GOOD + ATOMIC))['state'], 'ready')
+
+    def test_hidden_or_placeholder_justification_cannot_pass(self):
+        for text in ('<!--' + ATOMIC + '-->', '- Atomic reason: none\n- Review plan: see below',
+                     ATOMIC.replace('Read the parser before the fixtures.', 'TODO TODO TODO'),
+                     '- Atomic reason: Same text here\n- Review plan: same text here.',
+                     ATOMIC.split('- Review plan')[0], '- Atomic reason: ...\n- Review plan: TODO'):
+            self.assertEqual(self.run_apply(pr(changedFiles=25, body=GOOD + '\n' + text)), (1, []))
+
+    def test_missing_or_invalid_totals_fail_closed(self):
+        missing = pr()
+        del missing['changedFiles']
+        for record in (missing, pr(additions=True), pr(deletions=-1), pr(commits='abc'), pr(commits=None), pr(commits=[])):
+            self.assertEqual(self.run_apply(record), (1, []))
+        self.assertEqual(self.run_apply(pr(isDraft=True, commits=None)), (0, []))
 
     def test_a_ready_pr_requests_the_maintainer_once(self):
         self.assertEqual(self.run_apply(pr())[1][0][-1], 'kinqsradio')
@@ -405,7 +447,7 @@ class SizeCheckTests(unittest.TestCase):
             git('commit', '-q', '-m', 'small')
             run = self._run_size_check(tmp)
             self.assertEqual(run.returncode, 0, run.stderr)
-            self.assertIn('PR size OK:', run.stdout)
+            self.assertIn('Advisory label size:', run.stdout)
             self.assertNotIn('warning:', run.stdout.lower())
 
     def test_generated_files_are_excluded_from_line_count(self):
@@ -491,7 +533,7 @@ class SizeCheckTests(unittest.TestCase):
             git('commit', '-q', '-m', 'mixed code and tests')
             run = self._run_size_check(tmp)
             self.assertEqual(run.returncode, 0, run.stderr)
-            self.assertIn('PR size OK: 50 non-generated lines (size: s)', run.stdout)
+            self.assertIn('Advisory label size: 50 non-generated lines (size: s)', run.stdout)
             self.assertNotIn('warning:', run.stdout.lower())
 
     def test_test_only_pr_counts_test_lines_normally(self):
