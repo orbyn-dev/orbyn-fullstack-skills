@@ -3,6 +3,25 @@
 Use these rules on a long task or an autonomous window. They keep effort proportional
 to the work; they never lower a required gate, a human approval or the evidence bar.
 
+## Choose checks by impact
+
+Choose [checks by impact](../../orbyn-ci-design/references/change-scope.md)
+before running tests. Respect required checks and explicit exclusions.
+
+- During iteration, run the smallest check that can expose the failure. For
+  a PR, follow the full diff through direct and transitive consumers. Include
+  affected journeys for UI changes and benchmarks for changed hot paths.
+- Run the full regression suite before merging high-risk changes such as
+  authorization or destructive migrations, or when impact cannot be bounded.
+  Include risk-specific checks such as denied access or migration recovery.
+  If evidence is unavailable, report the gap before recommending merge.
+- Compare each stack layer with its immediate parent. After retargeting or
+  changing a parent, reassess the combined candidate against its destination.
+  A passing child check alone cannot establish integration.
+- On the default branch run the full regression suite. Schedule expensive
+  compatibility, endurance and end-to-end coverage overnight when appropriate.
+  Bring affected checks forward whenever the PR depends on their results.
+
 ## Verify once at the head
 
 Check the finished artifact against the task's completion criteria at the head that
