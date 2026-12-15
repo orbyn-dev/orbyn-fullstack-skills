@@ -137,6 +137,11 @@ Where nothing narrower applies, use this default:
   still-required results.
   Delete it only when no such check would be lost: it checks only internals or
   removed behavior, or another test keeps those checks.
+  Review execution separately. Trace affected consumers, including indirect
+  ones. If an existing check covers a missed consumer, request that run first.
+  Tie expensive optional checks to a concrete risk. A changed sort inside a
+  render loop merits a representative large-list benchmark even when the UI
+  looks identical. A label edit alone rarely does. Preserve required checks.
   **Reviewer burden of proof for test requests:** when asking an author to add
   a test, name the realistic future regression and why existing types, lint, and
   tests miss it — do not demand permanent tests for exotic edges,

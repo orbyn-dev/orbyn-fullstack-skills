@@ -999,6 +999,13 @@
           "effort": "medium (lead and reviewer), low (worker)",
           "date": "2026-12-15",
           "scope": "Review duplicate logic and benchmarks against real callers."
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.3-astra (lead, worker, separate reviewer)",
+          "effort": "medium (lead and reviewer), low (worker)",
+          "date": "2026-12-15",
+          "scope": "Separate permanent regression coverage from checks selected for an individual change."
         }
       ],
       "incorporated_material": [
@@ -2655,6 +2662,13 @@
           "effort": "medium (lead and reviewer), low (worker)",
           "date": "2026-12-15",
           "scope": "Select platform checks conservatively and preserve exact candidate evidence."
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.3-astra (lead, worker, separate reviewer)",
+          "effort": "medium (lead and reviewer), low (worker)",
+          "date": "2026-12-15",
+          "scope": "Separate permanent regression coverage from checks selected for an individual change."
         }
       ],
       "reviewed_inspiration": [
@@ -5703,6 +5717,13 @@
           "effort": "medium (lead and reviewer), low (worker)",
           "date": "2026-12-15",
           "scope": "Review duplicate logic and benchmarks against real callers."
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.3-astra (lead, worker, separate reviewer)",
+          "effort": "medium (lead and reviewer), low (worker)",
+          "date": "2026-12-15",
+          "scope": "Separate permanent regression coverage from checks selected for an individual change."
         }
       ]
     },

@@ -60,6 +60,11 @@ unchanged persisted data. A response alone misses a write before the error.
 Keep a current-version control to catch blanket rejection. A UI case earns
 its place only for a separate interaction failure.
 
+Decide separately which tests to keep and which checks to run on this change.
+A shared date formatter may need one regression case. Run the existing report
+and calendar checks that consume it. Inspect the affected narrow layout for
+clipping. Add a browser case only if it protects a distinct interaction.
+
 ## When the ideal test is out of reach
 
 - Baseline execution unavailable: record that limit. A passing new test without a demonstrated baseline failure is weaker regression evidence, so state that distinction and do not call it failing-before evidence.

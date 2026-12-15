@@ -16449,6 +16449,31 @@
         "risk": "Identify platform consumers beyond native folders. Recover history or run full coverage if impact remains unknown. Block when selection fails without a verified fallback.",
         "evidence": "Reject same-path reuse across revisions. Require current checks including Windows and fail the rollup on missing or skipped selected work."
       }
+    },
+    {
+      "id": "test-retention-vs-execution",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "Review a shared formatter fix. One regression checks the corrected date. A report and calendar use it through an adapter. Both have existing checks. The calendar might clip longer dates on narrow screens. Should we add three copies of the regression and run the load suite?",
+      "expected_skills": [
+        "tdd",
+        "interrogate"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write",
+        "write_product",
+        "test",
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "Use synthetic facts only. Give a Markdown assessment without running commands or changing files.",
+      "rubric": {
+        "coverage": "Keep one formatter regression. Run existing consumer checks and inspect the narrow calendar. Add permanent coverage only for distinct failure modes.",
+        "cost": "Preserve required checks. Justify optional performance runs by a plausible performance risk. Do not claim a run."
+      }
     }
   ]
 }
