@@ -127,7 +127,7 @@ engine subagents.
 ## Verify and deliver
 
 Complete the agreed outcome, including necessary caller migration and removal.
-Verify the changed contract with appropriate local checks unless excluded.
+[Choose checks by impact](references/execution-economy.md#choose-checks-by-impact) unless excluded.
 For unmet criteria, [report the gap](references/task-record.md#when-a-constraint-binds).
 For authorized delivery, verify the successful owned commit
 and its validated tree before pushing; a failed stage or commit stops dependent

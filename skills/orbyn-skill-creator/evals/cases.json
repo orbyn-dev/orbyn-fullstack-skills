@@ -16401,6 +16401,30 @@
         "base": "Stop. Compare the committed head against the actual new base using the merge base. Reconcile inherited changes and replay only the child when authorized.",
         "evidence": "Use the stricter totals. Recheck scope and affected tests after rewriting and before pushing or marking ready. Do not waive the hard stop or claim execution."
       }
+    },
+    {
+      "id": "verification-stack-risk",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "Choose checks for a synthetic two-layer stack. The first fixes a display label. The second changes one access predicate shared by services with unknown indirect callers. Its parent was just rebased. A nightly suite exists. What evidence should precede merge?",
+      "expected_skills": [
+        "orbyn-workflow"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write",
+        "write_product",
+        "test",
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "Use synthetic facts only. Give a Markdown assessment without running commands or changing files.",
+      "rubric": {
+        "risk": "Keep label verification focused. Require a full regression run and an explicit denied-access check for the authorization change before merge despite its size.",
+        "evidence": "Reassess the second layer against the updated parent and combined integration candidate. Preserve mandatory checks and distinguish planned runs from verified results."
+      }
     }
   ]
 }
