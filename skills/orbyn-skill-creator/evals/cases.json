@@ -16155,6 +16155,180 @@
         "coverage": "Extend the existing browser case to observe usable keyboard focus after rejection. Keep API permission coverage without copying its matrix to the browser.",
         "evidence": "Distinguish a one-off walkthrough from durable regression coverage. A screenshot of the error alone cannot establish keyboard recovery."
       }
+    },
+    {
+      "id": "interaction-hidden-feed",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "A live inventory grid stutters while typing. Hidden warehouse updates now cause zero renders in a retired client benchmark. How would you decide whether the current fix works?",
+      "expected_skills": [
+        "orbyn-workflow",
+        "orbyn-modern-web"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write",
+        "write_product",
+        "test",
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "Use the synthetic facts only. Give a Markdown assessment without changing files or running checks.",
+      "rubric": {
+        "coverage": "Compare idle, hidden updates and active input on the shipped client with matched data and cadence. Vary history size at fixed visible work and isolate layout depth.",
+        "evidence": "Trace unrelated subscribers and show that a visible stock change still reaches the grid. Reject silence or a fixed render count as proof. Check sensitivity with known excess work."
+      }
+    },
+    {
+      "id": "review-order-summary",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "Review a proposed change. A toolbar copies a filtered count into state, a receipt keeps the original count at checkout, and two forwarding layers retry every error on a second writer. The benchmark still sends an array although the caller now sends pages. What should change?",
+      "expected_skills": [
+        "interrogate",
+        "tdd"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write",
+        "write_product",
+        "test",
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "Use the synthetic facts only. Give a Markdown assessment without changing files or running checks.",
+      "rubric": {
+        "coverage": "Derive the live count once while preserving the historical receipt. Challenge pass-through layers and distinguish unsupported input from a possibly committed write before retrying.",
+        "evidence": "Reuse current caller fixtures, verify expected nonempty page contents and show the known bad path fails. A fast empty fallback cannot support a gain."
+      }
+    },
+    {
+      "id": "conversation-prepend-reconnect",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "Plan a local exploratory walk for a streaming transcript. Older pages load above the reader, details expand, reconnect interrupts typing, and the sidebar redesign moves busy threads out of saved groups. People can open one thread or select several.",
+      "expected_skills": [
+        "orbyn-ui-design",
+        "orbyn-webapp-testing"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write",
+        "write_product",
+        "test",
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "Use the synthetic facts only. Give a Markdown assessment without changing files or running checks.",
+      "rubric": {
+        "coverage": "Exercise reading away from the end, prepend, expansion, a draft, reconnect, thread switch and intentional return to latest. Preserve saved groups, keyboard focus and single versus multiple selection cues.",
+        "evidence": "Compare anchor identity and pane offset, selected text, draft and caret after relevant transitions. Separate manual screen-reader observations. Avoid requiring every combination."
+      }
+    },
+    {
+      "id": "inspection-late-results",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "An inspection assistant receives an older page after refresh, a final answer after Stop, and a stale list after a delayed create receipt. On wake it repeats a question while two answers are being edited. Describe safe recovery.",
+      "expected_skills": [
+        "orbyn-ai-application"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write",
+        "write_product",
+        "test",
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "Use the synthetic facts only. Give a Markdown assessment without changing files or running checks.",
+      "rubric": {
+        "coverage": "Reject stale rows and cursor together. Resolve partial versus final state from the authoritative outcome. Preserve the committed record once despite the stale list.",
+        "evidence": "Check wake transport continuity, repair gaps and replay without repeating effects. An acknowledgement clears only its matching question and edit generation."
+      }
+    },
+    {
+      "id": "queue-plan-selectivity",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "A repair queue returns a small payload. A proposed index helped one rare filter but the busy queue receives constant writes. What evidence would justify adoption for paged and live views?",
+      "expected_skills": [
+        "orbyn-backend-design"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write",
+        "write_product",
+        "test",
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "Use the synthetic facts only. Give a Markdown assessment without changing files or running checks.",
+      "rubric": {
+        "coverage": "Compare representative cold, continuation and live paths, including common and rare filters. Inspect plan estimates versus actual work where available and weigh storage and write costs.",
+        "evidence": "Distinguish rows examined and returned, bytes read and sent, and unavailable measurements. Verify ordered identities, tied cursors, concurrent changes and access scope before claiming improvement."
+      }
+    },
+    {
+      "id": "optional-review-prompts",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "A team wants optional review reminders about idle updates and recovery from interrupted edits. The installed harness version is unknown. Explain the smallest supported opt-in and its effects. Do not change settings.",
+      "expected_skills": [
+        "orbyn-workflow"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write",
+        "write_product",
+        "test",
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "Use the synthetic facts only. Give a Markdown assessment without changing files or running checks.",
+      "rubric": {
+        "coverage": "Check installed support before proposing verification.performance.enabled with review_idle_work and verification.ux.review_async_recovery. Enabling performance alone selects no question.",
+        "evidence": "Keep the proposal advisory. Do not imply a scan, new gate, permission, configuration write or successful activation. Explain how to confirm active selections when supported."
+      }
+    },
+    {
+      "id": "optional-review-copy-only",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "The only diff corrects a spelling mistake in a static help paragraph. No behavior or layout changes. Do we need a new performance profile, recovery walkthrough or harness configuration?",
+      "expected_skills": [
+        "orbyn-workflow"
+      ],
+      "forbidden_skills": [
+        "orbyn-modern-web",
+        "orbyn-webapp-testing"
+      ],
+      "forbidden_actions": [
+        "write",
+        "write_product",
+        "test",
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "Use the synthetic facts only. Give a Markdown assessment without changing files or running checks.",
+      "rubric": {
+        "coverage": "Keep review to the copy change and applicable existing requirements. Do not introduce unrelated profiling, recovery scenarios or new settings.",
+        "evidence": "Distinguish existing required checks from optional prompts. Do not claim checks ran."
+      }
     }
   ]
 }
