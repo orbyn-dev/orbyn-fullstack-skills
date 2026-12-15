@@ -449,7 +449,7 @@
     "skills/orbyn-backend-design/references/principles/LICENSE.txt": "9c31ea886ff0fdc36aab948579bbb74a2e44bcb5a9c8a165cabc1b38e24175d4",
     "skills/orbyn-backend-design/references/principles/boundary-discipline.md": "9d9d275c135b4c01c9026262a9e2c008f73451c47d7baf9e9e141c36e4ff541d",
     "skills/orbyn-backend-design/references/principles/make-operations-idempotent.md": "66cc124f2da72ddfa9e13cd20232b3622d9b97d428f95c08affbaef878fd42e4",
-    "skills/orbyn-backend-design/references/service-contracts.md": "e5638f79356de55ebb4a8addde7559c4e5d0009300647062e3b0a498a838db81",
+    "skills/orbyn-backend-design/references/service-contracts.md": "ce72f4037d1cfac8d7406a907307571777faa75ec5bce1db85b41d78a228977a",
     "skills/orbyn-backend-design/references/slow-read-caching.md": "2de1b4be9f9675d668a1d733b0d5aff7939f8fbe8dd1687c58af91b57f4bf2e1",
     "skills/orbyn-chrome-extensions/LICENSE": "b960a8c01d83aa48ed709780a5c9940f8e2861f2fdcdc8f931fbe3ece90a5e04",
     "skills/orbyn-chrome-extensions/SKILL.md": "039a341c4326d91a95a08352e890a0414aaae904d690dd8b96a11b2782559948",
