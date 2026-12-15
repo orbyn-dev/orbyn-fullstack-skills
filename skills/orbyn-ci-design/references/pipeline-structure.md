@@ -136,6 +136,13 @@ Measure first: the slowest step, and how long a PR waits to turn green. Then:
   before running checks so live edits never corrupt an in-flight build; split runs
   into a **fast per-slice loop** (format + lint + targeted tests) and a **full
   milestone gate** (full workspace `--no-fail-fast` + doc/integration tests).
+- **Make manual verification selective.** Where supported, offer affected and
+  full modes using the same selector as automatic runs. Keep mandatory jobs
+  in both modes and widen on uncertain impact. Show the resolved candidate,
+  selected jobs and reason so operators can [avoid duplicate dispatches](../../orbyn-workflow/playbooks/pr-iteration.md#before-manual-ci-dispatch).
+  Compare queue time, time to first actionable result and runner minutes per
+  candidate, including superseded and repeated runs. Investigate expensive
+  repeats without imposing a fixed run quota.
 - **Never retry a failure into green.** A rerun is only for a named infrastructure
   failure outside the code (a download or registry 5xx, a network timeout), after the
   run finishes, with the cause in the PR. A crash or timeout inside a real test is a
