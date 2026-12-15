@@ -5,6 +5,8 @@ change through CI. Local review, pushes, comments, thread resolution and merge
 are separate effects: inherit the user's actual delivery scope. Do not request
 approval for each routine correction already covered by that scope.
 
+Before triggering CI yourself, [check for an existing run](#before-manual-ci-dispatch).
+
 ## Read the current candidate
 
 Use [publication guidance](../references/contribution-publication.md) when updating
@@ -97,6 +99,29 @@ appropriate. Closing a PR, publishing a reply, changing functionality or opening
 replacement PR still needs its own applicable authority; value rejection alone
 supplies none.
 
+## Before manual CI dispatch
+
+1. Confirm authority and who owns the run. Inspect the live workflow, automatic
+   triggers, available inputs and retry options. Check whether a push, queue or
+   another operator already supplies the evidence. A missing status alone is
+   no reason to dispatch.
+2. Compare the workflow revision, event, exact head and base (or merge result),
+   inputs, environment and selected jobs. Follow an equivalent queued or active
+   run and use a valid success. Recheck just before dispatch. If run visibility
+   is incomplete, resolve it or report the gap instead of guessing.
+3. Batch known fixes and check them locally before sending the next candidate.
+   Avoid overlapping full runs on obsolete revisions. Coordinate with the owner
+   or wait for the current run to finish. Never cancel someone else's work
+   merely to free capacity.
+4. Select [affected checks](../../orbyn-ci-design/references/change-scope.md)
+   where supported. If only a full run is available, use it for required,
+   high-risk or uncertain coverage. Defer optional full runs to a stable
+   integration candidate. Confirm the dispatched run actually tests that revision.
+5. Record why another run is needed and what changed. For a completed failure
+   on unchanged inputs, retry only the failed jobs and necessary dependents after
+   identifying a transient infrastructure cause. If partial retry is unavailable,
+   justify any full replay under the same scope rules. Fix code failures first.
+
 ## Establish the CI gate
 
 Use the target's required checks/rules and
@@ -122,9 +147,9 @@ the required rules, report that limit; absence of visible checks is not proof of
 merge readiness. Source tests, hosted CI, rendered/native evidence and deployment
 remain distinct claims.
 
-Read each check by name at the current head, latest run first. A check can keep an
+Compare equivalent runs for each check at the current candidate, latest first. A check can keep an
 older failed run in the rollup after a newer run of the same name passed; the latest
-run on the head is the result, and a list of every run's conclusion overstates the
+equivalent run is the result, and a list of every run's conclusion overstates the
 failures. Re-running a failed workflow replays its original event, so a check that
 reads the PR title or body re-reads the old text: after editing them, trigger a fresh
 event (edit the PR again or push) instead of re-running. Synthetic example: a title
