@@ -29,6 +29,11 @@ will be delivered. Inspect the command, selected cases and result before reusing
 a worker's evidence. A handoff alone does not justify repeating an expensive run.
 Repeat when required (including independent verification), when the candidate,
 inputs, environment or result changes, or when evidence is missing or incomplete.
+For a PR, match the tested head and base (or exact integrated candidate),
+command, selection, fixtures, dependencies and environment. A new base can
+change behavior even when the feature branch is untouched. Recompute impact
+and rerun affected checks after a retarget. Never transfer a required status
+between heads or count skipped or empty runs as passing evidence.
 During iteration, run affected checks and reserve broad optional runs for integration.
 When verifying a busy worktree or offloading heavy checks while edits continue, follow
 [isolated-snapshot 2-tier verification](../../orbyn-ci-design/references/pipeline-structure.md#make-it-fast).

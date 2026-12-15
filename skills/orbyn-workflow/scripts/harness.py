@@ -1135,6 +1135,11 @@ def render_text(result, explain):
         lines.append(f'    rule: {RULES["verification.test_layer"]}')
     proportional = result['verification']['proportional']
     lines.append(f'  proportional: {proportional["value"]}   [{proportional["source"]}]')
+    if proportional['value']:
+        lines.append('    Check affected consumers. Run the full suite before merge for high or unknown risk.')
+    else:
+        lines.append('    Follow the project verification strategy.')
+    lines.append('    Keep required checks. Reuse passing evidence only for the same candidate and inputs.')
     lines.append('  review_thresholds (advisory only)')
     for key, item in result['verification']['review_thresholds'].items():
         lines.append(f'    {key}: {item["value"]}   [{item["source"]}]')

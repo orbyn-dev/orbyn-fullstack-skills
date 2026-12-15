@@ -388,6 +388,16 @@ class TrustBoundary(HarnessCase):
         policy = result['verification']
         self.assertEqual(policy['required_checks']['value'], ['make test'])
         self.assertFalse(policy['proportional']['value'])
+        args = ('resolve', '--target', str(self.target), '--workspace', str(self.workspace),
+                '--host', 'portable', '--no-probe')
+        project = self.run_tool(*args).stdout
+        self.assertIn('Follow the project verification strategy', project)
+        self.assertNotIn('Run the full suite', project)
+        enabled = self.run_tool(*args, '--set', 'verification.proportional=true').stdout
+        self.assertIn('Run the full suite before merge for high or unknown risk', enabled)
+        for report in (project, enabled):
+            self.assertIn('make test', report)
+            self.assertIn('same candidate and inputs', report)
         thresholds = policy['review_thresholds']
         for key, value, source in [('new_test_cases', 3, 'target file'), ('test_line_ratio', .25, 'user instruction'),
                                    ('new_browser_journeys', 2, 'library default')]:
