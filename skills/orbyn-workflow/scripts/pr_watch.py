@@ -20,7 +20,7 @@ Readiness (`ready=` on every event line, plus a `ready` event once per head and 
 yes = mergeStateStatus CLEAN (or HAS_HOOKS/UNSTABLE with every required check passed) and the person may merge;
 owner = BLOCKED only by the approval GitHub will not let an admin give their own PR (required checks passed, no
 conflict, REVIEW_REQUIRED, no unresolved threads, role admin, author is the person); no = anything else, and always
-for a PR labelled agent-requested without human-reviewed.
+for a PR labelled agent-requested without human-reviewed or a library PR labelled needs-disclosure.
 The helper never merges. `owner` is a decision for the person, never an automatic admin merge.
 
 Event line: `<kind> #<n> <sha> <detail> authority=yes|no ready=yes|owner|no state=<mergeStateStatus>`. Kinds:
@@ -251,7 +251,9 @@ def readiness(record, ci, ctx):
     """yes, owner or no. See the module docstring; the helper only reports, it never merges."""
     labels = set(record.get('labels', []))
     if 'agent-requested' in labels and 'human-reviewed' not in labels:
-        return 'no'  # an agent asked for it: only a human reviews and merges it
+        return 'no'
+    if 'needs-disclosure' in labels and ctx.get('repo', '').lower() == 'orbyn-dev/orbyn-fullstack-skills':
+        return 'no'
     authority = ctx['authority']
     if authority['can_merge'] and (record['merge_state'] == 'CLEAN' or (
             record['merge_state'] in ('HAS_HOOKS', 'UNSTABLE') and ci['verdict'] == 'passed')):
@@ -266,7 +268,7 @@ def readiness(record, ci, ctx):
 def compare(previous, records, ctx):
     """Pure: saved state (None for the first run) + current records -> (events, new state).
 
-    ctx: now (seconds), authority ({'can_merge', 'role'}), login, required ({base: names}), no_ci_after.
+    ctx: repo, now (seconds), authority ({'can_merge', 'role'}), login, required ({base: names}), no_ci_after.
     The first run only records a baseline, so it returns no events. A PR missing from the records is reported as
     closed and dropped from the state."""
     old = (previous or {}).get('prs', {})
@@ -392,7 +394,7 @@ def cmd_scope(args, **_):
     authority = merge_authority(repo, login)
     records = owned_records(fetch_nodes(repo), login)
     rules = required_by_base(repo, records, {})
-    ctx = {'now': time.time(), 'authority': authority, 'login': login, 'no_ci_after': 600,
+    ctx = {'repo': repo, 'now': time.time(), 'authority': authority, 'login': login, 'no_ci_after': 600,
            'required': {base: set(info['required']) for base, info in rules.items()}}
     ready = {r['number']: readiness(r, ci_status(r, ctx['required'].get(r['base']) or ()), ctx) for r in records}
     if args.json:
@@ -430,7 +432,7 @@ def cmd_wait(args, sleep=time.sleep, clock=time.monotonic, wall=time.time):
             print(f'pr_watch: #{args.pr} is not an open PR owned by {login}', file=sys.stderr)
             return GH_ERROR
         required_by_base(repo, records, rules)
-        ctx = {'now': wall(), 'authority': authority, 'login': login, 'no_ci_after': args.no_ci_after,
+        ctx = {'repo': repo, 'now': wall(), 'authority': authority, 'login': login, 'no_ci_after': args.no_ci_after,
                'required': {base: set(info['required']) for base, info in rules.items()}}
         scoped = records if args.pr is None else [r for r in records if r['number'] == args.pr]
         before = previous

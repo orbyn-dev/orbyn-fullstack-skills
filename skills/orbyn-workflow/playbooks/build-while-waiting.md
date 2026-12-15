@@ -47,9 +47,8 @@ reviews N+1 before N+1's PR opens.
 - When N merges (often as a squash), or N's head changes after the cut, rebase or
   retarget the child and repeat its affected checks
   ([dependent stacks](pr-iteration.md#dependent-stacks-and-current-context)).
-- Defaults: a stack at most **2** PRs deep and at most **3** open PRs per lead. The
-  user or the owner's project policy may change them; a target repository's
-  committed file may only lower them. Past either limit, land before starting more.
+- Follow the [PR budget](opening-a-pr.md#keep-prs-small-and-open-drafts-early).
+  Queue work at explicit project or host limits. Keep each slice separate.
 
 ## Overlap stops
 
@@ -62,8 +61,8 @@ Wait for N, or serialize, when:
   unless separated first;
 - the default branch is red, so a new tree would start from a broken base;
 - N's review could change a design or contract N+1 builds on;
-- the open-PR or stack limit is reached; in `isolated` a second build is already
-  running; in `parallel`, `max_active` is reached.
+- a project or host limit is reached, a second build is already running in
+  `isolated`, or `parallel` has reached `max_active`.
 
 ## Shorter waits
 

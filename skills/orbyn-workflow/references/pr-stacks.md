@@ -8,16 +8,13 @@ merged yet; independent work goes in its own PR from the trunk instead
 
 ## Design the layers
 
-- One concern per layer, ordered by dependency: shared types and schema lowest, the
-  code that uses them above, tests with the layer they test. A layer depends only on
-  its own branch or lower ones, builds and passes its checks on its own, and stays
-  under `500` non-generated changed lines (`size: s` or `size: m`; see
-  [keep PRs small and open drafts early](../playbooks/opening-a-pr.md#keep-prs-small-and-open-drafts-early)).
-- A stack at most two PRs deep by default, within the lead's open-PR limit
-  ([stack limits](../playbooks/build-while-waiting.md#stack-only-what-depends-on-n)).
-  Never open a 5–10 PR chain all at once: keep at most 2 stacked PRs open and wait
-  for the bottom layer to merge before opening layer 3 (schema, then API, then
-  UI), unless the user explicitly raises the limit.
+- Each layer builds and passes its checks independently against its immediate
+  parent. Apply the [PR budget](../playbooks/opening-a-pr.md#keep-prs-small-and-open-drafts-early)
+  to every layer. There is no default limit on stack depth or open PR count.
+- Synthetic Rust example. Move a parser module and preserve its public exports.
+  Next add a compatible parsing API, then migrate callers in buildable groups,
+  then remove the old API. Change invalid-input behavior separately with its
+  regression test and docs. Keep the mechanical move free of behavior changes.
 - Stacks are linear. Two pieces that both depend on the same base but not on each
   other are two stacks, or one waits.
 - Two PRs that edit the same line or table row of a shared file depend on each other
@@ -34,11 +31,11 @@ one linear stack:
 
 - **Independent sub-issues** (no open `blocked by` dependencies and no shared-file
   conflicts): cut each branch directly from the trunk (`main`) and run parallel PRs
-  within open-PR limits. Unnecessary stacking causes cascading rebases,
+  within host capacity. Unnecessary stacking causes cascading rebases,
   update-branch cycles, and repeated CI runs whenever a lower PR changes.
 - **Dependent sub-issues** (`B` is `blocked by` unmerged `A`): wait for `A` to
   merge, or stack `B` on `A` only when `B` genuinely needs `A`'s unmerged code
-  (within the default 2-PR depth limit and shared-file rules above).
+  and follow the shared-file rules above.
 
 ## Choose the mechanism
 
@@ -60,9 +57,8 @@ one linear stack:
    branch. `--update-refs` skips a branch checked out in another worktree: rebase
    that one in its own worktree, bottom-up.
 3. **From a fork, neither works,** because a PR's base must be a branch in the
-   upstream repository. Wait for the base PR, or open the dependent PR against the
-   trunk as a draft that says it depends on the base PR; it carries the base PR's
-   commits until that PR lands, then rebase it.
+   upstream repository. Keep dependent layers local until their parent lands,
+   then replay only the child's changes onto trunk and remeasure before opening.
 
 ## Authority
 
@@ -71,9 +67,10 @@ one linear stack:
   same PR authority as opening one PR.
 - **Native stacks: merging a layer merges every unmerged layer below it.** Check that
   authority covers every PR that would land. A request to merge one PR at a time does
-  not authorize merging an upper PR together with its lower layers. In this skill
-  library, no PR an agent asked for may be merged by an agent, so a stack containing
-  one waits for a human. Follow the native merge procedure below.
+  not authorize merging an upper PR together with its lower layers. Apply the
+  [library's agent-requested PR rule](../playbooks/opening-a-pr.md#changes-an-agent-asked-for-this-skill-library-only)
+  to each affected layer. Require human review, green checks on the current head
+  and explicit human instruction in chat. Use a pinned merge without bypass.
 - **Plain Git: merging an upper PR merges it into the branch below,** not the trunk;
   that is not delivery.
 - Stack merges are asynchronous, and with a merge queue they queue: read back the
@@ -129,6 +126,10 @@ GitHub references, observed 2026-11-14: [async merge](https://docs.github.com/en
   `git rebase --update-refs --onto <trunk> <old parent head SHA>` (the SHA recorded
   when the child was cut), push with `--force-with-lease`, then retarget the child
   PR's base to the trunk within your authority.
+- After any parent update or retarget, remeasure each affected layer against
+  its actual base. If ancestor changes reappear, stop and replay only the
+  layer's commits before continuing. Never squash children into the parent
+  to clear the queue.
 - Either way, require fresh-head CI for every changed head, even when its tree is
   identical; earlier head results cannot gate the new head. Compare contents after
   a rewrite and seek review of unexpected changes. Equal trees do not preserve all

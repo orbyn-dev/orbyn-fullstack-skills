@@ -37,14 +37,10 @@ with a name behind it) and what unblocks it. "Waiting" is not an owner. A PR wit
 green checks and no reviewer is reviewer action, not author action. A PR with no
 named owner is the steward's first fix.
 
-**3. Keep work in progress bounded.** Respect the open-PR and stack limits in
-[build while waiting](build-while-waiting.md#stack-only-what-depends-on-n) (the
-defaults are at most 3 open PRs per lead and a stack at most 2 deep; the user or
-the owner's project policy may change them; a committed target file may only
-lower them). Land or close before starting more. Prefer small, reviewable
-batches: a batch is a group a reviewer can understand in one sitting, not a fixed
-line count. Split a PR that mixes unrelated changes; combine fragments that no
-reviewer can judge alone.
+**3. Keep the queue reviewable.** Apply the [PR budget](opening-a-pr.md#keep-prs-small-and-open-drafts-early)
+to each layer. Schedule independent work and dependencies under
+[build while waiting](build-while-waiting.md#stack-only-what-depends-on-n).
+When capacity runs out, queue the remaining slices separately.
 
 **4. Protect review latency.** Track the time from ready-for-review to the first
 substantive review, and from approval to landing. A substantive review examined

@@ -302,6 +302,13 @@ class ReadinessTests(unittest.TestCase):
         self.assertEqual(self.ready(clean), 'no')
         clean['labels']['nodes'].append({'name': 'human-reviewed'})
         self.assertEqual(self.ready(clean), 'yes')
+        for candidate, expected in ((clean, 'yes'), (self.owner_node(), 'owner')):
+            candidate.setdefault('labels', {'nodes': []})['nodes'].append({'name': 'needs-disclosure'})
+            record, ci, context = self.parts(candidate)
+            context['repo'] = 'orbyn-dev/orbyn-fullstack-skills'
+            self.assertEqual(pw.readiness(record, ci, context), 'no')
+            context['repo'] = 'example/consumer'
+            self.assertEqual(pw.readiness(record, ci, context), expected)
 
     def owner_node(self, **kw):
         args = dict(merge_state='BLOCKED', decision='REVIEW_REQUIRED', checks=self.CHECKS)
