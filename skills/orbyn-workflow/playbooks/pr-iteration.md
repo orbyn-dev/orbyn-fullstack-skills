@@ -113,10 +113,11 @@ supplies none.
    Avoid overlapping full runs on obsolete revisions. Coordinate with the owner
    or wait for the current run to finish. Never cancel someone else's work
    merely to free capacity.
-4. Select [affected checks](../../orbyn-ci-design/references/change-scope.md)
-   where supported. If only a full run is available, use it for required,
-   high-risk or uncertain coverage. Defer optional full runs to a stable
-   integration candidate. Confirm the dispatched run actually tests that revision.
+4. Require full regression before merging high-risk or unbounded changes,
+   even when both modes are available. Reserve [affected checks](../../orbyn-ci-design/references/change-scope.md)
+   alone for bounded, lower-risk changes. Preserve every required check. If only
+   full runs can supply required evidence, use one. Defer optional full runs to
+   a stable integration candidate. Confirm the run tests the intended revision.
 5. Record why another run is needed and what changed. For a completed failure
    on unchanged inputs, retry only the failed jobs and necessary dependents after
    identifying a transient infrastructure cause. If partial retry is unavailable,

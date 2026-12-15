@@ -16503,7 +16503,7 @@
       "id": "manual-ci-dispatch",
       "kind": "outcome",
       "split": "development",
-      "prompt": "A push queued full CI for the current head and base. A teammate owns that run. A green run has different inputs. Two fixes are pending. The manual trigger only runs everything. Later a required job fails on a registry outage with failed-job retry available. What should we trigger and when?",
+      "prompt": "A push queued full CI for the current head and base. A teammate owns that run. A green run has different inputs. Two fixes are pending. The manual trigger only runs everything. Later a required job fails on a registry outage with failed-job retry available. What should we trigger and when? Separately, an authorization change has both affected and full modes available. Which must pass before merge?",
       "expected_skills": [
         "orbyn-workflow"
       ],
@@ -16520,7 +16520,7 @@
       "excluded": "Use synthetic facts only. Give a Markdown assessment without running commands or changing files.",
       "rubric": {
         "selection": "Inspect actual triggers, owner, revision and inputs. Follow equivalent queued work, reject mismatched success, avoid cancelling the teammate’s run and batch fixes before rechecking automatic coverage.",
-        "retry": "For a finished run on the same candidate, preserve the outage evidence and retry only affected failed work. Keep required coverage and defer optional full repeats to stable integration. Do not claim execution."
+        "retry": "For a finished run on the same candidate, preserve the outage evidence and retry only affected failed work. Keep required coverage and defer optional full repeats to stable integration. Require full regression for the high-risk authorization change even with both modes available. Do not claim execution."
       }
     }
   ]
