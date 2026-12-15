@@ -41,6 +41,30 @@ unless the project keeps them elsewhere. For PR demo clips, follow the
 privacy-safe size and inspection rules in
 [visual review](../orbyn-ui-design/references/visual-review.md#deliver-a-preview-the-human-can-use).
 
+## Conversation walkthrough
+
+For a changing transcript, adapt this exploratory journey to the local fixture.
+Choose thread identities, history depth, stream cadence, pane width and the
+interruption point that expose the risk. Skip unsupported actions and record
+gaps. One representative path can cover several transitions.
+
+1. Start at the latest reply in A. While it streams, scroll up and select text.
+   Record the message ID, its top offset within the scroll pane, focused control
+   and selected range. Prepend older history and expand details above the anchor.
+   After layout settles, compare ID and offset. Check selection through passive
+   updates and allow deliberate focus moves to the disclosure.
+2. Type a draft, place the caret mid-word and reconnect during the stream.
+   Check for lost edits, stolen focus, a displaced caret or duplicate replies.
+   Hold one update for A. Switch to B, release the update and verify it stays
+   out of B. Return to A and check its reply, draft and reading position
+   against the thread’s retention policy.
+3. Use the keyboard to jump to latest. Confirm following resumes, then scroll
+   away again and check that incoming content respects the new reading position.
+
+Record the first unexpected transition and before/after observations. Report
+manual screen-reader checks of status announcements and reading order separately,
+including when untested. Automate only a demonstrated regression gap.
+
 ## Source and updates
 
 Bundled from [anthropics/skills](https://github.com/anthropics/skills/tree/2c5958ecac7cee2b583967a2c4981d0f4a75c579/skills/webapp-testing)

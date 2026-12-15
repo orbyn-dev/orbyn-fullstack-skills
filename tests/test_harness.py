@@ -220,6 +220,13 @@ class Rejections(HarnessCase):
             self.assert_rejected(valid(verification={'review_thresholds': settings}), 'review_thresholds')
         self.assert_rejected(valid(verification={'proportional': 1}), 'proportional')
 
+    def test_review_prompts_reject_unknown_keys_and_non_booleans(self):
+        for group, flags, error in [('performance', {'enabled': 1}, 'enabled must be a boolean'),
+                                    ('ux', {'review_accessibility': 'true'}, 'review_accessibility must be a boolean'),
+                                    ('code_quality', {'run': True}, "unknown key 'run'"),
+                                    ('ux', [], 'ux must be an object')]:
+            self.assert_rejected(valid(verification={group: flags}), error)
+
     def test_a_minimal_file_and_zero_children_are_accepted(self):
         self.validate(valid(), ok=0)
         self.validate(valid(delegation={'max_children': 0}), ok=0)
@@ -352,6 +359,27 @@ class Rejections(HarnessCase):
 
 
 class TrustBoundary(HarnessCase):
+    def test_review_prompts_follow_effective_choices_across_hosts(self):
+        self.assertNotIn('performance', self.resolve()['verification'])
+        self.write_local(valid(verification={'performance': {'enabled': True, 'review_idle_work': True},
+                                             'ux': {'review_async_recovery': True}}))
+        self.write_target(valid(verification={'performance': {'enabled': False},
+                                              'code_quality': {'review_state_ownership': True}}))
+        muted = self.resolve()['verification']['performance']
+        self.assertNotIn('prompt', muted['review_idle_work'])
+        self.assertTrue(muted['enabled']['overridden'][0]['value'])
+        args = ('--set', 'verification.performance.enabled=true', '--set', 'verification.ux.review_async_recovery=false')
+        policy = self.resolve(*args, host='portable')['verification']
+        self.assertNotIn('prompt', policy['ux']['review_async_recovery'])
+        self.assertTrue(policy['performance']['enabled']['source'].startswith('user instruction'))
+        text = self.run_tool('resolve', '--target', str(self.target), '--workspace', str(self.workspace),
+                             '--host', 'codex', '--no-probe', *args).stdout
+        for group, key, topic in [('performance', 'review_idle_work', 'idle'),
+                                  ('code_quality', 'review_state_ownership', 'state')]:
+            prompt = policy[group][key]['prompt']
+            self.assertIn(topic, prompt)
+            self.assertIn(prompt, text)
+
     def test_growth_review_preserves_checks_and_reports_each_source(self):
         self.write_local(valid(verification={'required_checks': ['make test'], 'review_thresholds': {'new_test_cases': 4}}))
         self.write_target(valid(verification={'review_thresholds': {'new_test_cases': 3}, 'proportional': False}))

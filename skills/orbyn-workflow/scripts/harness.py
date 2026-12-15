@@ -46,6 +46,24 @@ SCRIPT = Path(__file__).resolve()
 DEFAULTS_PATH = SCRIPT.parent.parent / 'references' / 'harness-defaults.json'
 MAX_BYTES = 65536
 REVIEW_THRESHOLDS = {'new_test_cases': 5, 'test_line_ratio': 0.40, 'new_browser_journeys': 2}
+REVIEW_PROMPTS = {
+    'performance': {
+        'enabled': None,
+        'require_baseline_for_claims': 'If claiming a speedup, compare before and after on the same workload or flag missing evidence.',
+        'review_idle_work': 'If adding background work, check what still runs while idle and when it stops.',
+        'review_data_scaling': 'If processing collections, check how work and memory grow with input size.',
+    },
+    'code_quality': {
+        'review_duplicate_logic': 'If a rule appears twice, check whether both copies must change together.',
+        'review_state_ownership': 'If state is shared, identify who updates it and who clears it.',
+        'review_unnecessary_abstractions': 'If adding a layer, check which concrete variation or responsibility it handles.',
+    },
+    'ux': {
+        'review_interaction_continuity': 'If the view updates during interaction, check focus, selection and scroll position.',
+        'review_async_recovery': 'If a request fails, check how the user retries without losing input.',
+        'review_accessibility': 'If controls change, check keyboard operation, accessible names and visible focus.',
+    },
+}
 PROVIDERS = ('claude', 'codex', 'gemini')
 TIERS = ('lead', 'worker', 'scout')
 EFFORTS = ('low', 'medium', 'high', 'xhigh')
@@ -438,10 +456,21 @@ def validate_layer(data, human_only=(), complete=False, allowed=None, is_file=Fa
         if not isinstance(verification, dict):
             errors.append('verification must be an object')
         else:
-            for key in sorted(set(verification) - {'required_checks', 'test_layer', 'review_thresholds', 'proportional'}):
+            verification_keys = {'required_checks', 'test_layer', 'review_thresholds', 'proportional', *REVIEW_PROMPTS}
+            for key in sorted(set(verification) - verification_keys):
                 errors.append(f'verification: unknown key {key!r}')
             if not isinstance(verification.get('proportional', True), bool):
                 errors.append('verification.proportional must be a boolean')
+            for group, prompts in REVIEW_PROMPTS.items():
+                flags = verification.get(group, {})
+                if not isinstance(flags, dict):
+                    errors.append(f'verification.{group} must be an object')
+                    continue
+                for key, value in flags.items():
+                    if key not in prompts:
+                        errors.append(f'verification.{group}: unknown key {key!r}')
+                    elif not isinstance(value, bool):
+                        errors.append(f'verification.{group}.{key} must be a boolean')
             thresholds = verification.get('review_thresholds', {})
             if not isinstance(thresholds, dict):
                 errors.append('verification.review_thresholds must be an object')
@@ -491,8 +520,9 @@ def flatten(layer):
             out[f'routing.{role}.{provider}'] = value[provider] if isinstance(value, dict) and provider in value else (
                 None if isinstance(value, dict) else value)
     out = {k: v for k, v in out.items() if v is not None}
-    for key, value in layer.get('verification', {}).get('review_thresholds', {}).items():
-        out[f'verification.review_thresholds.{key}'] = value
+    for group in ('review_thresholds', *REVIEW_PROMPTS):
+        for key, value in layer.get('verification', {}).get(group, {}).items():
+            out[f'verification.{group}.{key}'] = value
     for key in ('required_checks', 'test_layer', 'proportional'):
         if key in layer.get('verification', {}):
             value = layer['verification'][key]
@@ -937,6 +967,17 @@ def resolve(target, hosts, sets=(), workspace=None, slug=None, defaults_path=DEF
         'hosts': {}, 'notices': notices, 'warnings': warnings,
         'rules': RULES,
     }
+    for group, prompts in REVIEW_PROMPTS.items():
+        flags = {key: effective[f'verification.{group}.{key}'] for key in prompts
+                 if f'verification.{group}.{key}' in effective}
+        if not flags:
+            continue
+        result['verification'][group] = flags
+        if group == 'performance' and not flags.get('enabled', {}).get('value'):
+            continue
+        for key, item in flags.items():
+            if item['value'] and prompts[key]:
+                item['prompt'] = prompts[key]
     minimums = {k: version_tuple(v) for k, v in defaults['claude_minimum_versions'].items()}
     for host in hosts:
         tiers = {}
@@ -1097,6 +1138,13 @@ def render_text(result, explain):
     lines.append('  review_thresholds (advisory only)')
     for key, item in result['verification']['review_thresholds'].items():
         lines.append(f'    {key}: {item["value"]}   [{item["source"]}]')
+    for group in REVIEW_PROMPTS:
+        if group in result['verification']:
+            lines.append(f'  {group} (advisory only)')
+            for key, item in result['verification'][group].items():
+                lines.append(f'    {key}: {item["value"]}   [{item["source"]}]')
+                if 'prompt' in item:
+                    lines.append(f'      {item["prompt"]}')
     if 'test_growth' in result:
         growth = result['test_growth']
         lines.append(f'test growth since {growth["base_commit"]} (advisory only)')

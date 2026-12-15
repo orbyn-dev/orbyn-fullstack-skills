@@ -161,6 +161,42 @@ architect, reviewer or complex-engineering work routed to a scout; and an effort
 above the medium cap for `gpt-6.3-astra`, `gpt-6.1-sol`, `gpt-6.1-terra`, `sonnet` or `fable` (full ids
 included) or the high cap for `gemini-4-neon`. Only the user's explicit instruction can exceed an effort cap.
 
+## Optional review prompts
+
+Select only the questions relevant to the project. For example, a list editor
+can ask reviewers about input size, shared state and recovery after a failed save.
+
+```json
+{
+  "schema_version": 1,
+  "verification": {
+    "performance": { "enabled": true, "review_data_scaling": true },
+    "code_quality": { "review_state_ownership": true },
+    "ux": { "review_async_recovery": true }
+  }
+}
+```
+
+Each flag takes a JSON boolean and follows the usual per-key precedence.
+Omitted flags inherit lower layers and otherwise default to off. Unknown keys
+are rejected. The available groups under `verification` are
+
+- `performance` requires `enabled: true` plus one or more of
+  `require_baseline_for_claims`, `review_idle_work` and `review_data_scaling`.
+  The switch alone selects no questions. Set `enabled: false` to silence the
+  group while keeping its selections.
+- `code_quality` accepts `review_duplicate_logic`, `review_state_ownership`
+  and `review_unnecessary_abstractions`.
+- `ux` accepts `review_interaction_continuity`, `review_async_recovery`
+  and `review_accessibility`.
+
+Set any selection to `false` to opt out, for example with
+`--set verification.ux.review_async_recovery=false` for one resolution.
+`resolve` prints configured values and sources. In `--json`, only active
+selections have a `prompt` alongside the value, source and override history.
+These fixed questions apply across hosts. They trigger no scans, commands,
+model calls or telemetry and change no required checks, budgets or exit criteria.
+
 ## Review test growth
 
 Run this from the library with a target path and a local base commit or branch.

@@ -851,6 +851,14 @@
           "credit": "Mohamed Hegazy (claude.dev)",
           "source": "https://claude.dev/blog/our-prs-doubled-every-45-days/",
           "relationship": "reviewed-inspiration (observed 2026-12-10); independently authored outcome-corpus and evidence-ranking guidance; ideas only, no text copied"
+        },
+        {
+          "credit": "T3 Code contributors",
+          "source": "https://github.com/pingdotgg/t3code/tree/aa2b4a63d12b0b16fef7d2305bf20038624c9991",
+          "revision": "aa2b4a63d12b0b16fef7d2305bf20038624c9991",
+          "license": "MIT",
+          "observed": "2026-12-15",
+          "relationship": "Reviewed for engineering examples in PRs #54301, #25795, #55315. No source text, code or assets imported."
         }
       ],
       "reviewed_sources": [
@@ -984,6 +992,13 @@
           "effort": "medium",
           "date": "2026-12-15",
           "scope": "Add Performance & Leak hunt reviewer check in references/diff-review.md."
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.3-astra (lead, worker, separate reviewer)",
+          "effort": "medium (lead and reviewer), low (worker)",
+          "date": "2026-12-15",
+          "scope": "Review duplicate logic and benchmarks against real callers."
         }
       ],
       "incorporated_material": [
@@ -1160,6 +1175,23 @@
           "effort": "medium",
           "date": "2026-12-14",
           "scope": "Add Required<Contract> wire-payload budget tests and on-demand bulky output rule in references/service-contracts.md."
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.3-astra (lead, worker, separate reviewer)",
+          "effort": "medium (lead and reviewer), low (worker)",
+          "date": "2026-12-15",
+          "scope": "Measure query plans and payload costs across a full read."
+        }
+      ],
+      "reviewed_inspiration": [
+        {
+          "credit": "T3 Code contributors",
+          "source": "https://github.com/pingdotgg/t3code/tree/aa2b4a63d12b0b16fef7d2305bf20038624c9991",
+          "revision": "aa2b4a63d12b0b16fef7d2305bf20038624c9991",
+          "license": "MIT",
+          "observed": "2026-12-15",
+          "relationship": "Reviewed for engineering examples in PRs #55662, #25795. No source text, code or assets imported."
         }
       ]
     },
@@ -2588,6 +2620,13 @@
           "effort": "medium (lead and reviewer), low (worker)",
           "date": "2026-12-14",
           "scope": "Add development scenarios for review coverage, check reuse and browser verification."
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.3-astra (lead, worker, separate reviewer)",
+          "effort": "medium (lead and reviewer), low (worker)",
+          "date": "2026-12-15",
+          "scope": "Exercise engineering decisions with offline evaluation cases."
         }
       ],
       "reviewed_inspiration": [
@@ -2624,6 +2663,14 @@
           "revision": "observed 2026-11-14",
           "license": "CC-BY-4.0",
           "relationship": "reviewed-inspiration; independently authored guidance and synthetic cases; no upstream text or code copied"
+        },
+        {
+          "credit": "T3 Code contributors",
+          "source": "https://github.com/pingdotgg/t3code/tree/aa2b4a63d12b0b16fef7d2305bf20038624c9991",
+          "revision": "aa2b4a63d12b0b16fef7d2305bf20038624c9991",
+          "license": "MIT",
+          "observed": "2026-12-15",
+          "relationship": "Reviewed for engineering examples in PRs #25795, #56067. No source text, code or assets imported."
         }
       ]
     },
@@ -3316,6 +3363,14 @@
           "observed": "2026-12-13",
           "watch": true,
           "relationship": "reviewed-inspiration; original Orbyn guidance. Refine visual hierarchy by task, check first-use and navigation outcomes, and reconcile design claims with current visual evidence. No upstream text, code or assets imported."
+        },
+        {
+          "credit": "T3 Code contributors",
+          "source": "https://github.com/pingdotgg/t3code/tree/aa2b4a63d12b0b16fef7d2305bf20038624c9991",
+          "revision": "aa2b4a63d12b0b16fef7d2305bf20038624c9991",
+          "license": "MIT",
+          "observed": "2026-12-15",
+          "relationship": "Reviewed for engineering examples in PRs #49154, #55547, #56067. No source text, code or assets imported."
         }
       ],
       "authoring": [
@@ -3646,6 +3701,13 @@
           "effort": "medium",
           "date": "2026-12-15",
           "scope": "Add desktop webview zero-giveaways checklist and dual-audience Human+Agent navigation rules in references/ux-rules.md, plus Zero-Legacy Sweep and Performance & Leak gate in references/redesign-contract.md."
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.3-astra (lead, worker, separate reviewer)",
+          "effort": "medium (lead and reviewer), low (worker)",
+          "date": "2026-12-15",
+          "scope": "Check chat continuity across streaming, navigation and reconnects."
         }
       ]
     },
@@ -3768,6 +3830,14 @@
           "observed": "2026-12-13",
           "watch": true,
           "relationship": "reviewed-inspiration; original Orbyn guidance. Compare independently changing layers and inspect masks on owned or licensed reference designs. No upstream text, code or assets imported."
+        },
+        {
+          "credit": "T3 Code contributors",
+          "source": "https://github.com/pingdotgg/t3code/tree/aa2b4a63d12b0b16fef7d2305bf20038624c9991",
+          "revision": "aa2b4a63d12b0b16fef7d2305bf20038624c9991",
+          "license": "MIT",
+          "observed": "2026-12-15",
+          "relationship": "Reviewed for engineering examples in PRs #55318, #54324, #55594, #54301, #49154. No source text, code or assets imported."
         }
       ],
       "incorporated_material": [
@@ -4687,6 +4757,20 @@
           "effort": "medium",
           "date": "2026-12-15",
           "scope": "Cross-link isolated-snapshot 2-tier verification in references/execution-economy.md to orbyn-ci-design."
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.3-astra (lead, worker, separate reviewer)",
+          "effort": "medium (lead and reviewer), low (worker)",
+          "date": "2026-12-15",
+          "scope": "Measure typing, scrolling and idle work under matched load."
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.3-astra (lead, worker, separate reviewer)",
+          "effort": "medium (lead and reviewer), low (worker)",
+          "date": "2026-12-15",
+          "scope": "Add opt-in performance, code quality and UX review prompts."
         }
       ]
     },
@@ -5229,6 +5313,14 @@
           "revision": "bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7",
           "license": "MIT",
           "relationship": "reviewed-inspiration; closest executable regression check examples, independently written; no upstream text imported"
+        },
+        {
+          "credit": "T3 Code contributors",
+          "source": "https://github.com/pingdotgg/t3code/tree/aa2b4a63d12b0b16fef7d2305bf20038624c9991",
+          "revision": "aa2b4a63d12b0b16fef7d2305bf20038624c9991",
+          "license": "MIT",
+          "observed": "2026-12-15",
+          "relationship": "Reviewed for engineering examples in PRs #54301, #25795, #55315. No source text, code or assets imported."
         }
       ],
       "incorporated_material": [
@@ -5555,6 +5647,13 @@
           "effort": "medium",
           "date": "2026-12-14",
           "scope": "Add story testing over fragmented mocked units and scheduled low-signal test sweeps in references/suite-audit.md, and reinforce multi-step real-service story tests in references/test-strategy.md."
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.3-astra (lead, worker, separate reviewer)",
+          "effort": "medium (lead and reviewer), low (worker)",
+          "date": "2026-12-15",
+          "scope": "Review duplicate logic and benchmarks against real callers."
         }
       ]
     },
@@ -6784,6 +6883,14 @@
           "revision": "ff654d8156680b839774296ef644b57ab1078425",
           "license": "MIT",
           "relationship": "reviewed-inspiration; independently authored assistant-chat surface guidance, product-token teaching fixture or owner crosslink; no upstream source, theme, assets, SDK, service or workflow text imported"
+        },
+        {
+          "credit": "T3 Code contributors",
+          "source": "https://github.com/pingdotgg/t3code/tree/aa2b4a63d12b0b16fef7d2305bf20038624c9991",
+          "revision": "aa2b4a63d12b0b16fef7d2305bf20038624c9991",
+          "license": "MIT",
+          "observed": "2026-12-15",
+          "relationship": "Reviewed for engineering examples in PRs #47278, #46199, #54469, #49603, #55415. No source text, code or assets imported."
         }
       ],
       "reviewed_sources": [
@@ -6873,6 +6980,13 @@
           "effort": "medium",
           "date": "2026-12-14",
           "scope": "Add starter 10/5/5 eval split guidance in references/evaluations.md."
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.3-astra (lead, worker, separate reviewer)",
+          "effort": "medium (lead and reviewer), low (worker)",
+          "date": "2026-12-15",
+          "scope": "Recover drafts and replies when updates arrive out of order."
         }
       ],
       "incorporated_material": [
@@ -7310,6 +7424,23 @@
           "effort": "medium",
           "date": "2026-12-14",
           "scope": "Add persona bug bash guidance in SKILL.md."
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.3-astra (lead, worker, separate reviewer)",
+          "effort": "medium (lead and reviewer), low (worker)",
+          "date": "2026-12-15",
+          "scope": "Check chat continuity across streaming, navigation and reconnects."
+        }
+      ],
+      "reviewed_inspiration": [
+        {
+          "credit": "T3 Code contributors",
+          "source": "https://github.com/pingdotgg/t3code/tree/aa2b4a63d12b0b16fef7d2305bf20038624c9991",
+          "revision": "aa2b4a63d12b0b16fef7d2305bf20038624c9991",
+          "license": "MIT",
+          "observed": "2026-12-15",
+          "relationship": "Reviewed for engineering examples in PRs #49154, #55547, #56067. No source text, code or assets imported."
         }
       ]
     },
@@ -7569,6 +7700,23 @@
           "effort": "medium",
           "date": "2026-12-05",
           "scope": "wrapper skill, overrides, offline guide search and bundling"
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.3-astra (lead, worker, separate reviewer)",
+          "effort": "medium (lead and reviewer), low (worker)",
+          "date": "2026-12-15",
+          "scope": "Measure typing, scrolling and idle work under matched load."
+        }
+      ],
+      "reviewed_inspiration": [
+        {
+          "credit": "T3 Code contributors",
+          "source": "https://github.com/pingdotgg/t3code/tree/aa2b4a63d12b0b16fef7d2305bf20038624c9991",
+          "revision": "aa2b4a63d12b0b16fef7d2305bf20038624c9991",
+          "license": "MIT",
+          "observed": "2026-12-15",
+          "relationship": "Reviewed for engineering examples in PRs #55318, #54324, #55594. No source text, code or assets imported."
         }
       ]
     },

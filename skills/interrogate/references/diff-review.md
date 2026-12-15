@@ -210,6 +210,18 @@ Then review the group under these rules:
 - For each diff, ask which existing caller or user workflow now behaves
   differently, and record the before and after with its location.
 
+### Challenge extra paths
+
+Ask which decision each new layer owns. Report a concrete failure or maintenance
+cost and the smallest correction that preserves the contract. For example:
+
+| Risky change | Better alternative and limit |
+| --- | --- |
+| The badge and toolbar each filter orders, then an effect copies the count into state. Cancelling an order leaves the badge stale. | Derive both from the same filtered result. Keep a separate snapshot if the badge explicitly shows the count at submission. |
+| A catch-all retries every failed save through a second adapter. A lost acknowledgement can duplicate an order. | Handle a documented unsupported-format error before any write. Preserve unexpected failures and reconcile an uncertain write before retrying. |
+| A factory and two wrappers just forward one option. A new option now needs edits in three places. | Call the existing owner directly. Retain a wrapper that enforces cancellation or another real boundary. |
+| A benchmark still passes a flat list after production moved to paged input. It times the empty fallback. | Check the [benchmark fixture against the caller](../../tdd/references/test-strategy.md#check-benchmark-fixtures-against-the-caller) and exercise a known slower case before trusting the timing. |
+
 Mark the file's ledger row once its own pass is done.
 
 ## 5. Write each finding in a fixed shape

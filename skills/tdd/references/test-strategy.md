@@ -143,6 +143,14 @@ server's entry, and a wrong entry is refused. That proves our filter. It does no
 that the shipped engine honours the server-name field in the request, so name that as
 untested rather than closed.
 
+### Check benchmark fixtures against the caller
+
+Reuse the existing suite and trace the fixture through the current production
+entrypoint. If a flat list became a page, assert that a realistic continuation
+returns the expected records in order. An empty fallback can make both versions
+look fast. Confirm the check catches the known faulty version and accepts the
+fix. If the old path also passes, repair the scenario or narrow the claim.
+
 ## Do not couple a test to shared fixtures
 
 A test that depends on the order, count or neighbours of shared fixture data fails when

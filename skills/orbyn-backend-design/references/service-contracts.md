@@ -98,6 +98,25 @@ and writer cutover remain with their existing owner.
 checks concrete. [Observability](observability.md) supplies useful diagnostics
 without logging request payloads.
 
+### Check what a page costs
+
+For a slow collection, compare equivalent reads on representative data. For
+example, capture a cold first page of repair tickets, a continuation deep in
+history and a live refresh after one ticket changes. Record cache state, rows
+examined and returned, bytes read where available, response bytes and elapsed
+time per path. A small response can still require a full scan.
+
+Compare plans for a busy queue and a rare filter. Check estimated versus actual
+rows where authorized, repeated lookups, sorts and where the limit takes effect.
+Label estimates when execution evidence is unavailable. A scan can be cheaper
+when most rows match. Weigh any index benefit against storage and measured
+insert or update cost before recommending it.
+
+Compare ordered record identities and values across page boundaries, including
+tied timestamps and a concurrent edit under the declared consistency policy.
+Confirm the live result converges and inaccessible records stay excluded.
+Dropping required data invalidates the comparison.
+
 ## Deliverable and evidence
 
 Return input/result/error contracts, bound values with their reason, retry and
