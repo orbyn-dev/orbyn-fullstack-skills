@@ -1491,6 +1491,13 @@
           "effort": "medium",
           "date": "2026-12-15",
           "scope": "Add isolated-snapshot 2-tier verification rule in references/pipeline-structure.md."
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.3-astra (lead, worker, separate reviewer)",
+          "effort": "medium (lead and reviewer), low (worker)",
+          "date": "2026-12-15",
+          "scope": "Select platform checks conservatively and preserve exact candidate evidence."
         }
       ]
     },
@@ -2641,6 +2648,13 @@
           "effort": "medium (lead and reviewer), low (worker)",
           "date": "2026-12-15",
           "scope": "Select verification for stacked changes by impact and stage."
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.3-astra (lead, worker, separate reviewer)",
+          "effort": "medium (lead and reviewer), low (worker)",
+          "date": "2026-12-15",
+          "scope": "Select platform checks conservatively and preserve exact candidate evidence."
         }
       ],
       "reviewed_inspiration": [

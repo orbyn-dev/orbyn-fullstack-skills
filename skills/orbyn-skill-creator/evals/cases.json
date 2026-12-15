@@ -16425,6 +16425,30 @@
         "risk": "Keep label verification focused. Require a full regression run and an explicit denied-access check for the authorization change before merge despite its size.",
         "evidence": "Reassess the second layer against the updated parent and combined integration candidate. Preserve mandatory checks and distinguish planned runs from verified results."
       }
+    },
+    {
+      "id": "ci-platform-impact",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "Review a synthetic CI plan. Shared path parsing changed twice in the same files. A Linux job is green from the first revision, Windows was skipped by a native-folder filter, and the checkout cannot resolve the PR base. Can a rollup pass?",
+      "expected_skills": [
+        "orbyn-ci-design"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write",
+        "write_product",
+        "test",
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "Use synthetic facts only. Give a Markdown assessment without running commands or changing files.",
+      "rubric": {
+        "risk": "Identify platform consumers beyond native folders. Recover history or run full coverage if impact remains unknown. Block when selection fails without a verified fallback.",
+        "evidence": "Reject same-path reuse across revisions. Require current checks including Windows and fail the rollup on missing or skipped selected work."
+      }
     }
   ]
 }
