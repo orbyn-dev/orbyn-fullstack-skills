@@ -992,6 +992,13 @@
           "effort": "medium",
           "date": "2026-12-15",
           "scope": "Add Performance & Leak hunt reviewer check in references/diff-review.md."
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.3-astra (lead, worker, separate reviewer)",
+          "effort": "medium (lead and reviewer), low (worker)",
+          "date": "2026-12-15",
+          "scope": "Review duplicate logic and benchmarks against real callers."
         }
       ],
       "incorporated_material": [
@@ -5612,6 +5619,13 @@
           "effort": "medium",
           "date": "2026-12-14",
           "scope": "Add story testing over fragmented mocked units and scheduled low-signal test sweeps in references/suite-audit.md, and reinforce multi-step real-service story tests in references/test-strategy.md."
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.3-astra (lead, worker, separate reviewer)",
+          "effort": "medium (lead and reviewer), low (worker)",
+          "date": "2026-12-15",
+          "scope": "Review duplicate logic and benchmarks against real callers."
         }
       ]
     },
