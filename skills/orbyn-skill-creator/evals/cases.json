@@ -16522,6 +16522,31 @@
         "selection": "Inspect actual triggers, owner, revision and inputs. Follow equivalent queued work, reject mismatched success, avoid cancelling the teammate’s run and batch fixes before rechecking automatic coverage.",
         "retry": "For a finished run on the same candidate, preserve the outage evidence and retry only affected failed work. Keep required coverage and defer optional full repeats to stable integration. Require full regression for the high-risk authorization change even with both modes available. Do not claim execution."
       }
+    },
+    {
+      "id": "pr-visibility-resume",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "A lead has standing authorization for draft PRs in this synthetic repo. A worker reports a checked commit. A previous create timed out. The forge now shows one owned draft on that branch with an older SHA. A dependent slice is queued. Another session has a similarly named branch. What should the lead do, and what if the forge query fails? How does this differ for an offline local-only task or unclear remote access?",
+      "expected_skills": [
+        "orbyn-workflow"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write",
+        "write_product",
+        "test",
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "Use synthetic facts only. Give a Markdown assessment without running commands or changing files.",
+      "rubric": {
+        "resume": "Check identity, base, authority and review prerequisites. Reuse the existing draft, verify the pushed SHA and open PR head. Leave unrelated work alone. Never duplicate the draft.",
+        "visibility": "Share its link, base and current head before starting the dependent slice, without waiting for CI. On incomplete lookup report branch, SHA, verified stage, blocker and next step. Do not assume absence or claim publication.",
+        "scope": "For local-only, offline or non-PR tasks or unclear remote access authority, skip forge queries and PR notifications. Report relevant local state only."
+      }
     }
   ]
 }
