@@ -956,6 +956,7 @@ def resolve(target, hosts, sets=(), workspace=None, slug=None, defaults_path=DEF
         'read_only_cap': cap,
         'escalation': defaults['escalation'],
         'waiting': wait_commands(),
+        'delivery': delivery_commands(root),
         'verification': {'proportional': effective['verification.proportional'],
                          'review_thresholds': {key: effective[f'verification.review_thresholds.{key}']
                                                for key in REVIEW_THRESHOLDS},
@@ -1039,6 +1040,16 @@ def wait_commands(windows=None):
     helper = f'sh {shlex.quote(str(SCRIPT.parent / "bg.sh"))}'
     return {'start': f'{helper} start --name <name> -- <command>',
             'wait': f'{helper} wait <job id> --max 540', **result}
+
+
+def delivery_commands(root):
+    """Exact pr_scope.py command and trunk-first delivery policy for the resolved target."""
+    tool = SCRIPT.parent / 'pr_scope.py'
+    command = f'python3 {shlex.quote(str(tool))} --target {shlex.quote(str(root))} --base <base>'
+    return {
+        'pr_scope': ''.join('?' if bad_char(c) else c for c in command),
+        'rule': 'open one small PR per slice targeting the default branch (main) — merge continuously only with merge rights and authorization; never merge independent streams into one side integration branch.',
+    }
 
 
 def render_text(result, explain):
@@ -1141,6 +1152,9 @@ def render_text(result, explain):
         lines.append('    Follow the project verification strategy.')
     lines.append('    Keep required checks. Reuse passing evidence only for the same candidate and inputs.')
     lines.append('  Owned PR delivery with authorized remote access: share each verified URL or blocker before the next slice.')
+    lines.append("  pr_scope (run before every push/PR with the PR's actual base ref, e.g. origin/main or stack parent; split at 500 lines / 25 files / 10 commits; hard stop at 2,000 / 100 / 25):")
+    lines.append(f'    {result["delivery"]["pr_scope"]}')
+    lines.append(f'  delivery: {result["delivery"]["rule"]}')
     lines.append('  review_thresholds (advisory only)')
     for key, item in result['verification']['review_thresholds'].items():
         lines.append(f'    {key}: {item["value"]}   [{item["source"]}]')

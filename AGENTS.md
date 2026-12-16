@@ -76,6 +76,20 @@ changes, user data and configuration.
 - Keep replies, PR descriptions and issues short and plain — explain like talking
   to a 5-year-old so a human scanning the session gets the answer in seconds
   ([short by default](skills/unslop/references/short-by-default.md)).
+- **Ship small PRs targeting `main`:** Give every independent finished slice
+  its own small PR targeting the default branch (`main`) so finished work can
+  land continuously (merging only when the user has merge rights and authorizes
+  it). Never combine multiple independent worker branches into one long-lived
+  side integration branch — the default branch *is* the integration branch.
+  Stack PR B on PR A only when B genuinely depends on A's unmerged code,
+  landing A in `main` first
+  ([opening a PR](skills/orbyn-workflow/playbooks/opening-a-pr.md#keep-prs-small-and-open-drafts-early)).
+- **PR size gate, Draft vs. Ready, review and media:** Run `pr_scope.py` before
+  every push or PR (split at 500 changed lines / 25 files / 10 commits; hard
+  stop at 2,000 / 100 / 25). Keep unfinished slices in Draft (never mark Ready
+  while planned work is still landing on the branch), run a separate pre-PR
+  reviewer before opening or marking ready, and never push screenshot or media
+  branches into a Git repository.
 - Before delivery, run the relevant checks in [CONTRIBUTING.md](CONTRIBUTING.md),
   inspect the diff, and report the actual local, committed, pushed, merged or
   published state. Every PR fills in the Agent disclosure section. Do not claim

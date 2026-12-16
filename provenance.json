@@ -647,6 +647,13 @@
           "effort": "medium",
           "date": "2026-12-15",
           "scope": "Cross-link large monolith modularization work to architect's cycle-first sequence (Phases 0-4) in SKILL.md."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon",
+          "effort": "high",
+          "date": "2026-12-17",
+          "scope": "Ship one small PR straight to main per independent unit for any multi-unit plan and clarify PR authority early when publishing is restricted."
         }
       ],
       "incorporated_material": [
@@ -4883,6 +4890,13 @@
           "effort": "medium (lead and reviewer), low (worker)",
           "date": "2026-12-16",
           "scope": "Verify and surface authorized draft PRs before starting dependent work."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon",
+          "effort": "high",
+          "date": "2026-12-17",
+          "scope": "Enforce trunk-first small PRs straight to main, ban side integration and media branches, clarify Draft vs. Ready, and surface pr_scope.py in SKILL.md and harness.py."
         }
       ]
     },

@@ -40,9 +40,14 @@ not merely its task name. Keep independent work moving when another item is bloc
 An invalid shared premise suspends its dependent work, not unrelated slices.
 
 **Station ownership & slice delivery.** Assign parallel workers disjoint domain
-stations (such as sync, UI, or perf) with non-overlapping paths, shipping one
-small, easy-to-revert PR per independent slice. Feed compact failure and
-verification traces — not unrelated chat dumps — into retries and reflection.
+stations (such as sync, UI, or perf) with non-overlapping paths, opening one
+small, easy-to-revert PR targeting `main` per independent slice — never merge
+independent worker branches into one long-lived side integration branch. When a
+multi-unit plan restricts publishing or PR creation ("do not publish yet") while
+asking to execute the full plan, clarify delivery/PR authority upfront or pause
+after the first small verified slice instead of hoarding dozens of commits across
+many units onto one tangled branch. Feed compact failure and verification traces
+— not unrelated chat dumps — into retries and reflection.
 
 Follow the [coordination boundary](../references/project-policy.md#delegation-and-host-configuration):
 one lead, one child by default, never more than the resolved harness `max_children`, and no recursive delegates.

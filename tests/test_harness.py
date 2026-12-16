@@ -181,6 +181,22 @@ class DefaultsAndPrecedence(HarnessCase):
         self.assertIn(str(helper), text)
         self.assertIn(str(fallback), text)
 
+    def test_resolve_prints_pr_scope_command_and_trunk_first_delivery_rule(self):
+        delivery = self.resolve()['delivery']
+        parts = shlex.split(delivery['pr_scope'])
+        helper = Path(parts[1])
+        self.assertTrue(helper.is_absolute() and helper.is_file(), helper)
+        self.assertEqual(helper.name, 'pr_scope.py')
+        self.assertIn('--target', parts)
+        self.assertIn(str(self.target), parts)
+        self.assertIn('--base', parts)
+        self.assertIn('<base>', parts)
+        text = self.run_tool('resolve', '--target', str(self.target), '--workspace', str(self.workspace),
+                             '--host', 'codex', '--no-probe').stdout
+        self.assertIn("pr_scope (run before every push/PR with the PR's actual base ref, e.g. origin/main or stack parent; split at 500 lines / 25 files / 10 commits; hard stop at 2,000 / 100 / 25):", text)
+        self.assertIn(delivery['pr_scope'], text)
+        self.assertIn('delivery: open one small PR per slice targeting the default branch (main) — merge continuously only with merge rights and authorization; never merge independent streams into one side integration branch.', text)
+
     def test_windows_uses_the_python_wait_helper(self):
         spec = importlib.util.spec_from_file_location('harness_under_test', TOOL)
         module = importlib.util.module_from_spec(spec)
