@@ -105,6 +105,44 @@ and 2 means incomplete evidence. Resolve missing evidence before proceeding.
   see [visual review](../../orbyn-ui-design/references/visual-review.md#deliver-a-preview-the-human-can-use)
   for clip recording rules.
 
+## Verify PR visibility
+
+Apply this check and its chat updates only to the lead's own authorized PR
+delivery, including resumed publication. For local-only, offline or non-PR work,
+or when remote access authority is unclear, skip forge queries and PR updates.
+Report local state and any relevant limitation when handing off.
+
+Use existing explicit task or standing PR authority within scope without asking
+again. A matching name or account alone does not prove ownership. The lead
+reconciles owned branches with the forge on resume, after each working slice
+or new head (including worker handoffs), and before delivery. Preserve destination
+boundaries, required checks, review and the [push gate](#commit-and-push-gate).
+
+1. Before starting the next slice, find the existing PR by source repository
+   and branch across all bases and states. Update an owned open PR in place.
+   Resolve a stale head, unexpected base or multiple matches before proceeding.
+   For closed or merged work, check what landed and what remains authorized.
+   Never automatically reopen or duplicate it.
+2. For confirmed absence and authorized PR delivery, push the checked slice,
+   verify the remote SHA and open a draft against the intended base. Reconcile
+   again after every publication attempt, including timeouts, before retrying.
+   Verify the open URL, repositories, branch, base, draft state and current SHA.
+3. Share the verified link, base, short SHA and state immediately in chat.
+   For stacks show parent → child links as each lands on the forge. Do not
+   wait for CI, later layers or the end of the session. Recheck after retargeting.
+4. If publication is blocked, report branch, SHA, last verified stage, reason
+   and next action immediately. Never silently accumulate local layers or build
+   on an unverified parent. Continue independent authorized work where possible.
+
+On GitHub.com with read access, from the intended checkout use
+`python3 <orbyn-workflow>/scripts/pr_visibility.py --target PATH --repo OWNER/REPO --base PARENT`
+(add `--head-repo OWNER/FORK` for forks). Exit 0 verifies the open PR, with
+`draft` indicating its state. Exit 1 reports `absent`, `history` or `mismatch`.
+Exit 2 means unknown. Check access and complete results before relying on
+absence. Other hosts can use their native read-only query with the same fields
+and complete pagination. When drafts are unsupported, follow the host's review
+policy and report the limitation. Verification grants no publication authority.
+
 ## Commit and push gate
 
 Verification, staging, commit, push and PR/CI actions are dependent steps. Stop

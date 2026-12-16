@@ -1140,6 +1140,7 @@ def render_text(result, explain):
     else:
         lines.append('    Follow the project verification strategy.')
     lines.append('    Keep required checks. Reuse passing evidence only for the same candidate and inputs.')
+    lines.append('  Owned PR delivery with authorized remote access: share each verified URL or blocker before the next slice.')
     lines.append('  review_thresholds (advisory only)')
     for key, item in result['verification']['review_thresholds'].items():
         lines.append(f'    {key}: {item["value"]}   [{item["source"]}]')

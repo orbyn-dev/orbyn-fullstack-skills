@@ -451,7 +451,9 @@ receipt; a claim with none is reported as unverified, not passed on.
 | Claim | Receipt |
 | --- | --- |
 | Tests or checks pass | The summary line from a run at the reported head SHA |
-| Committed or pushed | `git rev-parse <branch>` and `git ls-remote origin <branch>` give the reported SHA |
+| Committed | Verified local branch and commit SHA |
+| Pushed | Verified remote ref at that SHA |
+| Visible for review | [Verified open PR URL](../playbooks/opening-a-pr.md#verify-pr-visibility), actual base and matching head SHA shared with the user |
 | Licence verified | The licence file read at the cited commit |
 | Ideas only, no text copied | `scripts/copy_check.py` against the upstream file, or your own side-by-side read |
 | File changed or left alone | The diff against the base |
