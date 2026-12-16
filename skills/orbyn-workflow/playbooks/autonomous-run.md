@@ -40,8 +40,8 @@ not merely its task name. Keep independent work moving when another item is bloc
 An invalid shared premise suspends its dependent work, not unrelated slices.
 
 **Station ownership & slice delivery.** Assign parallel workers disjoint domain
-stations (such as sync, UI, or perf) with non-overlapping paths, shipping one
-small, easy-to-revert PR straight to `main` per independent slice — never merge
+stations (such as sync, UI, or perf) with non-overlapping paths, opening one
+small, easy-to-revert PR targeting `main` per independent slice — never merge
 independent worker branches into one long-lived side integration branch. When a
 multi-unit plan restricts publishing or PR creation ("do not publish yet") while
 asking to execute the full plan, clarify delivery/PR authority upfront or pause

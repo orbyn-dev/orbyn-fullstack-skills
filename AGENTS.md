@@ -76,12 +76,13 @@ changes, user data and configuration.
 - Keep replies, PR descriptions and issues short and plain — explain like talking
   to a 5-year-old so a human scanning the session gets the answer in seconds
   ([short by default](skills/unslop/references/short-by-default.md)).
-- **Ship small PRs straight to `main`:** Give every independent finished slice
-  its own small PR straight to the default branch (`main`) and merge
-  continuously. Never combine multiple independent worker branches into one
-  long-lived side integration branch — the default branch *is* the integration
-  branch. Stack PR B on PR A only when B genuinely depends on A's unmerged code,
-  and merge A to `main` first
+- **Ship small PRs targeting `main`:** Give every independent finished slice
+  its own small PR targeting the default branch (`main`) so finished work can
+  land continuously (merging only when the user has merge rights and authorizes
+  it). Never combine multiple independent worker branches into one long-lived
+  side integration branch — the default branch *is* the integration branch.
+  Stack PR B on PR A only when B genuinely depends on A's unmerged code,
+  landing A in `main` first
   ([opening a PR](skills/orbyn-workflow/playbooks/opening-a-pr.md#keep-prs-small-and-open-drafts-early)).
 - **PR size gate, Draft vs. Ready, review and media:** Run `pr_scope.py` before
   every push or PR (split at 500 changed lines / 25 files / 10 commits; hard

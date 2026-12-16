@@ -9,11 +9,13 @@ remote branch without an explicit request.
 Follow [local branch and fork ownership](../../orbyn-worktree/SKILL.md) before
 publishing.
 
-- **One slice = one branch = one small PR straight to `main`:** Cut each
+- **One slice = one branch = one small PR targeting `main`:** Cut each
   independent slice from the freshly fetched default branch and open its own
-  small PR straight to `main` so finished work merges continuously. Never merge
-  multiple independent worker branches into a shared long-lived side
-  "integration branch" — the default branch *is* the integration branch.
+  small PR targeting `main` as the base so finished work can land continuously
+  (merging only when the user has merge rights, such as an owner or maintainer,
+  and authorizes it; never merging without authority). Never merge multiple
+  independent worker branches into a shared long-lived side "integration
+  branch" — the default branch *is* the integration branch.
 - **When to fold or reuse a branch:** Fold a delegate branch locally only when
   helpers collaborated on the **same single PR slice** (still within the
   500-line / 25-file / 10-commit budget); reuse an existing PR branch only for review fixes

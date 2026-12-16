@@ -1048,7 +1048,7 @@ def delivery_commands(root):
     command = f'python3 {shlex.quote(str(tool))} --target {shlex.quote(str(root))} --base <base>'
     return {
         'pr_scope': ''.join('?' if bad_char(c) else c for c in command),
-        'rule': 'ship one small PR per slice straight to the default branch (main); never merge independent streams into one side integration branch.',
+        'rule': 'open one small PR per slice targeting the default branch (main) — merge continuously only with merge rights and authorization; never merge independent streams into one side integration branch.',
     }
 
 

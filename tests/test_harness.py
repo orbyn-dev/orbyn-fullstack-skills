@@ -195,7 +195,7 @@ class DefaultsAndPrecedence(HarnessCase):
                              '--host', 'codex', '--no-probe').stdout
         self.assertIn("pr_scope (run before every push/PR with the PR's actual base ref, e.g. origin/main or stack parent; split at 500 lines / 25 files / 10 commits; hard stop at 2,000 / 100 / 25):", text)
         self.assertIn(delivery['pr_scope'], text)
-        self.assertIn('delivery: ship one small PR per slice straight to the default branch (main); never merge independent streams into one side integration branch.', text)
+        self.assertIn('delivery: open one small PR per slice targeting the default branch (main) — merge continuously only with merge rights and authorization; never merge independent streams into one side integration branch.', text)
 
     def test_windows_uses_the_python_wait_helper(self):
         spec = importlib.util.spec_from_file_location('harness_under_test', TOOL)

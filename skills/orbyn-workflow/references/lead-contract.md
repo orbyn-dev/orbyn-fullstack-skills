@@ -36,8 +36,8 @@ pre-PR review by default whenever `max_children > 0` and the host supports
 subagents. The lead stays responsible for integration, review, and verification
 — where "integration" means reconciling parts of one scoped slice against `main`,
 **not** merging multiple independent parallel workstreams into one giant side
-integration branch: each independent workstream delivers its own small PR
-straight to `main` (stacking only when a later slice genuinely depends on an
+integration branch: each independent workstream opens its own small PR
+targeting `main` (stacking only when a later slice genuinely depends on an
 unmerged predecessor's code).
 Peer top-level sessions receiving assignments from a coordinator in `parallel`
 mode remain owning task leads with their own `max_children` subagent budget
@@ -561,11 +561,11 @@ the execution and remote-ref checks. Preserve the patch when host metadata is
 blocked. Start a PR, merge, publish, deployment, external message or monitor only
 under explicit authority; delegation and playbooks grant none.
 
-When a task has PR authority on an owned or permitted repo, ship each
-independent workstream as its own small PR straight to `main` — never merge
-multiple independent parallel worker branches into one long-lived side
-integration branch (stack PR B on PR A only when B genuinely depends on A's
-unmerged code, and merge A to `main` first). Push the first verified working slice as a draft
+When a task has PR authority on an owned or permitted repo, open one small PR
+targeting `main` per independent workstream — never merge multiple independent
+parallel worker branches into one long-lived side integration branch (stack PR B
+on PR A only when B genuinely depends on A's unmerged code, landing A in `main`
+first — merging only when authorized with merge rights). Push the first verified working slice as a draft
 PR early instead of hoarding commits locally in a worktree
 ([keep PRs small and open drafts early](../playbooks/opening-a-pr.md#keep-prs-small-and-open-drafts-early)),
 staying local-only when the user asks or an external or private repo boundary
