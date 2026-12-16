@@ -7,7 +7,19 @@ suffix. Preserve an existing branch when continuing work; do not rename a shared
 remote branch without an explicit request.
 
 Follow [local branch and fork ownership](../../orbyn-worktree/SKILL.md) before
-publishing. Reuse the task branch; keep delegate branches local. For a company
+publishing.
+
+- **One slice = one branch = one small PR straight to `main`:** Cut each
+  independent slice from the freshly fetched default branch and open its own
+  small PR straight to `main` so finished work merges continuously. Never merge
+  multiple independent worker branches into a shared long-lived side
+  "integration branch" — the default branch *is* the integration branch.
+- **When to fold or reuse a branch:** Fold a delegate branch locally only when
+  helpers collaborated on the **same single PR slice** (still within the
+  500-line / 25-file / 10-commit budget); reuse an existing PR branch only for review fixes
+  or continuation commits belonging to that same scoped slice.
+
+For a company
 upstream, prefer an approved permitted private personal contribution fork when supported, with a stable
 name such as `Orbyn-contributions`, rather than spawning company-remote branches.
 Verify account, upstream relationship, actual visibility and exact push destination.
@@ -82,21 +94,26 @@ and 2 means incomplete evidence. Resolve missing evidence before proceeding.
   can waive this. Introduce a compatible intermediate step if necessary.
   Recheck each resulting layer before delivery.
 
-- **Draft PR early, not local hoarding:** Once the first working slice passes
-  local checks and the task has PR authority on an owned or permitted repo, push
-  it as a **draft PR** (`gh pr create --draft`) so the human sees progress and CI
-  on GitHub instead of commits piling up in local worktrees. Keep it draft while
-  iterating, and mark it ready (`gh pr ready`) only once the slice is complete,
-  verified, and pre-PR reviewed. Stay local-only when the user asks for
-  local-only work, or when an external or private repo boundary forbids pushing.
+- **Draft PR early, not local hoarding (Draft vs. Ready):** Once the first
+  working slice passes local checks and the task has PR authority on an owned or
+  permitted repo, push it as a **draft PR** (`gh pr create --draft`) so the human
+  sees progress and CI on GitHub instead of commits piling up in local worktrees.
+  Keep it in Draft while iterating, and never mark a PR Ready (`gh pr ready`)
+  while planned follow-up commits for that branch are still landing or
+  unverified. Mark it Ready only once the slice is complete, verified, and pre-PR
+  reviewed. Stay local-only when the user asks for local-only work, or when an
+  external or private repo boundary forbids pushing.
 - **Plain-outcome PR title + one bug per PR:** Write the title in plain
   user-visible outcome words (for example,
   `fix(web): typing in a draft no longer re-renders the sidebar`), not internal
   class or helper names. Split related but separate bugs into separate small PRs
   instead of bundling them into one catch-all fix.
-- **Never commit PR-only review media:** Upload before/after screenshots and
-  short motion recordings to the PR host and link them in the PR description —
-  never commit temporary review media into the repository.
+- **Never commit PR-only review media or push media branches:** Upload
+  before/after screenshots and short motion recordings to the PR host (or rely on
+  CI-generated previews) and link them in the PR description — never commit
+  temporary review media into the repository, and never push side media or
+  evidence branches (such as `review-evidence/*`) into the repository just to
+  host PR screenshots.
 - **Side-by-side `| Before | After |` PR visual table:** For UI or user-visible
   behavior PRs, open the description with a 2–3 sentence plain-English
   explanation (what was broken, what changed, and any edge case caught) and

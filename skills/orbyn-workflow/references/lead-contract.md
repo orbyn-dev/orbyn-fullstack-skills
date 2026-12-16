@@ -33,7 +33,12 @@ In `isolated` and `parallel` modes, every top-level session is the owning lead
 for its task(s): it grounds and scopes the outcome, chooses the design, and
 delegates substantial implementation, test writing, multi-file investigation, and
 pre-PR review by default whenever `max_children > 0` and the host supports
-subagents. The lead stays responsible for integration, review, and verification.
+subagents. The lead stays responsible for integration, review, and verification
+— where "integration" means reconciling parts of one scoped slice against `main`,
+**not** merging multiple independent parallel workstreams into one giant side
+integration branch: each independent workstream delivers its own small PR
+straight to `main` (stacking only when a later slice genuinely depends on an
+unmerged predecessor's code).
 Peer top-level sessions receiving assignments from a coordinator in `parallel`
 mode remain owning task leads with their own `max_children` subagent budget
 ([harness settings](harness-settings.md#the-work-mode)), not non-delegating
@@ -556,9 +561,13 @@ the execution and remote-ref checks. Preserve the patch when host metadata is
 blocked. Start a PR, merge, publish, deployment, external message or monitor only
 under explicit authority; delegation and playbooks grant none.
 
-When a task has PR authority on an owned or permitted repo, push the first
-verified working slice as a draft PR early instead of hoarding commits locally
-in a worktree ([keep PRs small and open drafts early](../playbooks/opening-a-pr.md#keep-prs-small-and-open-drafts-early)),
+When a task has PR authority on an owned or permitted repo, ship each
+independent workstream as its own small PR straight to `main` — never merge
+multiple independent parallel worker branches into one long-lived side
+integration branch (stack PR B on PR A only when B genuinely depends on A's
+unmerged code, and merge A to `main` first). Push the first verified working slice as a draft
+PR early instead of hoarding commits locally in a worktree
+([keep PRs small and open drafts early](../playbooks/opening-a-pr.md#keep-prs-small-and-open-drafts-early)),
 staying local-only when the user asks or an external or private repo boundary
 forbids pushing.
 
