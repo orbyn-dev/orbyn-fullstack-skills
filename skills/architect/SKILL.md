@@ -11,14 +11,26 @@ Read the relevant [stack boundaries](../orbyn-workflow/references/project-policy
 and trace the current design with [how](../how/SKILL.md). Use
 [orbyn-research](../orbyn-research/SKILL.md) for a consequential external unknown.
 
+## Baseline for every substantive design and review
+
+Human and agent authors and reviewers must trace one real call and its failure. A simple function can satisfy this contract.
+
+- Name who owns identity, mutable state and effects. Make dependencies explicit. Define typed service inputs, results and errors, or validate equivalent contracts at dynamic boundaries.
+- Show how long each resource lives, who releases it on completion, cancellation or partial failure, how failures stay contained and how callers recover.
+- Centralize permission enforcement at the trusted owner of each operation. It handles credentials and audit records. Callers cannot grant themselves access.
+
+For example, a report reader owns and closes its input stream. A pure `parseRow(text) → row | invalid` function lets the reader report a malformed line and continue when partial results are allowed. The parser needs no file access.
+
+Add discovery, registries, dynamic loading, revision management, isolation infrastructure or hot swapping only for demonstrated needs. Untrusted code always requires enforceable isolation or rejection.
+
 ## Method
 
-1. **Start from one real caller** and a failure it must handle. Write the proposed call and result before drawing directories, then the necessary types, owner, interfaces and lifecycle. Include authority, concurrency, failure, recovery and compatibility when the task affects them.
-2. **Inventory the current owner** of identity, mutable state, effects and cleanup. A new interface must take responsibility away from callers rather than merely rename their parameters.
+1. **Start from the call** and result before drawing directories. Include concurrency and compatibility when the task affects them.
+2. **Check the existing owner.** A new interface must take responsibility away from callers rather than merely rename their parameters.
 3. **Compare alternatives where the choice is consequential;** a small sketch is enough when an established pattern fits; otherwise follow one normal and one interrupted operation through each alternative's owners, and compare the decisions callers must repeat, compatibility with released consumers and recovery cost. Select a design when that resolves the choice. If a measurement is needed, give the smallest prototype a decision threshold and disposable inputs. Use [arena](../arena/SKILL.md) only when competing candidates would settle a real uncertainty, never as a model panel for every boundary.
 4. **Choose the smallest coherent design** and explain its trade-off. Keep domain ownership separate from platform rendering: a task editor can share the update contract while web and mobile keep their own focus and navigation behavior. If escape hatches or duplicated state interpretation keep recurring, reconsider the owner/type design and fix that source of complexity instead of adding wrappers.
 5. **Check the interface** against a stale write, revoked access and a retry after an unknown result, where those cases apply.
-6. **Return** an owner/interface table, a representative call, state transitions, the rejected alternative and a migration order. Use [orbyn-plan](../orbyn-plan/SKILL.md) when the design needs a delivery sequence. Record a durable rationale only when future maintainers need the decision.
+6. **Return** a representative call and its owner. Include an interface table, state transitions, rejected alternatives and migration order where they clarify the decision. Use [orbyn-plan](../orbyn-plan/SKILL.md) when the design needs a delivery sequence. Record a durable rationale only when future maintainers need the decision.
 7. **Review a written design before code** when it will drive a substantial build: fresh reviewer children read only the document and its linked files, through zoom-out, comprehension and implementation-readiness lenses ([design review](references/design-review.md)).
 
 **Worked failure.** A proposal-approval design that starts from the Apply button lets web and mobile each invent their own lifecycle. Specify the durable proposal state, authenticated apply, stale-version behavior and shared result shape first ([approving a proposal](examples/proposal-approval.md)).

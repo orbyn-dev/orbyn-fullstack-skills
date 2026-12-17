@@ -520,7 +520,7 @@
           "model": "gpt-6.3-astra (lead, worker, separate reviewer)",
           "effort": "medium (lead and reviewer), low (worker)",
           "date": "2026-12-17",
-          "scope": "Guide optional capability design and evaluate host authority, lifecycle and rollback."
+          "scope": "Establish everyday design and review boundaries and evaluate simple services and optional capabilities."
         }
       ]
     },
@@ -2876,7 +2876,7 @@
           "model": "gpt-6.3-astra (lead, worker, separate reviewer)",
           "effort": "medium (lead and reviewer), low (worker)",
           "date": "2026-12-17",
-          "scope": "Guide optional capability design and evaluate host authority, lifecycle and rollback."
+          "scope": "Establish everyday design and review boundaries and evaluate simple services and optional capabilities."
         }
       ],
       "reviewed_inspiration": [

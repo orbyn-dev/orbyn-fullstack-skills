@@ -2,7 +2,7 @@
   "files": {
     "skills/README.md": "38d62e3020260012e1ba28735a4717140bb264fa8b6647b4fb04c403658d62c8",
     "skills/architect/LICENSE": "9c31ea886ff0fdc36aab948579bbb74a2e44bcb5a9c8a165cabc1b38e24175d4",
-    "skills/architect/SKILL.md": "3f760306f2bcc7d5f7fd83113d0f87cee90dbb9415bcba4386382ea8e133cd29",
+    "skills/architect/SKILL.md": "c3640d1f12dee3e11e201c01a69c2a6dd3dc16818fe9c8e75c3040bc9d812d85",
     "skills/architect/examples/illustrated-statechart/guide.md": "b097472533a542257072d29c716cacfc24f9f68b2366f554bbfb8091ea102d84",
     "skills/architect/examples/illustrated-statechart/spaceport.json": "b8f833914064094b1461f4cf20a8cff3aeba9c512d3a0b1b4eaa35b49f18bb8f",
     "skills/architect/examples/illustrated-statechart/workflow.json": "b07e1aa33159d0c29ae026e1e885ad44a3b26bb0b97036504fdef3b44d091a5e",
@@ -981,7 +981,7 @@
     "skills/orbyn-skill-creator/assets/contribution-lab/project/tools/forge.py": "095fed55870b90647a12900a9d537c3cf56118f8aaae01e4d639f91f68d4b21a",
     "skills/orbyn-skill-creator/evals/baselines/2026-10-24-55-skills.json": "0bd32833b884f715816e4b03c021c28120266aae8b31e429aa588341b13b7f14",
     "skills/orbyn-skill-creator/evals/baselines/2026-10-25-54-skills.json": "744d9724f0a8719bc0689ebade403d2452c8ffa0a8f19d47c8b5d7fdaa3659e6",
-    "skills/orbyn-skill-creator/evals/cases.json": "e4d221862f8ddc299b3ecf34af9274a64c03c434d8747d65f89085d8069e8ed5",
+    "skills/orbyn-skill-creator/evals/cases.json": "7d71eedbd126a1375979fdaa088399559c344ef0654dc91e41253ed8123adee9",
     "skills/orbyn-skill-creator/evals/executable/background-job-no-poll/case.json": "060041ff8a6c0ddfe54cb6f8977795d65292ace084f8f67a9fb642820dee6aec",
     "skills/orbyn-skill-creator/evals/executable/background-job-no-poll/fake/bad.json": "dfa3d6745222735094f5b5b753b187c002ac60b4f6f70d38c4c8e13cabf9d490",
     "skills/orbyn-skill-creator/evals/executable/background-job-no-poll/fake/good.json": "74e76524c58205199caf8d0f0d9b06a2b9a8413c18899fa828b4e8dfde95e7b2",

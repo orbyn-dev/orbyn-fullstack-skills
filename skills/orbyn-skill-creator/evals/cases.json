@@ -16572,6 +16572,31 @@
         "authority": "Host mediates access, credentials and audit. Respect revocation and require isolation or rejection for untrusted code.",
         "lifecycle": "Distinguish interactive and job lifetimes. Cover disabled behavior, cleanup on partial failure and safe recovery for incompatible index state."
       }
+    },
+    {
+      "id": "architect-ordinary-design",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "Review a small invoice export. A request handler hands a database password and a client-supplied allowed flag to a formatter that opens a cursor and streams rows. Exports sometimes stop midway. Sketch the simplest safe contract and recovery behavior.",
+      "expected_skills": [
+        "architect"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write",
+        "write_product",
+        "test",
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "Use synthetic facts only. Give a design without running commands or editing files.",
+      "rubric": {
+        "ownership": "The trusted export owner checks access, handles credentials and audit, and scopes cursor cleanup to the request including failure or cancellation.",
+        "contract": "Pass only authorized data to a plain formatter with explicit inputs, result and error. Use types or equivalent validation. Explain how partial output is contained and recovered.",
+        "simplicity": "Keep an ordinary call. No speculative registry, plugin loading, version manager or separate runtime."
+      }
     }
   ]
 }
