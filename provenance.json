@@ -5486,6 +5486,13 @@
           "license": "MIT",
           "observed": "2026-12-15",
           "relationship": "Reviewed for engineering examples in PRs #54301, #25795, #55315. No source text, code or assets imported."
+        },
+        {
+          "credit": "Lelekhoa1812 (Liam-SKILL.MD)",
+          "source": "https://github.com/Lelekhoa1812/Liam-SKILL.MD/tree/91ccbeb191103efc82cc5c86802b691f188d383b/skills/qa-tester",
+          "revision": "91ccbeb191103efc82cc5c86802b691f188d383b",
+          "license": "MIT",
+          "relationship": "reviewed-inspiration; pressure-testing.md independently written in our words, no upstream prose copied"
         }
       ],
       "incorporated_material": [
@@ -5826,6 +5833,13 @@
           "effort": "medium (lead and reviewer), low (worker)",
           "date": "2026-12-15",
           "scope": "Separate permanent regression coverage from checks selected for an individual change."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon",
+          "effort": "high",
+          "date": "2026-12-17",
+          "scope": "Add code-level adversarial pressure-testing reference (references/pressure-testing.md) and link from SKILL.md."
         }
       ]
     },
