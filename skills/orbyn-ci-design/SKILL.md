@@ -37,6 +37,7 @@ Artifact readiness, deployed health and recovery completion are separate evidenc
 
 ## Read when needed
 
+- GitHub Actions workflow supply-chain checks: run `python3 scripts/workflow_scan.py <path>` ([workflow_scan.py](scripts/workflow_scan.py)) to audit `.github/workflows/*.yml` for `pull_request_target` head checkouts, script expression injection, `write-all` permissions, unpinned actions, persisted checkout credentials and long-lived cloud keys without echoing workflow lines.
 - A requested verification inventory or stale recipes: the [consumer-owned verification map](references/verification-map.md). Derive it from current source and existing commands; keep attempted and last-confirmed revisions separate.
 - Many failed suites, instances or shards: the [bulk method](references/bulk-failures.md) and its disk-backed offline analyzer. Collect the complete expected matrix and all attempts before diagnosing. Keep missing/invalid newest reports as blockers; never truncate the inventory to a readable top list or erase a fail/pass retry. Group shared symptoms as hypotheses, then use `how`/`tdd` for confirmed causes and meaningful corrections.
 - Release evidence: [release verification](references/release-verification.md) binds required stage evidence to the actual candidate, artifact bytes, configuration, current run and freshness.
