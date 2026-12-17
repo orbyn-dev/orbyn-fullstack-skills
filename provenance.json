@@ -1134,6 +1134,42 @@
           "license_sha256": "49c5f9c7097c9a940ff663a54c27a4c60e379df6cc2b3052df0d37a09a85df93",
           "relationship": "selected-method-adaptation",
           "changes": "Orbyn-owned conditional guidance and synthetic examples; no upstream active skill collection, host, cloud helper or evaluation runner imported."
+        },
+        {
+          "relationship": "adapted",
+          "credit": "Lelekhoa1812 (Liam-SKILL.MD); Orbyn adaptations by Anh Dang and contributors",
+          "copyright": "Copyright (c) 2026 Lelekhoa1812",
+          "license": "MIT",
+          "source": "https://github.com/Lelekhoa1812/Liam-SKILL.MD/blob/91ccbeb191103efc82cc5c86802b691f188d383b/skills/backend-service-design/scripts/operation_check.py",
+          "revision": "91ccbeb191103efc82cc5c86802b691f188d383b",
+          "changes": "Adapted deterministic stdlib operations spec checker for Orbyn backend-design; added MIT attribution header, replaced upstream doc pointer with inline format summary and Orbyn service-contracts reference, and added CLI unit tests.",
+          "local_path": "skills/orbyn-backend-design/scripts/operation_check.py",
+          "license_file": "skills/orbyn-backend-design/scripts/LICENSE-liam-skill-md.txt",
+          "license_sha256": "050263da1b9a1f42b10c656855ec89ec2d139971938441cab9137e2eb6d25b09"
+        },
+        {
+          "relationship": "adapted",
+          "credit": "Lelekhoa1812 (Liam-SKILL.MD); Orbyn adaptations by Anh Dang and contributors",
+          "copyright": "Copyright (c) 2026 Lelekhoa1812",
+          "license": "MIT",
+          "source": "https://github.com/Lelekhoa1812/Liam-SKILL.MD/blob/91ccbeb191103efc82cc5c86802b691f188d383b/skills/api-audit/scripts/openapi_lint.py",
+          "revision": "91ccbeb191103efc82cc5c86802b691f188d383b",
+          "changes": "Adapted MIT stdlib OpenAPI 3.x JSON linter for Orbyn backend contract audit guidance; Python 3.11+ typing, local reference paths, and OSError handling on --out.",
+          "local_path": "skills/orbyn-backend-design/scripts/openapi_lint.py",
+          "license_file": "skills/orbyn-backend-design/scripts/LICENSE-liam-skill-md.txt",
+          "license_sha256": "050263da1b9a1f42b10c656855ec89ec2d139971938441cab9137e2eb6d25b09"
+        },
+        {
+          "relationship": "adapted",
+          "credit": "Lelekhoa1812 (Liam-SKILL.MD); Orbyn adaptations by Anh Dang and contributors",
+          "copyright": "Copyright (c) 2026 Lelekhoa1812",
+          "license": "MIT",
+          "source": "https://github.com/Lelekhoa1812/Liam-SKILL.MD/blob/91ccbeb191103efc82cc5c86802b691f188d383b/skills/api-audit/scripts/spec_diff.py",
+          "revision": "91ccbeb191103efc82cc5c86802b691f188d383b",
+          "changes": "Adapted MIT stdlib OpenAPI 3.x JSON diff helper for Orbyn backend breaking-change audits; Python 3.11+ typing, local reference paths, direction guard on required-field-added (request only), and OSError handling on --out.",
+          "local_path": "skills/orbyn-backend-design/scripts/spec_diff.py",
+          "license_file": "skills/orbyn-backend-design/scripts/LICENSE-liam-skill-md.txt",
+          "license_sha256": "050263da1b9a1f42b10c656855ec89ec2d139971938441cab9137e2eb6d25b09"
         }
       ],
       "reviewed_sources": [
@@ -1224,6 +1260,20 @@
           "effort": "medium (lead and reviewer), low (worker)",
           "date": "2026-12-15",
           "scope": "Measure query plans and payload costs across a full read."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon",
+          "effort": "high",
+          "date": "2026-12-17",
+          "scope": "Adapt deterministic endpoint operation spec checker (scripts/operation_check.py) with MIT license notice, concise SKILL.md/service-contracts pointers and CLI unit tests."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon",
+          "effort": "high",
+          "date": "2026-12-17",
+          "scope": "Add API contract audit reference and adapted offline stdlib OpenAPI lint/diff scripts with CLI tests."
         }
       ],
       "reviewed_inspiration": [
@@ -1234,6 +1284,14 @@
           "license": "MIT",
           "observed": "2026-12-15",
           "relationship": "Reviewed for engineering examples in PRs #55662, #25795. No source text, code or assets imported."
+        },
+        {
+          "credit": "Lelekhoa1812 (Liam-SKILL.MD)",
+          "source": "https://github.com/Lelekhoa1812/Liam-SKILL.MD/tree/91ccbeb191103efc82cc5c86802b691f188d383b/skills/api-audit",
+          "revision": "91ccbeb191103efc82cc5c86802b691f188d383b",
+          "license": "MIT",
+          "observed": "2026-12-17",
+          "relationship": "reviewed-inspiration; api-contract-audit.md independently written in our words, no upstream prose copied"
         }
       ]
     },
@@ -1875,6 +1933,20 @@
           "relationship": "reviewed-inspiration (observed 2026-12-10); independently authored approval-policy, reapproval and expedited-path guidance; ideas only, no text copied"
         }
       ],
+      "incorporated_material": [
+        {
+          "relationship": "adapted",
+          "credit": "Lelekhoa1812 (Liam-SKILL.MD); Orbyn adaptations by Anh Dang and contributors",
+          "copyright": "Copyright (c) 2026 Lelekhoa1812",
+          "license": "MIT",
+          "source": "https://github.com/Lelekhoa1812/Liam-SKILL.MD/blob/91ccbeb191103efc82cc5c86802b691f188d383b/skills/security-remediation/scripts/findings_ledger.py",
+          "revision": "91ccbeb191103efc82cc5c86802b691f188d383b",
+          "changes": "Adapted deterministic stdlib findings ledger validator with Orbyn MIT attribution header, inline field list, and root-contained regression test path verification.",
+          "local_path": "skills/orbyn-security-remediation/scripts/findings_ledger.py",
+          "license_file": "skills/orbyn-security-remediation/scripts/LICENSE-liam-skill-md.txt",
+          "license_sha256": "050263da1b9a1f42b10c656855ec89ec2d139971938441cab9137e2eb6d25b09"
+        }
+      ],
       "authoring": [
         {
           "tool": "unrecorded",
@@ -1916,6 +1988,13 @@
           "effort": "medium",
           "date": "2026-12-14",
           "scope": "Add rule in references/finding-patterns.md to encode recurring security and reliability bugs as millisecond custom lint rules (route/RPC permission guards, redacted secret wrappers, unbounded retries, error causes, and reasoned suppressions)."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon",
+          "effort": "high",
+          "date": "2026-12-17",
+          "scope": "Adapted deterministic stdlib findings_ledger.py validator from Liam-SKILL.MD (MIT), wired usage pointer in SKILL.md, and added unit tests."
         }
       ]
     },
@@ -3943,6 +4022,14 @@
           "license": "MIT",
           "observed": "2026-12-15",
           "relationship": "Reviewed for engineering examples in PRs #55318, #54324, #55594, #54301, #49154. No source text, code or assets imported."
+        },
+        {
+          "credit": "Lelekhoa1812 (Liam-SKILL.MD)",
+          "source": "https://github.com/Lelekhoa1812/Liam-SKILL.MD/tree/91ccbeb191103efc82cc5c86802b691f188d383b/skills/qa-tester",
+          "revision": "91ccbeb191103efc82cc5c86802b691f188d383b",
+          "license": "MIT",
+          "observed": "2026-12-17",
+          "relationship": "reviewed-inspiration; load-and-resilience.md independently written in our words, no upstream prose copied"
         }
       ],
       "incorporated_material": [
@@ -4064,6 +4151,30 @@
           "license_file": "skills/orbyn-workflow/references/ecc-LICENSE.txt",
           "license_sha256": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
           "changes": "Idea only: never weaken lint, format, type or test configuration to pass a check. Adopted as a rule and an advisory PR check (scripts/pr_gate.py config-check), never a hook; no code copied. The untrusted-data clause in generated agent definitions adapts the Prompt Defense Baseline idea from the source agents, in our own words. Reviewed at the pinned ECC revision only; written in Orbyn voice with synthetic examples, nothing run from the source."
+        },
+        {
+          "relationship": "adapted",
+          "credit": "Lelekhoa1812 (Liam-SKILL.MD); Orbyn adaptations by Anh Dang and contributors",
+          "copyright": "Copyright (c) 2026 Lelekhoa1812",
+          "license": "MIT",
+          "source": "https://github.com/Lelekhoa1812/Liam-SKILL.MD/blob/91ccbeb191103efc82cc5c86802b691f188d383b/skills/qa-tester/scripts/check_ceilings.py",
+          "revision": "91ccbeb191103efc82cc5c86802b691f188d383b",
+          "local_path": "skills/orbyn-workflow/scripts/check_ceilings.py",
+          "license_file": "skills/orbyn-workflow/scripts/LICENSE-liam-skill-md.txt",
+          "license_sha256": "050263da1b9a1f42b10c656855ec89ec2d139971938441cab9137e2eb6d25b09",
+          "changes": "Adapted into orbyn-workflow/scripts with MIT header, workflow terminology, unused stdlib imports removed, and optional --agents aggregate multiplier while preserving all ceiling, host, window, and unbounded-rate refusals."
+        },
+        {
+          "relationship": "adapted",
+          "credit": "Lelekhoa1812 (Liam-SKILL.MD); Orbyn adaptations by Anh Dang and contributors",
+          "copyright": "Copyright (c) 2026 Lelekhoa1812",
+          "license": "MIT",
+          "source": "https://github.com/Lelekhoa1812/Liam-SKILL.MD/blob/91ccbeb191103efc82cc5c86802b691f188d383b/skills/performance-investigation/scripts/bench_compare.py",
+          "revision": "91ccbeb191103efc82cc5c86802b691f188d383b",
+          "local_path": "skills/orbyn-workflow/scripts/bench_compare.py",
+          "license_file": "skills/orbyn-workflow/scripts/LICENSE-liam-skill-md.txt",
+          "license_sha256": "050263da1b9a1f42b10c656855ec89ec2d139971938441cab9137e2eb6d25b09",
+          "changes": "Adapted into orbyn-workflow/scripts with MIT header and Orbyn reference link while preserving Hyndman-Fan type 7 percentiles, 10,000-iteration seeded bootstrap 95% CI, --min-effect, --higher-is-better, and exit codes 0/1/2."
         }
       ],
       "reviewed_sources": [
@@ -4925,6 +5036,13 @@
           "effort": "high",
           "date": "2026-12-17",
           "scope": "Enforce trunk-first small PRs straight to main, ban side integration and media branches, clarify Draft vs. Ready, and surface pr_scope.py in SKILL.md and harness.py."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon",
+          "effort": "high",
+          "date": "2026-12-17",
+          "scope": "Add load/resilience reference guide, safety ceiling checker (check_ceilings.py), benchmark comparator (bench_compare.py), perf-issue.md links, and CLI unit tests."
         }
       ]
     },
@@ -5475,6 +5593,13 @@
           "license": "MIT",
           "observed": "2026-12-15",
           "relationship": "Reviewed for engineering examples in PRs #54301, #25795, #55315. No source text, code or assets imported."
+        },
+        {
+          "credit": "Lelekhoa1812 (Liam-SKILL.MD)",
+          "source": "https://github.com/Lelekhoa1812/Liam-SKILL.MD/tree/91ccbeb191103efc82cc5c86802b691f188d383b/skills/qa-tester",
+          "revision": "91ccbeb191103efc82cc5c86802b691f188d383b",
+          "license": "MIT",
+          "relationship": "reviewed-inspiration; pressure-testing.md independently written in our words, no upstream prose copied"
         }
       ],
       "incorporated_material": [
@@ -5815,6 +5940,13 @@
           "effort": "medium (lead and reviewer), low (worker)",
           "date": "2026-12-15",
           "scope": "Separate permanent regression coverage from checks selected for an individual change."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon",
+          "effort": "high",
+          "date": "2026-12-17",
+          "scope": "Add code-level adversarial pressure-testing reference (references/pressure-testing.md) and link from SKILL.md."
         }
       ]
     },
@@ -6203,6 +6335,30 @@
           "license_file": "skills/orbyn-security-audit/references/vuln-classes/claude-bughunter-LICENSE.txt",
           "license_sha256": "093b6fe272cc4e6dac6bc04f92a422fb0734f1aac35eae905146ce421cb018c2",
           "changes": "Finding-record, corroboration, redaction and variant-check rules adapted from skills/evidence-hygiene, skills/regression-hunting and skills/exploit-completion (content, CC BY 4.0) and the redaction and corroboration rules of engine/verifier.py (code, MIT, ideas rewritten as prose) for read-only source review. Exploit completion's live mechanics (following redirects with requests, out-of-band callbacks, resending payloads) were not adopted because this skill never exploits or contacts a live system; only naming the deciding observation first and tracing past the first hop were kept. No commands, tools, payloads or platform steps imported; nothing run from the source."
+        },
+        {
+          "relationship": "adapted",
+          "credit": "Lelekhoa1812 (Liam-SKILL.MD); Orbyn adaptations by Anh Dang and contributors",
+          "copyright": "Copyright (c) 2026 Lelekhoa1812",
+          "license": "MIT",
+          "source": "https://github.com/Lelekhoa1812/Liam-SKILL.MD/blob/91ccbeb191103efc82cc5c86802b691f188d383b/skills/qa-tester/scripts/redact.py",
+          "revision": "91ccbeb191103efc82cc5c86802b691f188d383b",
+          "local_path": "skills/orbyn-security-audit/scripts/redact.py",
+          "license_file": "skills/orbyn-security-audit/scripts/LICENSE-liam-skill-md.txt",
+          "license_sha256": "050263da1b9a1f42b10c656855ec89ec2d139971938441cab9137e2eb6d25b09",
+          "changes": "Stdlib-only evidence redactor for text, JSON, and HAR captures with literal --scrub and encoded --check canary verification, adapted into orbyn-security-audit with attribution header and bundled MIT notice."
+        },
+        {
+          "relationship": "adapted",
+          "credit": "Lelekhoa1812 (Liam-SKILL.MD); Orbyn adaptations by Anh Dang and contributors",
+          "copyright": "Copyright (c) 2026 Lelekhoa1812",
+          "license": "MIT",
+          "source": "https://github.com/Lelekhoa1812/Liam-SKILL.MD/blob/91ccbeb191103efc82cc5c86802b691f188d383b/skills/observability-audit/scripts/log_scan.py",
+          "revision": "91ccbeb191103efc82cc5c86802b691f188d383b",
+          "local_path": "skills/orbyn-security-audit/scripts/log_scan.py",
+          "license_file": "skills/orbyn-security-audit/scripts/LICENSE-liam-skill-md.txt",
+          "license_sha256": "050263da1b9a1f42b10c656855ec89ec2d139971938441cab9137e2eb6d25b09",
+          "changes": "Stdlib-only static scanner for sensitive identifiers, whole request/response objects, and unstructured output in logging calls across Python, JS/TS, Go, Java, Ruby, and C# with masked snippets, adapted into orbyn-security-audit with attribution header, bundled MIT notice, quote-alignment fix in mask() with multi-word quoted assignment masking, and linear-time escape-disjoint regex hardening."
         }
       ],
       "authoring": [
@@ -6330,6 +6486,13 @@
           "effort": "medium",
           "date": "2026-12-14",
           "scope": "Add fail-closed trusted-SHA policy loading rule for automated PR triage/labeling/moderation workflows in references/vuln-classes/supply-chain-and-release.md."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon",
+          "effort": "high",
+          "date": "2026-12-17",
+          "scope": "Adapt stdlib evidence redactor (scripts/redact.py) and sensitive-log scanner (scripts/log_scan.py) from MIT Lelekhoa1812/Liam-SKILL.MD into orbyn-security-audit with unit tests and concise documentation."
         }
       ]
     },

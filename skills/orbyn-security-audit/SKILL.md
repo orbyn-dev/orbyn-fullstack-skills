@@ -65,5 +65,5 @@ Use local source and bundled references offline. Without isolation, keep inspect
 - For the artifact files and the JSON the checker enforces, read [the artifact contract](references/threat-model/artifact-contract.md).
 - For GDPR or CCPA/CPRA questions, once [privacy review](references/threat-model/privacy.md#choose-profiles) selects one, read [GDPR](references/threat-model/privacy-gdpr.md) or [CCPA/CPRA](references/threat-model/privacy-ccpa-cpra.md).
 - For a vulnerability class in source (where it lives, proof, false positives, fix), read the [class index](references/vuln-classes.md).
-- For what a finding record keeps, redaction and variant checks, read [evidence and variants](references/evidence-and-variants.md).
+- For finding records, redaction (`scripts/redact.py`), sensitive-log scanning (`scripts/log_scan.py`) and variants, read [evidence and variants](references/evidence-and-variants.md).
 - For agents, RAG, tools or supply chain, read the matching file in `references/threat-model/architectures/` and [tool credential boundaries](references/threat-model/tool-credential-boundaries.md).
