@@ -1886,6 +1886,20 @@
           "relationship": "reviewed-inspiration (observed 2026-12-10); independently authored approval-policy, reapproval and expedited-path guidance; ideas only, no text copied"
         }
       ],
+      "incorporated_material": [
+        {
+          "relationship": "adapted",
+          "credit": "Lelekhoa1812 (Liam-SKILL.MD); Orbyn adaptations by Anh Dang and contributors",
+          "copyright": "Copyright (c) 2026 Lelekhoa1812",
+          "license": "MIT",
+          "source": "https://github.com/Lelekhoa1812/Liam-SKILL.MD/blob/91ccbeb191103efc82cc5c86802b691f188d383b/skills/security-remediation/scripts/findings_ledger.py",
+          "revision": "91ccbeb191103efc82cc5c86802b691f188d383b",
+          "changes": "Adapted deterministic stdlib findings ledger validator with Orbyn MIT attribution header, inline field list, and root-contained regression test path verification.",
+          "local_path": "skills/orbyn-security-remediation/scripts/findings_ledger.py",
+          "license_file": "skills/orbyn-security-remediation/scripts/LICENSE-liam-skill-md.txt",
+          "license_sha256": "050263da1b9a1f42b10c656855ec89ec2d139971938441cab9137e2eb6d25b09"
+        }
+      ],
       "authoring": [
         {
           "tool": "unrecorded",
@@ -1927,6 +1941,13 @@
           "effort": "medium",
           "date": "2026-12-14",
           "scope": "Add rule in references/finding-patterns.md to encode recurring security and reliability bugs as millisecond custom lint rules (route/RPC permission guards, redacted secret wrappers, unbounded retries, error causes, and reasoned suppressions)."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon",
+          "effort": "high",
+          "date": "2026-12-17",
+          "scope": "Adapted deterministic stdlib findings_ledger.py validator from Liam-SKILL.MD (MIT), wired usage pointer in SKILL.md, and added unit tests."
         }
       ]
     },
