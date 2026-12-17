@@ -1106,6 +1106,18 @@
           "license_sha256": "49c5f9c7097c9a940ff663a54c27a4c60e379df6cc2b3052df0d37a09a85df93",
           "relationship": "selected-method-adaptation",
           "changes": "Orbyn-owned conditional guidance and synthetic examples; no upstream active skill collection, host, cloud helper or evaluation runner imported."
+        },
+        {
+          "relationship": "adapted",
+          "credit": "Lelekhoa1812 (Liam-SKILL.MD); Orbyn adaptations by Anh Dang and contributors",
+          "copyright": "Copyright (c) 2026 Lelekhoa1812",
+          "license": "MIT",
+          "source": "https://github.com/Lelekhoa1812/Liam-SKILL.MD/blob/91ccbeb191103efc82cc5c86802b691f188d383b/skills/backend-service-design/scripts/operation_check.py",
+          "revision": "91ccbeb191103efc82cc5c86802b691f188d383b",
+          "changes": "Adapted deterministic stdlib operations spec checker for Orbyn backend-design; added MIT attribution header, replaced upstream doc pointer with inline format summary and Orbyn service-contracts reference, and added CLI unit tests.",
+          "local_path": "skills/orbyn-backend-design/scripts/operation_check.py",
+          "license_file": "skills/orbyn-backend-design/scripts/LICENSE-liam-skill-md.txt",
+          "license_sha256": "050263da1b9a1f42b10c656855ec89ec2d139971938441cab9137e2eb6d25b09"
         }
       ],
       "reviewed_sources": [
@@ -1196,6 +1208,13 @@
           "effort": "medium (lead and reviewer), low (worker)",
           "date": "2026-12-15",
           "scope": "Measure query plans and payload costs across a full read."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon",
+          "effort": "high",
+          "date": "2026-12-17",
+          "scope": "Adapt deterministic endpoint operation spec checker (scripts/operation_check.py) with MIT license notice, concise SKILL.md/service-contracts pointers and CLI unit tests."
         }
       ],
       "reviewed_inspiration": [
