@@ -112,7 +112,10 @@ results as the next diagnostic.
 
 Distinguish a successful empty authorized search from denied access, incomplete
 retrieval or a provider/index error; do not disguise failure as absence or fall
-back to an unfiltered/global corpus.
+back to an unfiltered/global corpus. Deterministic fallbacks on failure must narrow
+scope (for example, explicit caller references or verified in-session sources with
+disclosed degradation) and never expand retrieval via keyword, path or regex
+heuristics.
 
 For no evidence, inaccessible sources, stale/conflicting material or a question
 outside corpus scope, return a bounded explanation, supported partial answer or
