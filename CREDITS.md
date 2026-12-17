@@ -30,6 +30,7 @@ bundled, and they may carry other licences. Generated from `provenance.json` by
 | [ibelick/ui-skills](https://github.com/ibelick/ui-skills) | 2026 Julien Thibeaut | MIT | orbyn-ui-design |
 | [jmanico/grim-prompter](https://github.com/jmanico/grim-prompter) | 2026 Manicode Security | MIT | orbyn-security-audit |
 | [kosta4a/tactile-design](https://github.com/kosta4a/tactile-design) | 2026 the tactile-design authors | MIT | orbyn-ui-design |
+| [Lelekhoa1812/Liam-SKILL.MD](https://github.com/Lelekhoa1812/Liam-SKILL.MD) | Lelekhoa1812 (Liam-SKILL.MD); Orbyn adaptations by Anh Dang and contributors | MIT | orbyn-backend-design |
 | [meta/astryx](https://github.com/meta/astryx) | meta | MIT | orbyn-astryx |
 | [morluto/rea](https://github.com/morluto/rea) | 2026 morluto | MIT | rea-analysis-optimization, rea-changelog-update, rea-ci-tests-audit, rea-tool-design, reverse-engineer-anything |
 | [NiazMorshed2007/reanimate](https://github.com/NiazMorshed2007/reanimate) | 2026 Niaz Morshed | MIT | motion-match |
@@ -111,7 +112,6 @@ bundled, and they may carry other licences. Generated from `provenance.json` by
 | https://x.com/tobiadonadon_/status/2106430529113301163 | Tobi (@tobiadonadon_) | See source | orbyn-ui-design |
 | [Illyism/seo-skills](https://github.com/Illyism/seo-skills) | Ilias Ism | MIT (stated in README and plugin.json; the repository has no LICENSE file) | orbyn-seo |
 | [kevintngo/statechart-art](https://github.com/kevintngo/statechart-art) | Kevin Ngo | MIT | architect, technical-illustration |
-| [Lelekhoa1812/Liam-SKILL.MD](https://github.com/Lelekhoa1812/Liam-SKILL.MD) | Lelekhoa1812 (Liam-SKILL.MD) | MIT | tdd |
 | [Lelekhoa1812/prompt-me](https://github.com/Lelekhoa1812/prompt-me) | Listed in provenance | See source | orbyn-plan |
 | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | Leonxlnx (taste-skill) | MIT | orbyn-ui-design |
 | [Leonxlnx/tastecode](https://github.com/Leonxlnx/tastecode) | Leonxlnx (tastecode) | Apache-2.0 | orbyn-ui-design |
