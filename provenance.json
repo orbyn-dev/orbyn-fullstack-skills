@@ -1307,6 +1307,20 @@
           "credit": "Mohamed Hegazy (claude.dev)",
           "source": "https://claude.dev/blog/our-prs-doubled-every-45-days/",
           "relationship": "reviewed-inspiration (observed 2026-12-10); independently authored approval-policy, reapproval and expedited-path guidance; ideas only, no text copied"
+        },
+        {
+          "credit": "Lelekhoa1812 (Liam-SKILL.MD)",
+          "source": "https://github.com/Lelekhoa1812/Liam-SKILL.MD/tree/91ccbeb191103efc82cc5c86802b691f188d383b/skills/release-and-changelog",
+          "revision": "91ccbeb191103efc82cc5c86802b691f188d383b",
+          "license": "MIT",
+          "relationship": "reviewed-inspiration (observed 2026-12-17); independently authored diff-driven SemVer, changelog and pre-tag guidance in references/release-and-changelog.md; ideas only, zero prose copied"
+        },
+        {
+          "credit": "Lelekhoa1812 (Liam-SKILL.MD)",
+          "source": "https://github.com/Lelekhoa1812/Liam-SKILL.MD/tree/91ccbeb191103efc82cc5c86802b691f188d383b/skills/dependency-upgrade-safety",
+          "revision": "91ccbeb191103efc82cc5c86802b691f188d383b",
+          "license": "MIT",
+          "relationship": "reviewed-inspiration (observed 2026-12-17); independently authored single-package upgrade and lockfile-audit guidance in references/dependency-upgrade-safety.md; ideas only, zero prose copied"
         }
       ],
       "reviewed_sources": [
@@ -1415,6 +1429,18 @@
           "source": "https://github.com/expo/skills/tree/8f2b6c0c65533e695243aa401eaa1cb6f1fe86c2/plugins/expo/skills/eas-app-stores",
           "license_file": "skills/orbyn-ci-design/references/mobile/expo-LICENSE.txt",
           "license_sha256": "49c5f9c7097c9a940ff663a54c27a4c60e379df6cc2b3052df0d37a09a85df93"
+        },
+        {
+          "relationship": "adapted",
+          "credit": "Lelekhoa1812 (Liam-SKILL.MD); Orbyn adaptations by Anh Dang and contributors",
+          "copyright": "Copyright (c) 2026 Lelekhoa1812",
+          "license": "MIT",
+          "source": "https://github.com/Lelekhoa1812/Liam-SKILL.MD/blob/91ccbeb191103efc82cc5c86802b691f188d383b/skills/incident-response/scripts/timeline.py",
+          "revision": "91ccbeb191103efc82cc5c86802b691f188d383b",
+          "local_path": "skills/orbyn-ci-design/scripts/timeline.py",
+          "license_file": "skills/orbyn-ci-design/scripts/LICENSE-liam-skill-md.txt",
+          "license_sha256": "050263da1b9a1f42b10c656855ec89ec2d139971938441cab9137e2eb6d25b09",
+          "changes": "Adapted stdlib incident JSONL timeline validator and blameless postmortem scaffold with OSError handling on file I/O; linked from references/rollout-recovery.md."
         },
         {
           "relationship": "adapted",
@@ -1617,6 +1643,13 @@
           "effort": "medium (lead and reviewer), low (worker)",
           "date": "2026-12-15",
           "scope": "Avoid redundant manual CI runs while preserving required verification."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon",
+          "effort": "high",
+          "date": "2026-12-17",
+          "scope": "Adapt incident timeline validator (scripts/timeline.py) and add original release/changelog and dependency-upgrade-safety references with unit tests."
         },
         {
           "tool": "Antigravity (Gemini)",
