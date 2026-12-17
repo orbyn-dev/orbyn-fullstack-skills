@@ -3915,6 +3915,14 @@
           "license": "MIT",
           "observed": "2026-12-15",
           "relationship": "Reviewed for engineering examples in PRs #55318, #54324, #55594, #54301, #49154. No source text, code or assets imported."
+        },
+        {
+          "credit": "Lelekhoa1812 (Liam-SKILL.MD)",
+          "source": "https://github.com/Lelekhoa1812/Liam-SKILL.MD/tree/91ccbeb191103efc82cc5c86802b691f188d383b/skills/qa-tester",
+          "revision": "91ccbeb191103efc82cc5c86802b691f188d383b",
+          "license": "MIT",
+          "observed": "2026-12-17",
+          "relationship": "reviewed-inspiration; load-and-resilience.md independently written in our words, no upstream prose copied"
         }
       ],
       "incorporated_material": [
@@ -4036,6 +4044,30 @@
           "license_file": "skills/orbyn-workflow/references/ecc-LICENSE.txt",
           "license_sha256": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
           "changes": "Idea only: never weaken lint, format, type or test configuration to pass a check. Adopted as a rule and an advisory PR check (scripts/pr_gate.py config-check), never a hook; no code copied. The untrusted-data clause in generated agent definitions adapts the Prompt Defense Baseline idea from the source agents, in our own words. Reviewed at the pinned ECC revision only; written in Orbyn voice with synthetic examples, nothing run from the source."
+        },
+        {
+          "relationship": "adapted",
+          "credit": "Lelekhoa1812 (Liam-SKILL.MD); Orbyn adaptations by Anh Dang and contributors",
+          "copyright": "Copyright (c) 2026 Lelekhoa1812",
+          "license": "MIT",
+          "source": "https://github.com/Lelekhoa1812/Liam-SKILL.MD/blob/91ccbeb191103efc82cc5c86802b691f188d383b/skills/qa-tester/scripts/check_ceilings.py",
+          "revision": "91ccbeb191103efc82cc5c86802b691f188d383b",
+          "local_path": "skills/orbyn-workflow/scripts/check_ceilings.py",
+          "license_file": "skills/orbyn-workflow/scripts/LICENSE-liam-skill-md.txt",
+          "license_sha256": "050263da1b9a1f42b10c656855ec89ec2d139971938441cab9137e2eb6d25b09",
+          "changes": "Adapted into orbyn-workflow/scripts with MIT header, workflow terminology, unused stdlib imports removed, and optional --agents aggregate multiplier while preserving all ceiling, host, window, and unbounded-rate refusals."
+        },
+        {
+          "relationship": "adapted",
+          "credit": "Lelekhoa1812 (Liam-SKILL.MD); Orbyn adaptations by Anh Dang and contributors",
+          "copyright": "Copyright (c) 2026 Lelekhoa1812",
+          "license": "MIT",
+          "source": "https://github.com/Lelekhoa1812/Liam-SKILL.MD/blob/91ccbeb191103efc82cc5c86802b691f188d383b/skills/performance-investigation/scripts/bench_compare.py",
+          "revision": "91ccbeb191103efc82cc5c86802b691f188d383b",
+          "local_path": "skills/orbyn-workflow/scripts/bench_compare.py",
+          "license_file": "skills/orbyn-workflow/scripts/LICENSE-liam-skill-md.txt",
+          "license_sha256": "050263da1b9a1f42b10c656855ec89ec2d139971938441cab9137e2eb6d25b09",
+          "changes": "Adapted into orbyn-workflow/scripts with MIT header and Orbyn reference link while preserving Hyndman-Fan type 7 percentiles, 10,000-iteration seeded bootstrap 95% CI, --min-effect, --higher-is-better, and exit codes 0/1/2."
         }
       ],
       "reviewed_sources": [
@@ -4897,6 +4929,13 @@
           "effort": "high",
           "date": "2026-12-17",
           "scope": "Enforce trunk-first small PRs straight to main, ban side integration and media branches, clarify Draft vs. Ready, and surface pr_scope.py in SKILL.md and harness.py."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon",
+          "effort": "high",
+          "date": "2026-12-17",
+          "scope": "Add load/resilience reference guide, safety ceiling checker (check_ceilings.py), benchmark comparator (bench_compare.py), perf-issue.md links, and CLI unit tests."
         }
       ]
     },
