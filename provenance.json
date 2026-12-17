@@ -52,6 +52,13 @@
           "credit": "Mohamed Hegazy (claude.dev)",
           "source": "https://claude.dev/blog/our-prs-doubled-every-45-days/",
           "relationship": "reviewed-inspiration (observed 2026-12-10); independently authored approval-policy, reapproval and expedited-path guidance; ideas only, no text copied"
+        },
+        {
+          "credit": "Lelekhoa1812 (Liam-SKILL.MD)",
+          "source": "https://github.com/Lelekhoa1812/Liam-SKILL.MD/tree/91ccbeb191103efc82cc5c86802b691f188d383b/skills/elicitation-judgement",
+          "revision": "91ccbeb191103efc82cc5c86802b691f188d383b",
+          "license": "MIT",
+          "relationship": "reviewed-inspiration; independently authored anti-capitulation, falsifier, open-disagreements and pressure-test lens guidance; no prose copied"
         }
       ],
       "incorporated_material": [
@@ -500,6 +507,13 @@
           "effort": "medium",
           "date": "2026-12-15",
           "scope": "Add shared UI primitive layer and agent-addressable states rule in references/maintainable-modules.md."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon",
+          "effort": "high",
+          "date": "2026-12-17",
+          "scope": "Add anti-capitulation, clean-verdict falsifier, open-disagreements block and pressure-test lenses to references/design-review.md."
         }
       ]
     },
@@ -866,6 +880,13 @@
           "license": "MIT",
           "observed": "2026-12-15",
           "relationship": "Reviewed for engineering examples in PRs #54301, #25795, #55315. No source text, code or assets imported."
+        },
+        {
+          "credit": "Lelekhoa1812 (Liam-SKILL.MD)",
+          "source": "https://github.com/Lelekhoa1812/Liam-SKILL.MD/tree/91ccbeb191103efc82cc5c86802b691f188d383b/skills/elicitation-judgement",
+          "revision": "91ccbeb191103efc82cc5c86802b691f188d383b",
+          "license": "MIT",
+          "relationship": "reviewed-inspiration; independently authored anti-capitulation, clean-verdict falsifier and open-disagreements discipline; no prose copied"
         }
       ],
       "reviewed_sources": [
@@ -1013,6 +1034,13 @@
           "effort": "medium (lead and reviewer), low (worker)",
           "date": "2026-12-15",
           "scope": "Separate permanent regression coverage from checks selected for an individual change."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon",
+          "effort": "high",
+          "date": "2026-12-17",
+          "scope": "Add anti-capitulation, clean-verdict falsifier and open-disagreements verdict discipline to SKILL.md."
         }
       ],
       "incorporated_material": [
@@ -7024,6 +7052,13 @@
           "license": "MIT",
           "observed": "2026-12-15",
           "relationship": "Reviewed for engineering examples in PRs #47278, #46199, #54469, #49603, #55415. No source text, code or assets imported."
+        },
+        {
+          "credit": "Lelekhoa1812 (Liam-SKILL.MD)",
+          "source": "https://github.com/Lelekhoa1812/Liam-SKILL.MD/tree/91ccbeb191103efc82cc5c86802b691f188d383b/skills/ai-dev-skills",
+          "revision": "91ccbeb191103efc82cc5c86802b691f188d383b",
+          "license": "MIT",
+          "relationship": "reviewed-inspiration; independently authored 4-level trace-grading rubric, plateau stop rule and deterministic fallback narrowing rule; no prose copied"
         }
       ],
       "reviewed_sources": [
@@ -7120,6 +7155,13 @@
           "effort": "medium (lead and reviewer), low (worker)",
           "date": "2026-12-15",
           "scope": "Recover drafts and replies when updates arrive out of order."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon",
+          "effort": "high",
+          "date": "2026-12-17",
+          "scope": "Add 4-level trace-grading rubric, deterministic narrowing rule, adapted scripts/code_scan.py and unit tests."
         }
       ],
       "incorporated_material": [
@@ -7146,6 +7188,18 @@
           "license_file": "skills/orbyn-ai-application/references/ecc-LICENSE.txt",
           "license_sha256": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
           "changes": "Production-path evaluation paragraph (same query construction and context budget, multi-topic fixtures, per-topic recall, final-context source mix, per-section retrieval with fused results) adapted from the Verify step, shortened; reviewer prompt, handoffs and examples not copied. Not an advance of the b38be6a import pin."
+        },
+        {
+          "relationship": "adapted",
+          "credit": "Lelekhoa1812 (Liam-SKILL.MD); Orbyn adaptations by Anh Dang and contributors",
+          "copyright": "Copyright (c) 2026 Lelekhoa1812",
+          "license": "MIT",
+          "source": "https://github.com/Lelekhoa1812/Liam-SKILL.MD/blob/91ccbeb191103efc82cc5c86802b691f188d383b/skills/agentic-verifier/scripts/code_scan.py",
+          "revision": "91ccbeb191103efc82cc5c86802b691f188d383b",
+          "local_path": "skills/orbyn-ai-application/scripts/code_scan.py",
+          "license_file": "skills/orbyn-ai-application/scripts/LICENSE-liam-skill-md.txt",
+          "license_sha256": "050263da1b9a1f42b10c656855ec89ec2d139971938441cab9137e2eb6d25b09",
+          "changes": "Adapted 11-language stdlib agent risk scanner with MIT header and scoped case-insensitivity on credential assignment keys; added unit tests."
         }
       ]
     },
