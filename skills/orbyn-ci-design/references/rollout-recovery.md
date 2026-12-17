@@ -73,6 +73,12 @@ and verification. Distinguish the trigger, contributing conditions and missing
 controls; do not settle on “human error.” Verify restored user/data outcomes and
 resolve follow-up ownership rather than closing solely on green HTTP health.
 
+When tracking an incident in an append-only JSONL event log, run the offline
+validator [timeline.py](../scripts/timeline.py) to reject naive timestamps,
+check lifecycle ordering (`impact_start <= detected <= declared` and
+`mitigated <= resolved`), compute TTD/TTDec/TTM/TTR and communication-cadence
+gaps, and emit a prefilled blameless `--postmortem` scaffold.
+
 Primary background: [Google incident response](https://sre.google/workbook/incident-response/).
 
 ## Feature flags across entrypoints
