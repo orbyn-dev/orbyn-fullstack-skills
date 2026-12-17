@@ -139,6 +139,23 @@ hands off to, so it needs no reverse entry. Every skill
 needs a portable `LICENSE` and provenance entry. Keep substantial optional guidance
 under linked references; do not pad every task with mandatory stages or panels.
 
+### Check a complete skill release
+
+Run `python3 scripts/check_skill_release.py --root PATH` from the matching
+library revision. Point `PATH` at the unpacked release directory containing
+`skills/`. CI checks a temporary archive of the committed skill tree on Python
+3.11. This check installs nothing in a consumer.
+
+A complete release includes every manifest file, including optional examples
+and test fixtures. Preserve whole directories that helpers search at runtime,
+even when individual files have no Markdown links. Keep private workspace files
+out of the release.
+
+To check a consumer's capacity, add `--max-aux-files N`. The limit applies
+per skill and excludes its top-level `SKILL.md`. There is no default cap.
+If a consumer cannot fit the release, report the incompatibility and keep
+the archive intact.
+
 ## Parallel branches
 
 `provenance.json` and the evaluation `cases.json` take an append from nearly every

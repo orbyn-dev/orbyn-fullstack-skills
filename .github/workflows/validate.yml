@@ -118,6 +118,15 @@ jobs:
           node-version: '22'
       - name: Validate library, presets and evaluation cases
         run: python3 scripts/check-library.py
+      - name: Verify the archived skill tree against the release manifest
+        if: matrix.python == '3.11'
+        shell: bash
+        run: |
+          set -euo pipefail
+          stage=$(mktemp -d "$RUNNER_TEMP/skill-release.XXXXXXXX")
+          trap 'rm -rf -- "$stage"' EXIT
+          git archive --format=tar HEAD skills | tar -xf - -C "$stage"
+          python3 scripts/check_skill_release.py --root "$stage"
       - name: Install numpy for generated-audio contract tests
         run: python3 -m pip install numpy==2.3.5
       - name: Require an authoring record for every changed skill
