@@ -6175,6 +6175,30 @@
           "license_file": "skills/orbyn-security-audit/references/vuln-classes/claude-bughunter-LICENSE.txt",
           "license_sha256": "093b6fe272cc4e6dac6bc04f92a422fb0734f1aac35eae905146ce421cb018c2",
           "changes": "Finding-record, corroboration, redaction and variant-check rules adapted from skills/evidence-hygiene, skills/regression-hunting and skills/exploit-completion (content, CC BY 4.0) and the redaction and corroboration rules of engine/verifier.py (code, MIT, ideas rewritten as prose) for read-only source review. Exploit completion's live mechanics (following redirects with requests, out-of-band callbacks, resending payloads) were not adopted because this skill never exploits or contacts a live system; only naming the deciding observation first and tracing past the first hop were kept. No commands, tools, payloads or platform steps imported; nothing run from the source."
+        },
+        {
+          "relationship": "adapted",
+          "credit": "Lelekhoa1812 (Liam-SKILL.MD); Orbyn adaptations by Anh Dang and contributors",
+          "copyright": "Copyright (c) 2026 Lelekhoa1812",
+          "license": "MIT",
+          "source": "https://github.com/Lelekhoa1812/Liam-SKILL.MD/blob/91ccbeb191103efc82cc5c86802b691f188d383b/skills/qa-tester/scripts/redact.py",
+          "revision": "91ccbeb191103efc82cc5c86802b691f188d383b",
+          "local_path": "skills/orbyn-security-audit/scripts/redact.py",
+          "license_file": "skills/orbyn-security-audit/scripts/LICENSE-liam-skill-md.txt",
+          "license_sha256": "050263da1b9a1f42b10c656855ec89ec2d139971938441cab9137e2eb6d25b09",
+          "changes": "Stdlib-only evidence redactor for text, JSON, and HAR captures with literal --scrub and encoded --check canary verification, adapted into orbyn-security-audit with attribution header and bundled MIT notice."
+        },
+        {
+          "relationship": "adapted",
+          "credit": "Lelekhoa1812 (Liam-SKILL.MD); Orbyn adaptations by Anh Dang and contributors",
+          "copyright": "Copyright (c) 2026 Lelekhoa1812",
+          "license": "MIT",
+          "source": "https://github.com/Lelekhoa1812/Liam-SKILL.MD/blob/91ccbeb191103efc82cc5c86802b691f188d383b/skills/observability-audit/scripts/log_scan.py",
+          "revision": "91ccbeb191103efc82cc5c86802b691f188d383b",
+          "local_path": "skills/orbyn-security-audit/scripts/log_scan.py",
+          "license_file": "skills/orbyn-security-audit/scripts/LICENSE-liam-skill-md.txt",
+          "license_sha256": "050263da1b9a1f42b10c656855ec89ec2d139971938441cab9137e2eb6d25b09",
+          "changes": "Stdlib-only static scanner for sensitive identifiers, whole request/response objects, and unstructured output in logging calls across Python, JS/TS, Go, Java, Ruby, and C# with masked snippets, adapted into orbyn-security-audit with attribution header, bundled MIT notice, quote-alignment fix in mask() with multi-word quoted assignment masking, and linear-time escape-disjoint regex hardening."
         }
       ],
       "authoring": [
@@ -6302,6 +6326,13 @@
           "effort": "medium",
           "date": "2026-12-14",
           "scope": "Add fail-closed trusted-SHA policy loading rule for automated PR triage/labeling/moderation workflows in references/vuln-classes/supply-chain-and-release.md."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon",
+          "effort": "high",
+          "date": "2026-12-17",
+          "scope": "Adapt stdlib evidence redactor (scripts/redact.py) and sensitive-log scanner (scripts/log_scan.py) from MIT Lelekhoa1812/Liam-SKILL.MD into orbyn-security-audit with unit tests and concise documentation."
         }
       ]
     },
