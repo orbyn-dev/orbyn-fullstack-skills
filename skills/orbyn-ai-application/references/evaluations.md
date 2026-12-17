@@ -60,6 +60,26 @@ Name measurement method, units and version-dependent pricing assumptions; token
 counts are not automatically billed amounts or user value. Quality, authority and
 resource budgets need explicit acceptance thresholds and a keep/revise/stop rule.
 
+## Grade traces before patching prompts
+
+Inspect failing traces across four sequential layers before editing prompts or tuning
+parameters, and pin each miss to its earliest failing layer:
+
+1. **Candidate:** Did retrieval return the right authorized sources without leaking
+   out-of-scope records?
+2. **Pack:** Did context assembly keep the needed passages intact within budget
+   without truncation or boilerplate crowding?
+3. **Evidence:** Are the cited excerpts valid, current and faithful to the source's
+   stance?
+4. **Response:** Does the final output ground every material claim, disclose conflicts
+   and abstain when evidence is missing?
+
+Change one attributable layer at a time based on that diagnosis rather than patching
+prompt wording over a retrieval, packing or grounding defect. Track per-slice deltas
+across bounded runs: when consecutive iterations plateau below 1 percentage point
+(`< 1pp`), or a safety or authority gate still fails at the iteration cap, stop tuning
+and report the unresolved slices and trace causes instead of promoting anyway.
+
 Retain only authorized minimal evidence: case/run IDs, versions, outcome categories
 and necessary redacted excerpts. Do not upload raw private prompts, secrets,
 documents or traces to judges/loggers. Apply retention/deletion/access rules to

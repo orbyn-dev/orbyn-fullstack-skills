@@ -38,6 +38,20 @@ For a design read beyond the team, the lead also runs [unslop](../../unslop/SKIL
 on it: plain words, and every claim about current or tested behavior matching its
 evidence.
 
+### Optional pressure-test lenses
+
+When the user explicitly asks to challenge a design proposal, apply one or more of
+these compact passes:
+
+- **Pre-mortem:** Assume the design fails in production six months after launch and
+  trace the likeliest failure chain back to today's draft.
+- **Inversion:** List what would guarantee this design breaks or turns unmaintainable,
+  then check whether the draft leaves that door open.
+- **Steelman the rejected option:** State the strongest case for the runner-up choice
+  and name the concrete requirement that still disqualifies it.
+- **Constraint removal:** Temporarily drop the assumed bottleneck or policy limit to
+  see whether the complexity belongs to the problem or an untested constraint.
+
 ## Run it in stages
 
 Run the lenses in order, because each one changes what the next should read:
@@ -95,6 +109,16 @@ Reply to every finding with a fix or a contest backed by evidence the reviewer c
 read, as in [make review rounds converge](../../orbyn-workflow/references/engineering-scope.md#make-review-rounds-converge).
 Re-review only what changed, and stop after three rounds. The user approves the
 design; the approved document is what the build and its PR reviewer check against.
+
+- **Anti-capitulation:** A reviewer never flips a finding simply because the author or
+  another reviewer pushed back; only newly checked evidence (code, spec, trace or
+  measurement) justifies reversing a verdict.
+- **Falsifier on a clean pass:** A no-issue verdict must state the concrete failure
+  mode or invariant the reviewer tested and ruled out.
+- **Open disagreements:** When reviewers still diverge after inspecting the same
+  evidence, preserve an explicit **Open disagreements** block naming each unresolved
+  claim and the exact test, observation or owner decision that settles it; never
+  average verdicts or invent consensus.
 
 Synthetic example: a webhook-delivery design says "failed deliveries are retried".
 The comprehension reader cannot restate when a retry stops or what happens to a

@@ -75,6 +75,26 @@ Sort what you saw before you retain anything:
   shows an unmasked value means the run is not ready; a masked value beside its key
   name is the expected result.
 
+### Local helper scripts
+
+- **Evidence redactor (`scripts/redact.py`)**: deterministic stdlib scrubber for text,
+  JSON and HAR captures. Replaces headers (`Authorization`, `Cookie`, `Set-Cookie`),
+  bearer/basic tokens, JWTs, private-key blocks, cloud/API token shapes, sensitive
+  JSON/form/query fields, optional `--emails`, and repeatable `--scrub STRING` literals
+  into a separate output file (never overwrites in place). Verify output with
+  `--check CANARY [...]` (or `--check-only`), which fails if any canary survives in
+  raw, URL-encoded, JSON-escaped or base64 form. Best effort only — human review is
+  still required; Chrome DevTools HAR export strips some headers by default yet still
+  leaves query-string and request/response body tokens exposed.
+- **Sensitive-log scanner (`scripts/log_scan.py`)**: read-only stdlib static scan across
+  Python, JS/TS, Go, Java, Ruby and C# that flags logging calls referencing sensitive
+  identifiers (`SENSITIVE_IN_LOG`), dumping whole request/response objects or their
+  headers/body/cookies (`WHOLE_OBJECT`, such as `req.headers` or `request.body`), or
+  emitting ad-hoc print output in non-test files (`UNSTRUCTURED_PRINT`), with
+  secret-shaped literals masked in every output snippet (`--json`, `--exclude GLOB`).
+  Output is mechanical leads only; promote findings only through the
+  [seven-question gate](protocol.md#4-challenge-candidates-independently).
+
 ## Check variants and regressions
 
 Use this when verifying a patched finding and when auditing a later revision of a
@@ -111,3 +131,7 @@ a72c7289a88cf8cb9d4e20c47c48da6a0098f8db): the evidence-hygiene, regression-hunt
 and exploit-completion skills (content, CC BY 4.0) and the redaction and
 corroboration rules in `engine/verifier.py` (code, MIT), rewritten for read-only
 source review. Licence: [claude-bughunter-LICENSE.txt](vuln-classes/claude-bughunter-LICENSE.txt).
+
+Helper scripts `scripts/redact.py` and `scripts/log_scan.py` are adapted from
+`Lelekhoa1812/Liam-SKILL.MD` at `91ccbeb191103efc82cc5c86802b691f188d383b` (MIT).
+Licence: [LICENSE-liam-skill-md.txt](../scripts/LICENSE-liam-skill-md.txt).

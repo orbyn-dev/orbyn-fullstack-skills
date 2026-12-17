@@ -119,6 +119,8 @@ Dropping required data invalidates the comparison.
 
 ## Deliverable and evidence
 
+Before coding or reviewing an endpoint design, run [operation_check.py](../scripts/operation_check.py) (`python3 scripts/operation_check.py <spec.json|spec.md> [--strict] [--json]`) on a JSON or Markdown operations table to catch missing idempotency, vague concurrency or object authz, mass assignment, retryable 4xx errors, missing outbox delivery and downstream retry budgets exceeding the deadline.
+
 Return input/result/error contracts, bound values with their reason, retry and
 concurrency behavior, affected callers and actual checks. Relevant cases include
 a legitimate request, denied scope, malformed/oversized input, stale update and
