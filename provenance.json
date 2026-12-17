@@ -514,6 +514,13 @@
           "effort": "high",
           "date": "2026-12-17",
           "scope": "Add anti-capitulation, clean-verdict falsifier, open-disagreements block and pressure-test lenses to references/design-review.md."
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.3-astra (lead, worker, separate reviewer)",
+          "effort": "medium (lead and reviewer), low (worker)",
+          "date": "2026-12-17",
+          "scope": "Guide optional capability design and evaluate host authority, lifecycle and rollback."
         }
       ]
     },
@@ -2863,6 +2870,13 @@
           "effort": "medium (lead and reviewer), low (worker)",
           "date": "2026-12-16",
           "scope": "Verify and surface authorized draft PRs before starting dependent work."
+        },
+        {
+          "tool": "Codex",
+          "model": "gpt-6.3-astra (lead, worker, separate reviewer)",
+          "effort": "medium (lead and reviewer), low (worker)",
+          "date": "2026-12-17",
+          "scope": "Guide optional capability design and evaluate host authority, lifecycle and rollback."
         }
       ],
       "reviewed_inspiration": [

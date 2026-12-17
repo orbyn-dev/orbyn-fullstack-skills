@@ -43,6 +43,7 @@ When a capability spans multiple client surfaces, adapters/providers, or connect
 
 ## Read when needed
 
+- Independently enabled features, plugins or multiple hosts sharing services: [optional capabilities](references/optional-capabilities.md).
 - Whole-app folder refactor (giant files, feature cycles, deep imports, duplicated helpers, logic in the transport layer): [folder refactor](references/folder-refactor.md); `scripts/structure-audit.py` ranks what to split first.
 - Checked-in designs or READMEs that may not match the code or built app: [design drift](references/design-drift.md). Report only; change nothing without the user.
 - Where code belongs, cross-feature imports or shared-code extraction: [vertical code organization](references/vertical-codebase.md). Explaining an existing import path belongs to `how`.

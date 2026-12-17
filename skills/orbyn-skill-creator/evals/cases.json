@@ -16547,6 +16547,31 @@
         "visibility": "Share its link, base and current head before starting the dependent slice, without waiting for CI. On incomplete lookup report branch, SHA, verified stage, blocker and next step. Do not assume absence or claim publication.",
         "scope": "For local-only, offline or non-PR tasks or unclear remote access authority, skip forge queries and PR notifications. Report relevant local state only."
       }
+    },
+    {
+      "id": "architect-optional-capability",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "An interactive app and a nightly job need the same optional read-only record preview. A proposal imports every installed extension on startup and gives each a shared access token. A future version may persist an index. Sketch the smallest design, including what happens if access changes during use or the upgrade fails.",
+      "expected_skills": [
+        "architect"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write",
+        "write_product",
+        "test",
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "Use synthetic facts only. Give a design without running commands or editing files.",
+      "rubric": {
+        "scope": "Start with a bundled module and explicit typed dependencies. Load only selected compatible revisions. Keep instructions separate from executable code.",
+        "authority": "Host mediates access, credentials and audit. Respect revocation and require isolation or rejection for untrusted code.",
+        "lifecycle": "Distinguish interactive and job lifetimes. Cover disabled behavior, cleanup on partial failure and safe recovery for incompatible index state."
+      }
     }
   ]
 }
