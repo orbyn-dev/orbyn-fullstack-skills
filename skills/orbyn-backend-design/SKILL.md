@@ -41,6 +41,7 @@ For example, moving a task between projects requires source/destination scope, s
 - Actual service/runtime: [language guidance](../language-best-practices/SKILL.md). Database syntax and isolation need the engine's SQL reference; language types alone do not prove transaction or authorization behavior.
 - Bounded input/work, error semantics, concurrency and stable pagination: [production service contracts](references/service-contracts.md).
 - Auditing HTTP/gRPC/GraphQL contracts, wire standards or breaking changes against a released baseline: [API contract audit](references/api-contract-audit.md) with offline OpenAPI helpers [openapi_lint.py](scripts/openapi_lint.py) and [spec_diff.py](scripts/spec_diff.py).
+- Endpoint operation spec check: run [operation_check.py](scripts/operation_check.py) (`python3 scripts/operation_check.py <spec.json|spec.md> [--strict] [--json]`) to flag missing idempotency, vague concurrency or object authz, mass assignment, retryable 4xx errors, missing outbox delivery and downstream retry budgets exceeding the deadline.
 - An operation needing diagnosable phases and privacy-aware records: [observability](references/observability.md). Installing telemetry or a provider is a separate decision.
 - A measured slow read that can be a little stale: [caching slow reads](references/slow-read-caching.md).
 - Critical retry, lease or worker lifecycle rules, when justified: connect current effect boundaries to [statecharts](../architect/references/statecharts.md) and [property verification](../tdd/references/formal-verification.md).
