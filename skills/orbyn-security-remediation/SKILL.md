@@ -23,7 +23,7 @@ Security work runs threat model, audit, remediation, verification. This skill is
 4. **State the violated invariant** and trace attacker-controlled input to the real authority or effect boundary. Check current callers, alternate paths and the legitimate behaviour that must stay.
 5. **Fix the owner** with validation, authorization, atomicity, resource limits or compatibility as the invariant needs. Preserve least privilege. Keep secrets and user content out of logs, fixtures and reports. Read [conditional finding patterns](references/finding-patterns.md) only when the finding involves those systems.
 6. **Test** the reported trigger, an alternate path to the same effect, and a legitimate control, when testing is authorized. Add the preventive check to the owning tests, or to the authorized skill scope.
-7. **Hand back** in a Markdown ledger with one row per id above: affected source, invariant, patch, focused checks run with results, checks not run, and remaining limits. Keep unavailable checks open.
+7. **Hand back** in a Markdown ledger with one row per id above: affected source, invariant, patch, focused checks run with results, checks not run, and remaining limits. Keep unavailable checks open. When tracking findings in a JSON or CSV ledger, validate it with [scripts/findings_ledger.py](scripts/findings_ledger.py) (`python3 skills/orbyn-security-remediation/scripts/findings_ledger.py LEDGER --root TARGET [--gate]`): it enforces `verifier != fixer`, requires a `rotation` record for leaked secrets, checks that `regression_test` paths exist under `--root`, and flags SLA or expired-risk breaches.
 
 ### Worked failure
 
