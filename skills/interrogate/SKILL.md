@@ -70,6 +70,12 @@ only what was flagged, and start the next round with fresh reviewers.
 - Skip it for drafts, exploration and anything a build, test or lint already
   decides.
 
+## Verdict discipline
+
+- **Anti-capitulation:** Never reverse a finding merely because another agent or the author argued back. Only newly checked evidence (code, spec, trace or test) justifies changing a verdict.
+- **Falsifier on a clean verdict:** Every clean (`no issue`) verdict must name the concrete failure scenario or invariant it checked and ruled out.
+- **Open disagreements:** When reviewers still disagree after checking the same evidence, preserve an **Open disagreements** block naming the exact test or observation that settles each disagreement; never average verdicts or invent consensus.
+
 ## Record falsification receipts
 
 For each consequential challenged claim, retain the pinned candidate, input/trigger, expected and observed result, actual command or source trace, disposition and next check. Re-run supported executable findings at the same candidate when permitted; a fabricated final state or a test that always fails is not adversarial evidence. Keep source-proven unsafe paths actionable with their evidence labeled even when execution is blocked. Compare baseline and head/reachability before attributing a preexisting defect to the patch; newly exposed or copied unsafe behavior still matters.

@@ -28,7 +28,10 @@ chosen statistic, run count and variation; one observed run is a preliminary
 measurement, and a difference within noise is inconclusive. Relate a helper's
 speedup to its share of the user-visible path rather than claiming the whole flow
 improved by that percentage. Preserve the harness, revision and raw outcomes so
-another agent can assess the same claim.
+another agent can assess the same claim. For load generation, fault injection,
+safety ceilings, and workload models, read [load and resilience](../references/load-and-resilience.md),
+gate active load plans with [check_ceilings.py](../scripts/check_ceilings.py),
+and judge multi-run sample distributions with [bench_compare.py](../scripts/bench_compare.py).
 
 ## Interaction under load
 

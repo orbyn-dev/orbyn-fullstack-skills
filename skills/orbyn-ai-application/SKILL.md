@@ -30,4 +30,4 @@ access or authorize live calls. A security scan still needs its own explicit req
 
 Missing credentials/data/authority are limits, not reasons to install, fabricate results or run paid calls.
 
-The [document-assistant example](examples/document-assistant.md) connects retrieval, revocation, a tool timeout and evaluation without requiring a provider. Methods are original local guidance; linked primary sources are research/update pointers, not mandatory downloads or imported workflows.
+The [document-assistant example](examples/document-assistant.md) connects retrieval, revocation, a tool timeout and evaluation without requiring a provider. For a quick offline static check of agent code (unbounded loops, missing timeouts, unvalidated JSON parsing, model-output-to-shell sinks and hardcoded credentials), run [scripts/code_scan.py](scripts/code_scan.py) (stdlib-only heuristics; inspect every flagged line). Methods are original local guidance; linked primary sources are research/update pointers, not mandatory downloads or imported workflows.
