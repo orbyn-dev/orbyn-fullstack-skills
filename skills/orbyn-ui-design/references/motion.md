@@ -30,6 +30,39 @@ the real component, not just `fill: forwards`. Version-specific APIs need actual
 browser checks. `transition: all` can animate unintended layout; explicit
 properties help reasoning but cannot prove performance by themselves.
 
+## Verify mid-flight interruption
+
+Clicking once, waiting for motion to settle, and taking a screenshot never tests
+interruptibility. On every interactive transition (dialogs, menus, drawers, popovers,
+accordions, tabs, toggles), explicitly exercise mid-flight reversals before calling
+the interaction done:
+
+- Trigger close, reverse, `Escape`, or a rapid re-click/tab change *halfway through*
+  an active transition (for example around 30% and 70% elapsed), both slowed down in
+  DevTools to reveal subtle snaps and at real speed, with `prefers-reduced-motion`
+  both off and on.
+- Click controls behind a closing overlay while its exit fade is still running to
+  confirm the page is immediately interactive.
+- Toggle a control rapidly several times and confirm it settles in the final
+  requested state with focus restored cleanly.
+
+Fail the check if any of these defects occur during motion:
+
+- **Visual jump or teleport:** the element snaps to an endpoint before reversing
+  (typically caused by CSS `@keyframes` instead of transitions with `@starting-style`
+  or mount-state hooks).
+- **Restart from 0%:** re-triggering resets the transition back to its initial frame
+  (often from remounting via a changing `key` or re-applying mount-only initial values).
+- **Ignored input or locked controls:** clicks are dropped, buttons stay disabled, or
+  the next view waits on an `isAnimating` guard or sequential exit-then-enter mode.
+- **Blocked controls or stale teardown:** a fading backdrop still intercepts pointer
+  events, or an uncanceled timer/`animationend` hides freshly reopened content.
+
+Apply semantic state changes immediately on user input—motion displays the current
+state and never blocks it. Record which controls and mid-flight triggers were tested,
+and state plainly if verification was limited to code inspection without a live
+browser or touch device.
+
 ## Pointer and gesture ownership
 
 A drag owns one pointer ID. Capture only that pointer, ignore unrelated pointers,

@@ -12,6 +12,10 @@ binary upgrade. Keep a recoverable baseline and an owned disposable generation c
    diagnose drift; inspect commands before any fetching/execution. Preserve lockfile.
 2. Upgrade one coherent SDK/React/RN/native set using that SDK's migration notes.
    Review patch rationale and APIs before removing patches. Do not auto-select latest.
+   Do not infer beta status from a `-preview` suffix alone: Expo `@next`
+   prereleases can carry a bare semver string (for example `59.0.0`). Verify
+   prerelease status from npm dist-tags (`next` ahead of `latest`) or Expo's SDK
+   versions metadata (`beta: true`) before choosing a target.
 3. Identify generated vs manual native code from config/history, not folder presence.
    Run prebuild only in authorized owned copies first; `--clean` deletes generated
    trees and must never erase manual edits. Compare plist/manifest/Pod/Gradle and
@@ -33,6 +37,15 @@ binary upgrade. Keep a recoverable baseline and an owned disposable generation c
 | React 19 | Installed RN peer support, ref/effect/Suspense behavior, actual StrictMode cleanup and hydration/web where relevant |
 | React Compiler | Supported compiler/config, mutation/purity boundaries and measured behavior; no incidental enablement or presumed performance gain |
 | New architecture | Supported RN/Expo/module compatibility, native libraries/autolinking, build flags, startup/events/gestures and rollback; old supported consumers are not silently migrated |
+| SDK 59 namespaces (`MediaLibrary`, `Contacts`, `Calendar`) | Permission/listener helpers move onto `MediaLibrary` and `Contacts`; `expo-calendar` drops the `Expo` class prefix (`Calendar`, `CalendarEvent`, `CalendarReminder`, `CalendarAttendee`) and moves module helpers to statics (`Calendar.*`, `CalendarEvent.list()`). Replace `import * as X` / whole-module `require` with explicit named imports—never write `X.MediaLibrary.*` or leave the old prefix on top-level exports (`usePermissions`, `Asset`, `Contact`, enums, types), which silently evaluate to `undefined` in JS. |
+
+For SDK 59 namespace upgrades, treat `/next` entrypoints like the root package
+and leave `/legacy` imports untouched (move SDK 56+ throwing root legacy stubs to
+`/legacy`). Alias local name clashes (such as an app's own `Calendar` or
+`Contacts` symbol), avoid touching unrelated packages, instance methods (e.g.,
+`calendar.listEvents`), or object property keys, and update Jest mocks to nest
+only the moved functions under the namespace/class key (using `jest.spyOn` on
+`Calendar` statics instead of spreading the class into a plain object).
 
 EAS build is a separate authorized service action. Verify account/project, platform,
 profile, env, credentials and artifact before triggering. Local build typecheck,

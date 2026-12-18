@@ -32,6 +32,10 @@ The template uses system fonts, so label widths change between hosts. A name tha
 - **Horizontal edges** (same row): connect tile side to tile side at tile mid-height, `y = topY+30`, from `x = centerX+30+4` to `x = targetCenterX-30-4`. This is safe because there's no text beside tiles.
 - **Vertical edges** (node above node): connect **box bottom to tile top** — from `y = topY_upper + 100` down to `y = topY_lower - 4` (or upward, reversed). Never draw from tile bottom (`topY+60`) through the label text.
 - **Elbow edges** (different row AND column): run the vertical segment in an x-corridor free of node boxes; run the horizontal segment in the clear band between rows (`topY_lower - 40 .. topY_lower - 10`). Crossing another *edge* is normal diagram practice; crossing a *node box* is not.
+- **Multiple edges on one face** (2–4 connections meeting the same node side): place ports **16px apart, centred on the face midpoint**, so arrows stay visually grouped without colliding arrowheads (~10px wide) or drifting past the tile onto label text.
+  - Left/right tile faces: `topY+22` and `topY+38` for two arrows; `topY+14`, `topY+30`, `topY+46` for three.
+  - Top (tile top) or bottom (box bottom) faces: `centerX ± 8` for two arrows; `centerX - 16`, `centerX`, `centerX + 16` for three.
+  - Avoid crossings by giving the outer port on the turn side to whichever route bends earliest (for instance, branching right toward stacked lower nodes: feed the uppermost target straight from the upper port and bend downward soonest from the lower port). Preserve the 16px pitch along parallel runs by staggering corners 16px apart, and place labels only after routes diverge.
 - Leave a 4–6px gap between line end and the boundary; arrowheads (`marker-end`) supply the touch.
 
 Two layers of defense are built into the template — keep them:
