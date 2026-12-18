@@ -57,7 +57,8 @@ positions.
 
 Run `node "$library/skills/orbyn-ui-design/scripts/taste_measure.mjs"` (requires
 Node 18+ and an existing Chromium binary, optionally set via `CHROME_PATH`; installs
-nothing):
+nothing; launches headless Chromium with `--use-mock-keychain` and
+`--password-store=basic` to avoid OS keychain prompts):
 
 - `site <url> <tmp>`: captures desktop/phone slices, action hover states, and
   rendered style digests; accepts simple cookie banners via headless desktop/phone

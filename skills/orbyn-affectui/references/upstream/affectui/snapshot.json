@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "repository": "https://github.com/flohoeller/affectui",
-  "revision": "3c5df43893d870ee42d81fad4a4ba3ad72ba1b99",
-  "retrieved_on": "2026-11-11",
+  "revision": "8c4be48e0aaf132051ade4f8ce462af958b7e5a6",
+  "retrieved_on": "2026-12-18",
   "license": "MIT",
   "scope": "Unmodified free affectUI items (components, blocks, illustrations and motion, in both the clean and classic styles) with the MIT license. Showcase images and the README are not bundled. The upstream repository is generated from the affectUI source; Pro items are not in it and are not bundled.",
   "files": {
@@ -56,19 +56,19 @@
     },
     "components/filter-menu-clean.tsx": {
       "source_path": "components/filter-menu-clean.tsx",
-      "sha256": "fe0a4ce7152cd6c884f783b73fc77ae87eb5f3fc086a98a6fb58097ba5c1a618"
+      "sha256": "4401ddf8546c40675fde40c88fc6a215ca3913639adac214ed68a93bb748429f"
     },
     "components/filter-menu.tsx": {
       "source_path": "components/filter-menu.tsx",
-      "sha256": "e84e29eab1cd3e46a6a3ce61a1bd77798cef536ac2d5aaf641a2cf7c82d9ce6e"
+      "sha256": "6b86006851420098eb3ece43518b1a5835f54be399f9537f6cf49a2c10343670"
     },
     "components/message-actions-clean.tsx": {
       "source_path": "components/message-actions-clean.tsx",
-      "sha256": "5aa7807be975f21192e3c6ff65933594bc5ce235a16740f71a3e36879e5d6dfb"
+      "sha256": "25ab76e0081f8082f28549952ccb7581c06353d84be3993200c79980b469add9"
     },
     "components/message-actions.tsx": {
       "source_path": "components/message-actions.tsx",
-      "sha256": "efd39eca5e1b1ec32c8bc584892318954d3ad65411f63385173382ec6e5dc2d4"
+      "sha256": "4da6afd9d0e8b33b60838034d84a5394a4c3e401ac6371820feb5bb32b3b523d"
     },
     "components/notification-stack-clean.tsx": {
       "source_path": "components/notification-stack-clean.tsx",
@@ -88,11 +88,11 @@
     },
     "components/profile-menu-clean.tsx": {
       "source_path": "components/profile-menu-clean.tsx",
-      "sha256": "fb632b336ce6061151d5a329acc04f6b569bdf20bfb8d339fb27d59755a09270"
+      "sha256": "0bd09bb9a3bfb6a8adcbc101c64ab9d96e91a8083a8926e397b93b06d994d387"
     },
     "components/profile-menu.tsx": {
       "source_path": "components/profile-menu.tsx",
-      "sha256": "c78c375eed2c4a5d50e94195a3817ff370547ff2ea0967a42af82ad2e49fa173"
+      "sha256": "608da39abcdc3cc651fe12298f763db0b05ef6e94de00a19714b53e509946b5b"
     },
     "components/progress-tracker-clean.tsx": {
       "source_path": "components/progress-tracker-clean.tsx",
@@ -120,11 +120,11 @@
     },
     "components/select-clean.tsx": {
       "source_path": "components/select-clean.tsx",
-      "sha256": "086f8e8b71a40f9b221afdd61c3fe337fe2e1640a0e0e148a260db987e94440d"
+      "sha256": "331b8b277dfcdbb78453b0b51cf847c59c714855f8572233a5b247d0cf8b9fc3"
     },
     "components/select.tsx": {
       "source_path": "components/select.tsx",
-      "sha256": "9caad90bfa8e9f6d6ef1f544d81486cef0f9ef427c48c1e3da34295ce5faca09"
+      "sha256": "38183275b398d0dc6ef3d4616f73e016a7876f896f35c16cbb7b33e99873bc14"
     },
     "components/smart-recommendation-clean.tsx": {
       "source_path": "components/smart-recommendation-clean.tsx",
@@ -168,11 +168,11 @@
     },
     "components/thinking-loader-clean.tsx": {
       "source_path": "components/thinking-loader-clean.tsx",
-      "sha256": "9bec35e124c8bc11db671b0bddabf2d2b05a20e8b557435589e8599d18fee38f"
+      "sha256": "2adbb037d99cecd95ca483dc874b70f571812a0bc6d53ee8229a1d9ede36c803"
     },
     "components/thinking-loader.tsx": {
       "source_path": "components/thinking-loader.tsx",
-      "sha256": "a595ac6e92946c6c8d70406ec59318504ad0b0df30a2906a7ce0a8d380828da1"
+      "sha256": "526241a3b526d14e38bceb16af274ada7256b04f542da440cdd962c73fd6fc61"
     },
     "components/tips-panel-clean.tsx": {
       "source_path": "components/tips-panel-clean.tsx",
@@ -184,11 +184,11 @@
     },
     "components/tool-call-card-clean.tsx": {
       "source_path": "components/tool-call-card-clean.tsx",
-      "sha256": "cc8f4c7a581e0c7fd7d05faa63122d06d01542e71c4df75dd0a88f1365c839ff"
+      "sha256": "669ba8fbf9865d2a525b36aa0dd2fcbadb13e2de2b47de4e07a84bae382141e2"
     },
     "components/tool-call-card.tsx": {
       "source_path": "components/tool-call-card.tsx",
-      "sha256": "91ab651c72b613be544e2b2e83b557e2f522c9a6c458d05ade85365086865766"
+      "sha256": "6bb552abe963f414e0cba767f5623bc4ac81b0272b8f6b6fafa6197ec4743385"
     },
     "blocks/logo-marquee-clean.tsx": {
       "source_path": "blocks/logo-marquee-clean.tsx",
