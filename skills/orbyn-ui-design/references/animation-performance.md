@@ -27,7 +27,8 @@ or task metrics and sample count, not an invented universal threshold. Include
 correctness checks (focus, final pose, input, text/layout and cleanup) so a faster
 but incomplete interaction cannot win. Browser emulation and debug JS traces do
 not establish release-device smoothness. Use the existing performance playbook
-for cause/budget, then [motion](motion.md) for correction and [mobile verification](../../tdd/references/mobile-verification.md)
+for cause/budget, then [motion](motion.md) for correction, [layout shift](layout-shift.md)
+for unexpected load or post-interaction jumps, and [mobile verification](../../tdd/references/mobile-verification.md)
 for native evidence.
 
 ## Frame-cost rules

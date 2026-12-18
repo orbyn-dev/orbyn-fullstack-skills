@@ -3285,15 +3285,15 @@
           "changes": "Close adaptation, reworded in places, of the surface, control, motion and phone values and the never-ship list; values kept as defaults behind project tokens. The unmodified source is pinned under references/upstream/tactile-design."
         },
         {
-          "source": "https://github.com/ibelick/skills/tree/aa3806d9817883d1c9d7a0a31d14d22d2da06571/skills/extract-taste",
-          "revision": "aa3806d9817883d1c9d7a0a31d14d22d2da06571",
+          "source": "https://github.com/ibelick/skills/tree/9cbc21ecaadc099e4ba6478b051b615cbe9d066a/skills/extract-taste",
+          "revision": "9cbc21ecaadc099e4ba6478b051b615cbe9d066a",
           "copyright": "Copyright (c) 2026 Julien Thibeaut",
           "license": "MIT",
           "local_path": "skills/orbyn-ui-design/references/taste-canvas.md",
           "license_file": "skills/orbyn-ui-design/references/upstream/extract-taste/LICENSE",
           "license_sha256": "c615621c4cc1676ccde194e7a01b6469ba477780251bd71e007fc473a49c2c2b",
           "relationship": "selected-method-adaptation; Orbyn-reworded",
-          "changes": "Orbyn-authored taste canvas reference reconciling ibelick/skills extract-taste with Orbyn third-party rights boundaries, contrast checks, and workspace ownership, paired with guarded wrapper scripts/taste_measure.mjs. Unmodified MIT source (SKILL.md as SOURCE.md, measure.mjs, canvas/canvas.js, canvas/index.html, LICENSE) is pinned under references/upstream/extract-taste."
+          "changes": "Orbyn-authored taste canvas reference reconciling ibelick/skills extract-taste with Orbyn third-party rights boundaries, contrast checks, and workspace ownership, paired with guarded wrapper scripts/taste_measure.mjs. Unmodified MIT source (SKILL.md as SOURCE.md, measure.mjs, canvas/canvas.js, canvas/index.html, LICENSE) is pinned under references/upstream/extract-taste; optional minified canvas/annotate.js and sibling refine-taste are intentionally omitted."
         }
       ],
       "reviewed_sources": [
@@ -3649,6 +3649,14 @@
           "license": "MIT",
           "observed": "2026-12-15",
           "relationship": "Reviewed for engineering examples in PRs #49154, #55547, #56067. No source text, code or assets imported."
+        },
+        {
+          "credit": "Emil Kowalski (emilkowalski/skills)",
+          "source": "https://github.com/emilkowalski/skills/tree/82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+          "revision": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+          "license": "MIT",
+          "observed": "2026-12-18",
+          "relationship": "reviewed-inspiration; independently authored layout-shift audit guide and mid-flight motion interruption verification in our own words; zero upstream prose or code copied; not an advance of original import pins"
         }
       ],
       "authoring": [
@@ -3986,6 +3994,20 @@
           "effort": "medium (lead and reviewer), low (worker)",
           "date": "2026-12-15",
           "scope": "Check chat continuity across streaming, navigation and reconnects."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon",
+          "effort": "high",
+          "date": "2026-12-18",
+          "scope": "Add independently authored layout-shift audit reference (references/layout-shift.md) with links from animation-performance.md and SKILL.md, plus mid-flight motion interruption verification subsection in references/motion.md, inspired by emilkowalski/skills 82d613b (MIT, zero prose copied)."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon",
+          "effort": "high",
+          "date": "2026-12-18",
+          "scope": "Refresh bundled extract-taste snapshot (ibelick/skills 9cbc21ec) with Chromium mock-keychain/basic-password-store flags, updated canvas.js and SOURCE.md; keep optional minified annotate.js and sibling refine-taste excluded."
         }
       ]
     },
@@ -6242,9 +6264,9 @@
       "credit": "Cloudflare, Inc. (audit record tooling); Manicode Security (Grim Prompter threat-model adaptation); Orbyn adaptations by Anh Dang and contributors",
       "copyright": "Copyright (c) 2025-2026 Cloudflare, Inc.",
       "license": "MIT",
-      "source": "https://github.com/cloudflare/security-audit-skill/tree/b76cf16b6b6b9d386f37ca15dbc8b4d292c9a7f6/skills/security-audit",
-      "revision": "b76cf16b6b6b9d386f37ca15dbc8b4d292c9a7f6",
-      "changes": "Orbyn-owned audit workflow, protocol and threat-boundary guide. Only the licensed record schema, validators and synthetic fixtures are retained as support files from the Cloudflare source. Threat-model mode adapts selected MIT Grim Prompter material: the read-only operating boundary, evidence guide, architecture and method selection, challenger, change reviewer, artifact contract, tool and shared-credential boundaries, twelve architecture checks, and the privacy review scope with condensed GDPR and CCPA/CPRA profiles, condensed into references/threat-model with per-file original and maintained hashes under references/upstream/grim-prompter. The 36 deep chains, the six privacy deep stages, the other-regimes screening profile, the data-inventory companion, 24 other quick prompts, 29 method prompts and all install or host-specific steps are excluded. Original additions: the threat-model checker and its privacy-object checks, the profile-loading rule, the threat-to-ledger converter, the join with the boundary guide, status words, run-folder and no-publication rules, the threat model, audit, remediation and verification workflow, and the verification protocol section. Refreshed bundled Cloudflare validators to b76cf16b (validate-findings.cjs verbatim; validate-coverage-ledger.cjs with --skill-opt-in gate and self-contained test fixture); added 8 clean-room vuln-classes guides (cryptography, availability-and-resources, data-isolation-and-lifecycle, desktop-mobile-ipc, ai-and-llm, cloud-and-deployment, supply-chain-and-release, protocols-and-messaging) and enriched existing vuln-classes, platforms.md, threat-model/architectures, protocol.md and evidence-and-variants.md (reviewed for ideas only, MIT, observed 2026-12-11).",
+      "source": "https://github.com/cloudflare/security-audit-skill/tree/ff8913ca900023b4b50b7d0db54fb9c321d7d29f/skills/security-audit",
+      "revision": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f",
+      "changes": "Orbyn-owned audit workflow, protocol and threat-boundary guide. Only the licensed record schema, validators, safe-open helper and synthetic fixtures are retained as support files from the Cloudflare source. Threat-model mode adapts selected MIT Grim Prompter material: the read-only operating boundary, evidence guide, architecture and method selection, challenger, change reviewer, artifact contract, tool and shared-credential boundaries, twelve architecture checks, and the privacy review scope with condensed GDPR and CCPA/CPRA profiles, condensed into references/threat-model with per-file original and maintained hashes under references/upstream/grim-prompter. The 36 deep chains, the six privacy deep stages, the other-regimes screening profile, the data-inventory companion, 24 other quick prompts, 29 method prompts and all install or host-specific steps are excluded. Original additions: the threat-model checker and its privacy-object checks, the profile-loading rule, the threat-to-ledger converter, the join with the boundary guide, status words, run-folder and no-publication rules, the threat model, audit, remediation and verification workflow, and the verification protocol section. Refreshed bundled Cloudflare validators to b76cf16b (validate-findings.cjs verbatim; validate-coverage-ledger.cjs with --skill-opt-in gate and self-contained test fixture); added 8 clean-room vuln-classes guides (cryptography, availability-and-resources, data-isolation-and-lifecycle, desktop-mobile-ipc, ai-and-llm, cloud-and-deployment, supply-chain-and-release, protocols-and-messaging) and enriched existing vuln-classes, platforms.md, threat-model/architectures, protocol.md and evidence-and-variants.md (reviewed for ideas only, MIT, observed 2026-12-11). Refreshed bundled Cloudflare validators to ff8913ca (adding safe-open.cjs and safe-open.test.cjs, updating validate-findings.cjs and validate-coverage-ledger.cjs while preserving the --skill opt-in adaptation) and adapted 4 clean-room methodology additions in vuln-classes/state-and-logic.md (domain-format gating validators) and protocol.md (deployed controls as individual ledger units, runtime-specific sandbox size limits, coverage gaps and upfront no-sandbox warning; reviewed for ideas only, MIT, observed 2026-12-18).",
       "incorporated_material": [
         {
           "source": "https://github.com/jmanico/grim-prompter/tree/2a94457c7bc63ffbc4a44ea50ae645ab8cee26bf",
@@ -6601,6 +6623,13 @@
           "effort": "high",
           "date": "2026-12-17",
           "scope": "Adapt stdlib evidence redactor (scripts/redact.py) and sensitive-log scanner (scripts/log_scan.py) from MIT Lelekhoa1812/Liam-SKILL.MD into orbyn-security-audit with unit tests and concise documentation."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon",
+          "effort": "high",
+          "date": "2026-12-18",
+          "scope": "Refresh Cloudflare audit-record validators to ff8913ca (adding safe-open.cjs and safe-open.test.cjs, preserving --skill opt-in adaptation) and adapt 4 methodology rules in state-and-logic.md and protocol.md."
         }
       ]
     },
@@ -7944,10 +7973,10 @@
       "reviewed_sources": [
         {
           "credit": "Meta Platforms, Inc. (meta/astryx)",
-          "source": "https://github.com/meta/astryx/tree/c6ad171f2c12c68137a65745fe0ddc85ed9af958/packages/cli/assets/docs",
-          "revision": "c6ad171f2c12c68137a65745fe0ddc85ed9af958",
+          "source": "https://github.com/meta/astryx/tree/c657c3c67b5361fa3ab3b28b1fbdf794c6911fc6/packages/cli/assets/docs",
+          "revision": "c657c3c67b5361fa3ab3b28b1fbdf794c6911fc6",
           "license": "MIT",
-          "relationship": "bundled unmodified snapshot of @astryxdesign/cli 0.7.18 agent docs; see snapshot.json",
+          "relationship": "bundled unmodified snapshot of @astryxdesign/cli 0.7.28 agent docs; see snapshot.json",
           "copyright": "Copyright (c) 2026 Meta Platforms, Inc."
         }
       ],
@@ -7972,6 +8001,13 @@
           "effort": "medium",
           "date": "2026-11-29",
           "scope": "Advanced the bundled Astryx agent docs snapshot to c6ad171 (CLI 0.7.18): render-pages removed, export-pages, skill-places, data-colors-in-renderers, visualization and share-a-page added; two lines of new guidance"
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon",
+          "effort": "high",
+          "date": "2026-12-18",
+          "scope": "Advanced the bundled Astryx agent docs snapshot to c657c3c6 (CLI 0.7.28), 65 changed docs"
         }
       ]
     },
@@ -7986,8 +8022,8 @@
         {
           "credit": "Florian Höller (adfects), affectUI",
           "copyright": "Copyright (c) 2026 Florian Höller (adfects)",
-          "source": "https://github.com/flohoeller/affectui/tree/3c5df43893d870ee42d81fad4a4ba3ad72ba1b99",
-          "revision": "3c5df43893d870ee42d81fad4a4ba3ad72ba1b99",
+          "source": "https://github.com/flohoeller/affectui/tree/8c4be48e0aaf132051ade4f8ce462af958b7e5a6",
+          "revision": "8c4be48e0aaf132051ade4f8ce462af958b7e5a6",
           "license": "MIT",
           "relationship": "bundled unmodified snapshot of the free items; see snapshot.json"
         }
@@ -7999,6 +8035,13 @@
           "effort": "medium",
           "date": "2026-11-11",
           "scope": "New skill bringing affectUI's free components to every host, pinned for upstream review"
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon",
+          "effort": "high",
+          "date": "2026-12-18",
+          "scope": "Refreshed the 12 modified component files in the bundled affectUI snapshot to 8c4be48e (filter-menu, message-actions, profile-menu, select, thinking-loader, tool-call-card in classic and -clean variants)"
         }
       ]
     },
@@ -8140,14 +8183,14 @@
       "copyright": "Copyright (c) 2026 Anh Dang and Orbyn contributors",
       "license": "MIT",
       "source": "https://github.com/orbyn-dev/orbyn-fullstack-skills/tree/main/skills/orbyn-modern-web",
-      "changes": "Orbyn wrapper for Chrome's Modern Web Guidance: an offline search script (find_guide.py) replaces the unpinned npx CLI, the project's instructions and support policy rank above the guides, and modernization sweeps need the user's request. Bundles the 214 unmodified Apache-2.0 guides as a pinned, hash-checked snapshot under references/upstream/modern-web-guidance/ with its LICENSE; the upstream SKILL.md is stored as SOURCE.md.",
+      "changes": "Orbyn wrapper for Chrome's Modern Web Guidance: an offline search script (find_guide.py) replaces the unpinned npx CLI, the project's instructions and support policy rank above the guides, and modernization sweeps need the user's request. Bundles the 217 unmodified Apache-2.0 guides as a pinned, hash-checked snapshot under references/upstream/modern-web-guidance/ with its LICENSE; the upstream SKILL.md is stored as SOURCE.md.",
       "reviewed_sources": [
         {
           "credit": "Google LLC (GoogleChrome/modern-web-guidance)",
           "copyright": "Copyright Google LLC",
           "license": "Apache-2.0",
-          "source": "https://github.com/GoogleChrome/modern-web-guidance/tree/9eb7c2884b645e85d6da1731fcaa96f5146f01a6/skills/modern-web-guidance",
-          "revision": "9eb7c2884b645e85d6da1731fcaa96f5146f01a6",
+          "source": "https://github.com/GoogleChrome/modern-web-guidance/tree/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/skills/modern-web-guidance",
+          "revision": "f86bda736bdb4cf7391e097b74adb0c2c8b700d0",
           "relationship": "bundled unmodified snapshot; Apache-2.0; see snapshot.json"
         }
       ],
@@ -8165,6 +8208,13 @@
           "effort": "medium (lead and reviewer), low (worker)",
           "date": "2026-12-15",
           "scope": "Measure typing, scrolling and idle work under matched load."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon",
+          "effort": "high",
+          "date": "2026-12-18",
+          "scope": "Refresh bundled GoogleChrome/modern-web-guidance snapshot to f86bda73 (v1.0.5)."
         }
       ],
       "reviewed_inspiration": [
