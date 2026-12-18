@@ -7823,6 +7823,13 @@
           "effort": "medium",
           "date": "2026-11-29",
           "scope": "Upstream corrections: never read a built diagram whole, CNCF and Databricks icon sources via name=URL under the network gate"
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon",
+          "effort": "high",
+          "date": "2026-12-18",
+          "scope": "Upstream review of caru-ini/stack-diagram@9d785ce2: added 16px multi-edge face spacing geometry rule and visual checklist item in Orbyn prose; skipped Tencent Cloud and Alibaba Cloud fetchers"
         }
       ],
       "reviewed_sources": [
@@ -7839,6 +7846,13 @@
           "revision": "f333b47160442dc28f10b6e3c026ecbdac181ff8",
           "license": "MIT",
           "relationship": "reviewed 2026-11-16; tile radius 12px and redrawn examples not adopted, this template keeps its 8px radius"
+        },
+        {
+          "credit": "caru-ini",
+          "source": "https://github.com/caru-ini/stack-diagram/tree/9d785ce2e5b232cfcefceef73ecc6c7b715254b1/skills/stack-diagram",
+          "revision": "9d785ce2e5b232cfcefceef73ecc6c7b715254b1",
+          "license": "MIT",
+          "relationship": "reviewed 2026-12-18; 16px multi-edge face spacing geometry rule and visual checklist item restated in Orbyn prose (references/geometry.md, SKILL.md); Tencent Cloud and Alibaba Cloud icon fetchers not adopted; not an advance of the 75dbd3e import pin"
         }
       ]
     },

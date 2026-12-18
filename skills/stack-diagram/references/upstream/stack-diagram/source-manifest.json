@@ -22,7 +22,7 @@
       "relationship": "byte-identical-selected-source"
     },
     "SKILL.md": {
-      "sha256": "1066178b7c1655c620dc5da6ef709ca239fb2795afd97f9ec94bfc8045122c63",
+      "sha256": "05c0aba2c2460d69d8720d371306ef11c5e2bdebf0f07fdc2250438c4742ba6c",
       "source_path": "skills/stack-diagram/SKILL.md",
       "original_sha256": "b32b05b7eeb0f93fcc297fa1e1d8e56a7306b6b7c989c4ed4f8522a996a9086e",
       "relationship": "maintained-adaptation"
@@ -130,7 +130,7 @@
       "relationship": "maintained-adaptation"
     },
     "references/geometry.md": {
-      "sha256": "9f50932703c8ec8b6eceb663827bafb198c937ec0e7ffde1816a354111745ca2",
+      "sha256": "33787f55cb91a42531fe67c82b4f0ada0e33028f7bcd598fa37f90422c81ff63",
       "source_path": "skills/stack-diagram/references/geometry.md",
       "original_sha256": "0b823440933abb5c1c25dbd19f98e74bf3289e89b4adecb970c5e99c56e09f6e",
       "relationship": "maintained-adaptation"

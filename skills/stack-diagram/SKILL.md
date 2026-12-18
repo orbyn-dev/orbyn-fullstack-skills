@@ -49,6 +49,7 @@ Copy `assets/template.html` into the job folder, replace the sample content and 
 Render with `scripts/render_png.py` ([build and render](references/build-and-render.md#render-and-look)), then open both the light and dark images and read them. A successful exit proves nothing about layout. Check:
 
 - No arrow crosses label text, and no arrowhead lands in text.
+- Multiple arrows sharing one node side keep centred 16px spacing and split without crossing.
 - Edge labels are readable and clear of group borders.
 - Every icon is visible, including group-label icons in the dark render.
 - Group labels sit top-left, clear of nodes and edges, with matching left and right padding.
