@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "repository": "https://github.com/meta/astryx",
-  "revision": "c6ad171f2c12c68137a65745fe0ddc85ed9af958",
-  "retrieved_on": "2026-11-29",
+  "revision": "c657c3c67b5361fa3ab3b28b1fbdf794c6911fc6",
+  "retrieved_on": "2026-12-18",
   "license": "MIT",
-  "scope": "Unmodified agent-facing documentation of @astryxdesign/cli 0.7.18 (packages/cli/assets/docs: guides, topic tree, English, Chinese and dense agent variants) with the MIT license. These are the sources the installed CLI prints; the project's own CLI stays authoritative for its version. No component, CLI or build code is bundled.",
+  "scope": "Unmodified agent-facing documentation of @astryxdesign/cli 0.7.28 (packages/cli/assets/docs: guides, topic tree, English, Chinese and dense agent variants) with the MIT license. These are the sources the installed CLI prints; the project's own CLI stays authoritative for its version. No component, CLI or build code is bundled.",
   "files": {
     "LICENSE": {
       "source_path": "LICENSE",
@@ -16,11 +16,11 @@
     },
     "docs/author-a-theme.doc.mjs": {
       "source_path": "packages/cli/assets/docs/author-a-theme.doc.mjs",
-      "sha256": "37f27a43a2fdfb84b7b6505ec8d86887e69e07629c2c4df1677b41d719b06885"
+      "sha256": "89593ef041160a4b2003bea35c4e529eca198a6046b04c65936bd2794340a403"
     },
     "docs/browser-support.doc.mjs": {
       "source_path": "packages/cli/assets/docs/browser-support.doc.mjs",
-      "sha256": "0c82990a634f0b6fd5d43d262f0ebbd33bee7d662b476aeed2a2a83703637f84"
+      "sha256": "762434e25aa6e12adbea77446ba09c30ba74f6927d3823b1449e644b50673299"
     },
     "docs/color.doc.mjs": {
       "source_path": "packages/cli/assets/docs/color.doc.mjs",
@@ -28,15 +28,15 @@
     },
     "docs/elevation.doc.mjs": {
       "source_path": "packages/cli/assets/docs/elevation.doc.mjs",
-      "sha256": "63f014ef7db85387a7c1b99cbeac9f77decdc0f48d88e16becd90172fa2a7409"
+      "sha256": "03e8ca02ae330d498f12507a23e7c1a4e8ec4b97ac032f13daf7635ea17ab8be"
     },
     "docs/getting-started.doc.mjs": {
       "source_path": "packages/cli/assets/docs/getting-started.doc.mjs",
-      "sha256": "5733e21300828c7e0bb0e84b8533cbe626d1bf5ee021787233cc1fb044553c2e"
+      "sha256": "37d97a2352bedf3b034c8ebe09d3473f9ed7ba3da10ca36902ec1a9793f327bd"
     },
     "docs/icons.doc.mjs": {
       "source_path": "packages/cli/assets/docs/icons.doc.mjs",
-      "sha256": "980ba4fc735c40201a91a1e71c5a935be11274ed07a73c27c7342ca4964048f0"
+      "sha256": "9ef54fe27dbf4c30880df83bdccc555980e2a4702b1212a319e477b74a918fab"
     },
     "docs/illustrations.doc.mjs": {
       "source_path": "packages/cli/assets/docs/illustrations.doc.mjs",
@@ -48,7 +48,7 @@
     },
     "docs/motion.doc.mjs": {
       "source_path": "packages/cli/assets/docs/motion.doc.mjs",
-      "sha256": "c54cfe619864139bfa3bfeb3eaa44fecbf2f6c97d48b3898b3fbebcb051c5c89"
+      "sha256": "45bf655e7b4d1b42b3aa0ca2c8b1f48ce97d8b2efd0523778cf111aa4e35d1b0"
     },
     "docs/principles.doc.dense.mjs": {
       "source_path": "packages/cli/assets/docs/principles.doc.dense.mjs",
@@ -56,7 +56,7 @@
     },
     "docs/principles.doc.mjs": {
       "source_path": "packages/cli/assets/docs/principles.doc.mjs",
-      "sha256": "de79f8cfa7ec3eae7066f7736d2c6f40c95eb4837c231e7f37e52bc39c7466ef"
+      "sha256": "3b65c23b92ed6ab099088d78524e6703eaaabc7d0158af7622ec557d9af4347d"
     },
     "docs/principles.doc.zh.mjs": {
       "source_path": "packages/cli/assets/docs/principles.doc.zh.mjs",
@@ -68,39 +68,39 @@
     },
     "docs/shape.doc.mjs": {
       "source_path": "packages/cli/assets/docs/shape.doc.mjs",
-      "sha256": "f6b79a7a82d3849855239cf482253ba94e9cc38e7c72f5ae56e8eeea303b1533"
+      "sha256": "82431f3a804d9abd54ba96fce63629fa39092a58486056afb1cfde077a14b75f"
     },
     "docs/spacing.doc.mjs": {
       "source_path": "packages/cli/assets/docs/spacing.doc.mjs",
-      "sha256": "d7832fbb79503da826f94b63609e43833004d5150b67f6596153ad098bf41afa"
+      "sha256": "9250fb1e009b360a919fa30a177ecfeaac5611e7df1959f1e66b07da69ceae5e"
     },
     "docs/styling-overview.doc.mjs": {
       "source_path": "packages/cli/assets/docs/styling-overview.doc.mjs",
-      "sha256": "761651e272b028c9fa6c3efa742714a230c41f246ad940c7483012d4cb7cc91f"
+      "sha256": "1217de1b23d9efa95c105a7c95898e81d77b3560a3d134b5d4ae5d16a36c9985"
     },
     "docs/theme.doc.dense.mjs": {
       "source_path": "packages/cli/assets/docs/theme.doc.dense.mjs",
-      "sha256": "87566356fab9acf4145f4e39e09afc8a36223750bfbc9c93de69cea35d28b3f3"
+      "sha256": "14f2aec98e76b6f055e4533f06ffcbcd50b6fe77c283b60347acf5cecb6d188b"
     },
     "docs/theme.doc.mjs": {
       "source_path": "packages/cli/assets/docs/theme.doc.mjs",
-      "sha256": "2755109a5f5ba444eaae74b0c1a43851722c86a44107a5d760a5a43ea4833c7e"
+      "sha256": "12244b971a21b4b2f0866a340b1253bc13b7de02d83b95d74467185ab2faf992"
     },
     "docs/theme.doc.zh.mjs": {
       "source_path": "packages/cli/assets/docs/theme.doc.zh.mjs",
-      "sha256": "f500e0e2a83434fb3c6dfa7bbac53e9bf9054908f39c4a8dc74a3518d0205134"
+      "sha256": "8a7d73dd3df1e96f5ed1bf460fb2952e44e32fa4c086a3a87c0a5f705366a62a"
     },
     "docs/tree/add-a-component.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/add-a-component.doc.mjs",
-      "sha256": "b841243d0e09c5a6ec93bce49f0a05cd27c91b13b0f1f8f5c3d8a184829b2982"
+      "sha256": "f5f17c64b6a950584ba7d06c19f45970b49a63f7fa14cbc74afe8305cb6f4189"
     },
     "docs/tree/add-a-theme.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/add-a-theme.doc.mjs",
-      "sha256": "5b066ae2ca5cf94d4b37256d3f81863d08302b65e91b6991b17ff79fc7bc0739"
+      "sha256": "a846cc0e40751144bd0a56e59d4f3aa063254015df989d8c5ac25bb015ea72da"
     },
     "docs/tree/add-a-topic.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/add-a-topic.doc.mjs",
-      "sha256": "cabdf8a0807cd72b207392b597eedc95218242c2187a466016fccc769602597f"
+      "sha256": "963e68d6653d83854e135563140de68c01560daab081e5e37698310ec2b344d4"
     },
     "docs/tree/agent-guidance.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/agent-guidance.doc.mjs",
@@ -132,7 +132,7 @@
     },
     "docs/tree/calendars.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/calendars.doc.mjs",
-      "sha256": "4f872331bfd9ae56d30989ad7b07022186c7b421848067221cb91c44c64d6c8c"
+      "sha256": "145390ef46d1f8214924925863d7feeec801dedf00b4bb6531558c81c3416be7"
     },
     "docs/tree/check-the-props.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/check-the-props.doc.mjs",
@@ -140,7 +140,7 @@
     },
     "docs/tree/check-your-docs.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/check-your-docs.doc.mjs",
-      "sha256": "d58a08bed36dbcd21ab043a046acb6beb6d6b6123b286cb2275e58771f62e7dd"
+      "sha256": "82aa0e844a84103d9b75c97bb1e7a12822e87929f94f0e04116a9950d2b1af32"
     },
     "docs/tree/checks.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/checks.doc.mjs",
@@ -148,11 +148,11 @@
     },
     "docs/tree/ci-and-containers.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/ci-and-containers.doc.mjs",
-      "sha256": "8effcd4ebbb8f1d0989e5e2c1bb1e1152657afc7d375e732ca515ec9b1c9e443"
+      "sha256": "dd5eff97994ea538ece9454f14b96ecbe11a443c41545130d24b094ef9c14f7a"
     },
     "docs/tree/cli-command.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/cli-command.doc.mjs",
-      "sha256": "972cfe32f03e82c35c6749603255293da7b1d3914be690bb800fbed8a722b73b"
+      "sha256": "1ea9e0d4712d84ab73a4742951d00b9cecc1ccdcf01bcbd790e87cac060aa5d2"
     },
     "docs/tree/cli.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/cli.doc.mjs",
@@ -160,11 +160,11 @@
     },
     "docs/tree/codemods.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/codemods.doc.mjs",
-      "sha256": "8c18b7126f874b1b8a4fd2b930ee57c0c826e4e73f07d12cc6fd0fdfd803b2f1"
+      "sha256": "fbf1f376a7242b6c9377426256fa8356a7a1add90fcc89010100f1b57075e7ed"
     },
     "docs/tree/commands.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/commands.doc.mjs",
-      "sha256": "4e32b336794ad7844b26751cdcecb6d983ec0ee9684e25c2c31295d57b4a8f9d"
+      "sha256": "dc6eb5c35fc201ad3f53308e04ef7969cfd4a6ade72b581bcff569290a710d34"
     },
     "docs/tree/component-family.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/component-family.doc.mjs",
@@ -180,7 +180,7 @@
     },
     "docs/tree/component-migration.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/component-migration.doc.mjs",
-      "sha256": "8d630fd8db1cc743488769de9ee6769cfd187fa4450abbd8934c48829f9f877d"
+      "sha256": "55ec2ba6cab2dd4a644b42e0562e066def2a62630f1fc32603c94cc529492387"
     },
     "docs/tree/components.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/components.doc.mjs",
@@ -200,15 +200,15 @@
     },
     "docs/tree/css-and-stylex.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/css-and-stylex.doc.mjs",
-      "sha256": "607e6ccebbd2dff06ef4aba368e7a14009464a7e0651fd8c433bbfd7f0822fbd"
+      "sha256": "4247a7fb54592b3c6a3a581daf174a2cecb31a1a62681d52ee280e53b1235759"
     },
     "docs/tree/data-colors-in-renderers.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/data-colors-in-renderers.doc.mjs",
-      "sha256": "2046a66a0798fb68aa99d189a079c346243e5f65efdc4eb969579644202fb251"
+      "sha256": "ce60a456266f99903391471e725b4c96afed637a162d2ae8be559fdc3d0e0b52"
     },
     "docs/tree/debug-and-gap-reports.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/debug-and-gap-reports.doc.mjs",
-      "sha256": "5bc72c13f32ca9fcdd90d69d0d4a2be1a018a9f82b391b29e083c247e4892d67"
+      "sha256": "93233433765ee8624661677ef9f7290da9051dd3a4d0f85c3600c5f9388e11ed"
     },
     "docs/tree/define-the-theme.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/define-the-theme.doc.mjs",
@@ -220,7 +220,7 @@
     },
     "docs/tree/doc-syntax.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/doc-syntax.doc.mjs",
-      "sha256": "a6ca9e02576d5278389cfa29e6611a7c7397f30ce48019c5ecc61acbb7c81099"
+      "sha256": "00ae99d4767ff3a081710f9f6af7e79ccb335b67be7432a6f3f2d7c9e243fa74"
     },
     "docs/tree/docs.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/docs.doc.mjs",
@@ -240,7 +240,7 @@
     },
     "docs/tree/export-pages.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/export-pages.doc.mjs",
-      "sha256": "bc7efdc0d2a70a1c79bd80191cbdec086052850b5ca31980b685014f6a4367ec"
+      "sha256": "eda79e70f7cd8511580c852fae6bf12d3d711967420ff074619439eee7996429"
     },
     "docs/tree/export-template-assets.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/export-template-assets.doc.mjs",
@@ -256,7 +256,7 @@
     },
     "docs/tree/font-setup.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/font-setup.doc.mjs",
-      "sha256": "b079823219cf8fecb494a2b8b605f87f1bc857e9e2539aced55c7c471085227a"
+      "sha256": "a0ef28e51c54f4e6218bdf55bac1740a58bda7e0a563b00d4bf63b75ce7476de"
     },
     "docs/tree/fonts-and-assets.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/fonts-and-assets.doc.mjs",
@@ -280,7 +280,7 @@
     },
     "docs/tree/headers-and-footers.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/headers-and-footers.doc.mjs",
-      "sha256": "0ce95e7609df867eae51c4f98596153c421b385f562fb0ea0a0f0fa3503039c0"
+      "sha256": "c78c187242810af13059ca2ee48cf89cb0bc3266619851468ff2b588ec0cfc60"
     },
     "docs/tree/help.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/help.doc.mjs",
@@ -296,7 +296,7 @@
     },
     "docs/tree/i18n-library-integration.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/i18n-library-integration.doc.mjs",
-      "sha256": "ba93b7248098e6d286d3196efd19b4dd922878f6add32bfda62bb136ee6c4cc2"
+      "sha256": "3d7d6c390220bec711915d805b07bf976dcfc90f84b6041222bfad9e22aa12db"
     },
     "docs/tree/i18n-quick-start.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/i18n-quick-start.doc.mjs",
@@ -304,7 +304,7 @@
     },
     "docs/tree/i18n-rtl-and-testing.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/i18n-rtl-and-testing.doc.mjs",
-      "sha256": "cd4daff69ae2046922adfc5663cd7c55631dc34eeeb16c651fef4df144aa1426"
+      "sha256": "75da56201c24abf3baeaf2608e658f6b98b981aecdbaa527b1b69dff056e66ee"
     },
     "docs/tree/icon-definitions.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/icon-definitions.doc.mjs",
@@ -316,7 +316,7 @@
     },
     "docs/tree/icon-sets.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/icon-sets.doc.mjs",
-      "sha256": "45b12fd568399b017eab7a209b1df936229d31124d6ca97acd488cd3caa501e3"
+      "sha256": "75bb792ca11ee54e034fe2e25201071684e2a4e1cf5f8fb6a723c06a59fc7abc"
     },
     "docs/tree/install-once.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/install-once.doc.mjs",
@@ -328,11 +328,11 @@
     },
     "docs/tree/layout-spacing.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/layout-spacing.doc.mjs",
-      "sha256": "c9c93634a38b98639ea53bb4e86cac2f31171f4652d3211635a58114f3dd11da"
+      "sha256": "82687cefa6a834c1ca433c17495d23298652689830bd8affc8c3230c2b211079"
     },
     "docs/tree/layout.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/layout.doc.mjs",
-      "sha256": "5dae16b28118d4f3d3b76099597c1ffa603275c2ed2eadae69c77ccb662550c7"
+      "sha256": "5d12b11c79d94433333ba2f56437e25ee4218bd9237ea1193a4b0561512dcf88"
     },
     "docs/tree/links.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/links.doc.mjs",
@@ -340,11 +340,11 @@
     },
     "docs/tree/migration-setup.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/migration-setup.doc.mjs",
-      "sha256": "c99f0e840b298e25b2c0c3bf9aba0870ded7a268ba6e2534858e84abc854cf7f"
+      "sha256": "f57c28b57721634d2bc043f40fc7b0cd27dc02132b5baa7c15945a230228337f"
     },
     "docs/tree/migration-verification.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/migration-verification.doc.mjs",
-      "sha256": "aa5cea0d6c7061c4ee919bf3f8d130732ed6dca0756df8e4cd07582bbc759e55"
+      "sha256": "fb4f0a2e7de112c4c64c0620ec8ce52d8fa7706147fbe17502cdd63b5406aacd"
     },
     "docs/tree/migration.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/migration.doc.mjs",
@@ -356,11 +356,11 @@
     },
     "docs/tree/non-css-processing.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/non-css-processing.doc.mjs",
-      "sha256": "86ddc1d4e6c4a650c7c0d3c3998b95d4a07aabae59399f457283e1c79f71a9f7"
+      "sha256": "11bdb1c80a7fdba5c02ac29b0304d9268ed036a5fbd7187b6d39e7f73fed8465"
     },
     "docs/tree/other-libraries.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/other-libraries.doc.mjs",
-      "sha256": "618320f70d1a2b11db57cdd625d6c6e964da8890ebbdf93d34ea0a992e9ae47a"
+      "sha256": "eb459d29396dd7448d85493f625c4bbf2a7ebad83bc84eff4962e48b3acc62a8"
     },
     "docs/tree/package-and-test.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/package-and-test.doc.mjs",
@@ -384,15 +384,15 @@
     },
     "docs/tree/quick-start.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/quick-start.doc.mjs",
-      "sha256": "f7e688b270ce6f2e5faf470ab32bd8184cc3c9fddcb34d92a1127502c5cfc816"
+      "sha256": "4875d4ca648f329c1f049b4125a2c0980d79b4c08f9f73c61192f7c4b63c74f7"
     },
     "docs/tree/reference.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/reference.doc.mjs",
-      "sha256": "601151dcdfcffc6c8962902eb4d0b95f6a8b423c5678142d36cfe1c9889c2032"
+      "sha256": "1fd3e952fbb7bbc00f3650134ec8e32925c8960fa14b68a73e6ff0589452d614"
     },
     "docs/tree/replace-a-core-component.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/replace-a-core-component.doc.mjs",
-      "sha256": "05c6b818f4b585e20a92b8001460e716d3f4449d2207964ea6610f7fb4a6c0a3"
+      "sha256": "e1c5ede1bd06d570f8ffeff288f863d74278238597357ad7e4c23853bed2f77e"
     },
     "docs/tree/replace-a-core-template.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/replace-a-core-template.doc.mjs",
@@ -400,15 +400,15 @@
     },
     "docs/tree/responsive.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/responsive.doc.mjs",
-      "sha256": "1d64a0ea523ae5c4097da6ba8a01920a8921a338d81e24db34803d8b02bfdd35"
+      "sha256": "698df15fb4fc5567600d3c05a1c1ce8eb21dd655dc0715717e337bcf03661d79"
     },
     "docs/tree/scaffold.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/scaffold.doc.mjs",
-      "sha256": "e0080f83359758212fe751c11a7c125b2f644058da50cc961a92b8a39aa1bf04"
+      "sha256": "e21c063b61066588a2e5002d2a30b32d59e59c23400908f7d127182531853ade"
     },
     "docs/tree/sections-and-placement.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/sections-and-placement.doc.mjs",
-      "sha256": "b9d5e0da84a5046d3377e32f2419090e1541677e7dd34ca49e9bbe92a857aa6c"
+      "sha256": "b3b584310adcaa7ee05c0760bbb1ec53b8114484b2d75cd963ef8d03edc5ff6d"
     },
     "docs/tree/see-it-in-an-app.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/see-it-in-an-app.doc.mjs",
@@ -416,7 +416,7 @@
     },
     "docs/tree/share-a-page.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/share-a-page.doc.mjs",
-      "sha256": "9ab50826c269d45a3bba9345832eea71160089da7c42406864b60565bb9173cd"
+      "sha256": "29b20184bea5befda55f2cad80951293bb53f58dd72c986b0584bdb0a3229d21"
     },
     "docs/tree/ship.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/ship.doc.mjs",
@@ -428,7 +428,7 @@
     },
     "docs/tree/side-panels.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/side-panels.doc.mjs",
-      "sha256": "0bca9aedcfbb65e37466e8946650328c4501212274c0dff6b606da245493fc61"
+      "sha256": "42a000720f1fe6a9b1850269123d6d380da9720883e4bbbe5321ce52e8c8c828"
     },
     "docs/tree/single-component.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/single-component.doc.mjs",
@@ -440,19 +440,19 @@
     },
     "docs/tree/start-a-template.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/start-a-template.doc.mjs",
-      "sha256": "e1e53de4f054c3717dbdb0f65802841ad343c2c3bc11b9ec5ca28384796fe2ba"
+      "sha256": "b5b95ecb2964fa2ddffba217978154d2ba4afe3c3490b0a0ad21464df6ecae1b"
     },
     "docs/tree/structure.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/structure.doc.mjs",
-      "sha256": "3c798bc82082bcbadaa5f9e881471de8eb124505fef575698df8d5b957cdd046"
+      "sha256": "3728290973c75fa20595366a694924bfafe65bf2aaef6aef10f87ffad0d36625"
     },
     "docs/tree/styling-advanced.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/styling-advanced.doc.mjs",
-      "sha256": "35307aeef6d6f71adf86c2944b82e959a027ab51704ec673680f7ab6d08db96f"
+      "sha256": "26c5c15faad12ba9389656d8fd63edf8e7328686bfdc41c059693a48c630ab67"
     },
     "docs/tree/styling-basics.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/styling-basics.doc.mjs",
-      "sha256": "2b07a8fd2a1d4690cf2526a07e3dfc8785c3eddb65f7d6693b9a4468092c8a6f"
+      "sha256": "e605669d213a363ac187910af576018d5e057be06321ac9a3db5c25427dd1ef2"
     },
     "docs/tree/styling-libraries.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/styling-libraries.doc.mjs",
@@ -468,7 +468,7 @@
     },
     "docs/tree/tailwind.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/tailwind.doc.mjs",
-      "sha256": "52aec383f79569f50b7004cd1b7a1fbd1d81622777a77ea704ebd2401c93780f"
+      "sha256": "37e76d049a00247c2a3f1b7c560e3a6098792ef666d31cb104f2789dc0d7f6c2"
     },
     "docs/tree/template-assets.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/template-assets.doc.mjs",
@@ -496,7 +496,7 @@
     },
     "docs/tree/template-styles.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/template-styles.doc.mjs",
-      "sha256": "48a3728ce56e9b64aa04d8b20b6a3ac667b14b36eb09935c9e674cc8815bd588"
+      "sha256": "6dc054326bf2fd33d423545cbb978473012e50d992adafae685aa6ebd11468bd"
     },
     "docs/tree/templates.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/templates.doc.mjs",
@@ -528,7 +528,7 @@
     },
     "docs/tree/tokens-color.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/tokens-color.doc.mjs",
-      "sha256": "061fad1d2e5b61ae9e6bad48eef1cc5bffed492137ca7f93247090ecc1c94172"
+      "sha256": "fef045ded8279c0781a47151fc7f22a3192edc5e5cad793e3170f09fa6aa2983"
     },
     "docs/tree/tokens-color.doc.zh.mjs": {
       "source_path": "packages/cli/assets/docs/tree/tokens-color.doc.zh.mjs",
@@ -540,7 +540,7 @@
     },
     "docs/tree/tokens-duration.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/tokens-duration.doc.mjs",
-      "sha256": "f4d26683dc30a2fc416120fc12743c99c539f3693fdebd179a056b56d238aaad"
+      "sha256": "581476e58726fe2028bdee24371cdac62f9cc2b870a1928415027d7a06581f6d"
     },
     "docs/tree/tokens-ease.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/tokens-ease.doc.mjs",
@@ -604,7 +604,7 @@
     },
     "docs/tree/tokens-syntax.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/tokens-syntax.doc.mjs",
-      "sha256": "791774b38c467328ef63dfd863eef498c8dd546586ad473fa66b0488795a64b4"
+      "sha256": "99f96c5b384dc2515226b0fe53df1541c9847ca9707d13f7424eda80af9bc801"
     },
     "docs/tree/tokens-text-size.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/tokens-text-size.doc.mjs",
@@ -632,7 +632,7 @@
     },
     "docs/tree/tokens.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/tokens.doc.mjs",
-      "sha256": "1ec856115e17ad3e4313121553314d2d4f5c289a15176bded3ba397774abb535"
+      "sha256": "b0bb5c4a7bba0c8b19e95272a6741685f28cbfb6a3739a2eb8602f5f321e34f3"
     },
     "docs/tree/troubleshooting.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/troubleshooting.doc.mjs",
@@ -640,15 +640,15 @@
     },
     "docs/tree/type-scale.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/type-scale.doc.mjs",
-      "sha256": "49f6c859b41223c299b01d354648a0886abc40f9a57e613b9529733b92d2ab8d"
+      "sha256": "9c006a1175bcff8b73a7ae2ca4c3025472579fc6142139df637547b7b04e4ea1"
     },
     "docs/tree/typography-best-practices.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/typography-best-practices.doc.mjs",
-      "sha256": "6f2c29d3bb8e40c96e1ad4b0c8cc010bbad8ad4605841292ce2c5a407d832455"
+      "sha256": "374b56625a7b306a8a10961819c87bb1ba7bf6de30ab48f7d5de3c744a1dd927"
     },
     "docs/tree/typography.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/typography.doc.mjs",
-      "sha256": "ee1591f5c2cd9845535cacae5ba8c63111770b1fd83f2fa9933042d8f28504a6"
+      "sha256": "0fecce4e9b10a34aa6c2855e5a74cd2176a83393dce80204b2c355c0de7098d6"
     },
     "docs/tree/uninstall.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/uninstall.doc.mjs",
@@ -656,11 +656,11 @@
     },
     "docs/tree/updates.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/updates.doc.mjs",
-      "sha256": "6681361feef60c278b5387bfa530a0dd571887cea0d79944732220d2f69969d2"
+      "sha256": "aa0df4504226c970f31d0c406ed3e2d0843919da02cab182406b6fd28483075e"
     },
     "docs/tree/upgrading.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/upgrading.doc.mjs",
-      "sha256": "73f05720e06532cb97e2145a03ace2079ec40abc19ccad7f487f02b3c41e932e"
+      "sha256": "0748fb08420f85c2dcb69ef61f59b8dd447d73749128ffb089529699b4281eb9"
     },
     "docs/tree/use-a-theme-in-an-app.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/use-a-theme-in-an-app.doc.mjs",
@@ -672,7 +672,7 @@
     },
     "docs/tree/versioning.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/versioning.doc.mjs",
-      "sha256": "1821b3f67c00c14b675d6481733310c2426fb7649c35fd2e979dfa45cdf24fe0"
+      "sha256": "3d75e25e1d5e8266674584738fb1eb4f28fca365c999ebd2092c28f370996f0d"
     },
     "docs/tree/visualization.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/visualization.doc.mjs",
@@ -692,7 +692,7 @@
     },
     "docs/use-a-theme.doc.mjs": {
       "source_path": "packages/cli/assets/docs/use-a-theme.doc.mjs",
-      "sha256": "776e1c43db788e1d65d81ef3b95cd895919e1df266564726fd11d8c2f2989e87"
+      "sha256": "9dbbd4e4d58ffea685cd4844482c706536542373b83eb6310891e22ca7a5eda2"
     },
     "docs/use-integrations.doc.mjs": {
       "source_path": "packages/cli/assets/docs/use-integrations.doc.mjs",
@@ -700,7 +700,7 @@
     },
     "docs/working-with-ai.doc.mjs": {
       "source_path": "packages/cli/assets/docs/working-with-ai.doc.mjs",
-      "sha256": "00b3321a8caa7cafbd721851e1ab33532a958c5994a8c42c6999f8cb7cebb0ec"
+      "sha256": "0fbfc679e9d81cbc1567293505a9e240cdaa30b295105f8bff63a06deee30dbc"
     }
   },
   "license_files": [
