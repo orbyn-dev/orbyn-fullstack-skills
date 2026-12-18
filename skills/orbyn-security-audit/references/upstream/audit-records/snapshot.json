@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "repository": "https://github.com/cloudflare/security-audit-skill",
-  "revision": "b76cf16b6b6b9d386f37ca15dbc8b4d292c9a7f6",
-  "retrieved_on": "2026-12-11",
+  "revision": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f",
+  "retrieved_on": "2026-12-18",
   "license": "MIT",
-  "scope": "Original record schema, zero-dependency validators, synthetic validator fixtures and license only. No upstream skill entry point or workflow text is bundled.",
+  "scope": "Original record schema, zero-dependency validators, safe-open helper, synthetic validator fixtures and license only. No upstream skill entry point or workflow text is bundled.",
   "local_adaptations": [
     "validate-coverage-ledger.cjs: defaults opts.skill to null and runs blockExists only when --skill <dir> is passed so Orbyn ledgers referencing vuln-classes/*.md pass without --skill while preserving all other cross-checks and local-artifact checks.",
     "validate-coverage-ledger.test.cjs: uses a self-contained temp fixture directory for block-name cross-check tests and verifies --skill opt-in vs default bypass."
@@ -18,21 +18,29 @@
       "source_path": "skills/security-audit/report-schema.json",
       "sha256": "6575c9de4a62255699ea052ebf9a49ebfb373a32891bcd89af6f55cc84b35519"
     },
+    "safe-open.cjs": {
+      "source_path": "skills/security-audit/safe-open.cjs",
+      "sha256": "96b5efcd4e8335f9662a086b494c895f21dcc00b2570e79042abae7fdb4e57f7"
+    },
+    "safe-open.test.cjs": {
+      "source_path": "skills/security-audit/safe-open.test.cjs",
+      "sha256": "2ee8ae62452fd3fbf7bf4df45b41f89878eea20fa4d2ff80c8f6c37f6d6f5187"
+    },
     "validate-coverage-ledger.cjs": {
       "source_path": "skills/security-audit/validate-coverage-ledger.cjs",
-      "sha256": "aae636fd68ea034194b25590fa7b04239adc226209a82d89eff5488b961b0a06"
+      "sha256": "2d8dc5b8074854bf5c98a1c99df428ea3dca216292bf58e5be9dcf081d4a55a5"
     },
     "validate-coverage-ledger.test.cjs": {
       "source_path": "skills/security-audit/validate-coverage-ledger.test.cjs",
-      "sha256": "641f909a8cf4cbc419633bd1191a1e93d0839d0e1419d86f6406686a46d7a464"
+      "sha256": "c3ef3c2b41c1bc8c6218e6816c5aba2b133943c1e6b40dcc8b2b84a23977ae77"
     },
     "validate-findings.cjs": {
       "source_path": "skills/security-audit/validate-findings.cjs",
-      "sha256": "496e1b027ad79821be7f8c331b594a443955e930e2b151f70625f092dc0396df"
+      "sha256": "f66b37915410d2aa5c6106a87ef68ab7acd2dbf1177b4bd29abb10cb22eb4acf"
     },
     "validate-findings.test.cjs": {
       "source_path": "skills/security-audit/validate-findings.test.cjs",
-      "sha256": "fc38384f72ba1e8832d4ebeeaaf96ea89f8b441350c8f9d841255f17aa27cfbc"
+      "sha256": "61767b469ccf8cd6933d0a791f49a33d86ba079b17dce99df1355c4507a6aaac"
     }
   },
   "license_files": [

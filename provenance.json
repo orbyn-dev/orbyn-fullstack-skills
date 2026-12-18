@@ -6200,9 +6200,9 @@
       "credit": "Cloudflare, Inc. (audit record tooling); Manicode Security (Grim Prompter threat-model adaptation); Orbyn adaptations by Anh Dang and contributors",
       "copyright": "Copyright (c) 2025-2026 Cloudflare, Inc.",
       "license": "MIT",
-      "source": "https://github.com/cloudflare/security-audit-skill/tree/b76cf16b6b6b9d386f37ca15dbc8b4d292c9a7f6/skills/security-audit",
-      "revision": "b76cf16b6b6b9d386f37ca15dbc8b4d292c9a7f6",
-      "changes": "Orbyn-owned audit workflow, protocol and threat-boundary guide. Only the licensed record schema, validators and synthetic fixtures are retained as support files from the Cloudflare source. Threat-model mode adapts selected MIT Grim Prompter material: the read-only operating boundary, evidence guide, architecture and method selection, challenger, change reviewer, artifact contract, tool and shared-credential boundaries, twelve architecture checks, and the privacy review scope with condensed GDPR and CCPA/CPRA profiles, condensed into references/threat-model with per-file original and maintained hashes under references/upstream/grim-prompter. The 36 deep chains, the six privacy deep stages, the other-regimes screening profile, the data-inventory companion, 24 other quick prompts, 29 method prompts and all install or host-specific steps are excluded. Original additions: the threat-model checker and its privacy-object checks, the profile-loading rule, the threat-to-ledger converter, the join with the boundary guide, status words, run-folder and no-publication rules, the threat model, audit, remediation and verification workflow, and the verification protocol section. Refreshed bundled Cloudflare validators to b76cf16b (validate-findings.cjs verbatim; validate-coverage-ledger.cjs with --skill-opt-in gate and self-contained test fixture); added 8 clean-room vuln-classes guides (cryptography, availability-and-resources, data-isolation-and-lifecycle, desktop-mobile-ipc, ai-and-llm, cloud-and-deployment, supply-chain-and-release, protocols-and-messaging) and enriched existing vuln-classes, platforms.md, threat-model/architectures, protocol.md and evidence-and-variants.md (reviewed for ideas only, MIT, observed 2026-12-11).",
+      "source": "https://github.com/cloudflare/security-audit-skill/tree/ff8913ca900023b4b50b7d0db54fb9c321d7d29f/skills/security-audit",
+      "revision": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f",
+      "changes": "Orbyn-owned audit workflow, protocol and threat-boundary guide. Only the licensed record schema, validators, safe-open helper and synthetic fixtures are retained as support files from the Cloudflare source. Threat-model mode adapts selected MIT Grim Prompter material: the read-only operating boundary, evidence guide, architecture and method selection, challenger, change reviewer, artifact contract, tool and shared-credential boundaries, twelve architecture checks, and the privacy review scope with condensed GDPR and CCPA/CPRA profiles, condensed into references/threat-model with per-file original and maintained hashes under references/upstream/grim-prompter. The 36 deep chains, the six privacy deep stages, the other-regimes screening profile, the data-inventory companion, 24 other quick prompts, 29 method prompts and all install or host-specific steps are excluded. Original additions: the threat-model checker and its privacy-object checks, the profile-loading rule, the threat-to-ledger converter, the join with the boundary guide, status words, run-folder and no-publication rules, the threat model, audit, remediation and verification workflow, and the verification protocol section. Refreshed bundled Cloudflare validators to b76cf16b (validate-findings.cjs verbatim; validate-coverage-ledger.cjs with --skill-opt-in gate and self-contained test fixture); added 8 clean-room vuln-classes guides (cryptography, availability-and-resources, data-isolation-and-lifecycle, desktop-mobile-ipc, ai-and-llm, cloud-and-deployment, supply-chain-and-release, protocols-and-messaging) and enriched existing vuln-classes, platforms.md, threat-model/architectures, protocol.md and evidence-and-variants.md (reviewed for ideas only, MIT, observed 2026-12-11). Refreshed bundled Cloudflare validators to ff8913ca (adding safe-open.cjs and safe-open.test.cjs, updating validate-findings.cjs and validate-coverage-ledger.cjs while preserving the --skill opt-in adaptation) and adapted 4 clean-room methodology additions in vuln-classes/state-and-logic.md (domain-format gating validators) and protocol.md (deployed controls as individual ledger units, runtime-specific sandbox size limits, coverage gaps and upfront no-sandbox warning; reviewed for ideas only, MIT, observed 2026-12-18).",
       "incorporated_material": [
         {
           "source": "https://github.com/jmanico/grim-prompter/tree/2a94457c7bc63ffbc4a44ea50ae645ab8cee26bf",
@@ -6559,6 +6559,13 @@
           "effort": "high",
           "date": "2026-12-17",
           "scope": "Adapt stdlib evidence redactor (scripts/redact.py) and sensitive-log scanner (scripts/log_scan.py) from MIT Lelekhoa1812/Liam-SKILL.MD into orbyn-security-audit with unit tests and concise documentation."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon",
+          "effort": "high",
+          "date": "2026-12-18",
+          "scope": "Refresh Cloudflare audit-record validators to ff8913ca (adding safe-open.cjs and safe-open.test.cjs, preserving --skill opt-in adaptation) and adapt 4 methodology rules in state-and-logic.md and protocol.md."
         }
       ]
     },
@@ -7951,8 +7958,8 @@
         {
           "credit": "Florian Höller (adfects), affectUI",
           "copyright": "Copyright (c) 2026 Florian Höller (adfects)",
-          "source": "https://github.com/flohoeller/affectui/tree/3c5df43893d870ee42d81fad4a4ba3ad72ba1b99",
-          "revision": "3c5df43893d870ee42d81fad4a4ba3ad72ba1b99",
+          "source": "https://github.com/flohoeller/affectui/tree/8c4be48e0aaf132051ade4f8ce462af958b7e5a6",
+          "revision": "8c4be48e0aaf132051ade4f8ce462af958b7e5a6",
           "license": "MIT",
           "relationship": "bundled unmodified snapshot of the free items; see snapshot.json"
         }
@@ -7964,6 +7971,13 @@
           "effort": "medium",
           "date": "2026-11-11",
           "scope": "New skill bringing affectUI's free components to every host, pinned for upstream review"
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon",
+          "effort": "high",
+          "date": "2026-12-18",
+          "scope": "Refreshed the 12 modified component files in the bundled affectUI snapshot to 8c4be48e (filter-menu, message-actions, profile-menu, select, thinking-loader, tool-call-card in classic and -clean variants)"
         }
       ]
     },
@@ -8105,14 +8119,14 @@
       "copyright": "Copyright (c) 2026 Anh Dang and Orbyn contributors",
       "license": "MIT",
       "source": "https://github.com/orbyn-dev/orbyn-fullstack-skills/tree/main/skills/orbyn-modern-web",
-      "changes": "Orbyn wrapper for Chrome's Modern Web Guidance: an offline search script (find_guide.py) replaces the unpinned npx CLI, the project's instructions and support policy rank above the guides, and modernization sweeps need the user's request. Bundles the 214 unmodified Apache-2.0 guides as a pinned, hash-checked snapshot under references/upstream/modern-web-guidance/ with its LICENSE; the upstream SKILL.md is stored as SOURCE.md.",
+      "changes": "Orbyn wrapper for Chrome's Modern Web Guidance: an offline search script (find_guide.py) replaces the unpinned npx CLI, the project's instructions and support policy rank above the guides, and modernization sweeps need the user's request. Bundles the 217 unmodified Apache-2.0 guides as a pinned, hash-checked snapshot under references/upstream/modern-web-guidance/ with its LICENSE; the upstream SKILL.md is stored as SOURCE.md.",
       "reviewed_sources": [
         {
           "credit": "Google LLC (GoogleChrome/modern-web-guidance)",
           "copyright": "Copyright Google LLC",
           "license": "Apache-2.0",
-          "source": "https://github.com/GoogleChrome/modern-web-guidance/tree/9eb7c2884b645e85d6da1731fcaa96f5146f01a6/skills/modern-web-guidance",
-          "revision": "9eb7c2884b645e85d6da1731fcaa96f5146f01a6",
+          "source": "https://github.com/GoogleChrome/modern-web-guidance/tree/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/skills/modern-web-guidance",
+          "revision": "f86bda736bdb4cf7391e097b74adb0c2c8b700d0",
           "relationship": "bundled unmodified snapshot; Apache-2.0; see snapshot.json"
         }
       ],
@@ -8130,6 +8144,13 @@
           "effort": "medium (lead and reviewer), low (worker)",
           "date": "2026-12-15",
           "scope": "Measure typing, scrolling and idle work under matched load."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon",
+          "effort": "high",
+          "date": "2026-12-18",
+          "scope": "Refresh bundled GoogleChrome/modern-web-guidance snapshot to f86bda73 (v1.0.5)."
         }
       ],
       "reviewed_inspiration": [
