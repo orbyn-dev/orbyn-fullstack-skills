@@ -3553,12 +3553,12 @@
         },
         {
           "credit": "Chrome DevTools (chrome-devtools-mcp)",
-          "source": "https://github.com/ChromeDevTools/chrome-devtools-mcp/tree/dff6128a7aca57ad2b8655285adeacd00a1b4d5f/skills/a11y-debugging",
-          "revision": "dff6128a7aca57ad2b8655285adeacd00a1b4d5f",
-          "license": "Apache-2.0",
-          "observed": "2026-12-07",
+          "source": "https://github.com/ChromeDevTools/chrome-devtools-mcp/tree/2446cc747d575c314884db321b30896c317fc326/skills/a11y-debugging",
+          "revision": "2446cc747d575c314884db321b30896c317fc326",
+          "license": "BSD-3-Clause",
+          "observed": "2026-12-18",
           "watch": true,
-          "relationship": "reviewed-inspiration; stack-neutral runtime a11y inspection workflow and fixed read-only probe independently written; buggy upstream contrast snippet omitted"
+          "relationship": "reviewed-inspiration; stack-neutral runtime a11y inspection workflow and fixed read-only probe independently written; buggy upstream contrast snippet omitted; upstream switched license from Apache-2.0 to BSD-3-Clause (originally reviewed at dff6128a, zero code or text imported)"
         },
         {
           "credit": "Google Cloud (Nano Banana prompting guide)",
@@ -3958,6 +3958,13 @@
           "effort": "medium (lead and reviewer), low (worker)",
           "date": "2026-12-15",
           "scope": "Check chat continuity across streaming, navigation and reconnects."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon",
+          "effort": "high",
+          "date": "2026-12-18",
+          "scope": "Update ChromeDevTools/chrome-devtools-mcp reviewed-inspiration pin to 2446cc747d57 and license record from Apache-2.0 to BSD-3-Clause in provenance.json and references/accessibility.md (zero code or text imported)."
         }
       ]
     },
