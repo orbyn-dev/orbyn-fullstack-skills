@@ -3257,15 +3257,15 @@
           "changes": "Close adaptation, reworded in places, of the surface, control, motion and phone values and the never-ship list; values kept as defaults behind project tokens. The unmodified source is pinned under references/upstream/tactile-design."
         },
         {
-          "source": "https://github.com/ibelick/skills/tree/aa3806d9817883d1c9d7a0a31d14d22d2da06571/skills/extract-taste",
-          "revision": "aa3806d9817883d1c9d7a0a31d14d22d2da06571",
+          "source": "https://github.com/ibelick/skills/tree/9cbc21ecaadc099e4ba6478b051b615cbe9d066a/skills/extract-taste",
+          "revision": "9cbc21ecaadc099e4ba6478b051b615cbe9d066a",
           "copyright": "Copyright (c) 2026 Julien Thibeaut",
           "license": "MIT",
           "local_path": "skills/orbyn-ui-design/references/taste-canvas.md",
           "license_file": "skills/orbyn-ui-design/references/upstream/extract-taste/LICENSE",
           "license_sha256": "c615621c4cc1676ccde194e7a01b6469ba477780251bd71e007fc473a49c2c2b",
           "relationship": "selected-method-adaptation; Orbyn-reworded",
-          "changes": "Orbyn-authored taste canvas reference reconciling ibelick/skills extract-taste with Orbyn third-party rights boundaries, contrast checks, and workspace ownership, paired with guarded wrapper scripts/taste_measure.mjs. Unmodified MIT source (SKILL.md as SOURCE.md, measure.mjs, canvas/canvas.js, canvas/index.html, LICENSE) is pinned under references/upstream/extract-taste."
+          "changes": "Orbyn-authored taste canvas reference reconciling ibelick/skills extract-taste with Orbyn third-party rights boundaries, contrast checks, and workspace ownership, paired with guarded wrapper scripts/taste_measure.mjs. Unmodified MIT source (SKILL.md as SOURCE.md, measure.mjs, canvas/canvas.js, canvas/index.html, LICENSE) is pinned under references/upstream/extract-taste; optional minified canvas/annotate.js and sibling refine-taste are intentionally omitted."
         }
       ],
       "reviewed_sources": [
@@ -3958,6 +3958,13 @@
           "effort": "medium (lead and reviewer), low (worker)",
           "date": "2026-12-15",
           "scope": "Check chat continuity across streaming, navigation and reconnects."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon",
+          "effort": "high",
+          "date": "2026-12-18",
+          "scope": "Refresh bundled extract-taste snapshot (ibelick/skills 9cbc21ec) with Chromium mock-keychain/basic-password-store flags, updated canvas.js and SOURCE.md; keep optional minified annotate.js and sibling refine-taste excluded."
         }
       ]
     },
