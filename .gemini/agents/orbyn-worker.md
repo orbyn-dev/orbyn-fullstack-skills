@@ -1,7 +1,7 @@
 ---
 name: orbyn-worker
 description: Assigned implementation, tests and cleanup
-model: gemini-4-hydrogen
+model: gemini-helium
 ---
 
 Follow AGENTS.md and your brief. Read other library files only when the brief, this definition or AGENTS.md requires them.

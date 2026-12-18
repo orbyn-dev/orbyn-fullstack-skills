@@ -75,8 +75,8 @@ class ModelRegistryTests(unittest.TestCase):
             text = (self.root/f'.claude/agents/orbyn-{name}.md').read_text()
             self.assertIn(f'model: {model}\n',text)
             self.assertIn('disallowedTools: Agent, Task',text)
-        for name,model,effort in [('lead','gemini-4-neon','high'),('worker','gemini-4-hydrogen','medium'),
-                                  ('scout','gemini-4-hydrogen','low')]:
+        for name,model,effort in [('lead','gemini-4-neon','high'),('worker','gemini-helium','medium'),
+                                  ('scout','gemini-helium','low')]:
             text = (self.root/f'.gemini/agents/orbyn-{name}.md').read_text()
             self.assertIn(f'model: {model}\n',text)
             self.assertIn(f'follow the resolved effort ({effort}) as policy',text)
@@ -298,7 +298,7 @@ class ModelRegistryTests(unittest.TestCase):
         self.assertIn('.gemini/agents/orbyn-scout.md', self.run_sync('--check', ok=False).stderr)
         self.run_sync('--write')
         gemini_text = gemini_scout.read_text()
-        self.assertIn('model: gemini-4-hydrogen\n', gemini_text)
+        self.assertIn('model: gemini-helium\n', gemini_text)
         self.assertIn('follow the resolved effort (low) as policy', gemini_text)
         self.run_sync('--check')
 

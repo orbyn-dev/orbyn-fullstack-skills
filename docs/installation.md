@@ -99,7 +99,7 @@ registration when a host has no project subagent folder, rather than falling bac
 to coding inline. Concurrency and depth limits are enforced only on Claude and Codex; elsewhere the
 lead follows them as policy (Cursor's and Gemini CLI's docs say a subagent cannot
 start another). On Cursor, Copilot and OpenCode a scout runs on the session's
-model, so it no longer saves cost; Gemini CLI pins `gemini-4-hydrogen` in
+model, so it no longer saves cost; Gemini CLI pins `gemini-helium` in
 `.gemini/agents/orbyn-scout.md`, and every scout still keeps a bounded brief. Cursor also reads `.claude/agents`, where
 the same names carry Claude tier models; which copy Cursor prefers is unverified.
 Only `orbyn-*` files in these folders belong to the library; the drift check leaves

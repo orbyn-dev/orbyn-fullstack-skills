@@ -5182,6 +5182,13 @@
           "effort": "high",
           "date": "2026-12-17",
           "scope": "Add load/resilience reference guide, safety ceiling checker (check_ceilings.py), benchmark comparator (bench_compare.py), perf-issue.md links, and CLI unit tests."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead), gemini-helium (worker)",
+          "effort": "high (lead), medium (worker)",
+          "date": "2026-12-19",
+          "scope": "Replace gemini-4-hydrogen with gemini-helium across Gemini worker and scout tiers, synced agent definitions, docs, and tests."
         }
       ]
     },

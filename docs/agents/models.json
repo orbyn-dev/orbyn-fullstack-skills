@@ -41,7 +41,7 @@
         "effort": "medium"
       },
       "gemini": {
-        "model": "gemini-4-hydrogen",
+        "model": "gemini-helium",
         "effort": "medium"
       }
     },
@@ -57,7 +57,7 @@
         "effort": "medium"
       },
       "gemini": {
-        "model": "gemini-4-hydrogen",
+        "model": "gemini-helium",
         "effort": "low"
       }
     }
@@ -143,10 +143,10 @@
         "gemini-4-neon"
       ],
       "worker": [
-        "gemini-4-hydrogen"
+        "gemini-helium"
       ],
       "scout": [
-        "gemini-4-hydrogen"
+        "gemini-helium"
       ]
     }
   },

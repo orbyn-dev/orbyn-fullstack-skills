@@ -15,12 +15,12 @@ defines the file, precedence and rejections. This page holds the library default
 
 <!-- agent-models:start -->
 
-| Tier       | Agent              | OpenAI model / effort    | Claude model / effort           | Google model / effort        |
-| ---------- | ------------------ | ------------------------ | ------------------------------- | ---------------------------- |
-| lead       | `orbyn-lead`       | `gpt-6.3-astra` / medium | `opus` / medium                 | `gemini-4-neon` / high       |
-| worker     | `orbyn-worker`     | `gpt-6.3-astra` / low    | `sonnet` / medium               | `gemini-4-hydrogen` / medium |
-| scout      | `orbyn-scout`      | `gpt-6-luna` / medium    | `haiku` / medium                | `gemini-4-hydrogen` / low    |
-| human only | explicit selection | `gpt-6.3-astra` / high   | `fable` / human-selected effort | `gemini-4-neon` / xhigh      |
+| Tier       | Agent              | OpenAI model / effort    | Claude model / effort           | Google model / effort    |
+| ---------- | ------------------ | ------------------------ | ------------------------------- | ------------------------ |
+| lead       | `orbyn-lead`       | `gpt-6.3-astra` / medium | `opus` / medium                 | `gemini-4-neon` / high   |
+| worker     | `orbyn-worker`     | `gpt-6.3-astra` / low    | `sonnet` / medium               | `gemini-helium` / medium |
+| scout      | `orbyn-scout`      | `gpt-6-luna` / medium    | `haiku` / medium                | `gemini-helium` / low    |
+| human only | explicit selection | `gpt-6.3-astra` / high   | `fable` / human-selected effort | `gemini-4-neon` / xhigh  |
 
 Effort cap: `gpt-6.3-astra`, `gpt-6.1-sol`, `gpt-6.1-terra`, `sonnet`, `fable` may use at most medium effort; `gemini-4-neon` may use at most high effort. A repository file, local file or tier setting above the cap is rejected; only the user's explicit instruction in chat can go higher.
 
@@ -53,16 +53,16 @@ top model.
   deliberate difference between the providers. The Designer follows the same
   split: `sonnet` drafts product UI well on Claude, and Codex keeps design on
   `gpt-6.3-astra` (`medium`).
-- **Google/Gemini tiers (`gemini-4-neon` and `gemini-4-hydrogen`)** use
+- **Google/Gemini tiers (`gemini-4-neon` and `gemini-helium`)** use
   `gemini-4-neon` at `high` for lead (capped at `high` automatically; `gemini-4-neon` at
   `xhigh` is human-only via `--set`, replacing `gemini-4-carbon` which is not used),
-  `gemini-4-hydrogen` at `medium` for worker (routing routine coding, complex engineering
-  and design to `worker` like Claude), and `gemini-4-hydrogen` at `low` for scout.
+  `gemini-helium` at `medium` for worker (routing routine coding, complex engineering
+  and design to `worker` like Claude), and `gemini-helium` at `low` for scout.
 - **Scouts never decide.** They search, extract, classify, regenerate and run a
   named check. They may also make tiny mechanical edits under clear instruction:
   a typo, a rename, a syntax adjustment, a tag. They never write new logic or
   debug. `haiku` may also make a fully specified tiny UI edit such as a label or class change. `gpt-6-luna`
-  and `gemini-4-hydrogen` are narrower: light repetitive edits only, no new code and no debugging.
+  and `gemini-helium` are narrower: light repetitive edits only, no new code and no debugging.
 - Never use a scout for design, security, data migration, final review or anything
   with a judgement call.
 
@@ -86,14 +86,14 @@ Sol for ongoing code work; we keep complex Codex work on `gpt-6.3-astra` at
 `medium` and lower the worker reasoning budget to `low`. Similarly, for
 Google/Gemini we keep lead on `gemini-4-neon` (`high`, capped automatically so
 `xhigh` stays human-only via `--set`, replacing `gemini-4-carbon` which is not used),
-route worker to `gemini-4-hydrogen` (`medium`), and route bounded mechanical scout
-work to `gemini-4-hydrogen` (`low`). This is our routing
+route worker to `gemini-helium` (`medium`), and route bounded mechanical scout
+work to `gemini-helium` (`low`). This is our routing
 decision, not a measured result, and no benchmark score supports it here.
 
 List prices per million input/output tokens, observed 2026-11-02 (Claude/OpenAI)
-and 2026-12-06 (Google) and liable to change: Sonnet $2/$10 against Opus
+and 2026-12-19 (Google) and liable to change: Sonnet $2/$10 against Opus
 $4/$20; Terra $1/$5 against the former Sol lead $2/$10; Haiku from $0.10/$0.50; Luna
-$0.10/$0.50; Gemini 4 Hydrogen $1.50/$7.50 against Gemini 4 Neon $3/$15 and
+$0.10/$0.50; Gemini Helium $1.50/$7.50 against Gemini 4 Neon $3/$15 and
 Gemini 4 Carbon $4/$20. For the new Codex lead, the
 [OpenAI Enterprise token rate card](https://help.openai.com/en/articles/20001415-chatgpt-rate-card-enterprise-token-based-pricing)
 lists GPT-6.3 Astra at $8/$40 versus GPT-6.1 Sol at $2/$10 per million
