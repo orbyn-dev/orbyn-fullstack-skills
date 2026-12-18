@@ -3621,6 +3621,14 @@
           "license": "MIT",
           "observed": "2026-12-15",
           "relationship": "Reviewed for engineering examples in PRs #49154, #55547, #56067. No source text, code or assets imported."
+        },
+        {
+          "credit": "Emil Kowalski (emilkowalski/skills)",
+          "source": "https://github.com/emilkowalski/skills/tree/82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+          "revision": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+          "license": "MIT",
+          "observed": "2026-12-18",
+          "relationship": "reviewed-inspiration; independently authored layout-shift audit guide and mid-flight motion interruption verification in our own words; zero upstream prose or code copied; not an advance of original import pins"
         }
       ],
       "authoring": [
@@ -3958,6 +3966,13 @@
           "effort": "medium (lead and reviewer), low (worker)",
           "date": "2026-12-15",
           "scope": "Check chat continuity across streaming, navigation and reconnects."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon",
+          "effort": "high",
+          "date": "2026-12-18",
+          "scope": "Add independently authored layout-shift audit reference (references/layout-shift.md) with links from animation-performance.md and SKILL.md, plus mid-flight motion interruption verification subsection in references/motion.md, inspired by emilkowalski/skills 82d613b (MIT, zero prose copied)."
         },
         {
           "tool": "Antigravity (Gemini)",

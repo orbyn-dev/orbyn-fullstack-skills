@@ -131,8 +131,9 @@ inspector or handing a preview to a person.
   [asynchronous state and recovery](references/async-state.md).
 - Stateful flows: [behavior preview](references/behavior-preview.md). Hand lifecycle
   statecharts to `architect` and critical property checks or drift to `tdd`.
-- Ordinary transitions/gestures: [motion](references/motion.md) and measured
-  [motion performance](references/animation-performance.md).
+- Ordinary transitions/gestures: [motion](references/motion.md), measured
+  [motion performance](references/animation-performance.md), and
+  [layout shift](references/layout-shift.md).
 - Code-driven UI motion and an editable preview:
   [motion composition and inspector](examples/spatial-review/motion/README.md).
 - Browser touch/keyboard/viewport: [mobile web](references/mobile-web.md).
