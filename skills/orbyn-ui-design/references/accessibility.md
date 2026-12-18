@@ -95,4 +95,4 @@ Use DevTools, Playwright `page.evaluate`, or browser MCP together—visual pixel
 
 - **Contrast accuracy:** never parse `getComputedStyle` colours with a naive regex—transparent child backgrounds (`rgba(0, 0, 0, 0)`) get misread as opaque `#000000`, and `oklch()` / `color(srgb ...)` values break. Inspect composited layers in DevTools, run `axe-core`, or pass exact hex/alpha pairs to `scripts/colour_contrast.py`.
 
-Reviewed inspiration, observed 2026-12-07: `ChromeDevTools/chrome-devtools-mcp` `skills/a11y-debugging` at `dff6128a7aca57ad2b8655285adeacd00a1b4d5f` (Apache-2.0; independently written stack-neutral inspection workflow and fixed read-only probe, buggy upstream contrast snippet omitted).
+Reviewed inspiration, observed 2026-12-18 (originally reviewed 2026-12-07 at `dff6128a`): `ChromeDevTools/chrome-devtools-mcp` `skills/a11y-debugging` at `2446cc747d575c314884db321b30896c317fc326` (BSD-3-Clause, switched upstream from Apache-2.0; independently written stack-neutral inspection workflow and fixed read-only probe, buggy upstream contrast snippet omitted, zero code or text imported).
