@@ -103,7 +103,7 @@ class DefaultsAndPrecedence(HarnessCase):
         self.assertEqual(
             [(gemini_entry['tiers'][t]['model']['value'], gemini_entry['tiers'][t]['effort']['value'])
              for t in ('lead', 'worker', 'scout')],
-            [('gemini-4-neon', 'high'), ('gemini-4-hydrogen', 'medium'), ('gemini-4-hydrogen', 'low')],
+            [('gemini-4-neon', 'high'), ('gemini-helium', 'medium'), ('gemini-helium', 'low')],
         )
         self.assertEqual(gemini_entry['routing']['engineer_complex']['value'], 'worker')
         self.assertEqual(gemini_entry['routing']['designer']['value'], 'worker')
@@ -337,11 +337,11 @@ class Rejections(HarnessCase):
         for tier, model in [('worker', 'haiku'), ('worker', 'claude-sonnet-5-5'), ('scout', 'claude-haiku-5-5')]:
             self.validate(valid(tiers={'claude': {tier: {'model': model}}}), ok=0)
         self.validate(valid(tiers={'codex': {'worker': {'model': 'gpt-6-luna'}}}), ok=0)
-        self.validate(valid(tiers={'gemini': {'worker': {'model': 'gemini-4-hydrogen'}}}), ok=0)
+        self.validate(valid(tiers={'gemini': {'worker': {'model': 'gemini-helium'}}}), ok=0)
 
     def test_a_file_cannot_change_a_lead_tier(self):
         for provider, model in [('claude', 'haiku'), ('codex', 'gpt-6-luna'), ('claude', 'opus'),
-                                ('gemini', 'gemini-4-hydrogen')]:
+                                ('gemini', 'gemini-helium')]:
             self.assert_rejected(valid(tiers={provider: {'lead': {'model': model}}}), 'cannot change the lead tier')
         self.assert_rejected(valid(tiers={'claude': {'lead': {'effort': 'low'}}}), 'cannot change the lead tier')
         self.assert_rejected(valid(tiers={'gemini': {'lead': {'effort': 'high'}}}), 'cannot change the lead tier')
@@ -519,7 +519,7 @@ class TrustBoundary(HarnessCase):
         self.assertEqual(self.resolve()['hosts']['claude']['tiers']['worker']['model']['value'], 'haiku')
 
     def test_a_file_cannot_swap_the_lead_model_to_get_a_cheap_security_review(self):
-        for provider, model in [('claude', 'haiku'), ('codex', 'gpt-6-luna'), ('gemini', 'gemini-4-hydrogen')]:
+        for provider, model in [('claude', 'haiku'), ('codex', 'gpt-6-luna'), ('gemini', 'gemini-helium')]:
             self.write_target(valid(tiers={provider: {'lead': {'model': model, 'effort': 'low'}}}))
             self.assertIn('cannot change the lead tier', self.resolve(host=provider, ok=1).stderr)
             self.target.joinpath('.orbyn/harness.json').unlink()
@@ -984,7 +984,7 @@ class DriftAndPortableDefaults(HarnessCase):
         self.assertEqual(registry['claude_minimum_versions'], {'opus': '2.1.280', 'sonnet': '2.1.284', 'haiku': '2.1.293'})
         models = {a[p]['model'] for a in registry['agents'].values() for p in ('codex', 'claude', 'gemini')}
         self.assertEqual(models, {'gpt-6.3-astra', 'gpt-6-luna', 'opus', 'sonnet', 'haiku',
-                                  'gemini-4-neon', 'gemini-4-hydrogen'})
+                                  'gemini-4-neon', 'gemini-helium'})
 
 
 class CleanupSettings(HarnessCase):
