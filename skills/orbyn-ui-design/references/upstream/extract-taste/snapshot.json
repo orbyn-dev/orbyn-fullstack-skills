@@ -1,22 +1,22 @@
 {
   "schema_version": 1,
   "repository": "https://github.com/ibelick/skills",
-  "revision": "aa3806d9817883d1c9d7a0a31d14d22d2da06571",
-  "retrieved_on": "2026-12-07",
+  "revision": "9cbc21ecaadc099e4ba6478b051b615cbe9d066a",
+  "retrieved_on": "2026-12-18",
   "license": "MIT",
-  "scope": "Unmodified extract-taste skill (SKILL.md stored as SOURCE.md), measurement runner (measure.mjs), canvas template (canvas/index.html, canvas/canvas.js), and MIT license. Never routed as an active skill; invoked through taste_measure.mjs.",
+  "scope": "Unmodified extract-taste skill (SKILL.md stored as SOURCE.md), measurement runner (measure.mjs), canvas template (canvas/index.html, canvas/canvas.js), and MIT license. Optional minified canvas/annotate.js (gracefully absent in canvas.js) and sibling refine-taste are intentionally omitted. Never routed as an active skill; invoked through taste_measure.mjs.",
   "files": {
     "SOURCE.md": {
       "source_path": "skills/extract-taste/SKILL.md",
-      "sha256": "dc71887f3c984484c58afb837cb88342955edf34ba50f198cb2c2a31b347c138"
+      "sha256": "ececde6ca106351c7c5953f316c4a1db88675825907fca8fa9e6a0200004d552"
     },
     "measure.mjs": {
       "source_path": "skills/extract-taste/measure.mjs",
-      "sha256": "0d617d2fae0cc6b90240570309a71ad29d388aa1d21daee62b52bb908b3c8ed5"
+      "sha256": "14d2f04e4f7094986583c2cd5eefce4ad400a181f95f35077fee4abc017eb150"
     },
     "canvas/canvas.js": {
       "source_path": "skills/extract-taste/canvas/canvas.js",
-      "sha256": "35759c6b900507021b887378082907c8a26b688e304df74776ad770574a80278"
+      "sha256": "4a0af5a1eb2d34d6c76730dfc38065d520d39ae4800ca206e9b313cdf2d96868"
     },
     "canvas/index.html": {
       "source_path": "skills/extract-taste/canvas/index.html",
