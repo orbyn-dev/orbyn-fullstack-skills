@@ -8098,14 +8098,14 @@
       "copyright": "Copyright (c) 2026 Anh Dang and Orbyn contributors",
       "license": "MIT",
       "source": "https://github.com/orbyn-dev/orbyn-fullstack-skills/tree/main/skills/orbyn-modern-web",
-      "changes": "Orbyn wrapper for Chrome's Modern Web Guidance: an offline search script (find_guide.py) replaces the unpinned npx CLI, the project's instructions and support policy rank above the guides, and modernization sweeps need the user's request. Bundles the 214 unmodified Apache-2.0 guides as a pinned, hash-checked snapshot under references/upstream/modern-web-guidance/ with its LICENSE; the upstream SKILL.md is stored as SOURCE.md.",
+      "changes": "Orbyn wrapper for Chrome's Modern Web Guidance: an offline search script (find_guide.py) replaces the unpinned npx CLI, the project's instructions and support policy rank above the guides, and modernization sweeps need the user's request. Bundles the 217 unmodified Apache-2.0 guides as a pinned, hash-checked snapshot under references/upstream/modern-web-guidance/ with its LICENSE; the upstream SKILL.md is stored as SOURCE.md.",
       "reviewed_sources": [
         {
           "credit": "Google LLC (GoogleChrome/modern-web-guidance)",
           "copyright": "Copyright Google LLC",
           "license": "Apache-2.0",
-          "source": "https://github.com/GoogleChrome/modern-web-guidance/tree/9eb7c2884b645e85d6da1731fcaa96f5146f01a6/skills/modern-web-guidance",
-          "revision": "9eb7c2884b645e85d6da1731fcaa96f5146f01a6",
+          "source": "https://github.com/GoogleChrome/modern-web-guidance/tree/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/skills/modern-web-guidance",
+          "revision": "f86bda736bdb4cf7391e097b74adb0c2c8b700d0",
           "relationship": "bundled unmodified snapshot; Apache-2.0; see snapshot.json"
         }
       ],
@@ -8123,6 +8123,13 @@
           "effort": "medium (lead and reviewer), low (worker)",
           "date": "2026-12-15",
           "scope": "Measure typing, scrolling and idle work under matched load."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon",
+          "effort": "high",
+          "date": "2026-12-18",
+          "scope": "Refresh bundled GoogleChrome/modern-web-guidance snapshot to f86bda73 (v1.0.5)."
         }
       ],
       "reviewed_inspiration": [
