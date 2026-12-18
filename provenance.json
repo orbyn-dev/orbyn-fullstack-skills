@@ -7944,8 +7944,8 @@
         {
           "credit": "Florian Höller (adfects), affectUI",
           "copyright": "Copyright (c) 2026 Florian Höller (adfects)",
-          "source": "https://github.com/flohoeller/affectui/tree/3c5df43893d870ee42d81fad4a4ba3ad72ba1b99",
-          "revision": "3c5df43893d870ee42d81fad4a4ba3ad72ba1b99",
+          "source": "https://github.com/flohoeller/affectui/tree/8c4be48e0aaf132051ade4f8ce462af958b7e5a6",
+          "revision": "8c4be48e0aaf132051ade4f8ce462af958b7e5a6",
           "license": "MIT",
           "relationship": "bundled unmodified snapshot of the free items; see snapshot.json"
         }
@@ -7957,6 +7957,13 @@
           "effort": "medium",
           "date": "2026-11-11",
           "scope": "New skill bringing affectUI's free components to every host, pinned for upstream review"
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon",
+          "effort": "high",
+          "date": "2026-12-18",
+          "scope": "Refreshed the 12 modified component files in the bundled affectUI snapshot to 8c4be48e (filter-menu, message-actions, profile-menu, select, thinking-loader, tool-call-card in classic and -clean variants)"
         }
       ]
     },
