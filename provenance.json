@@ -7909,10 +7909,10 @@
       "reviewed_sources": [
         {
           "credit": "Meta Platforms, Inc. (meta/astryx)",
-          "source": "https://github.com/meta/astryx/tree/c6ad171f2c12c68137a65745fe0ddc85ed9af958/packages/cli/assets/docs",
-          "revision": "c6ad171f2c12c68137a65745fe0ddc85ed9af958",
+          "source": "https://github.com/meta/astryx/tree/c657c3c67b5361fa3ab3b28b1fbdf794c6911fc6/packages/cli/assets/docs",
+          "revision": "c657c3c67b5361fa3ab3b28b1fbdf794c6911fc6",
           "license": "MIT",
-          "relationship": "bundled unmodified snapshot of @astryxdesign/cli 0.7.18 agent docs; see snapshot.json",
+          "relationship": "bundled unmodified snapshot of @astryxdesign/cli 0.7.28 agent docs; see snapshot.json",
           "copyright": "Copyright (c) 2026 Meta Platforms, Inc."
         }
       ],
@@ -7937,6 +7937,13 @@
           "effort": "medium",
           "date": "2026-11-29",
           "scope": "Advanced the bundled Astryx agent docs snapshot to c6ad171 (CLI 0.7.18): render-pages removed, export-pages, skill-places, data-colors-in-renderers, visualization and share-a-page added; two lines of new guidance"
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon",
+          "effort": "high",
+          "date": "2026-12-18",
+          "scope": "Advanced the bundled Astryx agent docs snapshot to c657c3c6 (CLI 0.7.28), 65 changed docs"
         }
       ]
     },
