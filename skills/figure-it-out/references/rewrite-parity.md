@@ -71,11 +71,14 @@ A port of more than one unit outlasts a session. Keep two short files in the tas
 and read both at the start of every session.
 
 - **Map.** The goal, every unit with its state (`open`, `claimed by <session> <date>`,
-  `done` with its replay result), open questions and what is out of scope. A session
-  claims a unit before starting it. The map is the plan; at each checkpoint, also write the
-  measured state next to it: per unit, what runs in the new code and what still falls back,
-  case counts, the last replay result and whether the original changed since it was
-  recorded. Where the two disagree, the measured state wins and the map is corrected.
+  `done` with its replay result), open questions and what is out of scope. Before editing,
+  a session claims a unit with both the cases it plans to close and the paths it will touch;
+  parallel sessions read active claims first and pick work on disjoint paths so edits never
+  collide, renewing the timestamp at checkpoints. The map is the plan; at each checkpoint,
+  also write the measured state next to it: per unit, what runs in the new code and what
+  still falls back, case counts, the last replay result and whether the original changed
+  since it was recorded. Where the two disagree, the measured state wins and the map is
+  corrected.
 - **Rules.** One sentence per behaviour the user has corrected, plus any decision that must
   hold across slices ("keep the config file format"). Read it before each unit and add to
   it the moment the user corrects the port, so the next unit and the next agent keep it.
@@ -88,6 +91,13 @@ and read both at the start of every session.
 - A failing case is never fixed by loosening a tolerance or adding a mask.
 - Every deliberate failure in the original is reached by at least one recorded
   failing case. A crash in the new code never matches a recorded error.
+- Never swallow or replace an error on its way out—for example by eating it inside a
+  retry loop or collapsing it into a catch-all error enum—unless the original does the
+  same.
+- For nondeterministic external dependencies, capture approved replies once and replay
+  them offline against an independent expected count. Mutate a request to prove the
+  replay stub withholds its reply on an unrecorded call; never infer coverage from a
+  plan alone.
 - Recordings cover only what they exercised. Report the inputs and edges they did not
   reach, next to the replay counts.
 - Once nothing falls back, replay against the new build alone is the gate. Add it to CI
@@ -120,5 +130,8 @@ at `94a9f2d`, observed 18 November 2026; licence in
 language pair, with the tool optional. Updated 29 November 2026 from
 [`f887e50`](https://github.com/erkamyaman/rust-anything/tree/f887e503a7a2cfb28e186541d337d165a863776b/skills/rust-anything)
 (end state, side effects and database comparison, port map, rules record, drift
-replay); the project is dual-licensed MIT or Apache-2.0 and we take it under MIT,
-whose text is the same file.
+replay), and reviewed 18 December 2026 at
+[`e32227075e53`](https://github.com/erkamyaman/rust-anything/tree/e32227075e536cf1075d6e4df92f29334c963ace/skills/rust-anything)
+(path-disjoint map claims, preserving outgoing errors, offline replay stub checks).
+Upstream is MIT-only (`LICENSE-MIT`, verified at `e32227075e53`; a prior temporary
+Apache-2.0 dual-licence was removed), and its text matches the stored licence file.

@@ -689,6 +689,22 @@
           "effort": "high",
           "date": "2026-12-17",
           "scope": "Ship one small PR straight to main per independent unit for any multi-unit plan and clarify PR authority early when publishing is restricted."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon",
+          "effort": "high",
+          "date": "2026-12-18",
+          "scope": "Rewrite parity: fix MIT-only upstream licence note for rust-anything at e32227075e53 and add rules for path-disjoint map claims, preserving outgoing errors, and offline stub verification for nondeterministic dependencies."
+        }
+      ],
+      "reviewed_sources": [
+        {
+          "credit": "Erkam Yaman (erkamyaman, rust-anything)",
+          "source": "https://github.com/erkamyaman/rust-anything/tree/e32227075e536cf1075d6e4df92f29334c963ace/skills/rust-anything",
+          "revision": "e32227075e536cf1075d6e4df92f29334c963ace",
+          "license": "MIT",
+          "relationship": "reviewed-inspiration (observed 2026-12-18); verified MIT-only LICENSE-MIT (prior Apache-2.0 dual-licence removed) and independently authored path-disjoint map claims, error-preservation and offline stub-verification rules in our own words; zero prose copied"
         }
       ],
       "incorporated_material": [
@@ -7071,6 +7087,13 @@
           "source": "https://github.com/cursor/plugins/tree/b7b93c36be9bcc36a74db438e0fd385d660bc559",
           "revision": "b7b93c36be9bcc36a74db438e0fd385d660bc559",
           "relationship": "reviewed 2026-11-29 (pstack 0.15.48); worker-rule briefs, multi-phase plan and statechart fixes were already covered, model routing is not applicable; no source text or code imported; not an advance of original import pins"
+        },
+        {
+          "credit": "Erkam Yaman (erkamyaman, rust-anything)",
+          "source": "https://github.com/erkamyaman/rust-anything/blob/e32227075e536cf1075d6e4df92f29334c963ace/skills/rust-anything/SKILL.md",
+          "revision": "e32227075e536cf1075d6e4df92f29334c963ace",
+          "license": "MIT",
+          "relationship": "reviewed-inspiration (observed 2026-12-18); verified MIT-only LICENSE-MIT and independently authored no-silent-defaults / explicit-equality porting rule in references/rust.md in our own words; zero prose copied"
         }
       ],
       "authoring": [
@@ -7212,6 +7235,13 @@
           "effort": "medium",
           "date": "2026-12-14",
           "scope": "Add millisecond custom lint rule patterns in references/typescript.md for route/RPC permission guards, redacted secret/config wrappers, bounded retries, error { cause } chaining, and -- reason lint suppressions."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon",
+          "effort": "high",
+          "date": "2026-12-18",
+          "scope": "Add no-silent-defaults and explicit equality/conversion/iteration porting rule under Porting into Rust in references/rust.md after reviewing rust-anything at e32227075e53."
         }
       ],
       "reviewed_inspiration": [
