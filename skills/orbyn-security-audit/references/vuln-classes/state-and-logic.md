@@ -56,6 +56,16 @@ Use during an explicitly requested local source audit ([audit protocol](../proto
   - List endpoints enforce shared per-actor aggregate read quotas and identical minimized field projections across routes.
 - **Fix:** restrict search, filter, and sort fields to caller-authorized properties; check recipient consent and canonical per-actor/recipient caps before queuing messages; and enforce shared aggregate read budgets across equivalent list routes.
 
+## Domain-format validators that gate decisions
+
+- **Where it lives:** checksum and check-digit routines (such as Luhn, IBAN, or national/tax ID checks), payment-card or account parsers, postal/postcode verifiers, and phone-number validators whenever they guard payment routing, identity binding, authorization checks, or downstream sinks.
+- **Proof:** at `path:line`, show a gating validator accepting malformed or out-of-spec values—wrong length limits, unanchored regexes, stripped or ignored separators, non-ASCII digit coercion, or broken check-digit arithmetic—that lets an attacker cross a trust boundary, bypass deduplication or allowlists, or reach a sensitive sink affecting another principal.
+- **False-positive traps:**
+  - Pure UI formatting or advisory input hints that do not guard an authorization, billing, identity, or sink decision.
+  - Authoritative downstream processors (such as a payment network or identity provider) re-validate the canonical value before any durable state change.
+  - Strict normalization runs before both validation and downstream use, rejecting non-standard characters and out-of-range lengths.
+- **Fix:** enforce the exact published specification (length bounds, ASCII digit sets, permitted separators, and check-digit math) on canonicalized input at the owning server boundary, and reject ambiguous or partial matches fail-closed.
+
 ## Source
 
-Adapted from Claude-BugHunter by elementalsouls (https://github.com/elementalsouls/Claude-BugHunter at 9ba66b1b3a7d84c501202a527cdc22b2051c5711; code MIT, content CC BY 4.0), rewritten for read-only source review (licence: [claude-bughunter-LICENSE.txt](claude-bughunter-LICENSE.txt)), with search-oracle, outbound-message, and aggregate-read-cap enrichments reviewed for ideas from [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) (MIT).
+Adapted from Claude-BugHunter by elementalsouls (https://github.com/elementalsouls/Claude-BugHunter at 9ba66b1b3a7d84c501202a527cdc22b2051c5711; code MIT, content CC BY 4.0), rewritten for read-only source review (licence: [claude-bughunter-LICENSE.txt](claude-bughunter-LICENSE.txt)), with search-oracle, outbound-message, aggregate-read-cap, and domain-format gating-validator enrichments reviewed for ideas from [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) (MIT).
