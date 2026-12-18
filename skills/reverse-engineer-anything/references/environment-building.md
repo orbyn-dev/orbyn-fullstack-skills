@@ -10,13 +10,19 @@ carries the recorded responses and the capture's local paths.
 
 ## Web application
 
-1. **Use a disposable target.** Record only against an instance the user says is
-   seeded for this purpose: every write step creates, edits or deletes data. Ask
-   before any scenario that writes. REA does not start, seed or reset the app.
-2. **Handle credentials without chat.** The user names the environment variables
-   that hold them, and the capture declares each as a secret so it is redacted from
-   the record. Never ask for or type a password in chat. A value shorter than 8
-   characters is not redacted.
+1. **Use a disposable target.** Record only against an instance the user confirms is
+   seeded for testing: every write step mutates, adds, or removes records. Get
+   confirmation before running any write scenario; REA never launches, seeds, or
+   resets the application.
+2. **Handle credentials and sign-in responses safely.** Ask the user for environment
+   variable names rather than typing passwords in chat, and declare each variable as
+   a capture secret so it is redacted from the record; values under 8 characters are
+   never redacted. Declaring the login password does not scrub tokens, API keys, or
+   session cookies returned inside sign-in response bodies when body capture is on.
+   Use disposable test accounts with synthetic app data, keep `header_values` off,
+   and flag every returned credential field with `secret: true` in `save_response`
+   before recording; if you cannot tell which response fields carry credentials,
+   build from a pre-sanitized HAR instead.
 3. **Map before recording.** Find the login form and the calls behind the pages that
    list and edit the entities requested. A page behind sign-in needs a short
    recorded scenario that signs in.
@@ -24,8 +30,9 @@ carries the recorded responses and the capture's local paths.
    hangs the capture and the client when its locator never matches. Declare
    `expected_status` on each request so a refusal fails its step instead of
    recording a read of nothing. Keep it to roughly 60 to 160 requests.
-5. **Order the session so writes can be learned.** Read each collection twice before
-   any write, so fields that change on their own show up. Write through the UI, so
+5. **Order the session so writes can be learned.** Read each collection two times
+   before writing anything, revealing fields that vary on their own. Write through
+   the UI, so
    requests carry the fields the UI sends. Keep the new object's id from the
    response; never guess an id or create a probe to learn the next one. Per write
    type, create two numbered scratch objects with varied text. After each write read
@@ -86,17 +93,17 @@ and witness the result.
   would. Four stages must hold: a check fails on the seed, every check passes after
   the edit, a plausible near miss makes a check fail, and after a reset a check
   fails again. If the near miss passes, the checks are too loose; if a correct edit
-  fails, a check is brittle. Fix, export again, and witness in a new computer. Stop
-  after three witnesses of a task and report what still fails.
+  fails, a check is brittle. Fix, export again, and witness in a new computer. Cap
+  witness attempts at three per task and report any remaining failure.
 - **Lock files and first-run state** left in the seed can make the app refuse saves
   or show a wizard at every boot. Close the document before the seed checkpoint and
   treat "file is locked" in the witness as a seeded lock to remove.
 - **Measure only when asked.** Show the tasks for approval first if the user wanted
   to review them. A task that is solved every time may be hardened with a longer
   chain of exact edits, facts read from a second document, near-identical
-  distractors with guard checks, or edits that do not show once saved; a check that
-  fails in most failed solves while the app shows the right change is brittle, not
-  hard.
+  distractors with guard checks, or edits that do not show once saved; if most failed
+  attempts show the intended app change yet still trip a check, that check is brittle
+  rather than hard.
 - **Close every computer you start,** on success and failure, and report the bundle
   path, each task's prompt and checks with why they prove the edit, each witness
   stage, the seed's contents, scrubbed and unscrubbed files, limitations and the

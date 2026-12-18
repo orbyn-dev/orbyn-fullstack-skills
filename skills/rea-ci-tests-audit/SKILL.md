@@ -45,6 +45,15 @@ consumer and independent oracle. Determine whether a mock reaches the production
 boundary it claims to exercise. Preserve intentionally malformed fixture families
 and their intended rejection.
 
+Audit not only weak assertions, but also tests that lock broken behavior in as the
+expected output — for example, expecting generic schema remediation on a refusal
+whose inputs conform, marking a deterministic failure `retryable: true`, collapsing
+distinct lifecycle outcomes into a vague verdict like `"unknown"`, or checking a
+canonical schema instead of the advertised one. Verify that setup calls are asserted
+so a silent setup failure cannot make downstream checks pass vacuously, that matchers
+assert the specific contract field rather than wildcards or bare error booleans, and
+that expected results are not computed by the code under test.
+
 In an authorized disposable copy, a controlled failure/mutation can establish whether
 an assertion or gate detects the regression. Do not modify another session's checkout
 or weaken the oracle to get green.

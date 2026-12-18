@@ -14,6 +14,15 @@ ones, so open the path the checkout has. Without a checkout, use supplied verifi
 history and keep its limits explicit. The
 [upstream review skill](../orbyn-upstream-review/SKILL.md) owns source freshness.
 
+Recent REA checkouts ship a local helper:
+`npm run release:notes -- <inventory|record|check|render>`. Only `inventory` talks
+to GitHub (via an authenticated `gh` session); once a contribution inventory is saved
+alongside complete local Git history, `record`, `check`, and `render` all run offline.
+By default `check` and `render` inspect `CHANGELOG.md` unless you pass `--notes FILE`.
+The helper refuses to overwrite an existing output file, so reruns require a fresh
+path. Running these commands prepares and validates local drafts only; tagging,
+editing live release PRs, and publishing still require explicit scope.
+
 ## Fix the editorial range
 
 Identify the published baseline tag/commit, exact editorial target SHA, proposed

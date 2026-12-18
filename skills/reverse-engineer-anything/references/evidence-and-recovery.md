@@ -72,6 +72,14 @@ faster completed investigations.
   recorded. Add the API origins to the allowed set, then read the excluded counts
   before saying an API is absent or unused. Zero captured calls under a narrow origin
   filter is not zero calls.
+- **Minimized or occluded browser windows throttle rendering and timers.** Chromium
+  can suspend `requestAnimationFrame` and slow down timers whenever a window is
+  hidden or covered by another window. Because passive captures (including
+  screenshots) do not report page visibility, they can still succeed while returning
+  frozen animation frames, stale canvas output, or outdated timed text. Repeated
+  identical snapshots do not prove the page is stuck: ask the user to bring the
+  browser window to the foreground and recapture before interpreting timing or visual
+  responsiveness, and note possible background throttling until then.
 - **Hardening and signature checks report four states:** enabled, disabled, partial
   or unknown. A missing import or table is unknown, not proof the protection was
   omitted. A signature row's presence is not its validity or the publisher's trust;
