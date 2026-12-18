@@ -11,7 +11,7 @@ Follow the consuming project's instructions and requested scope; use the
 Training data lags the web platform. Before writing a web UI pattern, CSS layout or
 animation, or client JS for dates, sanitizing, performance or accessibility, look up
 the matching guide from Chrome's [Modern Web Guidance](references/upstream/modern-web-guidance/SOURCE.md):
-214 vanilla HTML/CSS/JS guides, each with the modern approach, fallbacks and
+217 vanilla HTML/CSS/JS guides, each with the modern approach, fallbacks and
 Baseline status. [UI design](../orbyn-ui-design/SKILL.md) decides what the product
 needs; this skill decides how the platform builds it. Skip it for backend, build
 tooling, tests and copy-only changes.
@@ -87,8 +87,8 @@ let the owner decide; do not write it yourself.
 
 ## Source and updates
 
-Bundled unmodified from [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance/tree/9eb7c2884b645e85d6da1731fcaa96f5146f01a6/skills/modern-web-guidance)
-at `9eb7c28`, Apache-2.0, with its `LICENSE` and a `snapshot.json` of file hashes;
+Bundled unmodified from [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance/tree/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/skills/modern-web-guidance)
+at `f86bda7`, Apache-2.0, with its `LICENSE` and a `snapshot.json` of file hashes;
 the upstream SKILL.md is `SOURCE.md`. Never edit or re-download them by hand:
 `scripts/upstream_watch.py` opens an issue when upstream changes, and the refresh goes
 through [upstream review](../orbyn-upstream-review/SKILL.md) in a reviewed PR.

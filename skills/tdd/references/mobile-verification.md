@@ -28,3 +28,29 @@ deterministic connector stubs, browser rendering, native interaction and agent t
 are separate evidence levels. Missing a required platform remains incomplete.
 [Evaluation](../../orbyn-skill-creator/references/evaluations.md) keeps baseline,
 context, trusted result reuse and observed model configuration explicit.
+
+## Remote EAS simulator inspection, retention and link security
+
+- **Logs, crashes and network requests:** Keep the same explicit session ID across
+  every inspection command and check session status first—use live commands while
+  the session is active and download saved artifacts after stop. On iOS, start
+  following device logs and initialize crash listing before reproducing a failure
+  so native crash reports retain an app log tail (unfollowed logs buffer only for
+  the opening 30 minutes / 20 MiB). Treat iOS network capture as an active proxy
+  that decrypts HTTPS and can break certificate-pinned clients: opt in only to
+  needed fields (`header`, `query`, `request-body`, `response-body`), compare with
+  capture disabled when traffic fails, relaunch already-running apps after
+  enabling capture, and save a HAR before stopping the session unless recording
+  was enabled at startup.
+- **30-day artifact retention:** Cloud simulator artifacts (logs, `.ips` crash
+  reports, HAR captures, screen recordings) expire 30 days after upload—or sooner
+  if the session is deleted. Export and store any evidence needed beyond the run
+  in a private local output path rather than linking ephemeral cloud URLs.
+- **Never share tokenized preview links:** Never paste, commit, or hand over
+  tokenized preview URLs (`token=` from `--public-link`), `previewApiUrl`,
+  artifact `downloadUrl` links, `.env.eas-simulator` tokens, or unredacted
+  network/crash dumps in logs, PRs, issues, or reports—a tokenized preview link
+  exposes live simulator viewing (and on iOS, interactive control and logs)
+  without an Expo login. Never pass `--public-link` automatically; hand over only
+  the authenticated session page (`deviceRunSessionUrl`) or sanitized local
+  artifacts.

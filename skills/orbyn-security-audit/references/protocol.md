@@ -28,7 +28,9 @@ concise (~1,000 words max). Cover four reconnaissance tracks:
    boundaries and dangerous sinks (command execution, SQL, templates, file paths,
    outbound requests).
 4. **Execution feasibility:** whether bounded local reproduction fits inside the
-   OS sandbox rules in section 3.
+   OS sandbox rules in section 3. When no sandbox exists for running target code,
+   warn the user upfront before planning that no finding can reach `confirmed`
+   through reproduction.
 
 When the target includes an owner-authored `THREAT-MODEL.md`, treat its claims
 as unverified leads: check them against code, report contradictions, and never
@@ -66,7 +68,13 @@ Carry-forward rules across revisions:
   evidence and current `agent_id` ownership.
 
 A search hit, tool success or assigned agent is not inspected coverage. Validate
-the ledger when created and after changes. Reserve capacity for independent
+the ledger when created and after changes. Every deployed control or external
+attachment that source alone cannot prove (such as edge policies, IAM bindings,
+or broker ACLs) must become its own individual coverage ledger unit anchored to
+the declaring or omitting source files rather than remaining in prose alone;
+review that source and close the unit as `covered`, `blocked` with the missing
+operational fact, or `candidate` (yielding `needs_validation`) when deployed
+state is decisive. Reserve capacity for independent
 verification and a final coverage review before hunting; stop taking new units
 when that reserve would exceed the user’s budget.
 
@@ -121,7 +129,12 @@ allowlisted environment, read-only target/toolchain, isolated scratch writes and
 bounded CPU, memory, processes, disk, output size and wall time. Allow isolated
 loopback only for the bounded local fixture. Use dummy principals and secrets;
 never expose credentials, host sockets, another role’s data or production services.
-Do not install dependencies or bypass unavailable isolation. Continue source work
+Do not install dependencies or bypass unavailable isolation. Tune scratch and
+per-file size limits per runtime instead of enforcing one global cap smaller
+than a runtime's startup writes; if a process terminates within one second under
+a size cap, raise that single cap once to a known-good limit for that runtime,
+re-run the same minimal check, and record the applied limit before judging the
+target. Continue source work
 and mark the missing decisive result when those controls cannot be enforced.
 
 ## 4. Challenge candidates independently
@@ -233,7 +246,10 @@ from the reviewed JSON records and coverage ledger. State source/scope, actual c
 leads, blockers, deferred coverage and smallest proposed fixes at their owning
 boundary. Keep prose and JSON consistent and retain prior failed receipts.
 Set run status to complete only when scoped coverage and independent validation
-are finished and both validators pass. Otherwise record incomplete status, exact
+are finished and both validators pass. Treat sparse checkouts, unresolved Git
+LFS pointer files, needed variant searches that were not run, and
+dependency-check errors as explicit coverage gaps rather than clean coverage.
+Otherwise record incomplete status, exact
 reason, affected candidates/units and next evidence needed. A finite audit cannot
 promise exhaustive absence of vulnerabilities.
 

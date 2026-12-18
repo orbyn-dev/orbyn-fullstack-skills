@@ -124,6 +124,10 @@ and check these first:
 - **Errors.** Where the original throws or returns an error, return `Err` that maps
   back to the same error type; `unwrap` or `panic!` there replaces a catchable error
   with a crash.
+- **No silent defaults or derived equality.** Avoid `unwrap_or_default()`, default trait
+  bodies, or `#[derive(PartialEq)]` that fabricate plausible values where the original
+  converts, coerces, or fails. Port conversions, truthiness, equality, ordering, and
+  iteration explicitly to match the source semantics.
 
 ## Evidence to report
 
