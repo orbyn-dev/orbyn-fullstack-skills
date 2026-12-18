@@ -275,6 +275,13 @@
           "source": "https://github.com/cursor/plugins/tree/b7b93c36be9bcc36a74db438e0fd385d660bc559",
           "revision": "b7b93c36be9bcc36a74db438e0fd385d660bc559",
           "relationship": "reviewed 2026-11-29 (pstack 0.15.48); worker-rule briefs, multi-phase plan and statechart fixes were already covered, model routing is not applicable; no source text or code imported; not an advance of original import pins"
+        },
+        {
+          "credit": "Expo contributors",
+          "source": "https://github.com/expo/skills/tree/759923e0f388dbdab41d014a47fbf87a74bf6621/plugins/expo-experiments/skills/expo-migrate-module",
+          "revision": "759923e0f388dbdab41d014a47fbf87a74bf6621",
+          "license": "MIT",
+          "relationship": "reviewed 2026-12-18; SDK 59 Android/Kotlin v2 annotations, Swift-first ordering and observing/error-code/timing notes in references/mobile-boundaries.md independently written in our words, zero prose copied; not an advance of earlier expo/skills pins"
         }
       ],
       "bundled_compiler": {
@@ -521,6 +528,13 @@
           "effort": "medium (lead and reviewer), low (worker)",
           "date": "2026-12-17",
           "scope": "Establish everyday design and review boundaries and evaluate simple services and optional capabilities."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon",
+          "effort": "high",
+          "date": "2026-12-18",
+          "scope": "Expand references/mobile-boundaries.md with Expo SDK 59 Android/Kotlin v2 annotations, Swift-first migration ordering, and observing/error-code/timing pitfalls."
         }
       ]
     },
@@ -1354,6 +1368,13 @@
           "source": "https://github.com/cursor/plugins/tree/b7b93c36be9bcc36a74db438e0fd385d660bc559",
           "revision": "b7b93c36be9bcc36a74db438e0fd385d660bc559",
           "relationship": "reviewed 2026-11-29 (pstack 0.15.48); worker-rule briefs, multi-phase plan and statechart fixes were already covered, model routing is not applicable; no source text or code imported; not an advance of original import pins"
+        },
+        {
+          "credit": "Expo contributors",
+          "source": "https://github.com/expo/skills/tree/759923e0f388dbdab41d014a47fbf87a74bf6621/plugins/expo/skills/expo-upgrade",
+          "revision": "759923e0f388dbdab41d014a47fbf87a74bf6621",
+          "license": "MIT",
+          "relationship": "reviewed 2026-12-18; SDK 59 MediaLibrary/Contacts/Calendar namespace migration traps and @next beta-detection notes in references/mobile/build-and-upgrade.md independently written in our words, zero prose copied; not an advance of earlier expo/skills pins"
         }
       ],
       "incorporated_material": [
@@ -1664,6 +1685,13 @@
           "effort": "high",
           "date": "2026-12-17",
           "scope": "Adapt GitHub Actions supply-chain scanner script (workflow_scan.py), wire SKILL.md pointer, add unit tests and provenance."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon",
+          "effort": "high",
+          "date": "2026-12-18",
+          "scope": "Add Expo SDK 59 MediaLibrary/Contacts/Calendar namespace migration traps and @next beta-detection guidance to references/mobile/build-and-upgrade.md."
         }
       ]
     },
@@ -5795,6 +5823,13 @@
           "source": "https://github.com/cursor/plugins/tree/b7b93c36be9bcc36a74db438e0fd385d660bc559",
           "revision": "b7b93c36be9bcc36a74db438e0fd385d660bc559",
           "relationship": "reviewed 2026-11-29 (pstack 0.15.48); worker-rule briefs, multi-phase plan and statechart fixes were already covered, model routing is not applicable; no source text or code imported; not an advance of original import pins"
+        },
+        {
+          "credit": "Expo contributors",
+          "source": "https://github.com/expo/skills/tree/759923e0f388dbdab41d014a47fbf87a74bf6621/plugins/expo/skills/eas-simulator",
+          "revision": "759923e0f388dbdab41d014a47fbf87a74bf6621",
+          "license": "MIT",
+          "relationship": "reviewed 2026-12-18; remote EAS simulator log/crash/network inspection, 30-day artifact retention and tokenized preview-link security rules in references/mobile-verification.md independently written in our words, zero prose copied; not an advance of earlier expo/skills pins"
         }
       ],
       "authoring": [
@@ -6013,6 +6048,13 @@
           "effort": "high",
           "date": "2026-12-17",
           "scope": "Add code-level adversarial pressure-testing reference (references/pressure-testing.md) and link from SKILL.md."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon",
+          "effort": "high",
+          "date": "2026-12-18",
+          "scope": "Add remote EAS simulator log/crash/network inspection, 30-day artifact retention, and tokenized preview-link security rules to references/mobile-verification.md."
         }
       ]
     },
