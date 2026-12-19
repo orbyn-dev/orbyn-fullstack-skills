@@ -30,7 +30,9 @@ review changes nothing and lists the comments with their kind.
   correctly but applies it to the wrong case.
 - Batch the fixes from one review into one commit and one push.
 - Reply in each thread you fixed or declined with what changed and the commit, then
-  resolve it. Leave a thread that needs the owner open. Without reply scope, list the
+  resolve it only after GitHub confirms the posted reply URL (see
+  [Format authorized PR comments](../playbooks/pr-iteration.md#format-authorized-pr-comments)).
+  Leave a thread that needs the owner open. Without reply scope, list the
   threads in your report instead. A comment with no thread (a review summary) needs
   no reply.
 - **Two follow-ups per thread.** When a bot reopens the same thread a third time,

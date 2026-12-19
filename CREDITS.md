@@ -127,4 +127,5 @@ bundled, and they may carry other licences. Generated from `provenance.json` by
 | [pingdotgg/t3code](https://github.com/pingdotgg/t3code) | T3 Code contributors | MIT | interrogate, orbyn-ai-application, orbyn-backend-design, orbyn-modern-web, orbyn-skill-creator, orbyn-ui-design, orbyn-webapp-testing, orbyn-workflow, tdd |
 | Screenshot supplied in chat, 2026-12-10; no author or licence stated | Not stated (user-supplied screenshot) | Not stated | orbyn-workflow, unslop |
 | [Subhan-code/Amicro--Micro-transitions-](https://github.com/Subhan-code/Amicro--Micro-transitions-) | Subhan-code (Amicro) | MIT | orbyn-ui-design |
+| [t3dotgg/tstack](https://github.com/t3dotgg/tstack) | Theo Browne (t3dotgg/tstack) | MIT | orbyn-workflow |
 | [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) | VoltAgent (awesome-design-md) | MIT | orbyn-ui-design |

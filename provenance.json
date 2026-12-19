@@ -4169,6 +4169,14 @@
           "license": "MIT",
           "observed": "2026-12-17",
           "relationship": "reviewed-inspiration; load-and-resilience.md independently written in our words, no upstream prose copied"
+        },
+        {
+          "credit": "Theo Browne (t3dotgg/tstack)",
+          "source": "https://github.com/t3dotgg/tstack/tree/b4260d887cf22bd26617cdf86847138577d46414",
+          "revision": "b4260d887cf22bd26617cdf86847138577d46414",
+          "license": "MIT",
+          "observed": "2026-12-19",
+          "relationship": "reviewed-inspiration; independently authored PR modernization, takeover credit preservation, pushback-to-draft guard, authorized PR comment formatting, GraphQL-to-REST fallback, and drop-vs-continue resume recap in our own words; zero upstream prose or code copied"
         }
       ],
       "incorporated_material": [
@@ -5189,6 +5197,13 @@
           "effort": "high (lead), medium (worker)",
           "date": "2026-12-19",
           "scope": "Replace gemini-4-hydrogen with gemini-helium across Gemini worker and scout tiers, synced agent definitions, docs, and tests."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead), gemini-helium (worker)",
+          "effort": "high (lead), medium (worker)",
+          "date": "2026-12-19",
+          "scope": "Adapt PR modernization, takeover credit preservation, pushback-to-draft guard, authorized PR comment formatting, GraphQL-to-REST fallback, and drop-vs-continue resume recap into orbyn-workflow playbooks and bot-review reference."
         }
       ]
     },

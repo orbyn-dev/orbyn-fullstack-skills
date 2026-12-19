@@ -75,6 +75,40 @@ contract, with actual verification. Do not invent a reply or mark a thread resol
 without authority. Publishing a code fix does not automatically authorize a chat,
 email, review dismissal or reply on the user's behalf.
 
+### Format authorized PR comments
+
+When you have explicit authority to reply on a reviewer thread, bot comment or
+top-level PR conversation on the user's behalf, open with a brief GitHub note
+callout that names the actual model and harness acting for them:
+
+```markdown
+> [!NOTE]
+> Drafted with `<model>` (`<harness>`) on behalf of `@<user>`.
+```
+
+Keep the reply itself outside the callout block. Never prepend this header to PR
+descriptions, commit messages or text the user asked to post verbatim without
+attribution. State the conclusion in the opening sentence, cite the exact file,
+check or reproduction you ran, and scan both your prose and any quoted snippets
+for secrets or private details before posting. Resolve a review thread only after
+GitHub confirms the posted reply and returns its comment URL.
+
+### Take over someone else's PR or branch
+
+Treat an inherited PR, branch or agent handoff as starting context rather than
+settled truth—never defend a fragile approach just because a prior contributor or
+agent chose it. Re-verify the underlying bug or workflow directly against current
+`HEAD`, and inspect the original PR again in case new commits or reviews landed
+while you were working.
+
+When opening a replacement PR, bring the original commits forward onto a new
+branch and stack your fixes as distinct commits, unless the user explicitly asked
+for an in-place or stacked continuation. Keep the original Git commit authors and
+existing `Co-Authored-By` trailers intact; if landing via squash merge, carry
+verified human author and co-author trailers into the squash message without
+guessing email addresses or letting tool/model attribution displace human credit.
+Reference the superseded PR in the body and close it only with explicit authority.
+
 ### Push to someone else's PR branch
 
 For a branch in the same repository, push access decides whether you can push; a
@@ -98,6 +132,25 @@ outweighs the missing boundary. Explain the evidence and recommend stopping when
 appropriate. Closing a PR, publishing a reply, changing functionality or opening a
 replacement PR still needs its own applicable authority; value rejection alone
 supplies none.
+
+### Modernize a stale PR before rebasing
+
+Before rebasing an aged PR, fetch the target base branch and review commits merged
+since divergence for conceptual drift, not merely textual conflicts. Verify whether
+the underlying issue was already fixed or superseded, whether public APIs, schemas
+or module ownership shifted, whether modified files were removed or simplified, or
+whether landing the branch would reintroduce retired behavior or duplicate a new path.
+
+Choose one path before pushing anything:
+
+- **Modernize:** the premise and architecture still fit. If the active checkout has
+  uncommitted work, use a disposable worktree, rebase onto the fetched base, inspect
+  both `git range-diff` and the resulting diff, run focused checks, and push only
+  with explicit push/rebase authority via `--force-with-lease=<branch>:<pre-rebase-sha>`.
+- **Rework:** the goal remains valid, yet a mechanical rebase preserves an outdated
+  design. Stop before pushing and outline the smallest credible redesign.
+- **Close:** the PR is obsolete or superseded. Present concrete commit/code evidence
+  and ask before closing unless closure is already authorized.
 
 ## Before manual CI dispatch
 
@@ -162,6 +215,12 @@ it after the branch was cut. Test that first: rebase onto the current base and r
 the repository's own check locally on the rebased tip. If it passes, push the rebased
 tip as the target's rules and your authorization allow, and report which revision was
 tested ([rebase evidence](../references/contribution-publication.md)).
+
+Before marking a PR ready or merging, fetch the base branch and check whether
+recent base commits modified files this PR touches or left the branch `BEHIND`—a
+conflict-free merge status alone does not prove compatibility. If `gh` hits GitHub
+GraphQL rate limits (`gh api rate_limit --jq .resources.graphql`), fall back to REST
+(`repos/<owner>/<repo>/pulls/<n>` and `.../commits/<sha>/check-runs`).
 
 ## Approval continuity
 

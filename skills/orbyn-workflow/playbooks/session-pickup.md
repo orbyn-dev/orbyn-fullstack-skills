@@ -26,3 +26,22 @@ before making another checkout. Verify the existing task/PR branch and correct
 base/dependency, including later local work; stale cwd is not a missing clone.
 Reconcile its [closeout hold](../../orbyn-worktree/references/task-closeout.md)
 in the same record instead of restarting completed or frozen work.
+
+## Check drop vs. continue, then summarize
+
+Before picking up an older branch or PR, fetch `origin` and inspect both the live
+base branch and teammates' open or merged PRs. Confirm whether the problem still
+reproduces, was already resolved or superseded, or whether another contributor's PR
+is already closer to landing. Recommend **drop** only with concrete evidence—never
+close PRs or issues or post on someone else's PR without explicit permission. Stop
+background processes launched by the prior task strictly via their recorded handle
+(task ID, verified PID plus command line, or named resource), never by port or broad
+process name.
+
+When continuing, open with a scannable four-bullet plain-English recap (readable in
+under 15 seconds):
+
+- **What this is:** one sentence describing the goal.
+- **Where it stands:** PR or issue link, branch/rebase status and live CI or review state.
+- **What remains:** one to three concrete blockers or remaining tasks.
+- **Next step:** one recommended action first.
