@@ -36,7 +36,7 @@ Use [delivery feasibility](contribution-intake.md#check-delivery-feasibility-whe
 for a requested submitted endpoint before expensive work; unknown capacity remains
 unknown, and a rejected submission needs evidence-led diagnostics, not probe PRs.
 
-Confirm PR creation is part of the requested delivery. Inspect the exact owned diff, checks and target branch. Exclude unrelated files and secrets. Write a [proportionate body](../references/contribution-publication.md#scale-the-body-to-the-review-decision) with actual evidence, material tradeoffs and limits, create the requested PR and attach it when the host supports attachments. Merge or publish only within authorization. No automatic babysitting job or separate session.
+Confirm PR creation is part of the requested delivery. Inspect the exact owned diff, checks and target branch. Exclude unrelated files and secrets. Write a [proportionate body](../references/contribution-publication.md#scale-the-body-to-the-review-decision) with actual evidence, material tradeoffs and limits, create the requested PR and attach it when the host supports attachments. Merge or publish only within authorization. No automatic babysitting job or separate session. If `gh pr create` is blocked by an exhausted GitHub GraphQL quota, fall back to the REST endpoint (`gh api --method POST repos/<owner>/<repo>/pulls --input <payload.json>` with `title`, `head`, `base`, `body`, and `draft: true` when opening a draft PR).
 
 Use the parent [workflow](../SKILL.md) and repository scope.
 Use [publication evidence](../references/contribution-publication.md) for issue/PR
@@ -105,6 +105,11 @@ and 2 means incomplete evidence. Resolve missing evidence before proceeding.
   unverified. Mark it Ready only once the slice is complete, verified, and pre-PR
   reviewed. Stay local-only when the user asks for local-only work, or when an
   external or private repo boundary forbids pushing.
+- **Convert to draft immediately on pushback:** If an open PR is marked Ready and
+  the user questions the diff, disagrees with the approach or requests changes,
+  switch it back to Draft right away (`gh pr ready --undo`), verify auto-merge is
+  off and the PR is not in a merge queue before investigating or editing, and keep
+  it Draft until the concern is fixed, pushed and re-verified.
 - **Plain-outcome PR title + one bug per PR:** Write the title in plain
   user-visible outcome words (for example,
   `fix(web): typing in a draft no longer re-renders the sidebar`), not internal
