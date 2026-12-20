@@ -163,6 +163,24 @@ for debug output and the test framework's focus markers (for example `console.lo
 `.only` or `fit(` in JavaScript runners): a focus marker silently skips the rest of
 the suite.
 
+## Locate the first missed outcome
+
+Keep the original failure, last successful action and first unmet expectation.
+Separate collection or setup errors, stale selectors, fixture mismatches,
+shared state and resource contention from a reproduced product defect. Leave
+the cause open when evidence cannot distinguish them.
+
+For example, a dialog width check times out before the dialog opens. Confirm
+the fixture exposes the action and try the supported entry point. A renamed
+control may need a selector repair. A missing action for an eligible user may
+itself be the defect. In both cases the width is still unmeasured.
+
+If a case passes alone, replay the preceding case followed by the failure on
+the same candidate and seed, with fresh output per attempt. Narrow the sequence
+until the leaked state or user transition is clear. Compare with a clean run.
+Reset test-owned state at its source, or keep the shortest user-reachable
+sequence that exposes the defect. Rerun the original order before closing it.
+
 ## Judge a failure seen under load
 
 One loaded whole-suite run is weak evidence. Record the machine's load, rerun the
