@@ -5232,6 +5232,13 @@
           "effort": "high (lead), medium (worker)",
           "date": "2026-12-19",
           "scope": "Adapt PR modernization, takeover credit preservation, pushback-to-draft guard, authorized PR comment formatting, GraphQL-to-REST fallback, and drop-vs-continue resume recap into orbyn-workflow playbooks and bot-review reference."
+        },
+        {
+          "tool": "Codex 0.179.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-20",
+          "scope": "Compare run inputs and reject incomplete or mismatched evidence."
         }
       ]
     },
