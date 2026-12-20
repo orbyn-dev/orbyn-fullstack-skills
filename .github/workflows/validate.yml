@@ -154,6 +154,8 @@ jobs:
       - name: Verify every helper with synthetic fixtures (no model calls)
         if: github.event_name != 'pull_request'
         run: python3 scripts/run_tests.py --jobs 8
+      - name: Verify screenshot helpers with synthetic data
+        run: node --test tests/media-*.test.mjs
       - name: Verify bundled audit record validators (synthetic data, no target audit)
         run: |
           node --version

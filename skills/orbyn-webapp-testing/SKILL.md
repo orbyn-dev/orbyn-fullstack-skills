@@ -41,6 +41,22 @@ unless the project keeps them elsewhere. For PR demo clips, follow the
 privacy-safe size and inspection rules in
 [visual review](../orbyn-ui-design/references/visual-review.md#deliver-a-preview-the-human-can-use).
 
+## Capture a comparison for review
+
+With two existing local Playwright pages in Node, import `capturePair` from the
+[optional capture helper](scripts/capture-pair.mjs). Prepare the same sanitized
+fixture, app theme, zoom and state on both pages. Wait for the target state.
+
+```js
+const pair = await capturePair({ before, after, base, head, context });
+```
+
+Supply immutable build IDs for `base` and `head` and a nonempty scenario ID
+for `context`. The helper checks loopback URLs, viewport, device scale and
+browser and root theme signals. It returns the IDs and two PNG buffers in
+memory. Inspect both images for sensitive details and the expected behavior.
+The caller verifies build identity and custom themes. No upload is performed.
+
 ## Measure an interrupted journey
 
 When responsiveness or state retention is at risk, choose one realistic
