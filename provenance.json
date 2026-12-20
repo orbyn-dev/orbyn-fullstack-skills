@@ -1929,6 +1929,13 @@
           "effort": "medium",
           "date": "2026-12-15",
           "scope": "Add core-first, polish-second sequencing rule in SKILL.md."
+        },
+        {
+          "tool": "Codex 0.179.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-20",
+          "scope": "Track a requirement from its owner through the observed result, unresolved gaps and integrated retest."
         }
       ]
     },
