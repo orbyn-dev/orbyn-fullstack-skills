@@ -5213,6 +5213,13 @@
           "scope": "Add load/resilience reference guide, safety ceiling checker (check_ceilings.py), benchmark comparator (bench_compare.py), perf-issue.md links, and CLI unit tests."
         },
         {
+          "tool": "Codex 0.179.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-20",
+          "scope": "Separate candidate results from integrated and packaged verification."
+        },
+        {
           "tool": "Antigravity (Gemini)",
           "model": "gemini-4-neon (lead), gemini-helium (worker)",
           "effort": "high (lead), medium (worker)",
