@@ -1136,6 +1136,7 @@ def render_text(result, explain):
                  + ' (record the reason; effort never rises with the tier)')
     checks = result['verification']['required_checks']
     lines.append('verification')
+    lines.append(f'  Shared expensive runs: {SCRIPT.parent / "run_claim.py"} --help')
     lines.append(f'  required_checks: {checks["value"] if checks["value"] else "none"}   [{checks["source"]}]')
     if explain:
         lines.append(f'    rule: {RULES["verification.required_checks"]}')

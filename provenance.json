@@ -4374,6 +4374,13 @@
       ],
       "authoring": [
         {
+          "tool": "Codex 0.179.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-20",
+          "scope": "Coordinate local claims and isolate output for concurrent verification."
+        },
+        {
           "tool": "Codex",
           "model": "gpt-6.1-sol",
           "effort": "medium",

@@ -311,3 +311,27 @@ depth are policy only; Antigravity `invoke_subagent` selects from `inherit`, `pr
 `flash` and `flash_lite`, so the resolved Gemini model and effort are session and
 policy level there. `--explain` prints the values that would enforce the resolved
 settings; apply them only with authority over that host configuration.
+
+## Coordinate expensive runs on one machine
+
+Before launching overlapping checks, use [run_claim.py](../scripts/run_claim.py)
+with a private ignored absolute directory shared by all worktrees for this
+project, outside cleanup scope during the run. Skip this for ordinary solo work.
+Use trusted local storage only. This coordinates cooperating sessions on one
+machine, without authorizing a run or replacing required CI.
+
+    python3 run_claim.py --root "$SHARED" acquire inputs.json --seconds 3600
+    python3 run_claim.py --root "$SHARED" release "$OWNER"
+
+Use the script beside harness.py. Supply a JSON object with nonempty string
+values for revision, base, selection, dependencies, toolchain, fixture, platform,
+provider, policy and mode. Include the full candidate tree, command and selected
+cases, locked versions, seed, environment and any other relevant inputs as
+stable IDs or digests. Never include secrets. Key order does not matter.
+
+Only acquired (exit 0) can start. Save its owner privately and direct traces
+and reports into its unique output. On active (exit 1), join the existing run
+and verify its eventual evidence. On stale, first confirm the job ended, then
+repeat acquire with --stopped-output and that exact path. Age alone grants
+nothing. On errors, avoid duplicate launches. Release with the acquired owner
+once the job has stopped, even after failure. Prior outputs stay intact.
