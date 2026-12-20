@@ -1708,6 +1708,13 @@
           "effort": "high",
           "date": "2026-12-18",
           "scope": "Add Expo SDK 59 MediaLibrary/Contacts/Calendar namespace migration traps and @next beta-detection guidance to references/mobile/build-and-upgrade.md."
+        },
+        {
+          "tool": "Codex 0.179.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-20",
+          "scope": "Separate affected checks, rotating coverage and release checks, with safeguards for retirement."
         }
       ]
     },
@@ -1929,6 +1936,13 @@
           "effort": "medium",
           "date": "2026-12-15",
           "scope": "Add core-first, polish-second sequencing rule in SKILL.md."
+        },
+        {
+          "tool": "Codex 0.179.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-20",
+          "scope": "Track a requirement from its owner through the observed result, unresolved gaps and integrated retest."
         }
       ]
     },
@@ -4374,6 +4388,13 @@
       ],
       "authoring": [
         {
+          "tool": "Codex 0.179.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-20",
+          "scope": "Coordinate local claims and isolate output for concurrent verification."
+        },
+        {
           "tool": "Codex",
           "model": "gpt-6.1-sol",
           "effort": "medium",
@@ -5190,6 +5211,13 @@
           "effort": "high",
           "date": "2026-12-17",
           "scope": "Add load/resilience reference guide, safety ceiling checker (check_ceilings.py), benchmark comparator (bench_compare.py), perf-issue.md links, and CLI unit tests."
+        },
+        {
+          "tool": "Codex 0.179.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-20",
+          "scope": "Separate candidate results from integrated and packaged verification."
         },
         {
           "tool": "Antigravity (Gemini)",
@@ -8050,6 +8078,13 @@
           "effort": "medium (lead and reviewer), low (worker)",
           "date": "2026-12-15",
           "scope": "Check chat continuity across streaming, navigation and reconnects."
+        },
+        {
+          "tool": "Codex 0.179.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-20",
+          "scope": "Check state preservation and distinguish comparable timings from shared-runner samples."
         }
       ],
       "reviewed_inspiration": [
