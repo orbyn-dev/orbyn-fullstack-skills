@@ -5981,6 +5981,13 @@
       ],
       "authoring": [
         {
+          "tool": "Codex 0.179.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-20",
+          "scope": "Record the last reached step and replay the preceding sequence before assigning a cause."
+        },
+        {
           "tool": "unrecorded",
           "model": "unrecorded",
           "date": "2026-11-02",
