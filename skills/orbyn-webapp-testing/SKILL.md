@@ -41,6 +41,25 @@ unless the project keeps them elsewhere. For PR demo clips, follow the
 privacy-safe size and inspection rules in
 [visual review](../orbyn-ui-design/references/visual-review.md#deliver-a-preview-the-human-can-use).
 
+## Measure an interrupted journey
+
+When responsiveness or state retention is at risk, choose one realistic
+interruption. Record the starting identity, pending work and expected focus.
+Measure from user input to the first usable view with the correct identity.
+Inspect intermediate frames for stale content. A fast shell can still show
+the wrong record or leave controls unusable.
+
+For example, switch from order A to B during a refresh, then return. Check
+that a late response for A never appears under B and that returning restores
+the intended selection. Record any failed transitions alongside timings.
+
+Separate cold launch from warm navigation. Keep workload, build, fixture,
+viewport and device comparable. Report sample count and whether the runner
+was shared. Treat overlapping workloads as a limit on speed claims. Use a
+matched isolated comparison when a decision depends on the difference.
+Reuse an existing walkthrough where possible. This grants no load-test or
+external-service access.
+
 ## Conversation walkthrough
 
 For a changing transcript, adapt this exploratory journey to the local fixture.

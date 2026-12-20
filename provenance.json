@@ -8071,6 +8071,13 @@
           "effort": "medium (lead and reviewer), low (worker)",
           "date": "2026-12-15",
           "scope": "Check chat continuity across streaming, navigation and reconnects."
+        },
+        {
+          "tool": "Codex 0.179.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-20",
+          "scope": "Check state preservation and distinguish comparable timings from shared-runner samples."
         }
       ],
       "reviewed_inspiration": [
