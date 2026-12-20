@@ -75,3 +75,36 @@ the requested endpoint, not the last tool call.
 
 Operating rules supplied as a screenshot on 2026-12-10; no author or licence stated.
 Reviewed for ideas only, with no text imported.
+
+## Check a prior result before skipping optional work
+
+When considering an expensive rerun, compare a trusted runner's completed
+record with independently measured current inputs. Run the
+[proof helper](../scripts/proof_reuse.py) beside harness.py:
+
+    python3 proof_reuse.py expected.json record.json
+
+The expected object and the recorded inputs use the same shape. Example record:
+
+```json
+{
+  "inputs": {
+    "revision": "tree-37", "base": "tree-36", "selection": "search-focus-and-back",
+    "dependencies": "lock-8", "toolchain": "runtime-4", "fixture": "seed-52",
+    "platform": "linux-arm64", "provider": "simulated", "policy": "checks-3",
+    "mode": "browser"
+  },
+  "status": "passed", "complete": true, "selected": 2,
+  "passed": 2, "failed": 0, "skipped": 0
+}
+```
+
+Use nonempty string IDs or digests for the actual candidate including patches,
+base, exact command and case selection, dependencies, environment and policy.
+Include additional dimensions such as browser version or worker count when
+relevant. Omit secrets. Never substitute a placeholder for unknown facts.
+Only exit 0 supports reuse for that exact optional claim. Otherwise rerun if
+authorized or mark unverified. A different fixture, provider or selection
+invalidates the result. The helper compares declarations, so inspect the
+original evidence and its provenance first. Always keep required checks
+(`--required` refuses reuse). No result grants authority to start a run.

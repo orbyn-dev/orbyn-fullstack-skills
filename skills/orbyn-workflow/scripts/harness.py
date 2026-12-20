@@ -1152,6 +1152,7 @@ def render_text(result, explain):
     else:
         lines.append('    Follow the project verification strategy.')
     lines.append('    Keep required checks. Reuse passing evidence only for the same candidate and inputs.')
+    lines.append(f'    Compare optional evidence: {SCRIPT.parent / "proof_reuse.py"} --help')
     lines.append('  Owned PR delivery with authorized remote access: share each verified URL or blocker before the next slice.')
     lines.append("  pr_scope (run before every push/PR with the PR's actual base ref, e.g. origin/main or stack parent; split at 500 lines / 25 files / 10 commits; hard stop at 2,000 / 100 / 25):")
     lines.append(f'    {result["delivery"]["pr_scope"]}')
