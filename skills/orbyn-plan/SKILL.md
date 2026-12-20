@@ -65,6 +65,8 @@ Use a concise in-chat plan for small work. When a durable handoff is useful, reu
 
 Update the same plan when evidence changes the design, and explain the change. Use the [checkable handoff](../orbyn-workflow/references/handoffs.md) when structured validation helps a transfer or resumed task, preserving candidate and scope.
 
+For shared acceptance decisions, [reconcile evidence across workstreams](references/task-briefs.md#reconcile-evidence-across-workstreams) in the existing plan.
+
 ## Boundaries
 
 Complete these planning steps internally; no separate setup/spec/ticket invocation is required. Publishing a plan to a tracker needs applicable authorization. Do not invent extra stages, stacked PRs, sessions or recurring monitors. Session creation follows [coordination](../orbyn-workflow/references/project-policy.md#delegation-and-host-configuration).

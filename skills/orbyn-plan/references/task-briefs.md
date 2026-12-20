@@ -72,3 +72,21 @@ Refine evidence and professional method within the same scope: prefer the releva
 primary material, discriminating control and external correctness oracle over a
 clearer paraphrase of second-hand claims. A narrow source review can ask for the
 raw trace and competing explanation without turning into a system rewrite.
+
+## Reconcile evidence across workstreams
+
+When multiple slices contribute to one acceptance decision, keep one row per
+observable requirement in the existing plan or tracker. Reuse stable IDs and
+link the owning issue once. Discover missing outcomes from actual entry points,
+background effects and upgrade paths. A file inventory shows scope only.
+
+Record the expected result, observed result, candidate and environment, evidence
+link and remaining gap. Distinguish implementation, isolated verification,
+integrated retest and release evidence. Mark unobserved stages pending or
+explicitly out of scope. When a dependency changes, revisit the affected rows
+and preserve prior results against their original revision.
+
+For example, R7 requires a saved filter to survive an upgrade. A merged storage
+patch and a passing fresh-profile check leave the upgrade pending. Link the
+existing migration check and identify the missing old-profile fixture. Planning
+creates no test runs or new tickets. Skip the register for a bounded change.
