@@ -4,6 +4,18 @@ Each release is a Git tag `vMAJOR.MINOR.PATCH` on `main` with a matching GitHub
 release. [Releases in CONTRIBUTING](CONTRIBUTING.md#releases) explains what bumps
 which number. Pin a consumer to a tag, not to a moving `main`.
 
+## 1.2.0 (2026-12-20)
+
+- Added `orbyn-chrome-extensions`, `orbyn-modern-web` and `rust-migration`,
+  bringing the library to 50 skills.
+- Added local helpers to coordinate expensive verification runs, isolate
+  output and reject stale or incomplete evidence. Required checks still apply.
+- Connected requirements to observed outcomes across individual changes,
+  integrated builds and packaged releases. Added guidance for interrupted
+  journeys, test isolation and retiring redundant coverage.
+- Expanded portable task handoffs, PR review and delivery guidance. Added
+  checks for missing or altered files in packaged skills.
+
 ## 1.1.0 (2026-11-25)
 
 - **Diff review (`interrogate`):** a file-by-file review pipeline adapted from
