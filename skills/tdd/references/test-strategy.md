@@ -211,6 +211,24 @@ real defect beat a larger suite that costs every later change. For multi-step
 workflows, prefer one readable story test driving real wired services with a thin
 fake only at the outer edge over fragmented unit mocks (see [suite audit](suite-audit.md#move-behaviour-to-the-edge-then-cut)).
 
+### Select a primary check for each journey failure
+
+For a journey that crosses layers, work backward from what the user could
+lose. Name the earliest public observation that distinguishes a broken
+outcome from success. Identify the existing check that owns that assertion.
+At each remaining boundary, ask what could still go wrong if that check passed.
+
+For example, after a retry, a booking must appear once and the user must be
+able to open it. An existing service check reads back the single stored booking.
+A browser case can follow the confirmation link and check the resulting
+booking identity. If the link points to another booking, the service check
+stays green. Repeating the storage count in every screen would add no such
+signal.
+
+Keep the selection separate from the implementation diff. Running both checks
+may be appropriate even when neither needs editing. Use a temporary probe if
+the only question is whether an existing assertion sees the failure.
+
 ## Choose data and failures deliberately
 
 Use representative boundary values, malformed input and one relevant interrupted

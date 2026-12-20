@@ -6181,6 +6181,13 @@
           "effort": "high",
           "date": "2026-12-18",
           "scope": "Add remote EAS simulator log/crash/network inspection, 30-day artifact retention, and tokenized preview-link security rules to references/mobile-verification.md."
+        },
+        {
+          "tool": "Codex 0.179.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-20",
+          "scope": "Pick the cheapest boundary that can observe each distinct failure."
         }
       ]
     },
