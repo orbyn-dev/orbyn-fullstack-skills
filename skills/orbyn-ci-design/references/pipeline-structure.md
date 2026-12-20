@@ -157,6 +157,26 @@ Measure first: the slowest step, and how long a PR waits to turn green. Then:
   that passed alone. It tests each PR on the latest main, so PRs need not re-run after
   every merge.
 
+## Keep regression selection current
+
+For a growing suite, assign existing checks to the decisions they inform.
+Preserve required checks and the project's escalation rules for uncertain
+impact. A proposed rotation grants no scheduling, spending or release authority.
+
+- **Per change:** select affected consumers, including persisted state and
+  background effects. Bring a rotating case forward when its risk changes.
+- **Rotation:** use an existing authorized budget for less frequent interruption,
+  ordering and long-session cases. Prefer consequential gaps with the oldest
+  matching evidence. Report missed coverage and the next candidate.
+- **Release:** check the actual package and relevant upgrade or recovery paths.
+  Keep simulated results separate from native or live evidence.
+
+For example, a change to reconnect handling pulls a long-session retry case
+into the affected checks. If two cases now appear redundant, demonstrate which
+remaining assertion catches the original failure before proposing retirement.
+Keep distinct platform or order risks. Revisit the selection after an escaped
+regression and preserve the original failure when triaging a flaky result.
+
 ## Keep main green and visible
 
 A PR lane that runs less than the main branch lets main go red without blocking anyone.
