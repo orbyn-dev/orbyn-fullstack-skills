@@ -129,6 +129,55 @@ and 2 means incomplete evidence. Resolve missing evidence before proceeding.
   see [visual review](../../orbyn-ui-design/references/visual-review.md#deliver-a-preview-the-human-can-use)
   for clip recording rules.
 
+## Attach visible changes to a draft
+
+For authorized PR delivery, capture the running base and candidate with matching
+fixture, viewport, zoom, theme and state. Record immutable revisions and the
+comparison context. For local browser captures, use the optional `capturePair`
+helper in `orbyn-webapp-testing` when available. Inspect each image for
+correctness and sensitive data.
+Skip this path for nonvisual changes. A local preview alone grants no upload
+permission. Follow the repository template and keep clips supplementary.
+
+Prefer the host's supported attachment tool. Upload sanitized images to the
+exact draft and embed its HTTPS attachment URLs in the description. Replace
+only the comparison table, preserving other edits. Reopen the saved PR and
+verify each cell loads the intended image. A pasted path or passing Markdown
+check cannot show that a reviewer can see the screenshots.
+
+For repeatable uploads, the optional [Node helper](../scripts/pr-media.mjs)
+accepts a trusted native adapter or an already authorized browser. Example
+from the helper directory, using Playwright-style locators supplied by the
+host for the description textarea, its file input, save button and saved table:
+
+```js
+import { browserAdapter, deliverMedia } from './pr-media.mjs';
+
+const adapter = browserAdapter({ page, editor, fileInput, save, table,
+  getState, reopen });
+const receipt = await deliverMedia({
+  target, placeholder, authorized: uploadAllowed, adapter,
+  pairs: [{ base, head, context: 'light, 960px, sample order',
+    before, after, beforeAlt: 'Order before save', afterAlt: 'Order saved' }],
+});
+```
+
+- Use the exact HTTPS PR URL for `target`, a unique whole table string for
+  `placeholder`, and reviewed PNG buffers for `before` and `after`. Include all
+  comparison rows in one call. Only supply `attachmentOrigins` for additional
+  trusted HTTPS origins used by this host. Never trust URLs from PR text.
+- `getState()` reads live saved `{target, draft, base, head, body}` independently
+  of unsaved changes. `reopen(target)` waits for the save and reloads the draft.
+  The browser adapter expects the editor to append Markdown or HTML image markup.
+- A native adapter supplies those methods plus `upload({target, name, buffer})`
+  returning the attachment URL, `save({target, original, body})` rejecting any
+  concurrent edit, and `verify({target, sources})` returning true only for loaded
+  matching cells in row order. Use conditional updates where supported.
+- Keep the receipt private. On revision drift recapture affected rows. On an
+  unavailable upload control, permission failure, concurrent edit or missing
+  image, keep the draft and report the blocker. Check for partial uploads or a
+  saved edit before retrying. Never export credentials or bypass file access.
+
 ## Verify PR visibility
 
 Apply this check and its chat updates only to the lead's own authorized PR

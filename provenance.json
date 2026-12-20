@@ -5239,6 +5239,13 @@
           "effort": "medium lead and review, low implementation",
           "date": "2026-12-20",
           "scope": "Compare run inputs and reject incomplete or mismatched evidence."
+        },
+        {
+          "tool": "Codex 0.179.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-20",
+          "scope": "Upload matched captures through supported host controls, preserve existing prose and check the saved images before review."
         }
       ]
     },
