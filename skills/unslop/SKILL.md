@@ -29,11 +29,17 @@ for the rules and word targets.
    formatting. Do not manufacture metrics or a numerical benefit, and do not remove
    evidence to make prose sound stronger. [Sentence patterns](references/sentence-patterns.md)
    lists the common ones, as a reading aid.
-6. Read the complete result as a whole, for meaning. A checklist of forbidden words
-   cannot prove clear writing, and word-count reduction alone is not a quality
-   measure.
-7. Return the requested edited copy. Add an evidence note only where a factual gap
-   affects publication.
+6. Read the opening as a skeptical reader and check the complete result for meaning:
+   swap the weakest broad claim for a concrete detail from the source notes, and
+   delete any assertion that cannot be supported without inventing facts. A
+   checklist of forbidden words cannot prove clear writing, and word-count
+   reduction alone is not a quality measure.
+7. Return the requested edited copy, adding an evidence note only where a factual
+   gap affects publication.
+   - **Strict output formats:** When the user requests a strict format (JSON, a
+     single command, a table or an exact template), emit only that format with
+     no surrounding commentary; otherwise lead with the finished copy and keep
+     any key correction or remaining uncertainty to at most two short lines.
 
 Two cases to watch:
 

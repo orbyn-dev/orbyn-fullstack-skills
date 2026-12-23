@@ -75,6 +75,7 @@ only what was flagged, and start the next round with fresh reviewers.
 - **Anti-capitulation:** Never reverse a finding merely because another agent or the author argued back. Only newly checked evidence (code, spec, trace or test) justifies changing a verdict.
 - **Falsifier on a clean verdict:** Every clean (`no issue`) verdict must name the concrete failure scenario or invariant it checked and ruled out.
 - **Open disagreements:** When reviewers still disagree after checking the same evidence, preserve an **Open disagreements** block naming the exact test or observation that settles each disagreement; never average verdicts or invent consensus.
+- **Real defects over invented revisions:** Separate a proven contradiction from a hypothetical concern, and weigh decision-changing flaws ahead of cosmetic nits. Leave a sound draft untouched instead of inventing problems merely to force another revision.
 
 ## Record falsification receipts
 
