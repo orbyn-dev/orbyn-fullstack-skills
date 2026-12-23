@@ -1078,6 +1078,13 @@
           "effort": "high",
           "date": "2026-12-17",
           "scope": "Add anti-capitulation, clean-verdict falsifier and open-disagreements verdict discipline to SKILL.md."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead), gemini-helium (worker)",
+          "effort": "high (lead), medium (worker)",
+          "date": "2026-12-23",
+          "scope": "Add real-defects-over-invented-revisions verdict discipline in SKILL.md: separate proven contradictions from hypothetical concerns, weigh decision-changing flaws ahead of cosmetic nits, and keep sound drafts untouched."
         }
       ],
       "incorporated_material": [
@@ -1943,6 +1950,13 @@
           "effort": "medium lead and review, low implementation",
           "date": "2026-12-20",
           "scope": "Track a requirement from its owner through the observed result, unresolved gaps and integrated retest."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead), gemini-helium (worker)",
+          "effort": "high (lead), medium (worker)",
+          "date": "2026-12-23",
+          "scope": "Add three upfront pass/fail contract checks naming the easiest-to-overlook requirement and fragile-dependency fallback with budget/deadline fit and trigger signal in SKILL.md."
         }
       ]
     },
@@ -2009,6 +2023,13 @@
           "effort": "medium",
           "date": "2026-12-13",
           "scope": "Add citation-integrity checks in SKILL.md: trace through search-results pages to primary URLs, strip AI referral query parameters, verify URL/DOI/page-reference matches against cited title and claim, and drop orphaned links."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead), gemini-helium (worker)",
+          "effort": "high (lead), medium (worker)",
+          "date": "2026-12-23",
+          "scope": "Add quantitative-claim verification in SKILL.md Step 3 requiring denominator, population and unit checks, separating share improved from magnitude of improvement."
         }
       ],
       "incorporated_material": [
@@ -6365,6 +6386,13 @@
           "effort": "medium",
           "date": "2026-12-14",
           "scope": "Add plain-language / explain-like-talking-to-a-5-year-old rules to SKILL.md and references/short-by-default.md."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead), gemini-helium (worker)",
+          "effort": "high (lead), medium (worker)",
+          "date": "2026-12-23",
+          "scope": "Add skeptical-reader opening verification (swap weakest broad claim for source-backed detail, delete unsupported assertions) and strict-output-format / concise result-first rules in SKILL.md."
         }
       ]
     },
