@@ -26,3 +26,6 @@ output/
 
 # Local preview launcher with absolute paths.
 .claude/launch.json
+
+# Local AI DevOps logs, registry, and telemetry.
+/.aidevops/
