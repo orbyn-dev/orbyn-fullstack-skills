@@ -60,6 +60,11 @@ unchanged persisted data. A response alone misses a write before the error.
 Keep a current-version control to catch blanket rejection. A UI case earns
 its place only for a separate interaction failure.
 
+For any dedupe, retry, or rejection guard, pair the blocked or coalesced case
+with a near-identical allowed control carrying the same payload (for instance,
+a lost-reply retry saves one row while two intentional sends with identical text
+save two) so a content-hash or blanket-drop shortcut fails immediately.
+
 Decide separately which tests to keep and which checks to run on this change.
 A shared date formatter may need one regression case. Run the existing report
 and calendar checks that consume it. Inspect the affected narrow layout for

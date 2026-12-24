@@ -881,6 +881,13 @@
           "effort": "medium",
           "date": "2026-11-09",
           "scope": "Bootstrap durable docs for an existing codebase from traced source"
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead), gemini-helium (worker)",
+          "effort": "xhigh (lead), medium (worker)",
+          "date": "2026-12-24",
+          "scope": "Prefer already-configured semantic symbol/LSP tools or MCPs before rg/grep fallback in SKILL.md Step 2 without unasked installs."
         }
       ]
     },
@@ -1957,6 +1964,13 @@
           "effort": "high (lead), medium (worker)",
           "date": "2026-12-23",
           "scope": "Add three upfront pass/fail contract checks naming the easiest-to-overlook requirement and fragile-dependency fallback with budget/deadline fit and trigger signal in SKILL.md."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead), gemini-helium (worker)",
+          "effort": "xhigh (lead), medium (worker)",
+          "date": "2026-12-24",
+          "scope": "Extend Three upfront checks in SKILL.md to pair dedupe, retry, or guard blocks with a near-identical allowed same-payload case."
         }
       ]
     },
@@ -2030,6 +2044,13 @@
           "effort": "high (lead), medium (worker)",
           "date": "2026-12-23",
           "scope": "Add quantitative-claim verification in SKILL.md Step 3 requiring denominator, population and unit checks, separating share improved from magnitude of improvement."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead), gemini-helium (worker)",
+          "effort": "xhigh (lead), medium (worker)",
+          "date": "2026-12-24",
+          "scope": "Add lockfile-pinned version checks, existing docs-MCP preference, mismatch flagging, and tiny behavioral probes in SKILL.md Step 3."
         }
       ],
       "incorporated_material": [
@@ -5267,6 +5288,13 @@
           "effort": "medium lead and review, low implementation",
           "date": "2026-12-20",
           "scope": "Upload matched captures through supported host controls, preserve existing prose and check the saved images before review."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead), gemini-helium (worker)",
+          "effort": "xhigh (lead), medium (worker)",
+          "date": "2026-12-24",
+          "scope": "Add k6 staging CI threshold gates (p(95) and failure rate) and identical-environment OLD-vs-NEW comparison in references/load-and-resilience.md."
         }
       ]
     },
@@ -6244,6 +6272,13 @@
           "effort": "medium lead and review, low implementation",
           "date": "2026-12-20",
           "scope": "Pick the cheapest boundary that can observe each distinct failure."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead), gemini-helium (worker)",
+          "effort": "xhigh (lead), medium (worker)",
+          "date": "2026-12-24",
+          "scope": "Add paired-contrast regression rule in SKILL.md pairing blocked or coalesced cases with a near-identical allowed same-payload control."
         }
       ]
     },
@@ -8134,6 +8169,13 @@
           "effort": "medium lead and review, low implementation",
           "date": "2026-12-20",
           "scope": "Capture local before and after PNGs with revision and comparison context for host delivery."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead), gemini-helium (worker)",
+          "effort": "xhigh (lead), medium (worker)",
+          "date": "2026-12-24",
+          "scope": "Add network-boundary fault injection, retry and full-reload replay, and capturePair UI state checks in SKILL.md."
         }
       ],
       "reviewed_inspiration": [
