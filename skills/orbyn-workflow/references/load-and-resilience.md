@@ -38,6 +38,12 @@ Choose the smallest shape that answers the question. Always start with smoke, ra
 | `soak` | Hold steady load over hours to expose leaks, pool drift, or disk growth | `disruptive` | Non-production |
 | `breakpoint` | Climb steadily until failure to map hard capacity | `disruptive` | Non-production only |
 
+For staging CI gates, define `k6` `thresholds` on tail latency and failure rate
+(for example, `http_req_duration: ['p(95)<...']` and `http_req_failed: ['rate<...']`)
+so a threshold breach exits non-zero and fails the CI job automatically. Before
+reporting pass, run baseline (`OLD`) and candidate (`NEW`) on identical staging
+hardware, fixture state, and traffic shape and compare their results directly.
+
 ## Workload models and measurement traps
 
 - **Open vs. closed models (coordinated omission):** A closed-loop executor (`constant-vus`) waits for each response before starting the next request. When the target stalls, the sender pauses too, hiding the stalled window from the histogram (coordinated omission). Use an open-model arrival-rate executor (`constant-arrival-rate`, `ramping-arrival-rate`, or `wrk2 -R`) whenever you report throughput or latency percentiles. Reserve closed loops for fixed-concurrency user flows and label those results as closed.

@@ -57,6 +57,12 @@ browser and root theme signals. It returns the IDs and two PNG buffers in
 memory. Inspect both images for sensitive details and the expected behavior.
 The caller verifies build identity and custom themes. No upload is performed.
 
+When verifying retry, timeout, or post-commit failure flows, inject the fault at
+the network boundary (for example, Playwright `page.route()` or a local test
+proxy dropping the response *after* the server commits), replay the user retry
+and a full page reload on both base and candidate builds, and verify the
+resulting UI state alongside the `capturePair` screenshots.
+
 ## Measure an interrupted journey
 
 When responsiveness or state retention is at risk, choose one realistic

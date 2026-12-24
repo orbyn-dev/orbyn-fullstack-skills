@@ -41,7 +41,7 @@ rewritten in those terms.
    - Plan-only: ends at the plan.
    - Plan-and-implement: continue authorized execution once the plan is concrete, unless a material unanswered decision blocks the next step. Planning and prompt refinement add no approval gate or mandatory human invocation.
 2. **State the contract:** the user's outcome, exclusions, current source/candidate, affected surfaces, constraints and checkable completion.
-   - **Three upfront checks:** rewrite the task as three concrete pass/fail checks before starting, and explicitly name the requirement easiest to overlook so hidden constraints surface early.
+   - **Three upfront checks:** write three pass/fail checks, naming the easiest-to-miss requirement; pair dedupe, retry, or guard blocks with a near-identical allowed same-payload case to catch silent-drop shortcuts.
 3. **Ground it.** Trace relevant behavior with `how`; use `why` when historical rationale affects the decision. Identify the frontend/backend/shared/mobile/storage/host boundaries actually involved. Reuse existing primitives before suggesting a new dependency. For unresolved external or version-dependent facts, use `orbyn-research` with a specific question and stopping condition. Ask only questions whose answers materially affect correctness, cost, compatibility or the requested outcome.
    - **Push back before building:** if a request conflicts with the actual code or looks wrong, say so before building and propose the better path in two lines.
    - **Rank assumptions by cost:** on ambiguous or multi-step tasks, list unconfirmed assumptions ranked by cost if wrong and ask the user only the top three.
