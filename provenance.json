@@ -1729,6 +1729,13 @@
           "effort": "medium lead and review, low implementation",
           "date": "2026-12-20",
           "scope": "Separate affected checks, rotating coverage and release checks, with safeguards for retirement."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead), gemini-helium (worker)",
+          "effort": "xhigh (lead), medium (worker)",
+          "date": "2026-12-25",
+          "scope": "Add runner-platform evaluation gate, three-line CI Win PR header with 30-day savings estimate, and ranked multi-PR delivery table to references/ci-speed.md."
         }
       ]
     },
