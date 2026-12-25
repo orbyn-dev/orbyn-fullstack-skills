@@ -52,6 +52,31 @@ is 80% of p99; 100x needs a cache or a schema change." Never claim a multiplier 
 did not measure; [explain the number](../references/principles/explain-the-number.md)
 behind every figure.
 
+## Read-only codebase slop audit
+
+When asked for a full-repo slop audit, inspect every source and test file in
+scope in full (**no sampling**, respecting harness child limits and host RAM and
+CPU) against a concrete LLM-slop catalog:
+
+- tests that cannot fail,
+- pass-through no-op wrappers,
+- comments that restate the adjacent code,
+- unneeded "legacy" shims,
+- defensive handlers for impossible states,
+- triplicated logic.
+
+1. **Defender ("prove it's needed") pass:** hand every flagged candidate to a
+   second read-only reviewer whose job is to prove the code *is* needed—checking
+   config files, entry points, build and release scripts, dynamic loading or
+   reflection, and external consumers, forks or installers rather than static
+   imports alone.
+2. **Deduplicated report first (zero edits):** merge overlapping findings so
+   every removable line is counted **once**, make **no code edits** during the
+   audit phase, and deliver a report grouped by slop category with exact file
+   locations, deduplicated removable line counts, risk tier per group and any
+   **real bugs** uncovered along the way for owner sign-off before cleanup PRs
+   begin.
+
 ## Boundaries
 
 The usual authority rules hold. Deleting public API, dropping data or any step

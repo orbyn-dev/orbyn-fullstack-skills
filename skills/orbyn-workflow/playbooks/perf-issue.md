@@ -120,6 +120,28 @@ Stacking wins is normal: a search tool beat grep 2-10x on alternations by combin
 literal extraction, SIMD and a parallel walk. A vendor's "Nx faster" is a lead to
 verify on your workload, never a target.
 
+## Cost and waste sweeps
+
+When sweeping a codebase to cut cloud or provider spend alongside latency, inspect
+provider bills or usage metrics where accessible (ask the owner early if
+unavailable) alongside source for repeated database trips, over-fetching queries,
+missing caches, oversized payloads, noisy high-volume logs and unnecessary
+background jobs. Stay within harness child limits and watch host RAM and CPU.
+
+- **Adversarial disprove-first filter:** before writing any code, send every
+  proposed win to a separate read-only reviewer whose job is to prove the idea
+  wrong, unsafe or negligible; build **only survivors**.
+- **One small PR per surviving win:** deliver each survivor in its own small PR
+  targeting the default branch, with before/after measurements and required CI
+  green. Keep a hard human-review fence on anything touching **billing, auth,
+  data migrations or data deletion**—never fast-track or merge those without
+  explicit owner review, and never merge any PR without explicit owner
+  authorization.
+- **Fresh-perspective stopping loop:** when one pass exhausts obvious wins, ask
+  a fresh read-only investigator one focused angle (for example, another class
+  of database trips, noisy logs or payload waste). Stop automatically when
+  **two consecutive rounds** find nothing worth shipping.
+
 ## Memory
 
 Measure memory per operation, not once per process.
