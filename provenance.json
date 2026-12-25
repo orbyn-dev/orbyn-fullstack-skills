@@ -1092,6 +1092,13 @@
           "effort": "high (lead), medium (worker)",
           "date": "2026-12-23",
           "scope": "Add real-defects-over-invented-revisions verdict discipline in SKILL.md: separate proven contradictions from hypothetical concerns, weigh decision-changing flaws ahead of cosmetic nits, and keep sound drafts untouched."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead), gemini-helium (worker)",
+          "effort": "xhigh (lead), medium (worker)",
+          "date": "2026-12-25",
+          "scope": "Add PR-premise check, AI slop/defender/disprove checklist rules, risk-tier with mandatory human sign-off fence, and table-first findings format in references/diff-review.md."
         }
       ],
       "incorporated_material": [
@@ -5295,6 +5302,13 @@
           "effort": "xhigh (lead), medium (worker)",
           "date": "2026-12-24",
           "scope": "Add k6 staging CI threshold gates (p(95) and failure rate) and identical-environment OLD-vs-NEW comparison in references/load-and-resilience.md."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead), gemini-helium (worker)",
+          "effort": "xhigh (lead), medium (worker)",
+          "date": "2026-12-25",
+          "scope": "Add diff-growth stop check (git diff --shortstat <base>) to review-round convergence in references/engineering-scope.md."
         }
       ]
     },
