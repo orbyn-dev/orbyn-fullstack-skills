@@ -6,6 +6,19 @@ grew through generated tests. For the next regression, use the method in
 deleting or rewriting is a separate step the person approves. Respect test exclusions
 and run only the project's own test command.
 
+## Baseline flakes and protect proven catchers
+
+Measure the suite before touching it, and lock in the tests that actually catch breaks:
+
+- **Baseline first:** Record total local test time, CI required-check wall time, and flaky
+  failure rate. Run the full suite repeatedly (e.g., 10× where runtime permits, or
+  record the smaller repeatable count when full runs are expensive) to surface
+  intermittent flakes before pruning.
+- **Protect proven catchers:** Mine the last 30 days of real PR CI failures and local
+  development failures to find tests that caught real regressions or mistakes. Mark
+  those as protected **good tests** before sorting the rest into `keep`, `trim`, or
+  `delete` (using bounded read-only scouts or workers within harness limits).
+
 ## Ask what mistake each test would catch
 
 For every test or group, name the wrong behavior that would make it fail. If there is
@@ -23,6 +36,12 @@ survives.
 | Structure-sensitive | Asserts class names, call order, private calls or internal counts, so a same-behavior refactor breaks it | Assert the behavior the requirement states, or delete |
 | Raw stylesheet / source regex | Uses `readFileSync` / `include_str!` to match `.css` or source files by regex for layout, responsive reflow, or motion behavior | Keep only token/contrast guardrails; move layout, viewport, and motion assertions to rendered component or browser tests before deleting |
 | Broad error | Any error satisfies it, including a setup failure | Name the type, code or message that is the contract, and confirm setup reaches the behavior |
+
+Also flag these junk-test tells:
+
+- **Repeats the type checker:** asserts properties the compiler or static type system already guarantees.
+- **Tests the framework, not our code:** verifies third-party library or framework defaults without exercising project logic.
+- **Guards a deleted feature:** asserts that an already-removed feature or dead flag stays absent after the migration is complete.
 
 Tighten before deleting: a weak test over a real risk is worth more fixed than removed.
 
@@ -83,9 +102,11 @@ commit that changed tests.
 Keep a short ledger: group removed, why, the risk it touched, what still covers it and
 what is now untested. Behavior outside the risk list that loses its test is a decision
 to state, not a hidden loss. Measure before you cut: which tests take the time, and
-which overlap. When claiming speed, compare test count, required-check wall time and
-runner minutes before and after, and say the gain came from the whole cleanup (deleting,
-merging, rebalancing), not from deletion alone.
+which overlap. When claiming speed, deliver before/after test count, flake rate, required-check CI
+wall time, and runner minutes, and credit the whole cleanup (deleting, merging,
+rebalancing), not deletion alone. If deleting low-value tests did not measurably drop
+CI wall time, diagnose what holds the critical path (slow straggler, setup overhead,
+or serial step) and fix or report that bottleneck too.
 
 ## Worked example (synthetic)
 
