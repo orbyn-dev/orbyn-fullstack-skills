@@ -75,8 +75,11 @@ round and code nobody needed. Review to finish, not to find one more thing:
 - **As the author, answer every finding with a fix or a contest.** A contest cites
   evidence the reviewer can read: a file and symbol, a test, or a decision the
   document records. "I think it's fine" is not a contest. Decline nits and
-  out-of-scope suggestions with a one-line reason instead of fixing them. Watch the diff size: a fix that grows the PR well past its
-  purpose is the wrong fix.
+  out-of-scope suggestions with a one-line reason instead of fixing them. Run a
+  **diff-growth stop check** (`git diff --shortstat <base>`) after applying review
+  fixes: if review-driven edits meaningfully expand the PR—or add helpers or tests
+  merely to appease nits—stop immediately and check with the owner rather than
+  letting review rounds bloat the slice.
 - **Cap the rounds** at three; then step back and reconsider the approach, or stop as
   [opening a PR](../playbooks/opening-a-pr.md#when-three-rounds-do-not-resolve-it)
   describes. Two agents can keep each other busy forever.

@@ -12,6 +12,12 @@ check takes seconds.
 
 ## 1. Select files and open the ledger
 
+- **PR-premise check first:** For PR or branch reviews, check the live base
+  branch and recently merged or open PRs before spending line-by-line review
+  effort. If the issue is already fixed, duplicated elsewhere, or superseded by
+  newer architecture, flag **Close / Rework** with concrete citations (commit,
+  PR, or file/symbol) instead of filing line-by-line nits.
+
 Resolve the mode first and keep it for every later command:
 
 | Mode | Base | Diff command |
@@ -128,6 +134,19 @@ Where nothing narrower applies, use this default:
   `perf(...)` issue for deeper ones).
 - **Maintainability:** clear code, names that say what they mean, the project's
   existing style and architecture.
+- **AI slop & unnecessary code:** hunt for generated bloat in the diff—no-op
+  pass-through wrappers, comments restating adjacent code, unneeded legacy
+  compatibility shims, defensive handlers for impossible states, triplicated
+  logic, and tests that only repeat the type checker or exercise the framework—and
+  label each finding **`delete`**, **`trim`**, or **`fold`**.
+- **Defender check before removal claims:** before flagging code, exports, or
+  shims as unused, check non-import callers—config files, entry points,
+  build/release scripts, dynamic loading or reflection, and external consumers or
+  forks—so static-import blindness does not create false deletion claims.
+- **Disprove optimization and refactor claims:** on performance, caching, or
+  cost-cutting PRs, actively test whether the claimed win holds up—require
+  concrete before/after evidence and challenge whether stale-state bugs, failure
+  modes, or added complexity outweigh the measured gain.
 - **Tests:** do critical paths and boundary conditions have tests? Does each
   changed test pass the [two-edit check](../../tdd/references/test-strategy.md#judge-a-test-by-two-edits):
   it fails when the behavior breaks and still passes when only internals change?
@@ -205,7 +224,9 @@ Then review the group under these rules:
 - Comment only on added or changed code. Deleted lines are context, with one
   exception: a removed guard, check or behaviour is a finding when the code it
   protected still runs. Do not comment on correct code, unchanged code outside the
-  hunk, code comments or generated markers unless asked.
+  hunk, generated markers, or code comments (except obvious restating-code slop
+  flagged under Step 3's AI-slop check; keep style or phrasing comments out of
+  bounds unless asked).
 - Look across the group for inconsistencies, missing updates and broken contracts.
 - Use context tools (read, search, `git log`, `git blame`,
   `git show <ref>:<path>`) to confirm, not to widen the review: every finding must
@@ -270,12 +291,20 @@ still report verified findings. Otherwise use **findings** for confirmed defects
 or **clean** when none remain. If everything was intentionally excluded, report
 “no in-scope changes” and explain why. Never promote a failed read to an exclusion.
 
+Include a 1-line merge-risk tier (`low`, `medium`, or `high`) per the
+[approval policy](../../orbyn-workflow/references/approval-policy.md#default-matrix)
+in every PR verdict, and automatically flag **`needs human sign-off`** whenever
+the diff touches **billing, auth/permissions, credentials, security, compliance,
+schema/data migrations, data deletion, CI/release workflows, or `CODEOWNERS`**.
+
 1. **Coverage** — count ledger rows for `total_files`, `reviewed_files` and
    `skipped_files`. Compute `coverage_rate` as reviewed over total, or unavailable
    for zero rows. List skips and intentional exclusions separately with reasons.
    Account for every row before declaring the review complete.
 2. **Findings by severity.** Report critical and high always; medium with its
-   context; low only when clearly worth it.
+   context; low only when clearly worth it. When reporting 2+ findings, present
+   them first in a compact Markdown table (`ID | Severity | File:Line | Issue & Fix`)
+   using plain, scannable wording before any short follow-up notes.
 3. **Behaviour changes:** a material change in what a caller or user sees, even an
    intended one with no defect. Name the workflow, what happened before, what
    happens now and the location; for example, removing a public option breaks
