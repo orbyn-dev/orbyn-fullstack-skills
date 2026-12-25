@@ -5295,6 +5295,13 @@
           "effort": "xhigh (lead), medium (worker)",
           "date": "2026-12-24",
           "scope": "Add k6 staging CI threshold gates (p(95) and failure rate) and identical-environment OLD-vs-NEW comparison in references/load-and-resilience.md."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead), gemini-helium (worker)",
+          "effort": "xhigh (lead), medium (worker)",
+          "date": "2026-12-25",
+          "scope": "Add bulk backlog triage in landing-steward.md, adversarial cost and waste sweeps in perf-issue.md, and read-only codebase slop audit in ambition-sweep.md."
         }
       ]
     },
