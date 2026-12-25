@@ -74,8 +74,9 @@ changes, user data and configuration.
   `LOW DISK`, follow [clean the workspace](skills/orbyn-worktree/references/task-closeout.md#clean-the-workspace):
   run the `report`, list what stays in `KEEP.txt`, and `apply` only under its rules.
 - Keep replies, PR descriptions and issues short and plain — explain like talking
-  to a 5-year-old so a human scanning the session gets the answer in seconds
-  ([short by default](skills/unslop/references/short-by-default.md)).
+  to a 5-year-old, preferring a compact Markdown table whenever listing 2+ items,
+  proposals, gaps, PRs, or status updates so a human scanning gets the answer in
+  seconds ([short by default](skills/unslop/references/short-by-default.md)).
 - **Ship small PRs targeting `main`:** Give every independent finished slice
   its own small PR targeting the default branch (`main`) so finished work can
   land continuously (merging only when the user has merge rights and authorizes

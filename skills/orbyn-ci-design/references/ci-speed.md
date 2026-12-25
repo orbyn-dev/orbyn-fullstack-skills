@@ -158,3 +158,32 @@ every required check, including one still marked expected. A script that polls
 not reported yet (for example from a workflow that has not started) is not in that
 list. If you must script it, wait for every workflow run on the head commit, not
 one run.
+
+## Report and rank CI wins
+
+- **Evaluate faster runners only when compute is the bottleneck.** Only after
+  step-level timing shows build or test execution—not queue wait, cold caches, or
+  serialized steps—is the primary limiter, evaluate faster hosted runners (such as
+  dedicated or higher-throughput GitHub Actions runners) via
+  [orbyn-stack-selection](../../orbyn-stack-selection/SKILL.md) with explicit owner
+  approval rather than switching platforms blindly.
+- **Open each focused speedup PR with a three-line CI Win header.** Place these
+  three concrete lines at the top of the PR description:
+  1. **Measured change:** wall time before and after on comparable runs (for
+     example, `2m31s -> 1m54s`, `24%` faster).
+  2. **Estimated 30-day savings:** projected runner-hours and cost saved from actual
+     recent run volume multiplied by saved minutes, explicitly labeled as an estimate
+     with the observed run-volume window (for example, `estimate over last 14 days`).
+  3. **Merge risk:** `low`, `medium`, or `high` relative regression risk for
+     ranking wins, naming what could regress (cache eviction, missed path
+     selection, or reduced test coverage); under the
+     [approval policy](../../orbyn-workflow/references/approval-policy.md#default-matrix),
+     this never downgrades `CI/release` workflow changes from their `high` /
+     human-only approval and evidence path.
+- **Rank multi-PR sweeps for safe, owner-controlled landing.** When a CI speedup
+  sweep produces multiple small win PRs, present them in one ranked summary table
+  sorted with **high win + low risk** at the top so the owner can review and land
+  safe wins first. Follow
+  [merge only on the user's instruction](../../orbyn-workflow/playbooks/opening-a-pr.md#merge-only-on-the-users-instruction):
+  never auto-merge even a low-regression-risk CI PR without explicit owner
+  authorization.

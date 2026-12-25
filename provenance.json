@@ -1736,6 +1736,13 @@
           "effort": "medium lead and review, low implementation",
           "date": "2026-12-20",
           "scope": "Separate affected checks, rotating coverage and release checks, with safeguards for retirement."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead), gemini-helium (worker)",
+          "effort": "xhigh (lead), medium (worker)",
+          "date": "2026-12-25",
+          "scope": "Add runner-platform evaluation gate, three-line CI Win PR header with 30-day savings estimate, and ranked multi-PR delivery table to references/ci-speed.md."
         }
       ]
     },
@@ -4094,6 +4101,13 @@
           "effort": "high",
           "date": "2026-12-18",
           "scope": "Update ChromeDevTools/chrome-devtools-mcp reviewed-inspiration pin to 2446cc747d57 and license record from Apache-2.0 to BSD-3-Clause in provenance.json and references/accessibility.md (zero code or text imported)."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead), gemini-helium (worker)",
+          "effort": "xhigh (lead), medium (worker)",
+          "date": "2026-12-25",
+          "scope": "Add read-only UI slop audit with defender pass and stale UI ticket/prototype triage in references/ux-audit.md, plus adversarial UX/UI-perf win sweeps in references/visual-review.md."
         }
       ]
     },
@@ -5309,6 +5323,13 @@
           "effort": "xhigh (lead), medium (worker)",
           "date": "2026-12-25",
           "scope": "Add diff-growth stop check (git diff --shortstat <base>) to review-round convergence in references/engineering-scope.md."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead), gemini-helium (worker)",
+          "effort": "xhigh (lead), medium (worker)",
+          "date": "2026-12-25",
+          "scope": "Add bulk backlog triage in landing-steward.md, adversarial cost and waste sweeps in perf-issue.md, and read-only codebase slop audit in ambition-sweep.md."
         }
       ]
     },
@@ -6293,6 +6314,13 @@
           "effort": "xhigh (lead), medium (worker)",
           "date": "2026-12-24",
           "scope": "Add paired-contrast regression rule in SKILL.md pairing blocked or coalesced cases with a near-identical allowed same-payload control."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead), gemini-helium (worker)",
+          "effort": "xhigh (lead), medium (worker)",
+          "date": "2026-12-25",
+          "scope": "Add flake baseline, 30-day good-test protection, three junk-test tells, and CI wall-time bottleneck verification to references/suite-audit.md."
         }
       ]
     },
@@ -6442,6 +6470,13 @@
           "effort": "high (lead), medium (worker)",
           "date": "2026-12-23",
           "scope": "Add skeptical-reader opening verification (swap weakest broad claim for source-backed detail, delete unsupported assertions) and strict-output-format / concise result-first rules in SKILL.md."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead), gemini-helium (worker)",
+          "effort": "xhigh (lead), medium (worker)",
+          "date": "2026-12-25",
+          "scope": "Default multi-item replies, proposals, gaps, options, PRs, and status updates to compact Markdown tables in SKILL.md and references/short-by-default.md while keeping single-fact replies to 1-2 plain lines and strict-format outputs raw."
         }
       ]
     },
