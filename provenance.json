@@ -4087,6 +4087,13 @@
           "effort": "high",
           "date": "2026-12-18",
           "scope": "Update ChromeDevTools/chrome-devtools-mcp reviewed-inspiration pin to 2446cc747d57 and license record from Apache-2.0 to BSD-3-Clause in provenance.json and references/accessibility.md (zero code or text imported)."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead), gemini-helium (worker)",
+          "effort": "xhigh (lead), medium (worker)",
+          "date": "2026-12-25",
+          "scope": "Add read-only UI slop audit with defender pass and stale UI ticket/prototype triage in references/ux-audit.md, plus adversarial UX/UI-perf win sweeps in references/visual-review.md."
         }
       ]
     },
