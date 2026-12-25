@@ -13,6 +13,7 @@ line that mattered is missed.
   is needed, say what happened in plain words first, then stop once the question
   is answered.
 - **Fragments and bullets are fine.** Full sentences are not required. One fact per bullet.
+- **Prefer a compact Markdown table** whenever the reply lists 2+ items, proposals, gaps, options, PRs, or multi-part status updates, using short 5-year-old-simple cells so a human scanning gets every item in seconds; keep single-fact answers to 1–2 plain lines, and still obey strict-format requests (such as raw JSON or a single command) with no table wrapper.
 - **Only what the reader needs to act.** Leave out how you got there: chronology,
   repair rounds, retries, tool calls, alternatives you dropped, reasoning narration.
 - **No compliance theater or "preserved" padding.** Cut meta-assertions such as
@@ -44,7 +45,7 @@ migration's recovery plan.
 - First line: what happened or the answer. Then only what the user needs: what
   changed, what is left, what they must decide.
 - No recap of steps the user watched, and no restating the question.
-- A table only for comparing several items. No headings in a short reply.
+- Prefer a compact table whenever presenting 2+ items, options, gaps, PRs, or multi-part status updates (short plain words per cell); keep single-fact replies to 1–2 plain lines without extra headings.
 - At most one question, at the end.
 - In review replies, drop clerk-like filler and empty apologies ("I have
   carefully reviewed...", "apologies for any inconvenience", "please point out

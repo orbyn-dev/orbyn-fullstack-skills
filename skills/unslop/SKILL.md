@@ -6,9 +6,12 @@ description: "Edit agent prose, chat replies, PR and issue text and documentatio
 # Unslop
 
 Chat replies, PR descriptions, issues and checklists are short by default: answer
-first, plain 5-year-old-simple wording, fragments and bullets, only what the
-reader needs to act. Follow [short by default](references/short-by-default.md)
-for the rules and word targets.
+first, plain 5-year-old-simple wording, only what the reader needs to act.
+Prefer a compact Markdown table for 2+ items, proposals, gaps, PRs, or status
+updates, keep single-fact replies to 1–2 plain lines, and keep strict-format
+requests (raw JSON, one command) raw. Follow
+[short by default](references/short-by-default.md) for the rules and word
+targets.
 
 ## Edit the passage
 
