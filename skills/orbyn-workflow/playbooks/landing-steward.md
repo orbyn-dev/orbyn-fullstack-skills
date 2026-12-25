@@ -115,6 +115,30 @@ the result by hand. Use the [evaluation method](../../orbyn-skill-creator/refere
 for the sample and record the revision set. Test the blocking step on that same
 sample before it becomes required.
 
+## Bulk backlog triage (issues and stale PRs)
+
+When the owner asks to clear a large backlog of open issues and PRs, check every
+open item against live `main`, recent commits and previously closed items. Stay
+within the resolved harness `max_children`, watch host RAM and CPU, and batch
+metadata reads via GraphQL (with REST fallback per
+[GitHub rate limits](pr-iteration.md#establish-the-ci-gate)) rather than
+hammering per-item calls.
+
+- **7-day maintainer-touch guard:** leave alone any PR or issue a maintainer
+  commented on, reviewed, edited or pushed to in the last 7 days.
+- **Classify and stop before closing:** group candidates clearly into
+  `already fixed`, `duplicate`, `stale/obsolete`, `out of scope` or `too minor`
+  relative to current goals, and stop before closing anything. Present a preview
+  report showing totals by bucket, up to 20 representative examples—explicitly
+  including the **least-confident** calls—and **3 sample closing comments**.
+- **Recheck and close only after explicit owner approval:** right before closing
+  each approved item, recheck its live activity and skip any item with fresh
+  activity. Leave a concise reason using the
+  [authorized comment format](pr-iteration.md#format-authorized-pr-comments),
+  noting it was an automated triage pass that can be reopened if mistaken.
+- **Ranked remaining shortlist:** finish with a ranked shortlist of the top
+  remaining open items the maintainer should look at first.
+
 ## Worked failure: the PR nobody owned
 
 A PR is green and ready, then sits for four days. The author thinks CI is the
