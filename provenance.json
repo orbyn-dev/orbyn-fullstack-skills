@@ -6286,6 +6286,13 @@
           "effort": "xhigh (lead), medium (worker)",
           "date": "2026-12-24",
           "scope": "Add paired-contrast regression rule in SKILL.md pairing blocked or coalesced cases with a near-identical allowed same-payload control."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead), gemini-helium (worker)",
+          "effort": "xhigh (lead), medium (worker)",
+          "date": "2026-12-25",
+          "scope": "Add flake baseline, 30-day good-test protection, three junk-test tells, and CI wall-time bottleneck verification to references/suite-audit.md."
         }
       ]
     },
