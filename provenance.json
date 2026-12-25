@@ -6428,6 +6428,13 @@
           "effort": "high (lead), medium (worker)",
           "date": "2026-12-23",
           "scope": "Add skeptical-reader opening verification (swap weakest broad claim for source-backed detail, delete unsupported assertions) and strict-output-format / concise result-first rules in SKILL.md."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead), gemini-helium (worker)",
+          "effort": "xhigh (lead), medium (worker)",
+          "date": "2026-12-25",
+          "scope": "Default multi-item replies, proposals, gaps, options, PRs, and status updates to compact Markdown tables in SKILL.md and references/short-by-default.md while keeping single-fact replies to 1-2 plain lines and strict-format outputs raw."
         }
       ]
     },
