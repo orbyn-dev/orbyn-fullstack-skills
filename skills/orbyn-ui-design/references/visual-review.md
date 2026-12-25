@@ -188,3 +188,27 @@ worth tidying.
 It judges no taste, and a pass says nothing about how the screen looks, so it never replaces
 this review. On one real application it gave no errors and 7 warnings, of which 4 were real
 candidates: a focus style on a wrapper with a different name still reads as missing.
+
+## Adversarial UX and UI-perf sweeps
+
+When sweeping an app for UI speed and polish wins—redundant client re-renders
+or fetches, oversized bundles or images, layout thrash, unvirtualized long lists,
+or sluggish interactions—run an adversarial build loop:
+
+- **Disprove before building:** send every proposed fix to a separate read-only
+  reviewer first to **try to disprove the win** (checking whether complexity or
+  visual risk outweighs the measured gain); build **only survivors**, **one
+  small PR per visual win**.
+- **"UI/UX Win" scorecard:** open each PR with a scorecard containing
+  side-by-side `| Before | After |` screenshots or captures, the concrete
+  measured UX delta (CLS, INP, bundle KB, or click/step count), and explicit
+  merge risk (`low`, `medium`, or `high`); rank multi-PR sweeps **high win + low
+  risk at the top** in a table.
+- **Hard human-review fence:** changes touching **brand identity, primary
+  navigation, checkout/billing, auth, or destructive confirmation dialogs**
+  always wait for explicit human design/owner review (and never merge any PR
+  without explicit owner authorization).
+- **Fresh-perspective stop loop:** when one pass runs dry, prompt a fresh
+  read-only reviewer with one new UX angle (e.g., *"where else do users wait,
+  lose focus, or hit dead ends?"*); stop automatically when **two consecutive
+  rounds** find nothing worth shipping.
