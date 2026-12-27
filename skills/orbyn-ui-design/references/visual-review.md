@@ -36,11 +36,20 @@ controls that typechecks and unit tests miss. Browser checks remain distinct fro
 installed-native verification, which must run on the native surface because
 browser review does not cover it. On rendered web pages, also check single-line
 desktop nav wrapping, scrolled header separation, below-the-fold desktop scroll
-captures, and zero clipped display words at narrow phone width (`390x844`).
-For pinned or scroll-driven showcases, inspect captures at every half-viewport
-scroll increment across section hand-overs to catch dead wordless frames,
-leftover cropped image or card edge stubs from preceding bands, simultaneous
-adjacent scroll beats, and text clipped inside pinned containers.
+captures, zero clipped display words at narrow phone width (`390x844`), and—on
+`375–390px` screens with interactive estimators or calculators—both a live output
+that remains visible while editing inputs and a primary visual centerpiece inside
+the opening viewport. For pinned or scroll-driven showcases, inspect captures at
+every half-viewport scroll increment across section hand-overs to catch dead
+wordless frames, leftover cropped image or card edge stubs from preceding bands,
+simultaneous adjacent scroll beats, and text clipped inside pinned containers.
+Inspect rendered image assets directly for subject fit, lighting match, and
+material/palette harmony (verifying missing portraits use a disclosed stand-in
+photo, silhouette, or monogram rather than flat color slabs), and flag
+starter-dialect inertia (palette swaps leaving `> 75%` of spacing, radius, and
+control structure at starter defaults) or anti-slop over-corrections (repeated
+`<dl>` ledger grids across sections, photo-stuffing on non-photo directions,
+gradient-filled display text, or decorative four-KPI-card strips).
 
 Example: a desktop build showed the native macOS title bar (traffic lights and the
 app name) above the app's own toolbar, so the window had two title bars. Every
@@ -75,8 +84,10 @@ bypass it through another browser, port, transport, or indirect export. Integrat
 a scoped checkpoint only when its acceptance evidence supports it, and report it
 as a checkpoint rather than the whole task. Include a compact pre-publish handoff
 ledger (`Verify before publishing:`) listing every stand-in photo, `.example`
-contact, assumed hour or price, deferred canonical domain, and client-supplied
-asset slot.
+contact, assumed hour or price, deferred canonical domain, client-supplied
+asset slot, and any design-suggested guarantee, service tier, or policy
+commitment flagged as explicit "proposals to confirm" so unconfirmed offers
+never read as verified client facts.
 
 ## Keep design records true to the build
 

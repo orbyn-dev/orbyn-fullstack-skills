@@ -142,6 +142,27 @@ one; for thirteen original, contrast-verified visual families beyond that monoch
 baseline, see [design archetypes](archetypes/README.md).
 If the user explicitly requests generated raster imagery or video rather than code-drawn visuals, see [media prompts](media-prompts.md).
 
+- **Category design-language calibration:** before setting tokens, inspect
+  three to five live category peers—including local competitors and global
+  category leaders—across surface polarity, chroma intensity, primary typeface
+  class, text density, corner radius, leading visual medium, opening layout, and
+  motion level. Treat authentic industry idioms (such as dark developer tools,
+  compact public or technical utilities, raw brutalist layouts, and quiet
+  editorial publications) as legitimate design languages when crafted beyond an
+  untouched starter default. Anchor tokens and opening composition in those
+  shared category norms unless the brief explicitly justifies one or two named
+  departures.
+- **Expression register decoupled from interaction depth:** separate visual
+  expression register (ranging from calm utilitarian workspaces and composed
+  marketing pages to high-expression art-directed showcases and experimental
+  scenes) from functional interaction depth. Require explicit audience, brand,
+  content, and asset fit before pushing to maximum visual expression, while
+  still equipping restrained pages with rich live tools when the primary task
+  needs user input. Seed interactive calculators or estimators with clearly
+  labelled sample rates and assumptions instead of bare `[n]` or `—` stubs,
+  and keep the primary visual centerpiece visible in the opening viewport at
+  both desktop and `375–390px` mobile widths rather than dropping it beneath
+  stacked inputs.
 - **Business-kind restraint:** match visual grammar to the subject. Technical and
   developer products may use live UI fragments, structured diagrams, or restrained
   canvas/shader grounds—though retro dither, halftone, and noise grounds still need an
@@ -158,8 +179,16 @@ If the user explicitly requests generated raster imagery or video rather than co
   vector brand logos, and vetted UI or 3D kits (honoring their licenses)—rather than
   making the model hand-craft notoriously weak areas from scratch (complex human
   faces, bespoke icon sets, or custom physics).
+- **Starter-dialect inertia and over-correction tells:** watch for palette-only
+  swaps that update brand colors while leaving more than 75% of spacing steps,
+  corner radii, border rules, and control heights at untouched starter defaults,
+  as well as anti-slop over-corrections—repeating `<dl>` ledger grids on every
+  section, forcing photographs into sections where typography, color, or a
+  diagram leads better, gradient-filled display headings, or decorative
+  four-KPI-card rows.
 
 Reviewed inspiration, observed 2026-11-09: [Anthropic frontend-design](https://github.com/anthropics/skills/tree/2c5958ecac7cee2b583967a2c4981d0f4a75c579/skills/frontend-design) (Apache-2.0). Independently written; no upstream text imported.
+Reviewed inspiration, observed 2026-12-28: `agshinrajabov/no-slop-design` at `ae2ecc20970ff982a7f2cc7b145d859e1df9ef21` (MIT; independently written category design-language calibration, expression-register and mobile estimator guidance, three-match visual filter, and starter-dialect/over-correction checks; no upstream text or scripts imported).
 
 ## Typefaces and loading
 
@@ -229,7 +258,13 @@ bigger visual, a statement, or a merge with its neighbour.
   or explicit `object-position` focal points (`fetchpriority="high"` and eager
   loading on the hero, `loading="lazy"` + `decoding="async"` below the fold). Never
   present identifiable third-party signage or stock portraits as client staff; log
-  stand-ins only in handoff notes.
+  stand-ins only in handoff notes. Check each selected or generated image against
+  three criteria—subject fit (the actual setting or work rather than a loose
+  lookalike), lighting match (consistent directional/ambient light across the
+  page), and material/palette harmony (fits page tokens without heavy washes)—and
+  inspect rendered assets before delivery. When real portraits are missing,
+  represent absent people as people using a disclosed stand-in portrait, cropped
+  silhouette, or type-led monogram rather than flat colored slabs.
 - **Controls and copy hygiene:** use native selection controls (segmented toggle,
   tabs, radios, switches, `<select>`) instead of bordered button clusters ("button
   walls"). Avoid decorative non-interactive chips or badges above headings or over

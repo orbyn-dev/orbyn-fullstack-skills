@@ -12,6 +12,12 @@ Write 1–3 clear, descriptive sentences instead of stacked quality tags (`8k, h
 - **UI overlay space:** specify clean negative space and quiet figure-ground separation when HTML headlines or controls sit over the image.
 - **Text and exclusions:** wrap genuinely diegetic scene text (a shop sign or book spine) in `"double quotes"`, and add explicit exclusions (`no text, no watermarks, no logos`) when clean artwork is required.
 - **Iterative sets:** refine one detail per turn and carry consistent reference frames across multi-asset sets rather than regenerating from scratch.
+- **Anti-convergence prompt facets:** explicitly vary four prompt facets—`angle` (overhead, eye-level, low-angle, close-up, wide), `light` (daylight window, overcast, hard noon sun, dusk, studio, practical lighting), `surface` (stone, brushed metal, plaster, paper, tile, glass, fabric), and `palette` (warm, cool, neutral, saturated, monochrome)—so generated images do not collapse onto a default shallow-focus wooden tabletop look.
+
+## Asset Selection and Placeholder Discipline
+
+- **Three-match asset filter:** check every selected or generated image against three criteria before keeping it: **subject fit** (shows the specific space, object, or work rather than a loose lookalike), **lighting match** (shares consistent directional and ambient light across the set), and **material/palette harmony** (aligns with token colors without heavy color washes). Open and visually inspect every rendered asset before shipping.
+- **Representing missing people:** never fill portrait slots with flat tinted color blocks. Represent absent people with a clearly disclosed stand-in photograph, a cropped human silhouette, or type-led initials/monogram tied to a follow-up shoot list.
 
 ## Video Generation Prompt Structure
 

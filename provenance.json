@@ -1826,6 +1826,13 @@
           "effort": "medium",
           "date": "2026-12-28",
           "scope": "Add concise two-period metric comparison guidance (common groups, denominator check when counts and rates diverge, single rounding from raw totals) in SKILL.md, inspired by Leonxlnx/taste-skill 033b4aa6 (MIT, ideas only, zero upstream prose copied)."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead), gemini-helium (worker)",
+          "effort": "medium",
+          "date": "2026-12-28",
+          "scope": "Add estimator sample-rate labelling and explicit proposals-to-confirm guidance for design-suggested guarantees, tiers, and policies in SKILL.md."
         }
       ]
     },
@@ -3808,7 +3815,7 @@
           "license": "MIT",
           "observed": "2026-12-28",
           "watch": true,
-          "relationship": "reviewed-inspiration; ideas only; independently written scroll-reveal no-JS fallback, ui_check.py hygiene lints, narrow-table scroll edge cue, and per-band color-scheme guidance; zero upstream text or code imported"
+          "relationship": "reviewed-inspiration; ideas only; independently written scroll-reveal no-JS fallback, ui_check.py hygiene lints, narrow-table scroll edge cue, per-band color-scheme, category design-language calibration, expression-register and mobile estimator rules, 3-match visual filter, prompt facets, proposals-to-confirm, and over-correction guidance; zero upstream text or code imported"
         }
       ],
       "authoring": [
@@ -4216,6 +4223,13 @@
           "effort": "medium",
           "date": "2026-12-28",
           "scope": "Independently author scroll-reveal no-JS fallback rule in references/motion.md, reveal-no-fallback/lcp-lazy/photo-placeholder-box hygiene checks and unit tests in scripts/ui_check.py and tests/test_ui_check.py, and narrow-table horizontal-scroll edge cue and per-band color-scheme guidance in references/design-rules.md and references/mobile-web.md (inspired by agshinrajabov/no-slop-design ae2ecc20, MIT, ideas only; pin watched in provenance)."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead), gemini-helium (worker)",
+          "effort": "medium",
+          "date": "2026-12-28",
+          "scope": "Adapt category design-language calibration, expression-register decoupling, mobile-visible estimator results, 3-match visual filter, anti-convergence prompt facets, proposals-to-confirm, and starter-dialect/over-correction checks across visual-direction, mobile-web, media-prompts, redesign-contract, and visual-review references (ideas only, zero upstream text or scripts imported)."
         }
       ]
     },
