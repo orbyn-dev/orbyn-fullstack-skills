@@ -45,6 +45,9 @@ Marketing drafts do not change app copy.
 - **Self-contained links and headings:** replace generic “click here” link labels
   with specific destinations, and avoid run-on muted heading fragments that lose
   meaning when scanned out of context.
+- **Pending headline claims:** if a brief omits the real claim, leave the H1 slot
+  unready with a source marker (`<!-- claim pending -->` or `{/* claim pending */}`)
+  instead of aspirational filler.
 
 ## Write concise, specific copy
 
