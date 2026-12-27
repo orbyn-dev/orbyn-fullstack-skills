@@ -1812,6 +1812,13 @@
           "effort": "medium",
           "date": "2026-12-13",
           "scope": "Warn against inline-header bold-label micro-essays inside Settings or help cards in SKILL.md."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead), gemini-helium (worker)",
+          "effort": "medium",
+          "date": "2026-12-28",
+          "scope": "Add visible pending-claim slot guidance (<!-- claim pending -->) in SKILL.md when a brief omits the real value proposition (ideas only, zero upstream prose imported)."
         }
       ]
     },
@@ -3768,6 +3775,24 @@
           "license": "MIT",
           "observed": "2026-12-28",
           "relationship": "reviewed-inspiration; independently authored structured visual-reference discovery, curation filtering, and safe pasted/clipboard reference image handling in our own words; zero upstream prose, scripts, or viewer assets imported"
+        },
+        {
+          "credit": "Prathamesh Agrawal (prathameshagrawal/design-anti-slop)",
+          "source": "https://github.com/prathameshagrawal/design-anti-slop",
+          "revision": "5937afd3cd2fd271d0655bf166c1e115dc817f4c",
+          "license": "Not stated",
+          "observed": "2026-12-28",
+          "watch": true,
+          "relationship": "reviewed-inspiration; ideas only (no LICENSE file on disk); independently written pre-flag slop gate, anti-cosmetic polish, and pending-claim guidance; zero upstream text or code imported"
+        },
+        {
+          "credit": "Leo Stehlik (LeoStehlik/no-slop-ui)",
+          "source": "https://github.com/LeoStehlik/no-slop-ui",
+          "revision": "50a6a729f009597b3d1b992af475c455bec777ba",
+          "license": "MIT",
+          "observed": "2026-12-28",
+          "watch": true,
+          "relationship": "reviewed-inspiration; ideas only; independently written neutral starting-state before/after parity guidance; zero upstream text or code imported"
         }
       ],
       "authoring": [
@@ -4154,6 +4179,13 @@
           "effort": "high (lead), medium (worker)",
           "date": "2026-12-28",
           "scope": "Advance verified extract-taste snapshot pin to ibelick/skills 301548b6 (byte-identical) and adapt structured visual-reference discovery, curation filtering, and safe pasted/clipboard image handling into references/taste-canvas.md and references/design-intake.md (ideas only, zero upstream prose or scripts imported)."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead), gemini-helium (worker)",
+          "effort": "medium",
+          "date": "2026-12-28",
+          "scope": "Independently adapt pre-flag slop gate in references/visual-review.md, data-depth iterative polish and neutral starting-state before/after parity in references/redesign-contract.md, and visible pending-claim slot in references/design-intake.md (ideas only, zero upstream text imported); register watched pins for prathameshagrawal/design-anti-slop and LeoStehlik/no-slop-ui."
         }
       ]
     },
