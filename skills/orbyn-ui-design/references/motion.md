@@ -145,6 +145,12 @@ Supported reduced-transparency/increased-contrast preferences get readable solid
 surfaces (setting both surface and foreground tokens after light/dark theme
 rules so dark mode keeps contrast); unsupported settings remain unverified
 rather than invented properties.
+Keep colour-wipe or iris-animated button labels in a single text element (such as
+one `<span>`, avoiding stacked background clips that mispaint) and verify text
+contrast mid-sweep while the fill crosses the letters; for custom radio or
+checkbox transitions, an `opacity: 0` native control nested inside its own
+`<label>` remains valid for accessible hit-testing, unlike detached overlays or
+opaque covers that block hits.
 Review rapid open-close-open, delayed readiness, pointer takeover/cancel/multitouch,
 keyboard and hidden focus, stale completion, reduced motion and route unmount.
 Separate behavioral/accessibility defects from stylistic taste. A valid review may
@@ -173,6 +179,10 @@ readable without JS.
   triggers reveals so a slow or failed module load never traps content invisible.
 - Keep both start and end states of scroll-scrubbed sections complete and legible,
   and avoid scroll-triggered reveal animations inside dense cards.
+- For pinned or scroll-driven showcases, walk captures at half-viewport scroll steps
+  across section hand-overs to reject wordless dead frames, leftover cropped media
+  or card edge stubs, adjacent scroll-beat overlap, and text clipped inside pinned
+  containers.
 - Tilt and magnetic effects run only on `(pointer: fine)`.
 - A reveal transform and a tilt transform on one element conflict; put one on a
   wrapper.

@@ -37,6 +37,10 @@ installed-native verification, which must run on the native surface because
 browser review does not cover it. On rendered web pages, also check single-line
 desktop nav wrapping, scrolled header separation, below-the-fold desktop scroll
 captures, and zero clipped display words at narrow phone width (`390x844`).
+For pinned or scroll-driven showcases, inspect captures at every half-viewport
+scroll increment across section hand-overs to catch dead wordless frames,
+leftover cropped image or card edge stubs from preceding bands, simultaneous
+adjacent scroll beats, and text clipped inside pinned containers.
 
 Example: a desktop build showed the native macOS title bar (traffic lights and the
 app name) above the app's own toolbar, so the window had two title bars. Every

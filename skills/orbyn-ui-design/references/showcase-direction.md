@@ -49,6 +49,10 @@ planner separate from simulated results.
 Open the actual output at its intended dimensions. For offline delivery,
 disconnect networking and reopen it. Inspect the opening view, overlapping
 layers halfway through a transition, the settled result and any loop boundary.
+For pinned or scroll-driven showcases, inspect viewport captures at every
+half-viewport scroll step across section hand-overs: flag dead wordless screens,
+leftover cropped card or image edge stubs from prior sections, overlapping
+adjacent scroll beats, and text clipped inside pinned frames.
 Interrupt an advance, wait past its old deadline and confirm the chosen state
 and focus survive. Check missing imagery, keyboard navigation and console
 errors. Report which playback and export paths were exercised. Sampled frames
