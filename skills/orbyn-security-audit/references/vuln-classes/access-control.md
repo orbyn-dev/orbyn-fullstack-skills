@@ -24,6 +24,17 @@ Use during an explicitly requested local source audit ([audit protocol](../proto
   - Deployment evidence you have not seen is unknown, not absent.
 - **Fix:** deny by default at the router, attach guards to route groups rather than individual handlers, and canonicalise the path once before matching.
 
+## Trusted-proxy and forwarded-header bypass
+
+- **Where it lives:** reverse-proxy/gateway header-stripping rules, auth middleware reading forwarded identity, tenant/role, path-override, or client-IP headers (identity headers such as `X-Remote-User`, `X-Forwarded-User`, `X-Authenticated-User`, `X-Auth-Request-User`, `X-WEBAUTH-USER`, `X-Consumer-Username`, `X-User-Id`, `X-Forwarded-Email`; tenant/role headers such as `X-Tenant-Id`, `X-Account-Id`, `X-Role`, `X-Admin`; path-override headers `X-Original-URL`, `X-Rewrite-URL`; and client-IP headers `X-Forwarded-For`, `X-Custom-IP-Authorization`), and internal-network IP allowlists.
+- **Proof:** at `path:line`, backend middleware or an endpoint trusts a client-controllable header to assign user identity, tenant, admin role, internal-path routing, or IP-allowlist exemption without verifying proxy origin (mTLS or a signed proxy assertion) and without global edge stripping across every host, ingress, and route family—including per-route strip omissions, underscore header spellings (`X_USER`), empty or wildcard (`*`) values treated as privileged, `X-Original-URL`/`X-Rewrite-URL` rewrites evaluated after gateway path ACLs, or naive `X-Forwarded-For`/`X-Custom-IP-Authorization` checks without verified proxy hops.
+- **False-positive traps:**
+  - The outermost edge or gateway strips all client-supplied identity, rewrite, and IP-forwarding headers (including underscore spellings) globally before routing, and the backend is unreachable directly from untrusted networks (cite both configs).
+  - The backend verifies a cryptographic proxy assertion (mTLS client certificate, signed JWT/IAP header, or HMAC) rather than trusting raw header strings.
+  - Client IP checks verify the direct socket peer against a trusted proxy CIDR list and resolve `X-Forwarded-For` from the right past verified proxy hops only.
+  - `X-Original-URL` and `X-Rewrite-URL` overrides are explicitly disabled in both proxy and framework configuration.
+- **Fix:** strip untrusted identity, rewrite, and forwarding headers globally at the outermost edge rather than per route, disable path-override headers (`X-Original-URL`, `X-Rewrite-URL`), require mTLS or signed proxy assertions at the app tier, reject empty or wildcard identity values, and resolve client IPs right-to-left only past trusted proxies.
+
 ## Shadow and undocumented APIs
 
 - **Where it lives:** old versioned routers still mounted, admin, debug or test controllers compiled into production, generated routes (ORM-backed REST, introspection, service reflection), framework management endpoints, and routes missing from the published API description.
@@ -70,4 +81,4 @@ Use during an explicitly requested local source audit ([audit protocol](../proto
 
 ## Source
 
-Adapted from Claude-BugHunter by elementalsouls (https://github.com/elementalsouls/Claude-BugHunter at 9ba66b1b3a7d84c501202a527cdc22b2051c5711; code MIT, content CC BY 4.0), rewritten for read-only source review. Licence: [claude-bughunter-LICENSE.txt](claude-bughunter-LICENSE.txt).
+Adapted from Claude-BugHunter by elementalsouls (https://github.com/elementalsouls/Claude-BugHunter at 7d56ca5f3705778be9751685df0989f521fdacde; code MIT, content CC BY 4.0), rewritten for read-only source review. Licence: [claude-bughunter-LICENSE.txt](claude-bughunter-LICENSE.txt).
