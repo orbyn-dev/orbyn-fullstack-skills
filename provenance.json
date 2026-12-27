@@ -3371,8 +3371,8 @@
           "changes": "Close adaptation, reworded in places, of the surface, control, motion and phone values and the never-ship list; values kept as defaults behind project tokens. The unmodified source is pinned under references/upstream/tactile-design."
         },
         {
-          "source": "https://github.com/ibelick/skills/tree/9cbc21ecaadc099e4ba6478b051b615cbe9d066a/skills/extract-taste",
-          "revision": "9cbc21ecaadc099e4ba6478b051b615cbe9d066a",
+          "source": "https://github.com/ibelick/skills/tree/301548b627b2415413756e85203f1cd1d47b77b4/skills/extract-taste",
+          "revision": "301548b627b2415413756e85203f1cd1d47b77b4",
           "copyright": "Copyright (c) 2026 Julien Thibeaut",
           "license": "MIT",
           "local_path": "skills/orbyn-ui-design/references/taste-canvas.md",
@@ -3750,6 +3750,14 @@
           "revision": "sha256:3e2f010f79640a4efd1885c8edaea489445f83e169b7590906fe07404f27f4f6",
           "license": "Not stated",
           "relationship": "reviewed-inspiration (observed 2026-12-27), ideas only, independently written guidance"
+        },
+        {
+          "credit": "Julien Thibeaut (ibelick/skills)",
+          "source": "https://github.com/ibelick/skills/tree/301548b627b2415413756e85203f1cd1d47b77b4/skills/find-references",
+          "revision": "301548b627b2415413756e85203f1cd1d47b77b4",
+          "license": "MIT",
+          "observed": "2026-12-28",
+          "relationship": "reviewed-inspiration; independently authored structured visual-reference discovery, curation filtering, and safe pasted/clipboard reference image handling in our own words; zero upstream prose, scripts, or viewer assets imported"
         }
       ],
       "authoring": [
@@ -4122,6 +4130,13 @@
           "effort": "medium lead and review, low implementation",
           "date": "2026-12-27",
           "scope": "Guide asset selection, responsive composition, input takeover and offline review for interactive showcases."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead), gemini-helium (worker)",
+          "effort": "high (lead), medium (worker)",
+          "date": "2026-12-28",
+          "scope": "Advance verified extract-taste snapshot pin to ibelick/skills 301548b6 (byte-identical) and adapt structured visual-reference discovery, curation filtering, and safe pasted/clipboard image handling into references/taste-canvas.md and references/design-intake.md (ideas only, zero upstream prose or scripts imported)."
         }
       ]
     },
