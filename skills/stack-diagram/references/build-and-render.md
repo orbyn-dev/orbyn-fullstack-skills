@@ -29,3 +29,11 @@ This writes light and dark PNGs using an existing Chrome, with the title, legend
 ## Worked failure
 
 An API node has its tile top at 120 and a database below it at 350. The first draft draws `M487 180 V344`, from the tile bottom. The render shows the line running through the name and role. Change the start to the box bottom, 120+100+6: `M487 226 V344`. Then list every vertical segment and ask which node boxes it passes between its two ends. The answer must be none.
+
+## Export to draw.io
+
+```bash
+python3 scripts/to_drawio.py <job>/diagram.html <job>/diagram.drawio
+```
+
+This reads the built HTML in headless Chrome (using the same browser discovery, offline network guard, and `--allow-tracked` repository check as `render_png.py`) and writes one uncompressed `.drawio` file with `light-dark()` colours, system font stacks, and attached node edges. Only straight path segments (`M`, `L`, `H`, `V`, `Z`) convert. Because draw.io cannot swap a logo per theme, a group label that uses a light/dark icon pair gets a white backing in dark mode. Check the diagram locally from Step 5's HTML render; do not automate `app.diagrams.net`.
