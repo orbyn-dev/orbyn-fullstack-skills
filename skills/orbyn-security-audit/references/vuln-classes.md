@@ -6,7 +6,7 @@ and the fix at the owning boundary.
 
 | File | Classes |
 | --- | --- |
-| [access control](vuln-classes/access-control.md) | Object-level authorization, auth bypass, shadow APIs, mass assignment, excessive data exposure, client-held authority |
+| [access control](vuln-classes/access-control.md) | Object-level authorization, auth bypass, trusted-proxy header bypass, shadow APIs, mass assignment, excessive data exposure, client-held authority |
 | [accounts and sessions](vuln-classes/accounts-sessions.md) | Account takeover, password reset, MFA, sessions, JWT, OAuth, SAML, brute force and bot controls |
 | [request trust](vuln-classes/request-trust.md) | CSRF, CORS, open redirect, host header, framing, cache poisoning and deception, request smuggling |
 | [injection](vuln-classes/injection.md) | SQL, NoSQL, LDAP, template injection, XXE, deserialization, command execution |
@@ -18,7 +18,7 @@ and the fix at the owning boundary.
 | [cloud and deployment](vuln-classes/cloud-and-deployment.md) | Workload IAM, origin exposure and edge stage order, preview/static bypasses, orchestrator RBAC and admission webhooks, secret injectors and KMS, dangling DNS and IaC drift, sandbox egress, SSH and tunnels |
 | [supply chain and release](vuln-classes/supply-chain-and-release.md) | Privileged CI triggers and runner-file injection, cache poisoning and OIDC scope, lockfiles and install hooks, Docker layer secrets, digest promotion and updater rollback, codegen drift, plugin grants |
 | [protocols and messaging](vuln-classes/protocols-and-messaging.md) | Binary framing and union defaults, envelope-vs-payload identity, RPC interceptor and stream parity, broker ACLs and dead-letter leaks, outbox ordering, GraphQL DataLoader/federation, webhook raw HMAC, SSE resume, handshake negotiation |
-| [cryptography](vuln-classes/cryptography.md) | Password verifiers, AEAD context binding, padding and compression oracles, algorithm allowlists, entropy lifecycle, verified-object reuse, custom primitives |
+| [cryptography](vuln-classes/cryptography.md) | Password verifiers, AEAD context binding, padding and compression oracles, algorithm allowlists, length-extension MACs, entropy lifecycle, verified-object reuse, custom primitives |
 | [availability and resources](vuln-classes/availability-and-resources.md) | Superlinear parsing, query and GraphQL fan-out, buffering and handle leaks, pre-auth and frame abuse, quotas and pool starvation, panics and deadlocks, retry storms, inference spend and teardown |
 | [data isolation and lifecycle](vuln-classes/data-isolation-and-lifecycle.md) | Pagination cursor binding, secondary references and polymorphic resolvers, composite keys and name reuse, metadata and staging leaks, crash dumps, policy tags and residency, warm snapshots, migration drift |
 | [desktop, mobile, and local IPC](vuln-classes/desktop-mobile-ipc.md) | Electron and WebView isolation, mobile intents and exported components, deep links and URI grants, mobile credentials and backups, biometrics and pinning, IPC peer auth, URL-scheme helpers, local discovery |

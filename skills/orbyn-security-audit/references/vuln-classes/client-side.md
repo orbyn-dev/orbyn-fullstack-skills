@@ -4,14 +4,14 @@ Use during an explicitly requested local source audit ([audit protocol](../proto
 
 ## Reflected and stored XSS
 
-- **Where it lives:** server templates that print request or database values (Jinja, Razor, ERB, Blade, JSP), string-built HTML in handlers, error and search pages, email and PDF templates rendered in a browser, admin views of user content, and responses that set `text/html` for data that should be JSON.
-- **Proof:** trace an attacker-writable value (query parameter, profile field, comment, filename, imported record) to an HTML output point and show the escaping turned off or wrong for that context: raw filters such as `|safe`, `Html.Raw` or `{!! !!}`, values placed in an attribute without quotes, inside a `<script>` block, or in an `href`. For stored XSS, name who views the value and on which origin.
+- **Where it lives:** server templates that print request or database values (Jinja, Razor, ERB, Blade, JSP), string-built HTML in handlers, error and search pages, email and PDF templates rendered in a browser, audit logs (such as failed-login usernames), HTTP request metadata (`User-Agent`, `Referer`), contact/registration fields, webhook payloads, and support tickets rendered later in back-office dashboards or SOC/admin views, and responses that set `text/html` for data that should be JSON.
+- **Proof:** trace an attacker-writable value (query parameter, profile field, comment, filename, request header, imported record, webhook/log entry) to an HTML output point and show the escaping turned off or wrong for that context: raw filters such as `|safe`, `Html.Raw` or `{!! !!}`, values placed in an attribute without quotes, inside a `<script>` block, or in an `href`. For stored or out-of-band (blind) XSS, trace the full producer-to-viewer path—naming who views the persisted value (support, admin, or analyst), on which origin, and under what CSP and `Referrer-Policy`—and check both naive regex/closed-tag filters that miss unclosed dangling tags (`<svg ... attr=` without `>`) and partial-HTML sinks where `script-src` blocks scripts yet unescaped resource tags (`<img>`, `<style>` / `@font-face`, or `<link>`, including `referrerpolicy="unsafe-url"` attributes) leak internal admin URLs, query parameters, or policy metadata out-of-band.
 - **False-positive traps:**
   - The engine escapes by default and the value is printed in plain text context.
-  - The response is `application/json` or `text/plain` with `nosniff`, so the browser never renders it.
+  - The response is `application/json` or `text/plain` with `nosniff`, or back-office log/error viewers render values strictly as plain text or escaped strings in non-HTML tooling.
   - Not a trap: a WAF or input filter in front of the sink is never a reason to dismiss it. Only correct output encoding or sanitizing at the sink closes the path.
   - The value passes through a maintained sanitizer with a strict allowlist before rendering.
-- **Fix:** keep auto-escaping on and escape for the exact output context in the template layer; sanitize only where rich HTML is a product need. A strict CSP limits damage but does not replace encoding.
+- **Fix:** keep auto-escaping on and escape for the exact output context across public, email, and back-office/log viewers alike; replace naive closed-tag regexes with a real HTML parser/sanitizer where rich HTML is needed; and pair encoding with strict CSP (`default-src`, `img-src`, `style-src`) and `Referrer-Policy` (`no-referrer` or `same-origin`) on internal admin surfaces.
 
 ## DOM XSS
 
@@ -27,7 +27,7 @@ Use during an explicitly requested local source audit ([audit protocol](../proto
 ## HTML injection
 
 - **Where it lives:** the same output points as XSS where scripts are blocked or stripped but markup survives: notification emails, rendered Markdown, invitation and share pages, and sanitizers configured to allow forms, links, `<meta>` or `<base>`.
-- **Proof:** show attacker markup rendered on a trusted page or email and what it achieves without script: a fake login form posting elsewhere, a link that looks like the product, `<base>` or `<meta refresh>` changing where relative URLs or the page go, or dangling markup capturing later page content.
+- **Proof:** show attacker markup rendered on a trusted page or email and what it achieves without script: a fake login form posting elsewhere, a link that looks like the product, `<base>` or `<meta refresh>` changing where relative URLs or the page go, or dangling/unclosed markup (which naive closed-tag regex filters fail to strip) capturing later page content or triggering subresource loads.
 - **False-positive traps:**
   - Only harmless formatting tags survive and links are rewritten or marked external.
   - The content is shown in a sandboxed iframe or a plain-text email part.
@@ -88,4 +88,4 @@ Authority the client holds (hidden fields, role flags in storage, checks done on
 
 ## Source
 
-Adapted from Claude-BugHunter by elementalsouls (https://github.com/elementalsouls/Claude-BugHunter at 9ba66b1b3a7d84c501202a527cdc22b2051c5711; code MIT, content CC BY 4.0), rewritten for read-only source review (licence: [claude-bughunter-LICENSE.txt](claude-bughunter-LICENSE.txt)), with service-worker, browser-storage, XS-Leak, mXSS, SRI, extension, analytics, `event.source`, and prototype-pollution enrichments reviewed for ideas from [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) (MIT).
+Adapted from Claude-BugHunter by elementalsouls (https://github.com/elementalsouls/Claude-BugHunter at 7d56ca5f3705778be9751685df0989f521fdacde; code MIT, content CC BY 4.0), rewritten for read-only source review (licence: [claude-bughunter-LICENSE.txt](claude-bughunter-LICENSE.txt)), with service-worker, browser-storage, XS-Leak, mXSS, SRI, extension, analytics, `event.source`, and prototype-pollution enrichments reviewed for ideas from [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) (MIT).
