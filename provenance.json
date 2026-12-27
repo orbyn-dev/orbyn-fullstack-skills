@@ -1812,6 +1812,13 @@
           "effort": "medium",
           "date": "2026-12-13",
           "scope": "Warn against inline-header bold-label micro-essays inside Settings or help cards in SKILL.md."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead), gemini-helium (worker)",
+          "effort": "medium",
+          "date": "2026-12-28",
+          "scope": "Add estimator sample-rate labelling and explicit proposals-to-confirm guidance for design-suggested guarantees, tiers, and policies in SKILL.md."
         }
       ]
     },
@@ -3768,6 +3775,15 @@
           "license": "MIT",
           "observed": "2026-12-28",
           "relationship": "reviewed-inspiration; independently authored structured visual-reference discovery, curation filtering, and safe pasted/clipboard reference image handling in our own words; zero upstream prose, scripts, or viewer assets imported"
+        },
+        {
+          "credit": "Agshin Rajabov and contributors (agshinrajabov/no-slop-design)",
+          "source": "https://github.com/agshinrajabov/no-slop-design",
+          "revision": "ae2ecc20970ff982a7f2cc7b145d859e1df9ef21",
+          "license": "MIT",
+          "observed": "2026-12-28",
+          "watch": true,
+          "relationship": "reviewed-inspiration; ideas only; independently written category design-language calibration, expression-register and mobile estimator rules, 3-match visual filter, prompt facets, proposals-to-confirm, and over-correction guidance; zero upstream text or code imported"
         }
       ],
       "authoring": [
@@ -4154,6 +4170,13 @@
           "effort": "high (lead), medium (worker)",
           "date": "2026-12-28",
           "scope": "Advance verified extract-taste snapshot pin to ibelick/skills 301548b6 (byte-identical) and adapt structured visual-reference discovery, curation filtering, and safe pasted/clipboard image handling into references/taste-canvas.md and references/design-intake.md (ideas only, zero upstream prose or scripts imported)."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead), gemini-helium (worker)",
+          "effort": "medium",
+          "date": "2026-12-28",
+          "scope": "Adapt category design-language calibration, expression-register decoupling, mobile-visible estimator results, 3-match visual filter, anti-convergence prompt facets, proposals-to-confirm, and starter-dialect/over-correction checks across visual-direction, mobile-web, media-prompts, redesign-contract, and visual-review references (ideas only, zero upstream text or scripts imported)."
         }
       ]
     },

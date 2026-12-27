@@ -39,6 +39,9 @@ Marketing drafts do not change app copy.
   coordinates, VAT/company IDs, or real-format phone numbers. Keep placeholder
   contacts strictly on `.example`, tag assumed hours or prices explicitly, and
   never derive live “Open now” claims from assumed schedules.
+- **Estimators and unconfirmed offers:** seed interactive calculators with clearly
+  labelled sample rates instead of bare `[n]` or `—` stubs, and mark design-suggested
+  guarantees, service tiers, or policy commitments as explicit proposals to confirm.
 - **Consistent cross-section wording:** use one steady phrasing for identical facts
   repeated across sections (such as hours, pricing, policies, or tier names) so
   numbers and terms never drift down the page.

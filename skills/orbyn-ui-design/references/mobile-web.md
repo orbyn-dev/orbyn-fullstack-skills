@@ -28,6 +28,12 @@ Hide floating mobile bottom action bars (marking them `inert` while hidden)
 whenever the hero CTA or footer CTA is already visible in the viewport so identical
 CTAs do not appear twice at once. Maintain `>= 44px` tap-target height and
 `>= 8px` spacing between adjacent mobile targets.
+For interactive calculators, estimators, or configurators on `375–390px` viewports,
+keep live calculated results visible while the visitor edits inputs (via an inline
+readout above controls, a pinned summary bar visible during editing, or an in-view
+sheet) rather than relying on a fixed dock that stays hidden until scrolled past.
+Order narrow mobile layouts so the primary visual centerpiece stays visible inside
+the opening viewport instead of sinking below stacked input controls.
 Do not disable zoom to avoid input auto-zoom; choose readable input typography
 that works with actual browser accessibility settings. A universal 16px rule does
 not replace testing a scaled user setting.

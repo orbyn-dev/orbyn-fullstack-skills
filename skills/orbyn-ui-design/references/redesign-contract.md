@@ -49,6 +49,13 @@ rewriting them. Copy changes follow the content owner and authorized scope.
   without blaming untouched legacy styles; during visual/source review, also inspect
   for `> 5` distinct non-pill radii overall, decorative card-edge border strips, and
   unbacked `> 6 KiB` inline SVGs.
+- **Starter-dialect inertia and over-correction checks:** verify that a restyle or
+  redesign sets spacing steps, corner radii, border widths, and control dimensions
+  from the chosen design direction rather than swapping brand colors over more than
+  75% untouched starter defaults. Flag anti-slop over-corrections during diff review,
+  including repeated `<dl>` ledger grids on every section, photo-stuffing where a
+  non-photo anchor fits better, gradient-filled display headings, and decorative
+  four-KPI-card rows.
 
 ## Change the owner and exercise the contract
 
