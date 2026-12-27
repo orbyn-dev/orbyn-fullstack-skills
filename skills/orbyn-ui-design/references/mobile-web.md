@@ -39,6 +39,33 @@ back navigation on claimed devices. Preserve browser autocomplete/inputmode/labe
 password managers and native selection. Theme-color/browser chrome is optional
 platform styling, not proof of app installation or input correctness.
 
+At narrow widths (360–375 px), never hide clipped table columns with
+`overflow: hidden`. Either reflow rows into label–value pairs or wrap the table
+in an `overflow-x: auto` container that reveals scrollable edges via
+`background-attachment: local, scroll` shadows (or a CSS `mask-image` edge fade
+when the background is non-solid):
+
+```css
+.table-scroll-wrap {
+  overflow-x: auto;
+  background-color: var(--bg-surface);
+  background-image:
+    linear-gradient(90deg, var(--bg-surface) 25%, transparent),
+    linear-gradient(270deg, var(--bg-surface) 25%, transparent),
+    radial-gradient(farthest-side at 0 50%, rgb(var(--ink) / 0.16), transparent),
+    radial-gradient(farthest-side at 100% 50%, rgb(var(--ink) / 0.16), transparent);
+  background-position: left center, right center, left center, right center;
+  background-size: 24px 100%, 24px 100%, 10px 100%, 10px 100%;
+  background-repeat: no-repeat;
+  background-attachment: local, local, scroll, scroll;
+}
+```
+
+When a dark band sits inside a light page (or a light band inside a dark page),
+set `color-scheme: dark` or `color-scheme: light` on that band's container so
+native checkboxes, radios, `<select>` pickers, and scrollbars match the local
+surface polarity instead of rendering inverted or appearing filled.
+
 Test hybrid hover/touch, keyboard cancellation, scroll vs press, pinch zoom,
 selection, open keyboard, bottom action visibility, RTL and long text. Emulation
 qualifies CSS/event behavior only; mobile Safari/Chrome keyboard and viewport

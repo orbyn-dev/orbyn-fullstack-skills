@@ -721,6 +721,172 @@ class UiCheckTests(unittest.TestCase):
             with self.subTest(source=source):
                 self.assertEqual(self.rules(a__html=source), {})
 
+    def test_hygiene_reveal_no_fallback_triggers_and_exemptions(self):
+        unscoped_css = (
+            '@media (prefers-reduced-motion: no-preference) {\n'
+            '  .reveal { opacity: 0; transform: translateY(16px); }\n'
+            '}\n'
+            '.scroll-reveal { opacity: 0; }\n'
+            '.fade-in-up { opacity: 0 !important; }\n'
+        )
+        # Default run without --hygiene stays quiet.
+        code, report, _ = self.run_fresh(a__css=unscoped_css)
+        self.assertEqual((code, report['rules']), (0, {}))
+
+        # With --hygiene and no .js/.has-js scoping or <noscript> opacity reset, all 3 trigger as warnings.
+        code, report, _ = self.run_fresh(
+            '--hygiene',
+            a__css=unscoped_css,
+            index__html='<html lang="en"><head><title>App</title></head><body><noscript><p>Enable JS</p></noscript></body></html>',
+        )
+        self.assertEqual((code, report['errors'], report['rules']), (0, 0, {'reveal-no-fallback': 3}))
+        self.assertEqual([f['line'] for f in report['findings']], [2, 4, 5])
+
+        # Embedded <style> in HTML without fallback also triggers.
+        code, report, _ = self.run_fresh(
+            '--hygiene',
+            page__html='<html lang="en"><head><title>App</title><style>.reveal { opacity: 0; }</style></head><body></body></html>',
+        )
+        self.assertEqual((code, report['rules']), (0, {'reveal-no-fallback': 1}))
+
+        # Scoped behind .js, .has-js, or [data-js], or paired with <noscript> opacity reset across files passes.
+        scoped_css = (
+            '@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; } }\n'
+            '.js .reveal { opacity: 0; }\n'
+            'html.has-js .scroll-reveal { opacity: 0; }\n'
+            'html[data-js] .fade-in-up { opacity: 0; }\n'
+            '@keyframes revealFade { from { opacity: 0; } to { opacity: 1; } }\n'
+            '.reveal-button { opacity: 0; }\n'
+            '.modal.is-hidden { opacity: 0; }\n'
+            '.reveal:hover { opacity: 0; }\n'
+            '.reveal.is-in { opacity: 1; }\n'
+        )
+        code, report, _ = self.run_fresh('--hygiene', a__css=scoped_css)
+        self.assertEqual((code, report['rules']), (0, {}))
+
+        # section.reveal, [data-reveal], [data-scroll-reveal], and [data-aos] without JS scoping trigger.
+        code, report, _ = self.run_fresh(
+            '--hygiene',
+            s__css=(
+                'section.reveal { opacity: 0; }\n'
+                '[data-reveal] { opacity: 0; }\n'
+                '[data-scroll-reveal="up"] { opacity: 0; }\n'
+                '[data-aos="fade-up"] { opacity: 0; }\n'
+            ),
+        )
+        self.assertEqual((code, report['rules']), (0, {'reveal-no-fallback': 4}))
+
+        # html[data-js] [data-reveal] and :is()/:where() commas inside .js scoping pass (P4-4, P4-5).
+        code, report, _ = self.run_fresh(
+            '--hygiene',
+            s__css=(
+                'html[data-js] [data-reveal] { opacity: 0; }\n'
+                '.js :is(.reveal, .scroll-reveal) { opacity: 0; }\n'
+                'html.has-js :where([data-reveal], .fade-in-up) { opacity: 0; }\n'
+            ),
+        )
+        self.assertEqual((code, report['rules']), (0, {}))
+
+        # Cross-file <noscript> opacity reset protects unscoped .reveal rules.
+        code, report, _ = self.run_fresh(
+            '--hygiene',
+            a__css='.reveal { opacity: 0; }\n',
+            index__html='<html lang="en"><head><title>App</title><noscript><style>.reveal{opacity:1!important}</style></noscript></head><body></body></html>',
+        )
+        self.assertEqual((code, report['rules']), (0, {}))
+
+        # P4-2: opacity: 1 outside <noscript> or inside <script> must NOT suppress reveal-no-fallback.
+        code, report, _ = self.run_fresh(
+            '--hygiene',
+            a__css='.reveal { opacity: 0; }\n',
+            index__html=(
+                '<html lang="en"><head><title>App</title>'
+                '<script>const x = "<noscript><style>.reveal{opacity:1}</style></noscript>";</script>'
+                '</head><body>'
+                '<noscript><p>Enable JS</p></noscript>'
+                '<div style="opacity: 1">ok</div>'
+                '<noscript><p>Fallback</p></noscript>'
+                '</body></html>'
+            ),
+        )
+        self.assertEqual((code, report['rules']), (0, {'reveal-no-fallback': 1}))
+
+    def test_hygiene_lcp_lazy_triggers_and_below_fold_exemptions(self):
+        bad_html = (
+            '<html lang="en"><head><title>App</title></head><body>\n'
+            '  <header><img src="/brand.jpg" alt="Brand" loading="lazy" width="120" height="40"></header>\n'
+            '  <section class="py-12 hero"><img src="/hero.jpg" alt="Hero" loading="lazy" width="1200" height="600"></section>\n'
+            '  <div id="hero"><img src="/banner.jpg" alt="Banner" loading="lazy" width="1200" height="500"></div>\n'
+            '  <section data-hero><img src="/splash.jpg" alt="Splash" loading="lazy" width="1000" height="500"></section>\n'
+            '  <main><img src="/lcp.jpg" alt="LCP" loading="lazy" fetchpriority="high" width="800" height="600"></main>\n'
+            '  <img class="hero" src="/self-hero.jpg" alt="Self Hero" loading="lazy" width="1200" height="600">\n'
+            '  <img id="hero" src="/self-id.jpg" alt="Self ID" loading="lazy" width="1200" height="600">\n'
+            '  <img data-hero src="/self-data.jpg" alt="Self Data" loading="lazy" width="1200" height="600">\n'
+            '</body></html>\n'
+        )
+        code, report, _ = self.run_fresh(a__html=bad_html)
+        self.assertEqual((code, report['rules']), (0, {}))
+
+        code, report, _ = self.run_fresh('--hygiene', a__html=bad_html)
+        self.assertEqual((code, report['errors'], report['rules']), (0, 0, {'lcp-lazy': 8}))
+
+        # JSX forms, TS generics/string literals, and explicit non-triggers (P4-3).
+        tsx = (
+            'const hint = "Use <header> for top nav";\n'
+            'const [hdr, setHdr] = useState<Header | null>(null);\n'
+            'const list: Array<Header> = [];\n'
+            'const View = () => (\n'
+            '  <>\n'
+            '    <Header><img src="/nav-logo.jpg" alt="Nav" loading="lazy" width={120} height={40} /></Header>\n'
+            '    <Header className="hero"><img src="/hdr-hero.jpg" alt="Hero" loading="lazy" width={1200} height={600} /></Header>\n'
+            '    <section className="hero"><img src="/hero.jpg" alt="Hero" fetchPriority="high" width={1200} height={600} /></section>\n'
+            '    <section className="hero"><img src="/hero2.jpg" alt="Hero 2" loading={"lazy"} width={1200} height={600} /></section>\n'
+            '    <section className="features"><img src="/feat.jpg" alt="Feature" loading="lazy" width={400} height={300} /></section>\n'
+            '    <div className="hero-thumbnail"><img src="/thumb.jpg" alt="Thumb" loading="lazy" width={200} height={150} /></div>\n'
+            '    <div data-hero="false"><img src="/later.jpg" alt="Later" loading="lazy" width={400} height={300} /></div>\n'
+            '    <img src="/dyn.jpg" alt="Dyn" loading={isLazy ? "lazy" : "eager"} fetchPriority="high" width={800} height={600} />\n'
+            '  </>\n'
+            ');\n'
+        )
+        code, report, _ = self.run_fresh('--hygiene', a__tsx=tsx)
+        self.assertEqual((code, report['rules']), (0, {'lcp-lazy': 2}))
+
+    def test_hygiene_photo_placeholder_box_triggers_and_exemptions(self):
+        bad = (
+            '<html lang="en"><head><title>App</title></head><body>\n'
+            '  <div class="box">[Photo: Founder at workbench]</div>\n'
+            '  <figure>[Image: System architecture diagram]</figure>\n'
+            '  <p>[photo: studio interior]</p>\n'
+            '  <div>[Photo: A]</div><div>[Photo: B]</div>\n'
+            '  <p>[Photo: ] [Click here]</p>\n'
+            '</body></html>\n'
+        )
+        code, report, _ = self.run_fresh(a__html=bad)
+        self.assertEqual((code, report['rules']), (0, {}))
+
+        code, report, _ = self.run_fresh('--hygiene', a__html=bad)
+        self.assertEqual((code, report['errors'], report['rules']), (0, 0, {'photo-placeholder-box': 5}))
+
+        tsx = (
+            'type MediaPair = [image: string, caption: string];\n'
+            'type A = readonly [photo: File];\n'
+            'type B = null | [image: string];\n'
+            'type C = [[photo: File], [image: string]];\n'
+            'const tupleFn = (arg: [photo: File]) => arg;\n'
+            'export const View = () => (\n'
+            '  <main>\n'
+            '    {/* [Photo: ignored in JSX comment] */}\n'
+            '    <p>Click [View Image] to expand.</p>\n'
+            '    <p>Hero: [photo: founder at workbench]</p>\n'
+            '    <p>Hero: [photo: hero]</p>\n'
+            '    <img src="/real.jpg" alt="Photo: mountain ridge" width={800} height={600} />\n'
+            '    <div className="slot">[Image: Product preview]</div>\n'
+            '  </main>\n'
+            ');\n'
+        )
+        code, report, _ = self.run_fresh('--hygiene', a__tsx=tsx)
+        self.assertEqual((code, report['rules']), (0, {'photo-placeholder-box': 3}))
+
 
 
 if __name__ == '__main__':

@@ -3768,6 +3768,15 @@
           "license": "MIT",
           "observed": "2026-12-28",
           "relationship": "reviewed-inspiration; independently authored structured visual-reference discovery, curation filtering, and safe pasted/clipboard reference image handling in our own words; zero upstream prose, scripts, or viewer assets imported"
+        },
+        {
+          "credit": "Agshin Rajabov and contributors (agshinrajabov/no-slop-design)",
+          "source": "https://github.com/agshinrajabov/no-slop-design",
+          "revision": "ae2ecc20970ff982a7f2cc7b145d859e1df9ef21",
+          "license": "MIT",
+          "observed": "2026-12-28",
+          "watch": true,
+          "relationship": "reviewed-inspiration; ideas only; independently written scroll-reveal no-JS fallback, ui_check.py hygiene lints, narrow-table scroll edge cue, and per-band color-scheme guidance; zero upstream text or code imported"
         }
       ],
       "authoring": [
@@ -4154,6 +4163,13 @@
           "effort": "high (lead), medium (worker)",
           "date": "2026-12-28",
           "scope": "Advance verified extract-taste snapshot pin to ibelick/skills 301548b6 (byte-identical) and adapt structured visual-reference discovery, curation filtering, and safe pasted/clipboard image handling into references/taste-canvas.md and references/design-intake.md (ideas only, zero upstream prose or scripts imported)."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead), gemini-helium (worker)",
+          "effort": "medium",
+          "date": "2026-12-28",
+          "scope": "Independently author scroll-reveal no-JS fallback rule in references/motion.md, reveal-no-fallback/lcp-lazy/photo-placeholder-box hygiene checks and unit tests in scripts/ui_check.py and tests/test_ui_check.py, and narrow-table horizontal-scroll edge cue and per-band color-scheme guidance in references/design-rules.md and references/mobile-web.md (inspired by agshinrajabov/no-slop-design ae2ecc20, MIT, ideas only; pin watched in provenance)."
         }
       ]
     },

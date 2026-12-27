@@ -166,9 +166,15 @@ keep ordinary reading sections visible at rest and reserve scroll reveals for
 deliberate focal transitions. Hidden-until-revealed content must stay indexable and
 readable without JS.
 
-- Hide content only under a root attribute the script sets (`html[data-js]`) and
-  `prefers-reduced-motion: no-preference`. Drive it with data attributes
-  (`data-reveal`) so pages stay server-rendered and need no client wrapper.
+- Scope any initial `opacity: 0` scroll-reveal rule behind a root JS class or
+  attribute (`.js`, `.has-js`, or `html[data-js]`) set before first paint under
+  `prefers-reduced-motion: no-preference`, or pair it with a `<noscript>` opacity
+  reset (`opacity: 1 !important; transform: none !important;`) so blocked or
+  failed scripts never leave content hidden (`ui_check.py --hygiene` flags
+  unscoped `opacity: 0` reveals as `reveal-no-fallback`; wrapping in
+  `prefers-reduced-motion: no-preference` alone does not protect no-JS views).
+  Drive state with data attributes (`data-reveal`) so pages stay server-rendered
+  and need no client wrapper.
 - Add a bounded pre-paint timeout failsafe (~`0.7–2.5s`) whenever JavaScript
   triggers reveals so a slow or failed module load never traps content invisible.
 - Keep both start and end states of scroll-scrubbed sections complete and legible,
