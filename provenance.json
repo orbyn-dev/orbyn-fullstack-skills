@@ -1818,6 +1818,20 @@
           "model": "gemini-4-neon (lead), gemini-helium (worker)",
           "effort": "medium",
           "date": "2026-12-28",
+          "scope": "Add visible pending-claim slot guidance (<!-- claim pending -->) in SKILL.md when a brief omits the real value proposition (ideas only, zero upstream prose imported)."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead), gemini-helium (worker)",
+          "effort": "medium",
+          "date": "2026-12-28",
+          "scope": "Add concise two-period metric comparison guidance (common groups, denominator check when counts and rates diverge, single rounding from raw totals) in SKILL.md, inspired by Leonxlnx/taste-skill 033b4aa6 (MIT, ideas only, zero upstream prose copied)."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead), gemini-helium (worker)",
+          "effort": "medium",
+          "date": "2026-12-28",
           "scope": "Add estimator sample-rate labelling and explicit proposals-to-confirm guidance for design-suggested guarantees, tiers, and policies in SKILL.md."
         }
       ]
@@ -3703,12 +3717,12 @@
         },
         {
           "credit": "Leonxlnx (taste-skill)",
-          "source": "https://github.com/Leonxlnx/taste-skill/tree/952435f63acece7d2fcb4b4d3c1786c1c43603e0/skills/taste-skill",
-          "revision": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+          "source": "https://github.com/Leonxlnx/taste-skill/tree/033b4aa63209158a6a8dd90c8a20bc2e782efbca/skills/taste-skill",
+          "revision": "033b4aa63209158a6a8dd90c8a20bc2e782efbca",
           "license": "MIT",
-          "observed": "2026-12-07",
+          "observed": "2026-12-28",
           "watch": true,
-          "relationship": "reviewed-inspiration; independently authored business-kind restraint, photo art-direction, loop pause/timeout failsafe, form submit honesty, media sizing budgets, and pre-publish ledger rules. Zero upstream assets, logos, photos, shaders, or scripts imported."
+          "relationship": "reviewed-inspiration; independently authored business-kind restraint, photo art-direction, loop pause/timeout failsafe, form submit honesty, media sizing budgets, pre-publish ledger rules, 320px enlarged-font reflow checks, two-period rate/count denominator reconciliation, half-screen scroll-strip hand-over QA, opacity-0 native control hit-testing, and single-span wipe-button contrast checks. Zero upstream assets, logos, photos, shaders, or scripts imported."
         },
         {
           "credit": "Leonxlnx (tastecode)",
@@ -3777,13 +3791,31 @@
           "relationship": "reviewed-inspiration; independently authored structured visual-reference discovery, curation filtering, and safe pasted/clipboard reference image handling in our own words; zero upstream prose, scripts, or viewer assets imported"
         },
         {
+          "credit": "Prathamesh Agrawal (prathameshagrawal/design-anti-slop)",
+          "source": "https://github.com/prathameshagrawal/design-anti-slop",
+          "revision": "5937afd3cd2fd271d0655bf166c1e115dc817f4c",
+          "license": "Not stated",
+          "observed": "2026-12-28",
+          "watch": true,
+          "relationship": "reviewed-inspiration; ideas only (no LICENSE file on disk); independently written pre-flag slop gate, anti-cosmetic polish, and pending-claim guidance; zero upstream text or code imported"
+        },
+        {
+          "credit": "Leo Stehlik (LeoStehlik/no-slop-ui)",
+          "source": "https://github.com/LeoStehlik/no-slop-ui",
+          "revision": "50a6a729f009597b3d1b992af475c455bec777ba",
+          "license": "MIT",
+          "observed": "2026-12-28",
+          "watch": true,
+          "relationship": "reviewed-inspiration; ideas only; independently written neutral starting-state before/after parity guidance; zero upstream text or code imported"
+        },
+        {
           "credit": "Agshin Rajabov and contributors (agshinrajabov/no-slop-design)",
           "source": "https://github.com/agshinrajabov/no-slop-design",
           "revision": "ae2ecc20970ff982a7f2cc7b145d859e1df9ef21",
           "license": "MIT",
           "observed": "2026-12-28",
           "watch": true,
-          "relationship": "reviewed-inspiration; ideas only; independently written category design-language calibration, expression-register and mobile estimator rules, 3-match visual filter, prompt facets, proposals-to-confirm, and over-correction guidance; zero upstream text or code imported"
+          "relationship": "reviewed-inspiration; ideas only; independently written scroll-reveal no-JS fallback, ui_check.py hygiene lints, narrow-table scroll edge cue, per-band color-scheme, category design-language calibration, expression-register and mobile estimator rules, 3-match visual filter, prompt facets, proposals-to-confirm, and over-correction guidance; zero upstream text or code imported"
         }
       ],
       "authoring": [
@@ -4170,6 +4202,27 @@
           "effort": "high (lead), medium (worker)",
           "date": "2026-12-28",
           "scope": "Advance verified extract-taste snapshot pin to ibelick/skills 301548b6 (byte-identical) and adapt structured visual-reference discovery, curation filtering, and safe pasted/clipboard image handling into references/taste-canvas.md and references/design-intake.md (ideas only, zero upstream prose or scripts imported)."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead), gemini-helium (worker)",
+          "effort": "medium",
+          "date": "2026-12-28",
+          "scope": "Independently adapt pre-flag slop gate in references/visual-review.md, data-depth iterative polish and neutral starting-state before/after parity in references/redesign-contract.md, and visible pending-claim slot in references/design-intake.md (ideas only, zero upstream text imported); register watched pins for prathameshagrawal/design-anti-slop and LeoStehlik/no-slop-ui."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead), gemini-helium (worker)",
+          "effort": "medium",
+          "date": "2026-12-28",
+          "scope": "Advance Leonxlnx/taste-skill pin from 952435f6 to 033b4aa6 (v2.6.0, MIT, ideas only) and independently adapt 320px enlarged-font reflow, two-period rate/count denominator checks, half-screen scroll-strip hand-over QA, opacity-0 native control hit-testing, and single-span wipe contrast across design-rules.md, ux-audit/checklist.md, screen-decisions.md, showcase-direction.md, visual-review.md, accessibility.md, motion.md, and visual-direction.md."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead), gemini-helium (worker)",
+          "effort": "medium",
+          "date": "2026-12-28",
+          "scope": "Independently author scroll-reveal no-JS fallback rule in references/motion.md, reveal-no-fallback/lcp-lazy/photo-placeholder-box hygiene checks and unit tests in scripts/ui_check.py and tests/test_ui_check.py, and narrow-table horizontal-scroll edge cue and per-band color-scheme guidance in references/design-rules.md and references/mobile-web.md (inspired by agshinrajabov/no-slop-design ae2ecc20, MIT, ideas only; pin watched in provenance)."
         },
         {
           "tool": "Antigravity (Gemini)",
@@ -6040,15 +6093,15 @@
           "changes": "Orbyn-owned conditional guidance and synthetic examples; no upstream active skill collection, host, cloud helper or evaluation runner imported."
         },
         {
-          "source": "https://github.com/emilkowalski/skills/tree/5206a950b715e0cabe7043ea0b2304332b91494e",
-          "revision": "5206a950b715e0cabe7043ea0b2304332b91494e",
+          "source": "https://github.com/emilkowalski/skills/tree/3ee2f065beba5b627beba0217d79d17b9c2a8423",
+          "revision": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
           "copyright": "Copyright (c) 2026 Emil Kowalski",
           "license": "MIT",
           "local_path": "skills/tdd/references/mobile-verification.md",
           "license_file": "skills/tdd/references/emil-LICENSE.txt",
           "license_sha256": "4ff5bdb7887ec1435c9cab0e8d1a7caee704d894d65c2a008ccc68b1cc2f260b",
           "relationship": "selected-method-adaptation",
-          "changes": "Orbyn-owned conditional guidance and synthetic examples; no upstream active skill collection, host, cloud helper or evaluation runner imported."
+          "changes": "Orbyn-owned conditional guidance and synthetic examples; reviewed at 3ee2f065 (2026-12-28), no new upstream text or code imported."
         },
         {
           "relationship": "adapted",
@@ -7296,26 +7349,26 @@
           "changes": "Orbyn-owned conditional guidance and synthetic examples; no upstream active skill collection, host, cloud helper or evaluation runner imported."
         },
         {
-          "source": "https://github.com/emilkowalski/skills/tree/5206a950b715e0cabe7043ea0b2304332b91494e",
-          "revision": "5206a950b715e0cabe7043ea0b2304332b91494e",
+          "source": "https://github.com/emilkowalski/skills/tree/3ee2f065beba5b627beba0217d79d17b9c2a8423",
+          "revision": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
           "copyright": "Copyright (c) 2026 Emil Kowalski",
           "license": "MIT",
           "local_path": "skills/language-best-practices/references/swift.md",
           "license_file": "skills/language-best-practices/references/mobile/emil-LICENSE.txt",
           "license_sha256": "4ff5bdb7887ec1435c9cab0e8d1a7caee704d894d65c2a008ccc68b1cc2f260b",
           "relationship": "selected-method-adaptation",
-          "changes": "Orbyn-owned conditional guidance and synthetic examples; no upstream active skill collection, host, cloud helper or evaluation runner imported."
+          "changes": "Orbyn-owned conditional guidance and synthetic examples; reviewed at 3ee2f065 (2026-12-28), no new upstream text or code imported."
         },
         {
-          "source": "https://github.com/emilkowalski/skills/tree/5206a950b715e0cabe7043ea0b2304332b91494e",
-          "revision": "5206a950b715e0cabe7043ea0b2304332b91494e",
+          "source": "https://github.com/emilkowalski/skills/tree/3ee2f065beba5b627beba0217d79d17b9c2a8423",
+          "revision": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
           "copyright": "Copyright (c) 2026 Emil Kowalski",
           "license": "MIT",
           "local_path": "skills/language-best-practices/references/mobile/expo-runtime.md",
           "license_file": "skills/language-best-practices/references/mobile/emil-LICENSE.txt",
           "license_sha256": "4ff5bdb7887ec1435c9cab0e8d1a7caee704d894d65c2a008ccc68b1cc2f260b",
           "relationship": "selected-method-adaptation",
-          "changes": "Orbyn-owned conditional guidance and synthetic examples; no upstream active skill collection, host, cloud helper or evaluation runner imported."
+          "changes": "Orbyn-owned conditional guidance and synthetic examples; reviewed at 3ee2f065 (2026-12-28), no new upstream text or code imported."
         },
         {
           "relationship": "adapted",

@@ -42,6 +42,8 @@ When starting from prose rather than Figma or live screens, pin six concrete dim
 5. **Token & semantic colour roles:** check any existing repo `DESIGN.md` first; otherwise name explicit semantic colour roles rather than arbitrary hexes.
 6. **Concrete UI component terms:** name specific controls (`segmented control`, `navigation bar`, `data table`, `disclosure drawer`) instead of vague requests ("modern bar", "clean box").
 
+When the brief omits a real headline claim or concrete value proposition, leave the primary H1 slot explicitly unready—using a source marker (`<!-- claim pending -->` or `{/* claim pending */}`) or a visible placeholder indicator—and inform the requester rather than synthesizing generic marketing copy that might ship unnoticed.
+
 ## Targeted-edit preservation rule
 
 For scoped revisions to an existing view, state the exact target region, geometry/width constraints, and affected interactive states. Enforce an explicit boundary: preserve all existing elements and apply one change at a time.

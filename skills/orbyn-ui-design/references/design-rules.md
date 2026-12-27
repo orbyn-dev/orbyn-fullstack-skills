@@ -79,6 +79,12 @@ tokens or components already settle.
   HTTP server does not inject nonces or hashes, externalize the pre-paint bootstrap
   to a same-origin, parser-blocking static JS file (not `defer`, `async`, or
   `type="module"`) or configure its SHA-256 hash.
+- **Per-band `color-scheme`:** Native controls (checkboxes, radios, `<select>`,
+  date inputs) and scrollbars inherit their light/dark rendering from CSS
+  `color-scheme`, not from the surrounding background color. Whenever a dark
+  band sits inside a light page—or a light band inside a dark page—declare
+  `color-scheme: dark` or `color-scheme: light` on that band's container so
+  unchecked controls never look filled or inverted against their surface.
 - The default primary button inverts (ink fill, paper text) and follows the theme. A
   colourful accent button is opt-in and suits app chrome more than a content site.
 
@@ -109,6 +115,11 @@ act, cancel/return, fail/recover outcomes; the matrix below selects relevant che
 - Keep ordinary content within the pane. Confine necessary two-dimensional
   scrolling to code, tables, boards, calendars, or diagrams with meaningful axes;
   their surrounding toolbar, labels, and prose still reflow.
+- At narrow widths (360–375 px), reflow small tables into label–value rows or
+  place wider tables in an `overflow-x: auto` wrapper (never `overflow: hidden`)
+  with a visible horizontal edge cue—layered `background-attachment: local,
+  scroll` shadows or fade masks—so clipped columns visibly signal scrollability
+  instead of appearing missing (see [mobile web](mobile-web.md)).
 - Keep the consuming product's settings route, modal or sheet conventions. Preserve
   unsaved-change guards, deep links, and return-to-previous-screen behavior.
 - Bound dialogs/dropdowns to the visible viewport; content scrolls within a
@@ -238,6 +249,9 @@ scope; keep unperformed cases unverified.
 At 320 CSS px, ordinary horizontal prose must not need horizontal scrolling;
 if an accessibility resizing audit is requested, include its agreed zoom/text
 settings and record any distinct behavior. Do not silently restore excluded checks.
+When checking `320 px` reflow under enlarged browser default font sizes (`20 px` or
+`32 px`), verify that multi-digit numbers do not wrap across lines mid-value and
+that button or table-cell labels remain unclipped.
 Check increased text spacing and accessible names/roles as appropriate. Screenshots
 establish visible containment only; interaction and accessibility need their own
 checks. This matrix does not replace a full accessibility audit.

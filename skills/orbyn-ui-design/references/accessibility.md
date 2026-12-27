@@ -64,6 +64,7 @@ Fix earlier items first.
 Use DevTools, Playwright `page.evaluate`, or browser MCP together—visual pixels alone miss semantic defects:
 
 - **Accessibility tree vs pixels:** inspect the live accessibility tree alongside screenshots to distinguish `opacity: 0` (still exposed to AT/focus) from `display: none` or `aria-hidden="true"`, and catch CSS `order`/flex/grid/float visual ordering that diverges from DOM reading order.
+- **Hit-testing transparent native controls:** a native `radio` or `checkbox` set to `opacity: 0` inside its own `<label>` remains a valid accessible control when pointer hits resolve to that control or its label directly underneath; reject opaque covers or detached overlays that intercept pointer events.
 - **Audit filtering:** review preserved browser `Issues` and filter Lighthouse JSON to failing checks (`score !== null && score < 1`) instead of pasting full reports.
 - **Overlay keyboard walk:** step `Tab` and `Shift+Tab` through open dialogs, drawers, and menus while watching accessibility-tree focus to confirm containment and detect keyboard traps.
 - **Read-only DOM probes:** check page globals and unlabelled form fields without mutating state (`input[type="image"]` buttons are verified separately via `alt`/ARIA name):

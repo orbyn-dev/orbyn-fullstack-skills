@@ -85,6 +85,12 @@ hide one behind a cosmetic request. Document deliberate contract changes.
   propose deeper ones as tracked `perf(...)` follow-up issues (with `file:line`,
   impact, and proposed fix); in audit-only mode, report them without editing
   files.
+- **Data depth before cosmetic polish:** when a settled layout still reads flat or
+  generic, avoid surface padding such as deeper shadows, tweaked border radii,
+  token churn, or decorative motion. Pick the single weakest, sparse component
+  and enrich it with real domain fields, exact unrounded figures, identifiers,
+  timestamps, or missing edge and failure states, verifying that upgrade before
+  moving to the next element.
 
 For stateful controls, inspect applicable default, hover, keyboard focus, active,
 disabled, loading, error and success states. Not every element has all states.
@@ -94,7 +100,11 @@ action; an ARIA attribute alone supplies no event handling. Success reflects the
 actual operation's result, or is visibly labelled as a simulation in a prototype.
 
 Compare before and after on the same route, data and viewport for the changed
-risks. Exercise preserved links/forms and relevant permissions and failure/retry
+risks. Capture both states from an equivalent neutral start—unselected,
+collapsed, and unfiltered—so pre-opened panels or active selections never
+overstate scannability; if changing the initial selection, sort order, or filter
+is itself the requested feature, disclose that new default explicitly and verify
+both versions from a neutral baseline as well. Exercise preserved links/forms and relevant permissions and failure/retry
 paths against the real backend when integration is in scope. Keep DOM assertions,
 rendered inspection and API/persistence evidence separate. Do not weaken tests to
 make a visual change appear compatible. Report unavailable native, browser or

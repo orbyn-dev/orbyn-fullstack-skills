@@ -39,11 +39,15 @@ desktop nav wrapping, scrolled header separation, below-the-fold desktop scroll
 captures, zero clipped display words at narrow phone width (`390x844`), and—on
 `375–390px` screens with interactive estimators or calculators—both a live output
 that remains visible while editing inputs and a primary visual centerpiece inside
-the opening viewport. Inspect rendered image assets directly for subject fit,
-lighting match, and material/palette harmony (verifying missing portraits use a
-disclosed stand-in photo, silhouette, or monogram rather than flat color slabs),
-and flag starter-dialect inertia (palette swaps leaving `> 75%` of spacing, radius,
-and control structure at starter defaults) or anti-slop over-corrections (repeated
+the opening viewport. For pinned or scroll-driven showcases, inspect captures at
+every half-viewport scroll increment across section hand-overs to catch dead
+wordless frames, leftover cropped image or card edge stubs from preceding bands,
+simultaneous adjacent scroll beats, and text clipped inside pinned containers.
+Inspect rendered image assets directly for subject fit, lighting match, and
+material/palette harmony (verifying missing portraits use a disclosed stand-in
+photo, silhouette, or monogram rather than flat color slabs), and flag
+starter-dialect inertia (palette swaps leaving `> 75%` of spacing, radius, and
+control structure at starter defaults) or anti-slop over-corrections (repeated
 `<dl>` ledger grids across sections, photo-stuffing on non-photo directions,
 gradient-filled display text, or decorative four-KPI-card strips).
 
@@ -166,6 +170,11 @@ three-finding limit does not truncate.
 4. **Vet.** Re-open every cited line and try to falsify it. Delete a candidate
    when it mismatches the code, the rule does not govern it, a deliberate reason
    exists, several corrections fit or another finding shares its root cause.
+   - **Pre-flag slop gate:** before reporting visual or layout choices as generic
+     template slop, check whether they are execution-sensitive—backed by real
+     brand identity or genuine domain structure—and drop supported matches. Keep
+     unconditional content fakes: hollow slogans, padded filler verbs, unsourced
+     claims or numbers, and missing loading, empty, or error states.
 5. **Report.** Top three at most, ordered by confidence, user impact, reach and
    cost: a table of problem, evidence, one proposed change, scope, confidence.
    Then one "improve first" pick, or "No supported findings were found." Ask

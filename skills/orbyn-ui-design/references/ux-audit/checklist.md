@@ -27,6 +27,9 @@ start external messages, purchases, irreversible actions or product fixes.
    viewport, zoom, screenshot and whether all content works. At 320 CSS pixels check
    reflow; a data table or map may need local two-dimensional scrolling without forcing
    unrelated content to scroll horizontally. Apply the product's supported range.
+   When enlarged browser default font sizes (`20 px`/`32 px`) are in scope at
+   `320 px`, verify that numeric values stay unbroken across lines and that button
+   or table-cell labels are not clipped.
 3. **interaction** — Exercise pointer, touch and keyboard for each control's default,
    hover, focus, pressed, selected, disabled and busy states. Check visible feedback,
    hit target and actual action; a decorative element is not a missing interaction.

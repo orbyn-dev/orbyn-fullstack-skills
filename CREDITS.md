@@ -117,6 +117,7 @@ bundled, and they may carry other licences. Generated from `provenance.json` by
 | [Lelekhoa1812/prompt-me](https://github.com/Lelekhoa1812/prompt-me) | Listed in provenance | See source | orbyn-plan |
 | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | Leonxlnx (taste-skill) | MIT | orbyn-ui-design |
 | [Leonxlnx/tastecode](https://github.com/Leonxlnx/tastecode) | Leonxlnx (tastecode) | Apache-2.0 | orbyn-ui-design |
+| [LeoStehlik/no-slop-ui](https://github.com/LeoStehlik/no-slop-ui) | Leo Stehlik (LeoStehlik/no-slop-ui) | MIT | orbyn-ui-design |
 | [macro-inc/macro](https://github.com/macro-inc/macro) | Macro contributors | See source | architect, language-best-practices, orbyn-ai-application, orbyn-backend-design, orbyn-ci-design, orbyn-content-design, orbyn-ui-design, orbyn-workflow, tdd |
 | [mattpocock/skills](https://github.com/mattpocock/skills) | Matt Pocock | See source | architect, how, interrogate, orbyn-plan, orbyn-workflow, tdd |
 | [MeLlamoPablo/skills](https://github.com/MeLlamoPablo/skills) | Pablo (MeLlamoPablo), summarize-pr skill | See source | orbyn-workflow |
@@ -127,6 +128,7 @@ bundled, and they may carry other licences. Generated from `provenance.json` by
 | [opengrep/opengrep-rules](https://github.com/opengrep/opengrep-rules) | Opengrep contributors (opengrep/opengrep-rules, a fork of Semgrep Inc.'s semgrep-rules) | LGPL-2.1 with Commons Clause | orbyn-opengrep |
 | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Paul Bakaus (Impeccable) | Apache-2.0 | orbyn-ui-design, orbyn-workflow |
 | [pingdotgg/t3code](https://github.com/pingdotgg/t3code) | T3 Code contributors | MIT | interrogate, orbyn-ai-application, orbyn-backend-design, orbyn-modern-web, orbyn-skill-creator, orbyn-ui-design, orbyn-webapp-testing, orbyn-workflow, tdd |
+| [prathameshagrawal/design-anti-slop](https://github.com/prathameshagrawal/design-anti-slop) | Prathamesh Agrawal (prathameshagrawal/design-anti-slop) | Not stated | orbyn-ui-design |
 | Screenshot supplied in chat, 2026-12-10; no author or licence stated | Not stated (user-supplied screenshot) | Not stated | orbyn-workflow, unslop |
 | Showcase Motion (user-supplied brief) | Author not stated | Not stated | orbyn-ui-design |
 | [Subhan-code/Amicro--Micro-transitions-](https://github.com/Subhan-code/Amicro--Micro-transitions-) | Subhan-code (Amicro) | MIT | orbyn-ui-design |

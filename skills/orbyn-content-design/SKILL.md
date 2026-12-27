@@ -48,6 +48,9 @@ Marketing drafts do not change app copy.
 - **Self-contained links and headings:** replace generic “click here” link labels
   with specific destinations, and avoid run-on muted heading fragments that lose
   meaning when scanned out of context.
+- **Pending headline claims:** if a brief omits the real claim, leave the H1 slot
+  unready with a source marker (`<!-- claim pending -->` or `{/* claim pending */}`)
+  instead of aspirational filler.
 
 ## Write concise, specific copy
 
@@ -94,6 +97,9 @@ technical text and live native labels, use the UI owner’s
 - On narrow screens, prioritize the task over explanatory text and repeated
   branding. Reflow controls and use existing text roles; do not shrink fonts,
   disable text scaling or clip content to disguise excess copy.
+- For two-period metric comparisons, include identical groups in both periods,
+  check the denominator when raw counts and rates diverge, and round once from
+  raw totals.
 
 ## Outcomes, attention and control labels
 
