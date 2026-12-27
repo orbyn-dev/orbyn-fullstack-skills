@@ -43,6 +43,7 @@ bundled, and they may carry other licences. Generated from `provenance.json` by
 | Source | Credit | Licence | Used in |
 | --- | --- | --- | --- |
 | [ag-ui-protocol/ag-ui](https://github.com/ag-ui-protocol/ag-ui) | AG-UI contributors | MIT | orbyn-ai-application |
+| [agshinrajabov/no-slop-design](https://github.com/agshinrajabov/no-slop-design) | Agshin Rajabov and contributors (agshinrajabov/no-slop-design) | MIT | orbyn-ui-design |
 | [Anil-matcha/open-duet](https://github.com/Anil-matcha/open-duet) | Open Duet contributors | See source | orbyn-ai-application, orbyn-content-design, orbyn-ui-design |
 | [anomalyco/opencode](https://github.com/anomalyco/opencode) | OpenCode contributors | MIT | architect, how, orbyn-ai-application, orbyn-content-design, orbyn-setup, orbyn-ui-design, orbyn-upstream-review, orbyn-workflow, tdd |
 | [assistant-ui/assistant-ui](https://github.com/assistant-ui/assistant-ui) | Agentbase AI and assistant-ui contributors | MIT | orbyn-ai-application, orbyn-ui-design |

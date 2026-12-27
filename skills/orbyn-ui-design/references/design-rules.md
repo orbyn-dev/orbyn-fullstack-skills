@@ -79,6 +79,12 @@ tokens or components already settle.
   HTTP server does not inject nonces or hashes, externalize the pre-paint bootstrap
   to a same-origin, parser-blocking static JS file (not `defer`, `async`, or
   `type="module"`) or configure its SHA-256 hash.
+- **Per-band `color-scheme`:** Native controls (checkboxes, radios, `<select>`,
+  date inputs) and scrollbars inherit their light/dark rendering from CSS
+  `color-scheme`, not from the surrounding background color. Whenever a dark
+  band sits inside a light page—or a light band inside a dark page—declare
+  `color-scheme: dark` or `color-scheme: light` on that band's container so
+  unchecked controls never look filled or inverted against their surface.
 - The default primary button inverts (ink fill, paper text) and follows the theme. A
   colourful accent button is opt-in and suits app chrome more than a content site.
 
@@ -109,6 +115,11 @@ act, cancel/return, fail/recover outcomes; the matrix below selects relevant che
 - Keep ordinary content within the pane. Confine necessary two-dimensional
   scrolling to code, tables, boards, calendars, or diagrams with meaningful axes;
   their surrounding toolbar, labels, and prose still reflow.
+- At narrow widths (360–375 px), reflow small tables into label–value rows or
+  place wider tables in an `overflow-x: auto` wrapper (never `overflow: hidden`)
+  with a visible horizontal edge cue—layered `background-attachment: local,
+  scroll` shadows or fade masks—so clipped columns visibly signal scrollability
+  instead of appearing missing (see [mobile web](mobile-web.md)).
 - Keep the consuming product's settings route, modal or sheet conventions. Preserve
   unsaved-change guards, deep links, and return-to-previous-screen behavior.
 - Bound dialogs/dropdowns to the visible viewport; content scrolls within a

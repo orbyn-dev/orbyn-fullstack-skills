@@ -345,6 +345,36 @@ def check_markup(text):
 PLACEHOLDER_TEXT = re.compile(
     r'(?i:\blorem\s+ipsum\b)|\[(?:YOUR|INSERT)\s+[^\]\n]+\]|\[PLACEHOLDER\]|\[TODO:\s*[^\]\n]+\]'
 )
+PHOTO_PLACEHOLDER_BOX = re.compile(r'(?i)\[(?:Photo|Image)\s*:\s*[^\]\n]*[^\s\]][^\]\n]*\]')
+TS_TUPLE_PREFIX = re.compile(r'(?::|=>|=|<|\(|\[|,|\||&|\breadonly)\s*$')
+JSX_TEXT_COLON = re.compile(r'(?<!=)>\s*[A-Za-z_][^<>{};=()\[\]]*:\s*$')
+TS_TUPLE_VALUE = re.compile(
+    r'^\s*(?:photo|image)\s*:\s*(?:(?:readonly|typeof|keyof|infer)\s+)*'
+    r'(?:[A-Za-z_$][\w$.]*(?:<[^>\n]+>)?(?:\[\])*|\'[^\'\n]*\'|"[^"\n]*"|\{[^}\n]*\}|\([^)\n]*\))'
+    r'(?:\s*[|&]\s*(?:(?:readonly|typeof|keyof|infer)\s+)*(?:[A-Za-z_$][\w$.]*(?:<[^>\n]+>)?(?:\[\])*|\'[^\'\n]*\'|"[^"\n]*"|\{[^}\n]*\}|\([^)\n]*\)))*'
+    r'(?:\s*,.*)?$',
+    re.S,
+)
+REVEAL_SELECTOR = re.compile(
+    r'(?:\.(?:scroll[-_]?reveal|reveal(?:[-_](?!(?:btn|button|toggle|trigger|password|icon|label)\b)[\w-]+)?|fade[-_](?:in|up)(?:[-_](?:up|down|left|right))?|animate[-_](?:in|on[-_]scroll)|aos-init)(?![\w-])|\[data-(?:scroll-)?reveal(?:=[^\]]*)?\]|\[data-aos(?:=[^\]]*)?\])',
+    re.I,
+)
+REVEAL_JS_SCOPE = re.compile(r'(?:\.(?:js|has-js)|\[data-js(?:=[^\]]*)?\])(?![\w-])')
+REVEAL_NON_HIDE_STATE = re.compile(
+    r':(?:hover|focus|focus-visible|active)\b|\[(?:hidden|aria-hidden\s*=\s*["\']?true["\']?)\]|\.(?:is-hidden|is-leaving|is-exiting)\b',
+    re.I,
+)
+OPACITY_ZERO = re.compile(r'(?<![\w-])opacity\s*:\s*0(?:\.0+)?(?:\s*!important)?\s*(?:;|$)', re.I | re.M)
+NOSCRIPT_OPACITY_RESET = re.compile(
+    r'<noscript\b[^>]*>(?:(?!</noscript>).)*?(?<![\w-])opacity\s*:\s*(?:1(?:\.0+)?|initial|revert)\b(?:(?!</noscript>).)*?</noscript>',
+    re.I | re.S,
+)
+VOID_TAGS = frozenset({
+    'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input',
+    'link', 'meta', 'param', 'source', 'track', 'wbr',
+})
+TAG_TOKEN = re.compile(r'<(/?)([A-Za-z][A-Za-z0-9.:-]*)(?=[\s/>])')
+HERO_CLASS_WORD = re.compile(r'(?<![\w-])hero(?![\w-])', re.I)
 PROSE_SAMPLE = re.compile(r'(?i)\(sample\)')
 HYGIENE_MARKUP_IN_STRING = re.compile(
     r"""([=(,:\[]\s*)(?:"[^"\n]*<(?:form|video|html|head|title)\b[^"\n]*"|'[^'\n]*<(?:form|video|html|head|title)\b[^'\n]*'|`[^`]*<(?:form|video|html|head|title)\b[^`]*`)"""
@@ -405,6 +435,86 @@ def style_has_dimensions(opening):
     return bool(re.search(r'(?<![\w-])width\s*:', css) and re.search(r'(?<![\w-])height\s*:', css))
 
 
+def is_ts_tuple_type(text, start, end):
+    before = text[max(0, start - 200):start]
+    if not TS_TUPLE_PREFIX.search(before) or JSX_TEXT_COLON.search(before):
+        return False
+    return bool(TS_TUPLE_VALUE.match(text[start + 1:end - 1]))
+
+
+def is_hero_container(raw_name, opening, suffix=''):
+    if raw_name == 'header' or (suffix not in ('.tsx', '.jsx') and raw_name.lower() == 'header'):
+        return True
+    for attr_name, val in _iter_tag_attrs(opening):
+        if attr_name in ('class', 'classname', ':class', 'class:list') and val and HERO_CLASS_WORD.search(val):
+            return True
+        if attr_name == 'id' and _attr_matches(val, 'hero'):
+            return True
+        if attr_name == 'data-hero' and not _attr_matches(val, 'false'):
+            return True
+    return False
+
+
+def hero_img_offsets(text, suffix=''):
+    """Return offsets of <img> tags inside or carrying <header>, .hero, #hero, or [data-hero]."""
+    hero_imgs, stack, pos = set(), [], 0
+    is_jsx = suffix in ('.tsx', '.jsx')
+    while True:
+        match = TAG_TOKEN.search(text, pos)
+        if not match:
+            break
+        if is_jsx and in_js_string_on_line(text, match.start()):
+            pos = match.end()
+            continue
+        is_close, raw_name = match.group(1), match.group(2)
+        name = raw_name.lower()
+        if is_close:
+            end = text.find('>', match.end())
+            if end < 0:
+                break
+            for idx in range(len(stack) - 1, -1, -1):
+                if stack[idx][0] == name:
+                    del stack[idx:]
+                    break
+            pos = end + 1
+            continue
+        if is_jsx and match.start() > 0 and re.match(r'[\w$.)\]]', text[match.start() - 1]):
+            pos = match.end()
+            continue
+        end = tag_end(text, match.end())
+        if end < 0:
+            pos = match.end()
+            continue
+        opening = text[match.start():end]
+        if name == 'img' and (any(is_hero for _, is_hero in stack) or is_hero_container(raw_name, opening, suffix)):
+            hero_imgs.add(match.start())
+        if not opening.endswith('/>') and name not in VOID_TAGS:
+            stack.append((name, is_hero_container(raw_name, opening, suffix)))
+        pos = end
+    return hero_imgs
+
+
+def check_reveal_css(css_text):
+    """Return (offset, selector_snippet) for unscoped opacity: 0 reveal rules."""
+    candidates = []
+    body = re.sub(r'@media\s+print[^{]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}', blank, css_text)
+    for match in CSS_RULE.finditer(body):
+        selector = match.group(1).strip().split(';')[-1].strip()
+        block = match.group(2)
+        if not OPACITY_ZERO.search(block):
+            continue
+        for part, _ in split_top_level_commas(selector, 0):
+            part = part.strip()
+            if (
+                REVEAL_SELECTOR.search(part)
+                and not REVEAL_NON_HIDE_STATE.search(part)
+                and not REVEAL_JS_SCOPE.search(part)
+            ):
+                candidates.append((match.start(2), part[:70]))
+                break
+    return candidates
+
+
 def check_hygiene(text, suffix=''):
     text = blank_elements(text, 'script')
     if suffix != '.html':
@@ -412,14 +522,28 @@ def check_hygiene(text, suffix=''):
     found = [(m.start(), m.group(0)[:60].replace('\n', ' ')) for m in PLACEHOLDER_TEXT.finditer(text)]
     found += [(m.start(), m.group(0)) for m in PROSE_SAMPLE.finditer(text) if is_prose_sample(text, m.start(), m.end())]
     results = [('placeholder-residue', at, val) for at, val in found]
+    for m in PHOTO_PLACEHOLDER_BOX.finditer(text):
+        if suffix == '.tsx' and is_ts_tuple_type(text, m.start(), m.end()):
+            continue
+        results.append(('photo-placeholder-box', m.start(), m.group(0)[:60].replace('\n', ' ')))
     for start, opening, _ in tags(text, 'form'):
         if re.search(r'(?<![\w-])action\s*=\s*(?:"\s*#?\s*"|\'\s*#?\s*\')', opening):
             results.append(('dead-form-action', start, opening[:60].replace('\n', ' ')))
+    hero_imgs = hero_img_offsets(text, suffix)
     for start, opening, _ in tags(text, 'img'):
         masked = mask_quoted_attrs(opening)
         if not (SPREAD.search(opening) or style_has_dimensions(opening)
                 or (DIM_WIDTH.search(masked) and DIM_HEIGHT.search(masked))):
             results.append(('img-missing-dimensions', start, opening[:60].replace('\n', ' ')))
+        is_lazy = False
+        high_priority = False
+        for attr_name, val in _iter_tag_attrs(opening):
+            if attr_name == 'loading' and _attr_matches(val, 'lazy'):
+                is_lazy = True
+            elif attr_name == 'fetchpriority' and _attr_matches(val, 'high'):
+                high_priority = True
+        if is_lazy and (high_priority or start in hero_imgs):
+            results.append(('lcp-lazy', start, opening[:60].replace('\n', ' ')))
     for start, opening, _ in tags(text, 'video'):
         masked = mask_quoted_attrs(opening)
         has_auto = AUTOPLAY_ON.search(masked) and not AUTOPLAY_OFF.search(masked)
@@ -1205,6 +1329,7 @@ def check(paths, hygiene=False, check_assets=False, max_image_kib=400, save_base
     base_motion_active = base_data is not None and (base_data[2] is not None or base_data[3] is not None)
     findings, counts, scanned, assets_checked, skipped = [], Counter(), 0, 0, []
     font_locs, radius_locs, dur_locs, ease_locs, animates, respects = {}, {}, {}, {}, None, False
+    reveal_candidates, has_noscript_override = [], False
     exclude_ext = RASTER_EXTS if check_assets else ()
     source_exts = (MARKUP | STYLES | SCRIPTS) if motion_budget is not None else (MARKUP | STYLES)
     for path in walk_files(paths, skipped, source_exts, is_source=True, exclude_ext=exclude_ext):
@@ -1219,9 +1344,14 @@ def check(paths, hygiene=False, check_assets=False, max_image_kib=400, save_base
         results = check_styles(text) if suffix in STYLES else check_markup(text)
         if hygiene and suffix in MARKUP:
             results += check_hygiene(text, suffix)
+            if NOSCRIPT_OPACITY_RESET.search(blank_elements(text, 'script')):
+                has_noscript_override = True
         css_text = text if suffix in STYLES else (style_blocks(text) if suffix in EMBEDDED_STYLE else '')
         if suffix in EMBEDDED_STYLE:
             results += check_styles(css_text)
+        if hygiene and css_text:
+            for at, val in check_reveal_css(css_text):
+                reveal_candidates.append((path, line_of(raw, at), val))
         if css_text and collect_motion:
             extract_style_tokens(css_text, path, raw, font_locs, radius_locs)
         if run_motion:
@@ -1250,6 +1380,9 @@ def check(paths, hygiene=False, check_assets=False, max_image_kib=400, save_base
         raise ValueError('No interface source found, so nothing was checked')
     if animates and not respects:
         findings.append(finding('reduced-motion-missing', animates, 1, 'animation found, and prefers-reduced-motion appears nowhere'))
+    if hygiene and reveal_candidates and not has_noscript_override:
+        for r_path, r_line, r_val in reveal_candidates:
+            findings.append(finding('reveal-no-fallback', r_path, r_line, r_val))
     if save_target is not None:
         write_baseline(save_target, font_locs, radius_locs, dur_locs, ease_locs)
     baseline_drift = apply_baseline(base_data, font_locs, radius_locs, dur_locs, ease_locs, findings) if base_data is not None else None

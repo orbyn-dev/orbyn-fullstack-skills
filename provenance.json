@@ -3800,6 +3800,15 @@
           "observed": "2026-12-28",
           "watch": true,
           "relationship": "reviewed-inspiration; ideas only; independently written neutral starting-state before/after parity guidance; zero upstream text or code imported"
+        },
+        {
+          "credit": "Agshin Rajabov and contributors (agshinrajabov/no-slop-design)",
+          "source": "https://github.com/agshinrajabov/no-slop-design",
+          "revision": "ae2ecc20970ff982a7f2cc7b145d859e1df9ef21",
+          "license": "MIT",
+          "observed": "2026-12-28",
+          "watch": true,
+          "relationship": "reviewed-inspiration; ideas only; independently written scroll-reveal no-JS fallback, ui_check.py hygiene lints, narrow-table scroll edge cue, and per-band color-scheme guidance; zero upstream text or code imported"
         }
       ],
       "authoring": [
@@ -4200,6 +4209,13 @@
           "effort": "medium",
           "date": "2026-12-28",
           "scope": "Advance Leonxlnx/taste-skill pin from 952435f6 to 033b4aa6 (v2.6.0, MIT, ideas only) and independently adapt 320px enlarged-font reflow, two-period rate/count denominator checks, half-screen scroll-strip hand-over QA, opacity-0 native control hit-testing, and single-span wipe contrast across design-rules.md, ux-audit/checklist.md, screen-decisions.md, showcase-direction.md, visual-review.md, accessibility.md, motion.md, and visual-direction.md."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead), gemini-helium (worker)",
+          "effort": "medium",
+          "date": "2026-12-28",
+          "scope": "Independently author scroll-reveal no-JS fallback rule in references/motion.md, reveal-no-fallback/lcp-lazy/photo-placeholder-box hygiene checks and unit tests in scripts/ui_check.py and tests/test_ui_check.py, and narrow-table horizontal-scroll edge cue and per-band color-scheme guidance in references/design-rules.md and references/mobile-web.md (inspired by agshinrajabov/no-slop-design ae2ecc20, MIT, ideas only; pin watched in provenance)."
         }
       ]
     },
