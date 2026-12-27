@@ -43,6 +43,38 @@ Establish reference ownership before measuring any pixel or stylesheet:
   share, or crop it into other cards). Prefer an ignored folder such as
   `output/taste/<slug>/` for third-party studies unless the user explicitly asks
   for `taste/<slug>/` with ignored `source.*`.
+- **Pasted and local reference images:** When a user pastes an image without a file
+  path, inspect what is visible in the conversation first. If saving from the OS
+  clipboard or local exports, validate image magic bytes (e.g., PNG `IHDR` or TIFF
+  headers) and bounded file size, write atomically through a temporary directory so
+  invalid reads never overwrite an existing reference, and pass paths via `argv` or
+  environment variables instead of interpolating them into shell or scripting
+  strings. Keep pasted or downloaded third-party screenshots in ignored local storage
+  (`orbyn-references/`, scratch, or `.gitignore`'d `source.*`), never committed to
+  Git. If clipboard access is unavailable, headless, or empty, fall back cleanly and
+  ask the user once for the image path.
+
+## Discovering and curating references
+
+When the user brings a seed concept, quote, object, or loose direction and asks to
+gather visual references before extracting taste:
+
+1. **Pin concrete traits:** Name 3–6 searchable structural or sensory axes—such as
+   light direction, grid tension, typography choice, surface material, or what
+   would break if one constraint changed—rather than generic adjectives like
+   "minimal" or "modern UI".
+2. **Match medium and cross disciplines:** Prefer live websites and shipped app
+   screens when designing product interfaces, rather than unshipped concept
+   galleries. When exploring broader visual direction, look across adjacent fields
+   (editorial, industrial hardware, architecture, print) for a shared trait unless
+   the user explicitly requests close lookalikes in one medium.
+3. **Filter aggressively:** Drop duplicates, stock filler, AI-generated noise, and
+   repost aggregators. Trace each selected reference back to the maker's original
+   page and record its URL, creator, and reuse rights outside Git (e.g., in ignored
+   `orbyn-references/` or scratch alongside `output/taste/<slug>/`).
+4. **Extract structure, not pixels:** Move only abstract tokens, proportions, and
+   layout/motion rules into the taste canvas; never copy third-party screenshots,
+   assets, or branding.
 
 ## Workflow
 

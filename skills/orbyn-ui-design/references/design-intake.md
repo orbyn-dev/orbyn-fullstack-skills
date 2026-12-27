@@ -14,6 +14,14 @@ by actual child nodes if needed, preserving parent layout constraints. A supplie
 local image needs no Figma account/tool or mandatory node question. Missing access
 leaves Figma-specific extraction unverified; it does not justify guessing metadata.
 
+For a user-pasted or unpathed reference image, validate the image format and size,
+stage it atomically in ignored local scratch or `orbyn-references/` (never commit
+third-party screenshots to Git), and pass file paths via `argv`/environment
+variables rather than shell interpolation. When clipboard access is unavailable or
+headless, inspect what is visible in the conversation and ask once for the file path.
+When gathering open visual references before building a taste study, follow
+[reference discovery](taste-canvas.md#discovering-and-curating-references).
+
 Map relevant nodes to existing primitives, sizes to semantic tokens, and exported
 assets/icons to actual files/exports. For example, a 40px reference action might
 map to the consumer's existing medium Button; record a local justified size override
