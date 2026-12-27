@@ -1812,6 +1812,13 @@
           "effort": "medium",
           "date": "2026-12-13",
           "scope": "Warn against inline-header bold-label micro-essays inside Settings or help cards in SKILL.md."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead), gemini-helium (worker)",
+          "effort": "medium",
+          "date": "2026-12-28",
+          "scope": "Add concise two-period metric comparison guidance (common groups, denominator check when counts and rates diverge, single rounding from raw totals) in SKILL.md, inspired by Leonxlnx/taste-skill 033b4aa6 (MIT, ideas only, zero upstream prose copied)."
         }
       ]
     },
@@ -3696,12 +3703,12 @@
         },
         {
           "credit": "Leonxlnx (taste-skill)",
-          "source": "https://github.com/Leonxlnx/taste-skill/tree/952435f63acece7d2fcb4b4d3c1786c1c43603e0/skills/taste-skill",
-          "revision": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+          "source": "https://github.com/Leonxlnx/taste-skill/tree/033b4aa63209158a6a8dd90c8a20bc2e782efbca/skills/taste-skill",
+          "revision": "033b4aa63209158a6a8dd90c8a20bc2e782efbca",
           "license": "MIT",
-          "observed": "2026-12-07",
+          "observed": "2026-12-28",
           "watch": true,
-          "relationship": "reviewed-inspiration; independently authored business-kind restraint, photo art-direction, loop pause/timeout failsafe, form submit honesty, media sizing budgets, and pre-publish ledger rules. Zero upstream assets, logos, photos, shaders, or scripts imported."
+          "relationship": "reviewed-inspiration; independently authored business-kind restraint, photo art-direction, loop pause/timeout failsafe, form submit honesty, media sizing budgets, pre-publish ledger rules, 320px enlarged-font reflow checks, two-period rate/count denominator reconciliation, half-screen scroll-strip hand-over QA, opacity-0 native control hit-testing, and single-span wipe-button contrast checks. Zero upstream assets, logos, photos, shaders, or scripts imported."
         },
         {
           "credit": "Leonxlnx (tastecode)",
@@ -4154,6 +4161,13 @@
           "effort": "high (lead), medium (worker)",
           "date": "2026-12-28",
           "scope": "Advance verified extract-taste snapshot pin to ibelick/skills 301548b6 (byte-identical) and adapt structured visual-reference discovery, curation filtering, and safe pasted/clipboard image handling into references/taste-canvas.md and references/design-intake.md (ideas only, zero upstream prose or scripts imported)."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead), gemini-helium (worker)",
+          "effort": "medium",
+          "date": "2026-12-28",
+          "scope": "Advance Leonxlnx/taste-skill pin from 952435f6 to 033b4aa6 (v2.6.0, MIT, ideas only) and independently adapt 320px enlarged-font reflow, two-period rate/count denominator checks, half-screen scroll-strip hand-over QA, opacity-0 native control hit-testing, and single-span wipe contrast across design-rules.md, ux-audit/checklist.md, screen-decisions.md, showcase-direction.md, visual-review.md, accessibility.md, motion.md, and visual-direction.md."
         }
       ]
     },

@@ -91,6 +91,9 @@ technical text and live native labels, use the UI owner’s
 - On narrow screens, prioritize the task over explanatory text and repeated
   branding. Reflow controls and use existing text roles; do not shrink fonts,
   disable text scaling or clip content to disguise excess copy.
+- For two-period metric comparisons, include identical groups in both periods,
+  check the denominator when raw counts and rates diverge, and round once from
+  raw totals.
 
 ## Outcomes, attention and control labels
 

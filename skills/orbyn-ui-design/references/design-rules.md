@@ -238,6 +238,9 @@ scope; keep unperformed cases unverified.
 At 320 CSS px, ordinary horizontal prose must not need horizontal scrolling;
 if an accessibility resizing audit is requested, include its agreed zoom/text
 settings and record any distinct behavior. Do not silently restore excluded checks.
+When checking `320 px` reflow under enlarged browser default font sizes (`20 px` or
+`32 px`), verify that multi-digit numbers do not wrap across lines mid-value and
+that button or table-cell labels remain unclipped.
 Check increased text spacing and accessible names/roles as appropriate. Screenshots
 establish visible containment only; interaction and accessibility need their own
 checks. This matrix does not replace a full accessibility audit.
