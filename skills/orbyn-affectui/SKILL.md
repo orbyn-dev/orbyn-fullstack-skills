@@ -38,7 +38,7 @@ with a design draft first.
    has one.
 2. **Copy the reviewed file.** Copy the item from the bundle into the project's
    components folder, keep its header comment, and add one line naming the source
-   revision (`affectUI 8c4be48`). This is the version we reviewed. Use the shadcn
+   revision (`affectUI 6c9f337`). This is the version we reviewed. Use the shadcn
    registry (`npx shadcn@latest add https://www.affectui.com/r/<item>.json`) only when
    the user asks for the live version, and say it may differ from the bundle.
 3. **Restyle through variables.** Components and blocks declare their colours, radius,
@@ -74,6 +74,6 @@ with a design draft first.
 
 ## Source and updates
 
-Bundled from [flohoeller/affectui](https://github.com/flohoeller/affectui/tree/8c4be48e0aaf132051ade4f8ce462af958b7e5a6)
-at `8c4be48`, MIT, with the licence and a `snapshot.json` of file hashes. Showcase
+Bundled from [flohoeller/affectui](https://github.com/flohoeller/affectui/tree/6c9f337169745e9b6cdc04b13d60ac1ca86f7076)
+at `6c9f337`, MIT, with the licence and a `snapshot.json` of file hashes. Showcase
 images, the README and Pro items are not bundled.
