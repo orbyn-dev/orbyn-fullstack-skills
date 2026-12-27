@@ -38,11 +38,17 @@ Ask the user before recording, and write the answers into the task record:
   language pair from [language guidance](../../language-best-practices/SKILL.md), for
   example [porting into Rust](../../language-best-practices/references/rust.md#porting-into-rust).
 - Find what varies by itself: run the original at least twice per case, changing the
-  clock, random seed and hash seed between runs. Whatever differs is not behaviour to
-  preserve: a timestamp or id, lines that arrive in another order, a stretch whose
-  length changes. Mask it in the stored expectation; the rewrite's code stays
-  untouched. Ask the user whether each ordering or length difference is contract,
-  because those are the cases a rewrite can genuinely break.
+  clock, random seed and hash seed between runs—separating the passes by more than one
+  second when output uses whole-second timestamps so coarse clocks actually advance.
+  Whatever differs is not behaviour to preserve: a timestamp or id, lines that arrive in
+  another order, a stretch whose length changes. Mask it in the stored expectation; the
+  rewrite's code stays untouched. Ask the user whether each ordering or length difference
+  is contract, because those are the cases a rewrite can genuinely break.
+- Where timestamps, PRNG draws, or generated IDs (including UUIDs created at module load
+  time or across worker threads) must match across the boundary instead of being masked,
+  pin the clock, PRNG, and ID stream behind a deterministic replay stub during recording
+  and verification while keeping the real system generator wired for production. Pass
+  unpinned monotonic time sources explicitly as inputs.
 - Before porting anything, replay the original against its own recording: it must
   pass every case.
 - When the original has no tests, keep the recording: it is now its characterization
@@ -100,6 +106,16 @@ and read both at the start of every session.
   plan alone.
 - Recordings cover only what they exercised. Report the inputs and edges they did not
   reach, next to the replay counts.
+- When re-recording a corpus—after an upstream source edit, a pinning update, or newly
+  captured stubs—include every prior recording option together with every earlier
+  manual, test-derived, and fuzzer-retained input set. Re-recording without accumulated
+  inputs silently drops prior regressions and creates false-green gates.
+- A hand-translated rewrite or whole-app build (written without generated unit-bridge
+  scaffolding) clears its gate only when both static/build hygiene (formatter, lints,
+  unit tests, zero unimplemented stubs, and no assertions or tests deleted since the
+  last passing gate) and a fresh local black-box replay of every recorded case against
+  the current built artifact pass, alongside any migration obligation checklist. Never
+  treat an old passing log or a unit-only build as an active gate.
 - Once nothing falls back, replay against the new build alone is the gate. Add it to CI
   only if the user wants that; from then on internals may diverge from the original's.
 
@@ -130,8 +146,12 @@ at `94a9f2d`, observed 18 November 2026; licence in
 language pair, with the tool optional. Updated 29 November 2026 from
 [`f887e50`](https://github.com/erkamyaman/rust-anything/tree/f887e503a7a2cfb28e186541d337d165a863776b/skills/rust-anything)
 (end state, side effects and database comparison, port map, rules record, drift
-replay), and reviewed 18 December 2026 at
+replay), reviewed 18 December 2026 at
 [`e32227075e53`](https://github.com/erkamyaman/rust-anything/tree/e32227075e536cf1075d6e4df92f29334c963ace/skills/rust-anything)
-(path-disjoint map claims, preserving outgoing errors, offline replay stub checks).
-Upstream is MIT-only (`LICENSE-MIT`, verified at `e32227075e53`; a prior temporary
+(path-disjoint map claims, preserving outgoing errors, offline replay stub checks),
+and reviewed 28 December 2026 at
+[`2cf22c7830cb`](https://github.com/erkamyaman/rust-anything/tree/2cf22c7830cb6895a530a72481390dd4a730cfe9/skills/rust-anything)
+(deterministic ID/clock pinning, full-corpus re-recording with prior inputs,
+replay-gating hand-translated builds).
+Upstream is MIT-only (`LICENSE-MIT`, verified at `2cf22c7830cb`; a prior temporary
 Apache-2.0 dual-licence was removed), and its text matches the stored licence file.
