@@ -25,11 +25,12 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import urllib.response
+import xml.etree.ElementTree as ET
 import zipfile
 from email.message import Message
 
 # Classes run_tests.py runs as parallel processes; keep in step with the classes below.
-SHARDS = ["Sanitiser", "FetchLimits", "FetchRun", "CloudIcons", "KubernetesIcons", "Build", "Library", "BrowserLookup", "BrowserRender", "GuardFailsClosed", "InlineSafety", "SvgPolicy", "ManifestShape", "RenderWritesLast"]
+SHARDS = ["Sanitiser", "FetchLimits", "FetchRun", "CloudIcons", "KubernetesIcons", "Build", "Library", "BrowserLookup", "BrowserRender", "GuardFailsClosed", "InlineSafety", "SvgPolicy", "ManifestShape", "RenderWritesLast", "DrawioConvert", "DrawioExport"]
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT/'skills/stack-diagram'
@@ -50,6 +51,7 @@ fetch = load('fetch_icons')
 build = load('build')
 render = load('render_png')
 guard = load('repo_guard')
+to_drawio = load('to_drawio')
 
 
 def chrome_ready():
@@ -985,7 +987,7 @@ class Library(unittest.TestCase):
 
     def test_snapshot_pins_the_record_bytes(self):
         snapshot = json.loads((RECORD/'snapshot.json').read_text())
-        self.assertEqual(snapshot['revision'], '75dbd3e3c6fe28844322e6064d3a947b870a6c61')
+        self.assertEqual(snapshot['revision'], '26a1b747afa04571d7a58e15d769a09b90cf92b3')
         self.assertEqual(set(snapshot['files']), {path.name for path in RECORD.iterdir()} - {'snapshot.json'})
         for name, entry in snapshot['files'].items():
             self.assertEqual(hashlib.sha256((RECORD/name).read_bytes()).hexdigest(), entry['sha256'], name)
@@ -1191,6 +1193,173 @@ class RenderWritesLast(unittest.TestCase):
             self.assertEqual(result.returncode, 1, result.stdout)
             self.assertIn('not self-contained', result.stderr)
             self.assertFalse(out.exists())
+
+
+class DrawioConvert(unittest.TestCase):
+    def test_polylines_handles_straight_segments_and_rejects_curves(self):
+        self.assertEqual(to_drawio.polylines('M10 20 H50 v30 l-10 5 Z'),
+                         [[(10.0, 20.0), (50.0, 20.0), (50.0, 50.0), (40.0, 55.0), (10.0, 20.0)]])
+        for bad in ('M0 0 C10 10 20 10 30 0', 'M0 0 Q10 10 20 0', 'H10'):
+            with self.assertRaises(ValueError, msg=bad):
+                to_drawio.polylines(bad)
+
+    def test_convert_produces_valid_xml_with_nested_groups_edges_and_labels(self):
+        light_svg = 'data:image/svg+xml;base64,PHN2Zy8+'
+        dark_svg = 'data:image/svg+xml;base64,PHN2Zz48L3N2Zz4='
+
+        def state(paper, ink, accent, group_img, node_img, node_fill):
+            return {
+                'title': 'App & API "Stack"',
+                'paper': paper,
+                'groups': [
+                    {'box': [40, 40, 460, 260], 'fill': '#F7F9FC', 'stroke': '#4285F4', 'width': 1.5, 'dashed': False, 'radius': 8,
+                     'label': {'text': 'Cloud <Prod>', 'box': [52, 52, 90, 16], 'color': ink, 'size': 12, 'weight': 600,
+                               'img': {'src': group_img, 'box': [52, 52, 14, 14], 'plate': None}, 'gap': 6}},
+                    {'box': [70, 95, 380, 175], 'fill': None, 'stroke': '#7AA116', 'width': 1.5, 'dashed': True, 'radius': 8,
+                     'label': {'text': 'VPC', 'box': [82, 107, 40, 16], 'color': ink, 'size': 12, 'weight': 600, 'img': None, 'gap': 0}},
+                ],
+                'nodes': [
+                    {'box': [80, 140, 132, 100], 'tile': [116, 140, 60, 60], 'fill': '#FFFFFF', 'stroke': '#D0D7DE', 'radius': 8,
+                     'img': {'src': light_svg, 'box': [130, 154, 32, 32], 'plate': None},
+                     'name': {'text': 'Web & App', 'box': [80, 208, 132, 16], 'color': ink, 'size': 13, 'weight': 600},
+                     'role': {'text': 'edge / ssr', 'box': [80, 226, 132, 12], 'color': '#57606A', 'size': 10, 'weight': 400}},
+                    {'box': [280, 140, 132, 100], 'tile': [316, 140, 60, 60], 'fill': node_fill, 'stroke': '#D0D7DE', 'radius': 8,
+                     'img': {'src': node_img, 'box': [330, 154, 32, 32], 'plate': None},
+                     'name': {'text': 'Core API', 'box': [280, 208, 132, 16], 'color': ink, 'size': 13, 'weight': 600},
+                     'role': {'text': 'http <v2>', 'box': [280, 226, 132, 12], 'color': '#57606A', 'size': 10, 'weight': 400}},
+                ],
+                'edges': [
+                    {'d': 'M180 170 H312', 'stroke': accent, 'width': 2.0, 'dash': None, 'start': None, 'end': 'url(#ar)'},
+                    {'d': 'M346 244 V270 H146 V244', 'stroke': '#57606A', 'width': 1.5, 'dash': '6 4', 'start': 'url(#open)', 'end': 'url(#open)'},
+                    {'d': 'M10 10 H30', 'stroke': '#57606A', 'width': 1.5, 'dash': None, 'start': None, 'end': 'url(#ar)'},
+                ],
+                'labels': [
+                    {'text': 'HTTPS & gRPC', 'center': [246, 162], 'color': accent, 'size': 10},
+                ],
+            }
+
+        xml, groups, nodes, edges, loose = to_drawio.convert(
+            state('#F9FAFB', '#1F2328', '#2563EB', light_svg, light_svg, None),
+            state('#1C2128', '#E6EDF3', '#60A5FA', dark_svg, dark_svg, None),
+        )
+        self.assertEqual((groups, nodes, edges), (2, 2, 3))
+        self.assertEqual(len(loose), 2)
+        self.assertNotIn('fonts.googleapis.com', xml)
+        self.assertNotIn('extFonts', xml)
+        root = ET.fromstring(xml)
+        cells = {c.attrib['id']: c for c in root.findall('.//mxCell')}
+        outer = next(c for c in cells.values() if 'Cloud &lt;Prod&gt;' in c.attrib.get('value', ''))
+        inner = next(c for c in cells.values() if c.attrib.get('value') == 'VPC')
+        self.assertEqual(inner.attrib['parent'], outer.attrib['id'])
+        self.assertIn('light-dark(transparent,#ffffff)', outer.attrib['value'])
+        api_node = next(c for c in cells.values() if 'Core API' in c.attrib.get('value', ''))
+        self.assertEqual(api_node.attrib['parent'], inner.attrib['id'])
+        self.assertIn('fillColor=light-dark(transparent,#FFFFFF)', api_node.attrib['style'])
+        self.assertIn('image=data:image/svg+xml,PHN2Zy8+;', api_node.attrib['style'])
+        edge_cells = [c for c in cells.values() if c.attrib.get('edge') == '1']
+        attached = [c for c in edge_cells if 'source' in c.attrib and 'target' in c.attrib]
+        self.assertEqual(len(attached), 2)
+        dashed = next(c for c in attached if 'dashPattern=6 4' in c.attrib['style'])
+        self.assertIn('startArrow=open', dashed.attrib['style'])
+        self.assertIn('endArrow=open', dashed.attrib['style'])
+        self.assertIn('startFill=0', dashed.attrib['style'])
+        label_cell = next(c for c in cells.values() if 'edgeLabel;' in c.attrib.get('style', ''))
+        self.assertEqual(label_cell.attrib['value'], 'HTTPS &amp; gRPC')
+
+    def test_to_drawio_has_no_playwright_or_external_fonts(self):
+        source = (SCRIPTS/'to_drawio.py').read_text()
+        self.assertNotIn('playwright', source.lower())
+        self.assertNotIn('fonts.googleapis', source.lower())
+        self.assertNotIn('--no-sandbox', source)
+
+
+class DrawioExport(unittest.TestCase):
+    def setUp(self):
+        self.directory = tempfile.TemporaryDirectory()
+        self.addCleanup(self.directory.cleanup)
+        self.root = Path(self.directory.name)
+
+    def test_python_isolated_mode_imports_and_prints_help(self):
+        env = {**os.environ, 'PYTHONSAFEPATH': '1'}
+        result = subprocess.run([sys.executable, '-I', str(SCRIPTS/'to_drawio.py'), '--help'],
+                                capture_output=True, text=True, env=env, timeout=30)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn('OUT.drawio', result.stdout)
+
+    def test_missing_source_and_same_output_exit_2(self):
+        out = self.root/'out.drawio'
+        with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as stop:
+            to_drawio.main([str(self.root/'missing.html'), str(out)])
+        self.assertEqual(stop.exception.code, 2)
+        src = self.root/'diagram.html'
+        src.write_text('<div class="canvas"></div>')
+        with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as stop:
+            to_drawio.main([str(src), str(src)])
+        self.assertEqual(stop.exception.code, 2)
+
+    @unittest.skipUnless(shutil.which('git'), 'git unavailable')
+    def test_fetched_logos_refuse_tracked_folder_and_write_nothing(self):
+        repo = self.root/'repo'
+        subprocess.run(['git', 'init', '-q', str(repo)], check=True)
+        (repo/'.gitignore').write_text('*.html\n*.png\n*.svg\n*.webp\nmanifest.json\n')
+        html_path = repo/'diagram.html'
+        html_path.write_text(f'<!doctype html><head>{to_drawio.LOGO_MARKER}</head><div class="canvas"></div>')
+        out = repo/'tracked/out.drawio'
+        with contextlib.redirect_stderr(io.StringIO()) as stderr, self.assertRaises(SystemExit) as stop:
+            to_drawio.main([str(html_path), str(out)])
+        self.assertEqual(stop.exception.code, 1)
+        self.assertIn('would be committed', stderr.getvalue())
+        self.assertIn('out.drawio', stderr.getvalue())
+        self.assertFalse(out.exists())
+
+    @unittest.skipUnless(CHROME_READY, 'Existing Chrome unavailable; set CHROME_PATH to run the draw.io test')
+    def test_built_template_exports_in_isolated_python_mode(self):
+        icons = self.root/'icons'
+        icons.mkdir()
+        for name in ('vendor', 'tool1', 'tool2', 'client', 'app', 'api'):
+            shutil.copy(SKILL/'assets/generic/box.svg', icons/f'{name}.svg')
+        template = (SKILL/'assets/template.html').read_text()
+        filled = template.replace('%%TITLE%%', 'Sample & Test').replace('%%KICKER%%', 'K').replace('%%LEDE%%', 'L').replace('%%FOOT%%', 'F')
+        draft = self.root/'draft.html'
+        draft.write_text(filled)
+        built = self.root/'diagram.html'
+        with contextlib.redirect_stdout(io.StringIO()):
+            build.main([str(draft), str(icons), str(built)])
+        out = self.root/'diagram.drawio'
+        env = {**os.environ, 'PYTHONSAFEPATH': '1'}
+        result = subprocess.run([sys.executable, '-I', str(SCRIPTS/'to_drawio.py'), str(built), str(out)],
+                                capture_output=True, text=True, env=env, timeout=60)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn('wrote ', result.stdout)
+        xml = out.read_text(encoding='utf-8')
+        self.assertNotIn('fonts.googleapis.com', xml)
+        self.assertNotIn('extFonts', xml)
+        self.assertIn('light-dark(', xml)
+        self.assertIn('data:image/svg+xml,', xml)
+        root = ET.fromstring(xml)
+        cells = root.findall('.//mxCell')
+        self.assertGreaterEqual(sum(1 for c in cells if c.attrib.get('id', '').startswith('g')), 2)
+        self.assertGreaterEqual(sum(1 for c in cells if c.attrib.get('id', '').startswith('n')), 5)
+        self.assertGreaterEqual(sum(1 for c in cells if c.attrib.get('edge') == '1'), 3)
+
+    @unittest.skipUnless(CHROME_READY, 'Existing Chrome unavailable; set CHROME_PATH to run the draw.io test')
+    def test_page_without_canvas_or_with_remote_request_writes_nothing(self):
+        bare = self.root/'bare.html'
+        bare.write_text('<!doctype html><body><p>not a diagram</p></body>')
+        out = self.root/'out.drawio'
+        with contextlib.redirect_stderr(io.StringIO()) as stderr, self.assertRaises(SystemExit) as stop:
+            to_drawio.main([str(bare), str(out)])
+        self.assertEqual(stop.exception.code, 1)
+        self.assertIn('no .canvas', stderr.getvalue())
+        self.assertFalse(out.exists())
+
+        remote = self.root/'remote.html'
+        remote.write_text('<!doctype html><body><div class="canvas"><img src="http://127.0.0.1:9/a.png" alt=""></div></body>')
+        with contextlib.redirect_stderr(io.StringIO()) as stderr, self.assertRaises(SystemExit) as stop:
+            to_drawio.main([str(remote), str(out)])
+        self.assertEqual(stop.exception.code, 1)
+        self.assertIn('not self-contained', stderr.getvalue())
+        self.assertFalse(out.exists())
 
 
 if __name__ == '__main__':

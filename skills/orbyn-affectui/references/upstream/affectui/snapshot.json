@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "repository": "https://github.com/flohoeller/affectui",
-  "revision": "8c4be48e0aaf132051ade4f8ce462af958b7e5a6",
-  "retrieved_on": "2026-12-18",
+  "revision": "6c9f337169745e9b6cdc04b13d60ac1ca86f7076",
+  "retrieved_on": "2026-12-28",
   "license": "MIT",
   "scope": "Unmodified free affectUI items (components, blocks, illustrations and motion, in both the clean and classic styles) with the MIT license. Showcase images and the README are not bundled. The upstream repository is generated from the affectUI source; Pro items are not in it and are not bundled.",
   "files": {

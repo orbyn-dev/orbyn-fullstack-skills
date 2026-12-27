@@ -15,19 +15,20 @@ Use during an explicitly requested local source audit ([audit protocol](../proto
 
 ## Authenticated encryption and context binding
 
-- **Where it lives:** symmetric encryption wrappers, envelope-encryption helpers, sealed cookie/token encoders, and key-rotation metadata handlers (`encrypt`, `decrypt`, `seal`, `open`, AAD arguments).
-- **Proof:** ciphertext is produced with unauthenticated CBC/CTR (no MAC or Encrypt-then-MAC), reuses a nonce/IV across distinct messages under the same key, or omits tenant, key version, record ID, or purpose from additional authenticated data (AAD), allowing valid ciphertext from one field or tenant to verify in another at `path:line`.
+- **Where it lives:** symmetric encryption wrappers, envelope-encryption helpers, sealed cookie/token encoders, client-bundle encryption helpers (`createCipheriv`, `CryptoJS` wrappers), and key-rotation metadata handlers (`encrypt`, `decrypt`, `seal`, `open`, AAD arguments).
+- **Proof:** at `path:line`, ciphertext is produced with unauthenticated CBC/CTR or ECB mode (no MAC or Encrypt-then-MAC—in ECB, identical 16-byte plaintext blocks produce identical ciphertext blocks so independent blocks can be spliced across positions or captured tokens to forge claims or IDs), reuses a static or repeated nonce/IV across distinct messages under the same key (including fixed server IVs or hardcoded key/IV literals in client bundles: stream/CTR reuse enables plaintext recovery via XOR, while AES-GCM reuse leaks the authentication subkey and allows tag forgery), or omits tenant, key version, record ID, or purpose from additional authenticated data (AAD), allowing valid ciphertext from one field or tenant to verify in another.
 - **False-positive traps:**
   - Every key is uniquely derived per message or per record via a KDF with a fresh random salt, making a fixed nonce single-use.
   - Context fields live inside a signed envelope or authenticated inner payload that the decryptor verifies against the target context right after opening.
   - The wrapper uses AES-GCM-SIV or deterministic key-wrapping specifically for an idempotent lookup token with no confidentiality leak.
   - Each encryption key is strictly scoped to a single tenant, record type, and purpose by key hierarchy so cross-context replay is unreachable.
-- **Fix:** use an AEAD cipher with unique nonces per key, bind tenant, key ID, field, and purpose in AAD or envelope headers, and reject mismatched context on decrypt.
+  - An embedded client-side key or IV literal protects only non-sensitive public data or test fixtures, not confidential records or server-trusted tokens.
+- **Fix:** use an AEAD cipher with unique nonces per key, bind tenant, key ID, field, and purpose in AAD or envelope headers, reject mismatched context on decrypt, and never use ECB, unauthenticated CBC/CTR, static IVs, or client-embedded symmetric keys for server-trusted data.
 
 ## Uniform failure and compression oracles
 
 - **Where it lives:** decryption catch blocks, padding-removal paths, MAC/HMAC comparisons, and compression calls placed immediately before symmetric encryption.
-- **Proof:** at `path:line`, padding is stripped or parsed before verifying the authentication tag, secret comparisons use early-exit `==` instead of constant-time functions, distinct error messages/status codes/timings distinguish bad padding from bad MAC, or attacker-controlled fields are compressed in the same stream as secrets before encrypting.
+- **Proof:** at `path:line`, padding is stripped or parsed before verifying the authentication tag, secret comparisons use early-exit `==` instead of constant-time functions, distinct error messages/status codes/timings distinguish bad padding from bad MAC or from post-unpad decoding/parse failures on unauthenticated CBC blobs, or attacker-controlled fields are compressed in the same stream as secrets before encrypting.
 - **False-positive traps:**
   - The outer AEAD primitive verifies the tag inside the crypto library before returning plaintext, so the application catch block only sees one error.
   - Non-constant-time comparison operates on public identifiers or already-hashed non-secret digests where timing leaks nothing sensitive.
@@ -45,6 +46,16 @@ Use during an explicitly requested local source audit ([audit protocol](../proto
   - The weak cipher appears only in a disabled-by-default compatibility flag proven off in production config.
   - Legacy HMAC-SHA1 is used strictly for keyed authentication during a bounded migration window rather than collision-sensitive signatures.
 - **Fix:** resolve every cipher, digest, padding mode, key length, and tag size through a single server-owned allowlist and reject unknown or deprecated identifiers.
+
+## Keyed hashes and length-extension MACs
+
+- **Where it lives:** share-link, download-token, webhook, and query-parameter signing and verification helpers building signatures with `md5`, `sha1`, `sha256`, or `sha512` rather than `HMAC` or `KMAC`.
+- **Proof:** at `path:line`, signing and verification compute an unkeyed Merkle-Damgård digest over concatenated secret-prefixed input (`H(secret || data)`) for caller-visible or extendable fields, allowing an attacker to append internal hash padding and trailing parameters to obtain a valid digest without knowing the secret.
+- **False-positive traps:**
+  - Verification uses `HMAC(secret, data)` (immune to length extension regardless of the underlying hash), `KMAC`, `BLAKE2`/`BLAKE3` keyed mode, or `SHA-3`.
+  - The signed input has a fixed length or strict schema parser that rejects trailing fields and unparsed padding bytes before acting.
+  - The digest serves only as a non-secret cache key or checksum with no authenticity claim.
+- **Fix:** replace concatenated `H(secret || data)` constructions with standard `HMAC` (e.g., `HMAC-SHA256`) or a keyed `KMAC`/`BLAKE2` construction verified in constant time.
 
 ## Entropy and randomness lifecycle
 
@@ -81,4 +92,4 @@ Use during an explicitly requested local source audit ([audit protocol](../proto
 
 ## Source
 
-Independently authored for read-only source review; reviewed for ideas from [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) (MIT).
+Independently authored for read-only source review; reviewed for ideas from [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) (MIT) and [Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter) at 7d56ca5f3705778be9751685df0989f521fdacde (MIT / CC BY 4.0).

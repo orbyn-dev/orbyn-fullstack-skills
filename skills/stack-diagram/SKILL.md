@@ -1,13 +1,13 @@
 ---
 name: stack-diagram
-description: "Turn a described stack into an architecture diagram as self-contained HTML, PNG or TSX, with grouped nodes and three edge kinds. Use architect for system design and state or lifecycle diagrams, technical-illustration for model-driven figures and motion, product-illustration for faux product UI."
+description: "Turn a stack or codebase into an architecture diagram as HTML, PNG, TSX or draw.io, with grouped nodes and three edge kinds. Use architect for system design and state or lifecycle diagrams, technical-illustration for model-driven figures and motion, product-illustration for faux product UI."
 ---
 
 # Stack diagram
 
 Use this when someone describes a stack, a service topology or an infrastructure layout and wants a picture of how the parts connect. The result is an engineering-style drawing: icons on tiles, labelled group boxes, orthogonal arrows.
 
-One built HTML file is the source of truth. PNG and TSX derive from it. Keep job files in a git-ignored working folder, for example `output/<job>/`.
+One built HTML file is the source of truth. PNG, TSX and draw.io derive from it. Keep job files in a git-ignored working folder, for example `output/<job>/`.
 
 This draws what exists and how it connects. A diagram of how one thing changes over time, with states, transitions and guards, is a statechart: use [architect](../architect/references/statecharts.md), which checks it against the real behaviour. A deployment shown here and a lifecycle shown there are often both useful. A diagram inside a film is redrawn in film code under the [code-only rule](../technical-illustration/references/code-only.md), using only logos the user supplied.
 
@@ -26,11 +26,13 @@ From the user's list, decide:
 
 From a flat list, infer groups and flows. Ask only when a tool is ambiguous enough that the diagram would be wrong either way.
 
+When diagramming an existing codebase, draw what it runs rather than guessing from a summary. Inspect dependency manifests (`package.json`, `pyproject.toml`, `go.mod`), deploy and infra config (`wrangler.toml`, `vercel.json`, `fly.toml`, `Dockerfile`, `docker-compose.yml`, Terraform, Kubernetes manifests), CI workflows, and environment variable names in `.env.example` or config code (never read values in `.env`). Treat every SDK, service URL, or API key—including analytics, error tracking, email, and feature flags—as a node to draw or omit deliberately. In a monorepo, give each independently deployed app its own node, and list anything found but left out in your reply.
+
 ### 2. Get the icons
 
 Fetch logos only when the user asked for them and the network is available. Otherwise take pictograms and say so. Spec forms and commands: [icons](references/icons.md).
 
-Logos are fetched per job, sanitised, stored in the ignored folder and embedded in that job's output. `build.py` and `render_png.py` refuse a folder Git would commit unless the user asked for `--allow-tracked`. Nothing branded goes into a repository or into this skill.
+Logos are fetched per job, sanitised, stored in the ignored folder and embedded in that job's output. `build.py`, `render_png.py` and `to_drawio.py` refuse a folder Git would commit unless the user asked for `--allow-tracked`. Nothing branded goes into a repository or into this skill.
 
 - **Never recolour a logo.** A white logo goes on a dark tile (`tile dark`).
 - **Official marks only.** simple-icons is not a source, because its glyphs are monochrome redraws.
@@ -66,6 +68,7 @@ An API node's tile top is 120 and a database sits below it at 350. The first dra
 - **HTML** is the default: the built file, self-contained and offline.
 - **PNG** always comes from `render_png.py`. Never draw a separate image with another library, because the HTML is the single source of truth. Deliver both themes unless the user asked for one.
 - **TSX:** convert the built HTML per [TSX output](references/tsx.md).
+- **draw.io**, when the user wants to edit the diagram by hand: run `scripts/to_drawio.py` ([build and render](references/build-and-render.md#export-to-drawio)). It reads the built HTML in headless Chrome, keeps groups, icons, labels and both themes, and attaches edges to nodes. Only straight path segments (`M`, `L`, `H`, `V`, `Z`) convert. Check the diagram locally via Step 5; do not script `app.diagrams.net`.
 
 Build the HTML once and derive the rest. Keep the footer credit. It names the sources this diagram uses (`aws`, `gcp`, `azure` and `k8s` read as the vendor's icons) and states that logos remain the trademarks of their owners. Report any fallbacks.
 

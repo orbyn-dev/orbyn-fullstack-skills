@@ -20,8 +20,20 @@ before relying on it.
   is a separate decision the person approves. Tuples, sets, bytes and dicts
   with non-string keys need an explicit mapping where they cross a boundary.
 - Code already compiled by numba, Cython or jax gains little from a port.
-- Pass the clock and random seed in as parameters so the recording and the port see the
-  same values.
+- Python `int` has arbitrary precision. When recording parity inputs for an `int`-typed
+  parameter, include values outside signed 64-bit bounds so `OverflowError` rejections
+  and wide integer returns surface during diffing instead of in production. Use
+  arbitrary-precision or tagged numeric types (`num-bigint` or a unified numeric wrapper)
+  unless the user explicitly approves narrowing that function to `i64` and records that
+  boundary exception.
+- Pin wall-clock lookups (`time.time`, `datetime.now`, `date.today`), module-level
+  `random` draws, and `uuid.uuid4()` streams—including aliased imports, threaded calls,
+  and UUIDs generated at module import time—to deterministic replay stubs during recording
+  and verification, while wiring a real generator (such as the `uuid` crate) for
+  production builds. Pass unpinned sources such as `time.monotonic()` explicitly as
+  arguments. When regenerating stale pinning stubs or re-recording after an upstream
+  change, replay every previously recorded flag, manual input, and fuzzer-kept case so
+  earlier regressions remain in the corpus.
 
 ## TypeScript and JavaScript
 
