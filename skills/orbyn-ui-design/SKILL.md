@@ -131,6 +131,7 @@ inspector or handing a preview to a person.
   [asynchronous state and recovery](references/async-state.md).
 - Stateful flows: [behavior preview](references/behavior-preview.md). Hand lifecycle
   statecharts to `architect` and critical property checks or drift to `tdd`.
+- Interactive showcases and animated heroes using supplied designs: [showcase direction](references/showcase-direction.md).
 - Ordinary transitions/gestures: [motion](references/motion.md), measured
   [motion performance](references/animation-performance.md), and
   [layout shift](references/layout-shift.md).

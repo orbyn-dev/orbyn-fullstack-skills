@@ -3743,6 +3743,13 @@
           "license": "MIT",
           "observed": "2026-12-18",
           "relationship": "reviewed-inspiration; independently authored layout-shift audit guide and mid-flight motion interruption verification in our own words; zero upstream prose or code copied; not an advance of original import pins"
+        },
+        {
+          "credit": "Author not stated",
+          "source": "Showcase Motion (user-supplied brief)",
+          "revision": "sha256:3e2f010f79640a4efd1885c8edaea489445f83e169b7590906fe07404f27f4f6",
+          "license": "Not stated",
+          "relationship": "reviewed-inspiration (observed 2026-12-27), ideas only, independently written guidance"
         }
       ],
       "authoring": [
@@ -4108,6 +4115,13 @@
           "effort": "xhigh (lead), medium (worker)",
           "date": "2026-12-25",
           "scope": "Add read-only UI slop audit with defender pass and stale UI ticket/prototype triage in references/ux-audit.md, plus adversarial UX/UI-perf win sweeps in references/visual-review.md."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-27",
+          "scope": "Guide asset selection, responsive composition, input takeover and offline review for interactive showcases."
         }
       ]
     },
