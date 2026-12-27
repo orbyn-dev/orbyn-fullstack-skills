@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "repository": "https://github.com/meta/astryx",
-  "revision": "c657c3c67b5361fa3ab3b28b1fbdf794c6911fc6",
-  "retrieved_on": "2026-12-18",
+  "revision": "6a81eef5d186cb73506b4210db29448b7eade9a7",
+  "retrieved_on": "2026-12-28",
   "license": "MIT",
-  "scope": "Unmodified agent-facing documentation of @astryxdesign/cli 0.7.28 (packages/cli/assets/docs: guides, topic tree, English, Chinese and dense agent variants) with the MIT license. These are the sources the installed CLI prints; the project's own CLI stays authoritative for its version. No component, CLI or build code is bundled.",
+  "scope": "Unmodified agent-facing documentation of @astryxdesign/cli 0.7.36 (packages/cli/assets/docs: guides, topic tree, English, Chinese and dense agent variants) with the MIT license. These are the sources the installed CLI prints; the project's own CLI stays authoritative for its version. No component, CLI or build code is bundled.",
   "files": {
     "LICENSE": {
       "source_path": "LICENSE",
@@ -48,7 +48,7 @@
     },
     "docs/motion.doc.mjs": {
       "source_path": "packages/cli/assets/docs/motion.doc.mjs",
-      "sha256": "45bf655e7b4d1b42b3aa0ca2c8b1f48ce97d8b2efd0523778cf111aa4e35d1b0"
+      "sha256": "62ff6a0f00df826420e616a19294e15618c379e8e320ff80a05643dc8021b6cd"
     },
     "docs/principles.doc.dense.mjs": {
       "source_path": "packages/cli/assets/docs/principles.doc.dense.mjs",
@@ -68,7 +68,7 @@
     },
     "docs/shape.doc.mjs": {
       "source_path": "packages/cli/assets/docs/shape.doc.mjs",
-      "sha256": "82431f3a804d9abd54ba96fce63629fa39092a58486056afb1cfde077a14b75f"
+      "sha256": "7543296d3b78c26213dbba151a6ebf68034693e1b0b75a0bec9328112958987f"
     },
     "docs/spacing.doc.mjs": {
       "source_path": "packages/cli/assets/docs/spacing.doc.mjs",
@@ -560,7 +560,7 @@
     },
     "docs/tree/tokens-radius.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/tokens-radius.doc.mjs",
-      "sha256": "57250532b6259e1493bad4bb5488eb2aa353ff88805f159bfe3a01a7714dc3d3"
+      "sha256": "6bb4c06609ae5855984fca9e675bb5c8849d27f96c05496f6f13f5e1b7e08187"
     },
     "docs/tree/tokens-radius.doc.zh.mjs": {
       "source_path": "packages/cli/assets/docs/tree/tokens-radius.doc.zh.mjs",
@@ -632,7 +632,7 @@
     },
     "docs/tree/tokens.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/tokens.doc.mjs",
-      "sha256": "b0bb5c4a7bba0c8b19e95272a6741685f28cbfb6a3739a2eb8602f5f321e34f3"
+      "sha256": "69bf629b4b8e51cd9e9652f4d8596ae1d83d88683a84150f3d50f0e7ac631b79"
     },
     "docs/tree/troubleshooting.doc.mjs": {
       "source_path": "packages/cli/assets/docs/tree/troubleshooting.doc.mjs",

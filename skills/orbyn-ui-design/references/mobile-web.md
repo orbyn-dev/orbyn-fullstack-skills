@@ -12,11 +12,17 @@ Scope `touch-action` to the gesture's axis only when needed; keep pinch zoom and
 native scrolling available. Never disable root zoom, selection, link menus or
 callouts merely to feel native. Content should remain selectable; decorative
 controls may use local selection rules when that does not hide information.
+Scope `-webkit-tap-highlight-color: transparent` to controls that supply their own
+`:active` feedback rather than setting it globally on `html`, which inherits and
+silences tap feedback on plain links and buttons without custom press states.
 
 Choose viewport strategy from the task: `100svh` reserves a stable small viewport;
 `100dvh` follows browser chrome but may resize during scroll. Neither promises
-keyboard clearance. Use safe-area env insets with fallbacks, scrollable content
-and tested keyboard/visualViewport behavior before fixed bottom actions. Keep
+keyboard clearance. Use safe-area env insets with fallbacks without double-counting
+them against a bar's own height (size the inner row, or use `box-sizing: border-box`
+with `height: calc(<bar-height> + env(safe-area-inset-bottom, 0px))` and matching
+bottom scroll padding), scrollable content and tested keyboard/visualViewport
+behavior before fixed bottom actions. Keep
 focused input and submit reachable in portrait/landscape and browser chrome changes.
 Hide floating mobile bottom action bars (marking them `inert` while hidden)
 whenever the hero CTA or footer CTA is already visible in the viewport so identical

@@ -11,12 +11,25 @@ match the supported binary. A bundler success does not prove worklet execution.
 
 - Press: native Pressable controls admission; feedback can begin on press-in,
   return on release/cancel; onPress commits once. Keyboard/AT must reach the same action.
+  Keep the control's layout styles (`flex`, margins, touch bounds) on the animated
+  Pressable (`Animated.createAnimatedComponent(Pressable)`) rather than moving them
+  to an inner wrapper view. Reserve `hitSlop` for small visual targets under 44pt
+  (such as bare icons) so full-size buttons do not steal neighboring taps, and use
+  `pressRetentionOffset` for minor finger drift. In Reanimated 4 CSS transitions,
+  `transitionTimingFunction` only accepts predefined keywords as strings (`'ease'`,
+  `'ease-out'`, `'linear'`); passing a `'cubic-bezier(...)'` string throws
+  `Invalid predefined timing function` on render, so use `cubicBezier(...)` from
+  `react-native-reanimated` for custom curves. Under `useReducedMotion()`, switch
+  scale feedback to a non-spatial opacity dim rather than removing feedback.
 - Sheet: measure available height/insets and content, define admissible snap points;
   gesture begins from current translated position, updates shared UI value, ends
   from position+release velocity, commits one snap; cancelled/unmounted owner cannot commit.
 - Swipe row: arbitrate horizontal drag against vertical scroll and pointer ownership;
-  reveal an accessible action and require a cancellable destructive commit. Removal
-  layout and stale row ID are separate from per-frame translation.
+  reveal an accessible action and require a cancellable destructive commit. For rows
+  that dismiss in either direction, commit only toward the currently displaced side
+  (`sign(offset)`) and let a fast flick back toward rest cancel instead of
+  projecting past the opposite threshold. Removal layout and stale row ID are
+  separate from per-frame translation.
 - Collapsing header: scroll handler writes a shared UI value; derived styles interpolate
   bounded measurements. Avoid React setState every frame and scroll feedback loops.
 - List entrances: stable identity and first-appearance scope; do not replay all rows
