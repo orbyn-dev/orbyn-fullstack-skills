@@ -1818,6 +1818,13 @@
           "model": "gemini-4-neon (lead), gemini-helium (worker)",
           "effort": "medium",
           "date": "2026-12-28",
+          "scope": "Add visible pending-claim slot guidance (<!-- claim pending -->) in SKILL.md when a brief omits the real value proposition (ideas only, zero upstream prose imported)."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead), gemini-helium (worker)",
+          "effort": "medium",
+          "date": "2026-12-28",
           "scope": "Add concise two-period metric comparison guidance (common groups, denominator check when counts and rates diverge, single rounding from raw totals) in SKILL.md, inspired by Leonxlnx/taste-skill 033b4aa6 (MIT, ideas only, zero upstream prose copied)."
         }
       ]
@@ -3775,6 +3782,24 @@
           "license": "MIT",
           "observed": "2026-12-28",
           "relationship": "reviewed-inspiration; independently authored structured visual-reference discovery, curation filtering, and safe pasted/clipboard reference image handling in our own words; zero upstream prose, scripts, or viewer assets imported"
+        },
+        {
+          "credit": "Prathamesh Agrawal (prathameshagrawal/design-anti-slop)",
+          "source": "https://github.com/prathameshagrawal/design-anti-slop",
+          "revision": "5937afd3cd2fd271d0655bf166c1e115dc817f4c",
+          "license": "Not stated",
+          "observed": "2026-12-28",
+          "watch": true,
+          "relationship": "reviewed-inspiration; ideas only (no LICENSE file on disk); independently written pre-flag slop gate, anti-cosmetic polish, and pending-claim guidance; zero upstream text or code imported"
+        },
+        {
+          "credit": "Leo Stehlik (LeoStehlik/no-slop-ui)",
+          "source": "https://github.com/LeoStehlik/no-slop-ui",
+          "revision": "50a6a729f009597b3d1b992af475c455bec777ba",
+          "license": "MIT",
+          "observed": "2026-12-28",
+          "watch": true,
+          "relationship": "reviewed-inspiration; ideas only; independently written neutral starting-state before/after parity guidance; zero upstream text or code imported"
         }
       ],
       "authoring": [
@@ -4161,6 +4186,13 @@
           "effort": "high (lead), medium (worker)",
           "date": "2026-12-28",
           "scope": "Advance verified extract-taste snapshot pin to ibelick/skills 301548b6 (byte-identical) and adapt structured visual-reference discovery, curation filtering, and safe pasted/clipboard image handling into references/taste-canvas.md and references/design-intake.md (ideas only, zero upstream prose or scripts imported)."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead), gemini-helium (worker)",
+          "effort": "medium",
+          "date": "2026-12-28",
+          "scope": "Independently adapt pre-flag slop gate in references/visual-review.md, data-depth iterative polish and neutral starting-state before/after parity in references/redesign-contract.md, and visible pending-claim slot in references/design-intake.md (ideas only, zero upstream text imported); register watched pins for prathameshagrawal/design-anti-slop and LeoStehlik/no-slop-ui."
         },
         {
           "tool": "Antigravity (Gemini)",
@@ -6031,15 +6063,15 @@
           "changes": "Orbyn-owned conditional guidance and synthetic examples; no upstream active skill collection, host, cloud helper or evaluation runner imported."
         },
         {
-          "source": "https://github.com/emilkowalski/skills/tree/5206a950b715e0cabe7043ea0b2304332b91494e",
-          "revision": "5206a950b715e0cabe7043ea0b2304332b91494e",
+          "source": "https://github.com/emilkowalski/skills/tree/3ee2f065beba5b627beba0217d79d17b9c2a8423",
+          "revision": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
           "copyright": "Copyright (c) 2026 Emil Kowalski",
           "license": "MIT",
           "local_path": "skills/tdd/references/mobile-verification.md",
           "license_file": "skills/tdd/references/emil-LICENSE.txt",
           "license_sha256": "4ff5bdb7887ec1435c9cab0e8d1a7caee704d894d65c2a008ccc68b1cc2f260b",
           "relationship": "selected-method-adaptation",
-          "changes": "Orbyn-owned conditional guidance and synthetic examples; no upstream active skill collection, host, cloud helper or evaluation runner imported."
+          "changes": "Orbyn-owned conditional guidance and synthetic examples; reviewed at 3ee2f065 (2026-12-28), no new upstream text or code imported."
         },
         {
           "relationship": "adapted",
@@ -7287,26 +7319,26 @@
           "changes": "Orbyn-owned conditional guidance and synthetic examples; no upstream active skill collection, host, cloud helper or evaluation runner imported."
         },
         {
-          "source": "https://github.com/emilkowalski/skills/tree/5206a950b715e0cabe7043ea0b2304332b91494e",
-          "revision": "5206a950b715e0cabe7043ea0b2304332b91494e",
+          "source": "https://github.com/emilkowalski/skills/tree/3ee2f065beba5b627beba0217d79d17b9c2a8423",
+          "revision": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
           "copyright": "Copyright (c) 2026 Emil Kowalski",
           "license": "MIT",
           "local_path": "skills/language-best-practices/references/swift.md",
           "license_file": "skills/language-best-practices/references/mobile/emil-LICENSE.txt",
           "license_sha256": "4ff5bdb7887ec1435c9cab0e8d1a7caee704d894d65c2a008ccc68b1cc2f260b",
           "relationship": "selected-method-adaptation",
-          "changes": "Orbyn-owned conditional guidance and synthetic examples; no upstream active skill collection, host, cloud helper or evaluation runner imported."
+          "changes": "Orbyn-owned conditional guidance and synthetic examples; reviewed at 3ee2f065 (2026-12-28), no new upstream text or code imported."
         },
         {
-          "source": "https://github.com/emilkowalski/skills/tree/5206a950b715e0cabe7043ea0b2304332b91494e",
-          "revision": "5206a950b715e0cabe7043ea0b2304332b91494e",
+          "source": "https://github.com/emilkowalski/skills/tree/3ee2f065beba5b627beba0217d79d17b9c2a8423",
+          "revision": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
           "copyright": "Copyright (c) 2026 Emil Kowalski",
           "license": "MIT",
           "local_path": "skills/language-best-practices/references/mobile/expo-runtime.md",
           "license_file": "skills/language-best-practices/references/mobile/emil-LICENSE.txt",
           "license_sha256": "4ff5bdb7887ec1435c9cab0e8d1a7caee704d894d65c2a008ccc68b1cc2f260b",
           "relationship": "selected-method-adaptation",
-          "changes": "Orbyn-owned conditional guidance and synthetic examples; no upstream active skill collection, host, cloud helper or evaluation runner imported."
+          "changes": "Orbyn-owned conditional guidance and synthetic examples; reviewed at 3ee2f065 (2026-12-28), no new upstream text or code imported."
         },
         {
           "relationship": "adapted",

@@ -159,6 +159,11 @@ three-finding limit does not truncate.
 4. **Vet.** Re-open every cited line and try to falsify it. Delete a candidate
    when it mismatches the code, the rule does not govern it, a deliberate reason
    exists, several corrections fit or another finding shares its root cause.
+   - **Pre-flag slop gate:** before reporting visual or layout choices as generic
+     template slop, check whether they are execution-sensitive—backed by real
+     brand identity or genuine domain structure—and drop supported matches. Keep
+     unconditional content fakes: hollow slogans, padded filler verbs, unsourced
+     claims or numbers, and missing loading, empty, or error states.
 5. **Report.** Top three at most, ordered by confidence, user impact, reach and
    cost: a table of problem, evidence, one proposed change, scope, confidence.
    Then one "improve first" pick, or "No supported findings were found." Ask
