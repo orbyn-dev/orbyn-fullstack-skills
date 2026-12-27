@@ -22,7 +22,7 @@ still owns the product decisions; this skill owns how they are built in Astryx.
 2. **Find the project's CLI.** Use the project's installed invocation: its package
    script (`pnpm astryx`, `npm run astryx --`) or local binary. That version's
    answers match the installed components. With no installed CLI, read the
-   [bundled docs](references/upstream/astryx-docs/docs/README.md) (CLI 0.7.28) and say
+   [bundled docs](references/upstream/astryx-docs/docs/README.md) (CLI 0.7.36) and say
    which version they describe; do not fetch a different CLI just to look something up.
 
 ## Build a page
@@ -91,8 +91,8 @@ component overrides flash on hydration.
 
 ## Source and updates
 
-The agent docs of [meta/astryx](https://github.com/meta/astryx/tree/c657c3c67b5361fa3ab3b28b1fbdf794c6911fc6/packages/cli/assets/docs)
-are bundled unmodified at `c657c3c6` (CLI 0.7.28), MIT, with the license and a
+The agent docs of [meta/astryx](https://github.com/meta/astryx/tree/6a81eef5d186cb73506b4210db29448b7eade9a7/packages/cli/assets/docs)
+are bundled unmodified at `6a81eef5` (CLI 0.7.36), MIT, with the license and a
 `snapshot.json` of file hashes. They are `.mjs` modules the CLI prints; read their
 `prose`, `list` and `code` entries, and prefer the project's installed CLI whenever
 they differ. Never edit or re-download them by hand: `scripts/upstream_watch.py`
