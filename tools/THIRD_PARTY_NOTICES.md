@@ -123,7 +123,7 @@ maintains the adaptation.
 
 Selected scripts, the template and guidance in `stack-diagram` adapt
 [stack-diagram](https://github.com/caru-ini/stack-diagram) by caru-ini, MIT, at commit
-`75dbd3e3c6fe28844322e6064d3a947b870a6c61`. The
+`26a1b747afa04571d7a58e15d769a09b90cf92b3`. The
 [source record](../skills/stack-diagram/references/upstream/stack-diagram/SOURCE.md) lists
 what was kept and changed, and the [MIT notice](../skills/stack-diagram/LICENSE) travels
 with the skill. No fonts or brand logos are included. Logos fetched for a job remain the

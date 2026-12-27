@@ -49,4 +49,4 @@ Use during an explicitly requested local source audit ([audit protocol](../proto
 
 ## Source
 
-Adapted from Claude-BugHunter by elementalsouls (https://github.com/elementalsouls/Claude-BugHunter at 9ba66b1b3a7d84c501202a527cdc22b2051c5711; code MIT, content CC BY 4.0), rewritten for read-only source review (licence: [claude-bughunter-LICENSE.txt](claude-bughunter-LICENSE.txt)), with redirect credential stripping, headless subresources, binary IP/DNS pinning, Win32/UNC paths, and atomic file creation permissions reviewed for ideas from [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) (MIT).
+Adapted from Claude-BugHunter by elementalsouls (https://github.com/elementalsouls/Claude-BugHunter at 7d56ca5f3705778be9751685df0989f521fdacde; code MIT, content CC BY 4.0), rewritten for read-only source review (licence: [claude-bughunter-LICENSE.txt](claude-bughunter-LICENSE.txt)), with redirect credential stripping, headless subresources, binary IP/DNS pinning, Win32/UNC paths, and atomic file creation permissions reviewed for ideas from [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) (MIT).

@@ -6540,7 +6540,7 @@
       "license": "MIT",
       "source": "https://github.com/cloudflare/security-audit-skill/tree/ff8913ca900023b4b50b7d0db54fb9c321d7d29f/skills/security-audit",
       "revision": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f",
-      "changes": "Orbyn-owned audit workflow, protocol and threat-boundary guide. Only the licensed record schema, validators, safe-open helper and synthetic fixtures are retained as support files from the Cloudflare source. Threat-model mode adapts selected MIT Grim Prompter material: the read-only operating boundary, evidence guide, architecture and method selection, challenger, change reviewer, artifact contract, tool and shared-credential boundaries, twelve architecture checks, and the privacy review scope with condensed GDPR and CCPA/CPRA profiles, condensed into references/threat-model with per-file original and maintained hashes under references/upstream/grim-prompter. The 36 deep chains, the six privacy deep stages, the other-regimes screening profile, the data-inventory companion, 24 other quick prompts, 29 method prompts and all install or host-specific steps are excluded. Original additions: the threat-model checker and its privacy-object checks, the profile-loading rule, the threat-to-ledger converter, the join with the boundary guide, status words, run-folder and no-publication rules, the threat model, audit, remediation and verification workflow, and the verification protocol section. Refreshed bundled Cloudflare validators to b76cf16b (validate-findings.cjs verbatim; validate-coverage-ledger.cjs with --skill-opt-in gate and self-contained test fixture); added 8 clean-room vuln-classes guides (cryptography, availability-and-resources, data-isolation-and-lifecycle, desktop-mobile-ipc, ai-and-llm, cloud-and-deployment, supply-chain-and-release, protocols-and-messaging) and enriched existing vuln-classes, platforms.md, threat-model/architectures, protocol.md and evidence-and-variants.md (reviewed for ideas only, MIT, observed 2026-12-11). Refreshed bundled Cloudflare validators to ff8913ca (adding safe-open.cjs and safe-open.test.cjs, updating validate-findings.cjs and validate-coverage-ledger.cjs while preserving the --skill opt-in adaptation) and adapted 4 clean-room methodology additions in vuln-classes/state-and-logic.md (domain-format gating validators) and protocol.md (deployed controls as individual ledger units, runtime-specific sandbox size limits, coverage gaps and upfront no-sandbox warning; reviewed for ideas only, MIT, observed 2026-12-18).",
+      "changes": "Orbyn-owned audit workflow, protocol and threat-boundary guide. Only the licensed record schema, validators, safe-open helper and synthetic fixtures are retained as support files from the Cloudflare source. Threat-model mode adapts selected MIT Grim Prompter material: the read-only operating boundary, evidence guide, architecture and method selection, challenger, change reviewer, artifact contract, tool and shared-credential boundaries, twelve architecture checks, and the privacy review scope with condensed GDPR and CCPA/CPRA profiles, condensed into references/threat-model with per-file original and maintained hashes under references/upstream/grim-prompter. The 36 deep chains, the six privacy deep stages, the other-regimes screening profile, the data-inventory companion, 24 other quick prompts, 29 method prompts and all install or host-specific steps are excluded. Original additions: the threat-model checker and its privacy-object checks, the profile-loading rule, the threat-to-ledger converter, the join with the boundary guide, status words, run-folder and no-publication rules, the threat model, audit, remediation and verification workflow, and the verification protocol section. Refreshed bundled Cloudflare validators to b76cf16b (validate-findings.cjs verbatim; validate-coverage-ledger.cjs with --skill-opt-in gate and self-contained test fixture); added 8 clean-room vuln-classes guides (cryptography, availability-and-resources, data-isolation-and-lifecycle, desktop-mobile-ipc, ai-and-llm, cloud-and-deployment, supply-chain-and-release, protocols-and-messaging) and enriched existing vuln-classes, platforms.md, threat-model/architectures, protocol.md and evidence-and-variants.md (reviewed for ideas only, MIT, observed 2026-12-11). Refreshed bundled Cloudflare validators to ff8913ca (adding safe-open.cjs and safe-open.test.cjs, updating validate-findings.cjs and validate-coverage-ledger.cjs while preserving the --skill opt-in adaptation) and adapted 4 clean-room methodology additions in vuln-classes/state-and-logic.md (domain-format gating validators) and protocol.md (deployed controls as individual ledger units, runtime-specific sandbox size limits, coverage gaps and upfront no-sandbox warning; reviewed for ideas only, MIT, observed 2026-12-18). Reviewed Claude-BugHunter at 7d56ca5f (MIT / CC BY 4.0, observed 2026-12-28) and added clean-room read-only audit checks in cryptography.md (ECB splicing, static IV/client keys, GCM nonce-reuse tag forgery, unauthenticated CBC oracle, length-extension H(secret || data) MACs), access-control.md (trusted-proxy identity, rewrite, and client-IP header bypasses), client-side.md (back-office/log blind XSS paths, CSP-blocked Referrer-Policy leakage, dangling unclosed-tag filter bypasses), and vuln-classes.md.",
       "incorporated_material": [
         {
           "source": "https://github.com/jmanico/grim-prompter/tree/2a94457c7bc63ffbc4a44ea50ae645ab8cee26bf",
@@ -6569,8 +6569,8 @@
           "credit": "Sachin Sharma (elementalsouls), Claude-BugHunter; Orbyn adaptations by Anh Dang and contributors",
           "copyright": "Copyright (c) 2026 Sachin Sharma",
           "license": "CC-BY-4.0",
-          "source": "https://github.com/elementalsouls/Claude-BugHunter/tree/9ba66b1b3a7d84c501202a527cdc22b2051c5711",
-          "revision": "9ba66b1b3a7d84c501202a527cdc22b2051c5711",
+          "source": "https://github.com/elementalsouls/Claude-BugHunter/tree/7d56ca5f3705778be9751685df0989f521fdacde",
+          "revision": "7d56ca5f3705778be9751685df0989f521fdacde",
           "local_path": "skills/orbyn-security-audit/references/vuln-classes/access-control.md",
           "license_file": "skills/orbyn-security-audit/references/vuln-classes/claude-bughunter-LICENSE.txt",
           "license_sha256": "093b6fe272cc4e6dac6bc04f92a422fb0734f1aac35eae905146ce421cb018c2",
@@ -6585,8 +6585,8 @@
           "credit": "Sachin Sharma (elementalsouls), Claude-BugHunter; Orbyn adaptations by Anh Dang and contributors",
           "copyright": "Copyright (c) 2026 Sachin Sharma",
           "license": "CC-BY-4.0",
-          "source": "https://github.com/elementalsouls/Claude-BugHunter/tree/9ba66b1b3a7d84c501202a527cdc22b2051c5711",
-          "revision": "9ba66b1b3a7d84c501202a527cdc22b2051c5711",
+          "source": "https://github.com/elementalsouls/Claude-BugHunter/tree/7d56ca5f3705778be9751685df0989f521fdacde",
+          "revision": "7d56ca5f3705778be9751685df0989f521fdacde",
           "local_path": "skills/orbyn-security-audit/references/vuln-classes/accounts-sessions.md",
           "license_file": "skills/orbyn-security-audit/references/vuln-classes/claude-bughunter-LICENSE.txt",
           "license_sha256": "093b6fe272cc4e6dac6bc04f92a422fb0734f1aac35eae905146ce421cb018c2",
@@ -6601,8 +6601,8 @@
           "credit": "Sachin Sharma (elementalsouls), Claude-BugHunter; Orbyn adaptations by Anh Dang and contributors",
           "copyright": "Copyright (c) 2026 Sachin Sharma",
           "license": "CC-BY-4.0",
-          "source": "https://github.com/elementalsouls/Claude-BugHunter/tree/9ba66b1b3a7d84c501202a527cdc22b2051c5711",
-          "revision": "9ba66b1b3a7d84c501202a527cdc22b2051c5711",
+          "source": "https://github.com/elementalsouls/Claude-BugHunter/tree/7d56ca5f3705778be9751685df0989f521fdacde",
+          "revision": "7d56ca5f3705778be9751685df0989f521fdacde",
           "local_path": "skills/orbyn-security-audit/references/vuln-classes/client-side.md",
           "license_file": "skills/orbyn-security-audit/references/vuln-classes/claude-bughunter-LICENSE.txt",
           "license_sha256": "093b6fe272cc4e6dac6bc04f92a422fb0734f1aac35eae905146ce421cb018c2",
@@ -6617,8 +6617,8 @@
           "credit": "Sachin Sharma (elementalsouls), Claude-BugHunter; Orbyn adaptations by Anh Dang and contributors",
           "copyright": "Copyright (c) 2026 Sachin Sharma",
           "license": "CC-BY-4.0",
-          "source": "https://github.com/elementalsouls/Claude-BugHunter/tree/9ba66b1b3a7d84c501202a527cdc22b2051c5711",
-          "revision": "9ba66b1b3a7d84c501202a527cdc22b2051c5711",
+          "source": "https://github.com/elementalsouls/Claude-BugHunter/tree/7d56ca5f3705778be9751685df0989f521fdacde",
+          "revision": "7d56ca5f3705778be9751685df0989f521fdacde",
           "local_path": "skills/orbyn-security-audit/references/vuln-classes/injection.md",
           "license_file": "skills/orbyn-security-audit/references/vuln-classes/claude-bughunter-LICENSE.txt",
           "license_sha256": "093b6fe272cc4e6dac6bc04f92a422fb0734f1aac35eae905146ce421cb018c2",
@@ -6633,8 +6633,8 @@
           "credit": "Sachin Sharma (elementalsouls), Claude-BugHunter; Orbyn adaptations by Anh Dang and contributors",
           "copyright": "Copyright (c) 2026 Sachin Sharma",
           "license": "CC-BY-4.0",
-          "source": "https://github.com/elementalsouls/Claude-BugHunter/tree/9ba66b1b3a7d84c501202a527cdc22b2051c5711",
-          "revision": "9ba66b1b3a7d84c501202a527cdc22b2051c5711",
+          "source": "https://github.com/elementalsouls/Claude-BugHunter/tree/7d56ca5f3705778be9751685df0989f521fdacde",
+          "revision": "7d56ca5f3705778be9751685df0989f521fdacde",
           "local_path": "skills/orbyn-security-audit/references/vuln-classes/platforms.md",
           "license_file": "skills/orbyn-security-audit/references/vuln-classes/claude-bughunter-LICENSE.txt",
           "license_sha256": "093b6fe272cc4e6dac6bc04f92a422fb0734f1aac35eae905146ce421cb018c2",
@@ -6649,8 +6649,8 @@
           "credit": "Sachin Sharma (elementalsouls), Claude-BugHunter; Orbyn adaptations by Anh Dang and contributors",
           "copyright": "Copyright (c) 2026 Sachin Sharma",
           "license": "CC-BY-4.0",
-          "source": "https://github.com/elementalsouls/Claude-BugHunter/tree/9ba66b1b3a7d84c501202a527cdc22b2051c5711",
-          "revision": "9ba66b1b3a7d84c501202a527cdc22b2051c5711",
+          "source": "https://github.com/elementalsouls/Claude-BugHunter/tree/7d56ca5f3705778be9751685df0989f521fdacde",
+          "revision": "7d56ca5f3705778be9751685df0989f521fdacde",
           "local_path": "skills/orbyn-security-audit/references/vuln-classes/request-trust.md",
           "license_file": "skills/orbyn-security-audit/references/vuln-classes/claude-bughunter-LICENSE.txt",
           "license_sha256": "093b6fe272cc4e6dac6bc04f92a422fb0734f1aac35eae905146ce421cb018c2",
@@ -6665,8 +6665,8 @@
           "credit": "Sachin Sharma (elementalsouls), Claude-BugHunter; Orbyn adaptations by Anh Dang and contributors",
           "copyright": "Copyright (c) 2026 Sachin Sharma",
           "license": "CC-BY-4.0",
-          "source": "https://github.com/elementalsouls/Claude-BugHunter/tree/9ba66b1b3a7d84c501202a527cdc22b2051c5711",
-          "revision": "9ba66b1b3a7d84c501202a527cdc22b2051c5711",
+          "source": "https://github.com/elementalsouls/Claude-BugHunter/tree/7d56ca5f3705778be9751685df0989f521fdacde",
+          "revision": "7d56ca5f3705778be9751685df0989f521fdacde",
           "local_path": "skills/orbyn-security-audit/references/vuln-classes/server-fetch-and-files.md",
           "license_file": "skills/orbyn-security-audit/references/vuln-classes/claude-bughunter-LICENSE.txt",
           "license_sha256": "093b6fe272cc4e6dac6bc04f92a422fb0734f1aac35eae905146ce421cb018c2",
@@ -6681,8 +6681,8 @@
           "credit": "Sachin Sharma (elementalsouls), Claude-BugHunter; Orbyn adaptations by Anh Dang and contributors",
           "copyright": "Copyright (c) 2026 Sachin Sharma",
           "license": "CC-BY-4.0",
-          "source": "https://github.com/elementalsouls/Claude-BugHunter/tree/9ba66b1b3a7d84c501202a527cdc22b2051c5711",
-          "revision": "9ba66b1b3a7d84c501202a527cdc22b2051c5711",
+          "source": "https://github.com/elementalsouls/Claude-BugHunter/tree/7d56ca5f3705778be9751685df0989f521fdacde",
+          "revision": "7d56ca5f3705778be9751685df0989f521fdacde",
           "local_path": "skills/orbyn-security-audit/references/vuln-classes/state-and-logic.md",
           "license_file": "skills/orbyn-security-audit/references/vuln-classes/claude-bughunter-LICENSE.txt",
           "license_sha256": "093b6fe272cc4e6dac6bc04f92a422fb0734f1aac35eae905146ce421cb018c2",
@@ -6713,8 +6713,8 @@
           "credit": "Sachin Sharma (elementalsouls), Claude-BugHunter; Orbyn adaptations by Anh Dang and contributors",
           "copyright": "Copyright (c) 2026 Sachin Sharma",
           "license": "CC-BY-4.0",
-          "source": "https://github.com/elementalsouls/Claude-BugHunter/tree/9ba66b1b3a7d84c501202a527cdc22b2051c5711",
-          "revision": "9ba66b1b3a7d84c501202a527cdc22b2051c5711",
+          "source": "https://github.com/elementalsouls/Claude-BugHunter/tree/7d56ca5f3705778be9751685df0989f521fdacde",
+          "revision": "7d56ca5f3705778be9751685df0989f521fdacde",
           "local_path": "skills/orbyn-security-audit/references/vuln-classes.md",
           "license_file": "skills/orbyn-security-audit/references/vuln-classes/claude-bughunter-LICENSE.txt",
           "license_sha256": "093b6fe272cc4e6dac6bc04f92a422fb0734f1aac35eae905146ce421cb018c2",
@@ -6904,6 +6904,26 @@
           "effort": "high",
           "date": "2026-12-18",
           "scope": "Refresh Cloudflare audit-record validators to ff8913ca (adding safe-open.cjs and safe-open.test.cjs, preserving --skill opt-in adaptation) and adapt 4 methodology rules in state-and-logic.md and protocol.md."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon",
+          "effort": "high",
+          "date": "2026-12-28",
+          "scope": "Advance Claude-BugHunter pin to 7d56ca5f and adapt clean-room audit checks in cryptography.md (ECB splicing, static IV/client keys, GCM nonce-reuse tag forgery, unauthenticated CBC oracle, length-extension H(secret || data) MACs), access-control.md (trusted-proxy identity, rewrite, and client-IP header bypasses), client-side.md (back-office/log blind XSS paths, CSP-blocked Referrer-Policy leakage, dangling unclosed-tag filter bypasses), and vuln-classes.md."
+        }
+      ],
+      "reviewed_sources": [
+        {
+          "credit": "Sachin Sharma (elementalsouls), Claude-BugHunter",
+          "source": "https://github.com/elementalsouls/Claude-BugHunter/tree/7d56ca5f3705778be9751685df0989f521fdacde",
+          "revision": "7d56ca5f3705778be9751685df0989f521fdacde",
+          "license": "CC-BY-4.0",
+          "license_parts": {
+            "code": "MIT",
+            "content": "CC-BY-4.0"
+          },
+          "relationship": "reviewed-inspiration (observed 2026-12-28); independently authored clean-room source-audit checks from hunt-crypto, hunt-auth-bypass, hunt-host-header, and hunt-xss in cryptography.md, access-control.md, and client-side.md with zero prose or exploit payloads copied"
         }
       ]
     },
@@ -7970,65 +7990,32 @@
       "credit": "caru-ini (stack-diagram); Orbyn adaptations by Anh Dang and contributors",
       "copyright": "Copyright (c) 2026 caru-ini",
       "license": "MIT",
-      "source": "https://github.com/caru-ini/stack-diagram/tree/75dbd3e3c6fe28844322e6064d3a947b870a6c61/skills/stack-diagram",
-      "revision": "75dbd3e3c6fe28844322e6064d3a947b870a6c61",
-      "changes": "Selected MIT skill files adapted with per-file original and maintained hashes under references/upstream/stack-diagram; bundled Geist and JetBrains Mono fonts, repository images, README, release workflow, the template's credit link, install advice and host-specific delivery removed. Fonts replaced by system stacks. Nothing branded ships: fetch_icons.py is offline unless authorised, refuses folders Git would commit, enforces https, public-address, redirect, size and time limits, pins its icon sources and falls back to neutral pictograms; a new sanitiser allowlists SVG at fetch and again at build. render_png.py drives an existing Chrome and installs nothing. build.py pairs dark logos in group labels automatically. Eight original pictograms added; entrypoint rewritten to the Orbyn authoring standard, with statecharts routed to architect.",
+      "source": "https://github.com/caru-ini/stack-diagram/tree/26a1b747afa04571d7a58e15d769a09b90cf92b3/skills/stack-diagram",
+      "revision": "26a1b747afa04571d7a58e15d769a09b90cf92b3",
+      "changes": "Selected MIT skill files adapted with per-file original and maintained hashes under references/upstream/stack-diagram; bundled Geist and JetBrains Mono fonts, repository images, README, release workflow, the template's credit link, share.py/gallery publishing, 12px tile radius, Tencent/Alibaba Cloud fetchers, install advice, host-specific delivery, Google Fonts extFonts, and app.diagrams.net automation excluded. Fonts replaced by system stacks. Nothing branded ships: fetch_icons.py is offline unless authorised, refuses folders Git would commit, enforces https, public-address, redirect, size and time limits, pins its icon sources (including GCP, Azure, and pinned kubernetes/community icons) and falls back to neutral pictograms; a new sanitiser allowlists SVG at fetch and again at build. render_png.py drives an existing Chrome via a stdlib DevTools pipe with sandbox on and installs nothing; to_drawio.py shares that DevTools pipe, repo_guard, network guard, and atomic writes, preserves python -I path setup, uses system fonts without extFonts, and HTML-escapes edge labels. build.py pairs dark logos in group labels automatically. Eight original pictograms added; entrypoint rewritten to the Orbyn authoring standard, with codebase discovery from manifests/config and statecharts routed to architect.",
       "incorporated_material": [
         {
-          "source": "https://github.com/caru-ini/stack-diagram/tree/75dbd3e3c6fe28844322e6064d3a947b870a6c61/skills/stack-diagram",
-          "revision": "75dbd3e3c6fe28844322e6064d3a947b870a6c61",
+          "source": "https://github.com/caru-ini/stack-diagram/tree/26a1b747afa04571d7a58e15d769a09b90cf92b3/skills/stack-diagram",
+          "revision": "26a1b747afa04571d7a58e15d769a09b90cf92b3",
           "license": "MIT",
           "local_path": "skills/stack-diagram/references/upstream/stack-diagram/SOURCE.md",
           "license_file": "skills/stack-diagram/references/upstream/stack-diagram/LICENSE",
           "relationship": "selected-maintained-adaptation",
           "copyright": "Copyright (c) 2026 caru-ini",
-          "license_sha256": "7b153fc3f5f1ccce2b9ac98a35301c666c025db85d6c44565e13304774d144a9"
-        },
-        {
-          "source": "https://github.com/caru-ini/stack-diagram/tree/1ed53e3e9525364ae5d82e0430f2bb3f7ef4c838/skills/stack-diagram",
-          "revision": "1ed53e3e9525364ae5d82e0430f2bb3f7ef4c838",
-          "license": "MIT",
-          "local_path": "skills/stack-diagram/references/upstream/stack-diagram/SOURCE.md",
-          "license_file": "skills/stack-diagram/references/upstream/stack-diagram/LICENSE",
-          "relationship": "adapted-selected-changes",
-          "copyright": "Copyright (c) 2026 caru-ini",
           "license_sha256": "7b153fc3f5f1ccce2b9ac98a35301c666c025db85d6c44565e13304774d144a9",
-          "changes": "Google Cloud and Azure icon support: gcp/ and azure/ spec forms with product and name tables, group gcp and group azure template styles, and vendor drawing rules, rewritten into this skill's package class, limits, fallback and manifest rules. Gallery sharing (share.py and the publish step) not adopted."
+          "changes": "Pin refreshed on 2026-12-28 from 75dbd3e3 (incorporating earlier GCP/Azure 1ed53e3, Kubernetes 9175bde, built-HTML/CNCF/Databricks 1b37594, and 16px multi-edge geometry 9d785ce2 adaptations) to 26a1b747afa04571d7a58e15d769a09b90cf92b3 (v0.12.0), adding editable .drawio export via scripts/to_drawio.py (adapted to render_png.py's offline DevTools Chrome pipe with python -I path setup, repo_guard, system fonts, and no extFonts), codebase manifest/config discovery, and local draw.io check guidance."
         },
         {
-          "source": "https://github.com/caru-ini/stack-diagram/tree/9175bde8449cc8f5390d6eb72ecc2e1f5bfe21f3/skills/stack-diagram",
-          "revision": "9175bde8449cc8f5390d6eb72ecc2e1f5bfe21f3",
+          "source": "https://github.com/caru-ini/stack-diagram/blob/26a1b747afa04571d7a58e15d769a09b90cf92b3/skills/stack-diagram/scripts/to_drawio.py",
+          "revision": "26a1b747afa04571d7a58e15d769a09b90cf92b3",
           "license": "MIT",
-          "local_path": "skills/stack-diagram/references/upstream/stack-diagram/SOURCE.md",
-          "license_file": "skills/stack-diagram/references/upstream/stack-diagram/LICENSE",
-          "relationship": "adapted-selected-changes",
-          "copyright": "Copyright (c) 2026 caru-ini",
-          "license_sha256": "7b153fc3f5f1ccce2b9ac98a35301c666c025db85d6c44565e13304774d144a9",
-          "changes": "Kubernetes icon support: k8s/ spec form with the icon table and aliases and the kubernetes/community commit upstream pins, rewritten into this skill's package class, limits, fallback and manifest rules; reads, including redirects, are restricted to raw.githubusercontent.com, that pinned commit and table-derived icons/svg paths. Guidance in references/kubernetes.md and references/icons.md. Gallery sharing (share.py) and the 12px tile radius not adopted; k8s-* and kubernetes-* slug forms not adopted."
-        },
-        {
-          "local_path": "skills/stack-diagram/references/build-and-render.md",
-          "changes": "Never-read-a-built-file rule and the sed filter that cuts base64 data URIs adapted from SKILL.md, shortened. share.py and the gallery step not adopted. Not an advance of the 9175bde import pin.",
-          "relationship": "adapted",
           "credit": "caru-ini (stack-diagram); Orbyn adaptations by Anh Dang and contributors",
           "copyright": "Copyright (c) 2026 caru-ini",
-          "license": "MIT",
-          "source": "https://github.com/caru-ini/stack-diagram/blob/1b375941783ff0b1503b91afa079cdf59a966523/skills/stack-diagram/SKILL.md",
-          "revision": "1b375941783ff0b1503b91afa079cdf59a966523",
+          "local_path": "skills/stack-diagram/scripts/to_drawio.py",
           "license_file": "skills/stack-diagram/references/upstream/stack-diagram/LICENSE",
-          "license_sha256": "7b153fc3f5f1ccce2b9ac98a35301c666c025db85d6c44565e13304774d144a9"
-        },
-        {
-          "local_path": "skills/stack-diagram/references/icons.md",
-          "changes": "CNCF and Databricks icon-source notes (community catalog, marketing glyphs, full product name beside the icon) adapted from SKILL.md and recast as name=URL under this script's network gate; the name:databricks/ and name:cncf/ spec forms are not in this script. Not an advance of the 9175bde import pin.",
+          "license_sha256": "7b153fc3f5f1ccce2b9ac98a35301c666c025db85d6c44565e13304774d144a9",
           "relationship": "adapted",
-          "credit": "caru-ini (stack-diagram); Orbyn adaptations by Anh Dang and contributors",
-          "copyright": "Copyright (c) 2026 caru-ini",
-          "license": "MIT",
-          "source": "https://github.com/caru-ini/stack-diagram/blob/1b375941783ff0b1503b91afa079cdf59a966523/skills/stack-diagram/SKILL.md",
-          "revision": "1b375941783ff0b1503b91afa079cdf59a966523",
-          "license_file": "skills/stack-diagram/references/upstream/stack-diagram/LICENSE",
-          "license_sha256": "7b153fc3f5f1ccce2b9ac98a35301c666c025db85d6c44565e13304774d144a9"
+          "changes": "Adapted from upstream to_drawio.py (0f3f2b9 + 3cbb893): replaced Playwright launch with render_png.py's stdlib DevTools Chrome pipe (open_page), added repo_guard tracked-folder refusal and --allow-tracked, enforced zero remote network requests before atomic write, replaced Google Fonts extFonts with system font stacks, HTML-escaped edge labels, and preserved python -I / PYTHONSAFEPATH sys.path setup."
         }
       ],
       "authoring": [
@@ -8094,6 +8081,13 @@
           "effort": "high",
           "date": "2026-12-18",
           "scope": "Upstream review of caru-ini/stack-diagram@9d785ce2: added 16px multi-edge face spacing geometry rule and visual checklist item in Orbyn prose; skipped Tencent Cloud and Alibaba Cloud fetchers"
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead), gemini-helium (worker)",
+          "effort": "medium",
+          "date": "2026-12-28",
+          "scope": "Upstream refresh to caru-ini/stack-diagram@26a1b747 (v0.12.0): adapt editable .drawio export (scripts/to_drawio.py with python -I path setup, DevTools Chrome pipe, repo_guard, system fonts, and no extFonts), codebase discovery from manifests/config, local check guidance, and regression tests."
         }
       ],
       "reviewed_sources": [
@@ -8102,7 +8096,7 @@
           "source": "https://github.com/caru-ini/stack-diagram/tree/1ed53e3e9525364ae5d82e0430f2bb3f7ef4c838/skills/stack-diagram",
           "revision": "1ed53e3e9525364ae5d82e0430f2bb3f7ef4c838",
           "license": "MIT",
-          "relationship": "reviewed; public gallery share step not adopted (publishing option excluded); Google Cloud and Azure icon support adapted in Orbyn (see incorporated_material); not an advance of the pin; rechecked 2026-11-09: tile radius change and public gallery sharing (share.py) not adopted"
+          "relationship": "reviewed; public gallery share step not adopted (publishing option excluded); Google Cloud and Azure icon support adapted in Orbyn; rechecked 2026-11-09: tile radius change and public gallery sharing (share.py) not adopted"
         },
         {
           "credit": "caru-ini",
@@ -8116,7 +8110,14 @@
           "source": "https://github.com/caru-ini/stack-diagram/tree/9d785ce2e5b232cfcefceef73ecc6c7b715254b1/skills/stack-diagram",
           "revision": "9d785ce2e5b232cfcefceef73ecc6c7b715254b1",
           "license": "MIT",
-          "relationship": "reviewed 2026-12-18; 16px multi-edge face spacing geometry rule and visual checklist item restated in Orbyn prose (references/geometry.md, SKILL.md); Tencent Cloud and Alibaba Cloud icon fetchers not adopted; not an advance of the 75dbd3e import pin"
+          "relationship": "reviewed 2026-12-18; 16px multi-edge face spacing geometry rule and visual checklist item restated in Orbyn prose (references/geometry.md, SKILL.md); Tencent Cloud and Alibaba Cloud icon fetchers not adopted"
+        },
+        {
+          "credit": "caru-ini",
+          "source": "https://github.com/caru-ini/stack-diagram/tree/26a1b747afa04571d7a58e15d769a09b90cf92b3/skills/stack-diagram",
+          "revision": "26a1b747afa04571d7a58e15d769a09b90cf92b3",
+          "license": "MIT",
+          "relationship": "reviewed 2026-12-28; adapted editable .drawio export (to_drawio.py + python -I fix), codebase manifest/config discovery, and local draw.io check guidance; remote viewer script download and Google Fonts extFonts not adopted"
         }
       ]
     },
@@ -8347,10 +8348,10 @@
       "reviewed_sources": [
         {
           "credit": "Meta Platforms, Inc. (meta/astryx)",
-          "source": "https://github.com/meta/astryx/tree/c657c3c67b5361fa3ab3b28b1fbdf794c6911fc6/packages/cli/assets/docs",
-          "revision": "c657c3c67b5361fa3ab3b28b1fbdf794c6911fc6",
+          "source": "https://github.com/meta/astryx/tree/6a81eef5d186cb73506b4210db29448b7eade9a7/packages/cli/assets/docs",
+          "revision": "6a81eef5d186cb73506b4210db29448b7eade9a7",
           "license": "MIT",
-          "relationship": "bundled unmodified snapshot of @astryxdesign/cli 0.7.28 agent docs; see snapshot.json",
+          "relationship": "bundled unmodified snapshot of @astryxdesign/cli 0.7.36 agent docs (refreshed 2026-12-28); see snapshot.json",
           "copyright": "Copyright (c) 2026 Meta Platforms, Inc."
         }
       ],
@@ -8382,6 +8383,13 @@
           "effort": "high",
           "date": "2026-12-18",
           "scope": "Advanced the bundled Astryx agent docs snapshot to c657c3c6 (CLI 0.7.28), 65 changed docs"
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead), gemini-4-hydrogen (worker)",
+          "effort": "medium",
+          "date": "2026-12-28",
+          "scope": "Advanced the bundled Astryx agent docs snapshot to 6a81eef5 (CLI 0.7.36): 4 modified docs (motion, shape, tree/tokens-radius, tree/tokens)"
         }
       ]
     },
@@ -8396,8 +8404,8 @@
         {
           "credit": "Florian Höller (adfects), affectUI",
           "copyright": "Copyright (c) 2026 Florian Höller (adfects)",
-          "source": "https://github.com/flohoeller/affectui/tree/8c4be48e0aaf132051ade4f8ce462af958b7e5a6",
-          "revision": "8c4be48e0aaf132051ade4f8ce462af958b7e5a6",
+          "source": "https://github.com/flohoeller/affectui/tree/6c9f337169745e9b6cdc04b13d60ac1ca86f7076",
+          "revision": "6c9f337169745e9b6cdc04b13d60ac1ca86f7076",
           "license": "MIT",
           "relationship": "bundled unmodified snapshot of the free items; see snapshot.json"
         }
@@ -8416,6 +8424,13 @@
           "effort": "high",
           "date": "2026-12-18",
           "scope": "Refreshed the 12 modified component files in the bundled affectUI snapshot to 8c4be48e (filter-menu, message-actions, profile-menu, select, thinking-loader, tool-call-card in classic and -clean variants)"
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon (lead), gemini-helium (worker)",
+          "effort": "high (lead), medium (worker)",
+          "date": "2026-12-28",
+          "scope": "Advanced the bundled affectUI snapshot pin to 6c9f3371 (all 72 bundled files and MIT LICENSE verified byte-identical to 8c4be48e; upstream changes in date-picker and dialog in classic and -clean variants are outside the 72-file bundled subset)"
         }
       ]
     },
