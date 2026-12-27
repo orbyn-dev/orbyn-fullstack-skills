@@ -27,7 +27,8 @@ shared-layout needs. Choose from actual dependencies; no default replacement.
 For WAAPI retargeting, read current computed presentation before cancelling,
 then animate toward the current desired state. Apply final semantic state through
 the real component, not just `fill: forwards`. Version-specific APIs need actual
-browser checks. `transition: all` can animate unintended layout; explicit
+browser checks. `transition: all` (and `transition` shorthand that omits a property
+name, e.g. `transition: 400ms ease`) can animate unintended layout; explicit
 properties help reasoning but cannot prove performance by themselves.
 
 ## Verify mid-flight interruption
@@ -59,7 +60,10 @@ Fail the check if any of these defects occur during motion:
   events, or an uncanceled timer/`animationend` hides freshly reopened content.
 
 Apply semantic state changes immediately on user input—motion displays the current
-state and never blocks it. Record which controls and mid-flight triggers were tested,
+state and never blocks it. Interruption applies when the *same* element changes
+target mid-flight (a toggled menu, a swiped toast, or existing stacked items
+shifting to make room); a brand-new element entering once does not restart older
+siblings. Record which controls and mid-flight triggers were tested,
 and state plainly if verification was limited to code inspection without a live
 browser or touch device.
 
@@ -88,9 +92,24 @@ A gesture has two phases, and most wrong-feeling gestures mix them up:
   Turn off a drag library's built-in release momentum when your own spring
   finishes the motion, so two systems do not move the element. A CSS-only
   component such as a sheet or hold-to-confirm may finish with a transition.
-- **Decide on distance or speed.** Commit when the drag passes its distance
-  threshold or the release is a fast flick; a distance-only rule ignores flicks.
-  Below both, snap back quickly.
+- **Decide on distance or speed, and measure the last move.** Commit when the drag
+  passes its distance threshold or the release is a fast flick; a distance-only
+  rule ignores flicks. Compute release speed from the final non-zero move
+  segment (clamping tiny elapsed deltas, e.g. ~8 ms, and ignoring zero-delta
+  duplicate drag callbacks) rather than averaging over the whole drag or a wide
+  ~100 ms window (such as Motion's `info.velocity`), which smooths away rapid
+  reversals. Treat release speed as zero if the pointer rested still past ~50 ms
+  before lifting, because a stationary pointer emits no new moves.
+- **Let a flick back cancel.** A velocity commit must point the same way the
+  element is displaced (`sign(velocity) === sign(offset)`). A brisk flick back
+  toward rest cancels dismissal even if the drag already crossed the distance
+  threshold. Below both, snap back quickly.
+- **Handle cancel, catch, and exit bounds.** Skip distance and velocity checks
+  and return to rest on `pointercancel` (including drag libraries that still
+  invoke `onDragEnd` for it). When catching a moving element with self-tracked
+  state on pointer-down, read its live computed transform
+  (`getComputedStyle`) instead of the target state so it does not jump. Animate
+  dismissed elements past the viewport edge rather than just one box width.
 - **Resist at the edges.** Past a boundary, move a fraction of the pointer's
   distance instead of stopping dead.
 - **Bounce only after force.** A small overshoot fits the end of a drag; the same
@@ -100,8 +119,13 @@ A gesture has two phases, and most wrong-feeling gestures mix them up:
   reverses mid-gesture.
 - **Leave the way it came.** Dismiss along the axis the element entered on, which
   users find without being told.
-- **Holds are asymmetric.** Show hold-to-confirm progress linearly, since it
-  measures time, and cancel fast on early release.
+- **Holds are asymmetric and pointer-checked.** Show hold-to-confirm progress
+  linearly from an empty start, since it measures time, and cancel fast on early
+  release. Drive destructive completion from a press timer cleared on release or
+  cancel rather than `transitionend` (re-pressing while draining reverses and
+  shortens a CSS transition, firing early). Cancel on `pointermove` when the
+  pointer slides outside the button's bounding box, because captured touch
+  pointers do not emit `pointerleave` while pressed.
 
 Prefer the project's established sheet or drawer component over a hand-built drag;
 build one only when nothing covers the interaction. Reduced motion keeps tracking,
@@ -113,8 +137,14 @@ shows. Distances, speeds and spring values are starting points to tune, not rule
 
 Reduced motion may select an immediate final state; preserve task completion,
 focus, feedback and cleanup. Respond to a changed preference while mounted.
+Keep `@media (prefers-reduced-motion: reduce)` selectors at or above the
+specificity of start/end state rules (such as `[data-starting-style]`), and
+restate the full `transition` shorthand whenever changing `transition-property`
+so durations and `allow-discrete` stay aligned.
 Supported reduced-transparency/increased-contrast preferences get readable solid
-surfaces; unsupported settings remain unverified rather than invented properties.
+surfaces (setting both surface and foreground tokens after light/dark theme
+rules so dark mode keeps contrast); unsupported settings remain unverified
+rather than invented properties.
 Review rapid open-close-open, delayed readiness, pointer takeover/cancel/multitouch,
 keyboard and hidden focus, stale completion, reduced motion and route unmount.
 Separate behavioral/accessibility defects from stylistic taste. A valid review may
@@ -228,7 +258,9 @@ micro-dots) on static badges or eyebrows when nothing is actually live or stream
 
 Motion 14.2 and later hardware-accelerates the `x`, `y`, `scale` and `rotate`
 shorthands on HTML elements; older versions need a full `transform` string to stay
-smooth under a busy main thread. Check the installed version.
+smooth under a busy main thread. Check the installed version. Layout animations
+(`layout`, `layoutId`), `onUpdate` / `transformTemplate` callbacks, inertia, and
+per-frame motion-value bindings still run on the main thread in every version.
 
 ## Code-driven composition
 
