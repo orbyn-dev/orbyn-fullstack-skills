@@ -13,6 +13,11 @@ supplies the order and the defaults to fall back on.
    to a row of small ones. On a summary or overview page, a list shows about 5-6
    rows, then a pager or "View all". Leave out sections with nothing to show, nothing
    left to do or nothing relevant yet, and do not repeat what a heading already says.
+   When comparing metrics across two periods, restrict totals to common groups
+   (dropping excluded segments from both periods), check the denominator whenever
+   raw counts and rates move in opposite directions (or subgroup and aggregate rates
+   reverse — Simpson's paradox), and round once from raw totals instead of
+   differencing or summing already-rounded percentages.
 3. **Placement.** Pick the column by page type: the project's widths, else about
    800 px to read, 1,200 px for data and 440 px for a form or flow. A section's actions sit right of
    its title, above the data they act on; paging sits below the data, outside its

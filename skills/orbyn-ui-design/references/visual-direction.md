@@ -248,7 +248,7 @@ bigger visual, a statement, or a merge with its neighbour.
   punctuation reads cleaner (while preserving user-supplied text verbatim).
 
 Reviewed inspiration, observed 2026-12-07: `google-gemini/demolab` `skills/gemini-frontend-design` at `6a5e364114af46a31afd64f833a41e3d83271da6` (Apache-2.0; independently written hero staging, type scale, and anti-clutter guidance; no upstream text imported).
-Reviewed inspiration, observed 2026-12-07: `Leonxlnx/taste-skill@952435f63acece7d2fcb4b4d3c1786c1c43603e0` (MIT) and `Leonxlnx/tastecode@746b8787142ecdc717da0a8d0d6c8c631aa2bea0` (Apache-2.0) — independently written; zero bundled upstream assets, icons, or photos.
+Reviewed inspiration, observed 2026-12-28: `Leonxlnx/taste-skill@033b4aa63209158a6a8dd90c8a20bc2e782efbca` (MIT), and observed 2026-12-07: `Leonxlnx/tastecode@746b8787142ecdc717da0a8d0d6c8c631aa2bea0` (Apache-2.0) — independently written; zero bundled upstream assets, icons, or photos.
 
 ## Check an app screen
 

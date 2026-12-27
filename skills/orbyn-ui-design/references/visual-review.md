@@ -37,6 +37,10 @@ installed-native verification, which must run on the native surface because
 browser review does not cover it. On rendered web pages, also check single-line
 desktop nav wrapping, scrolled header separation, below-the-fold desktop scroll
 captures, and zero clipped display words at narrow phone width (`390x844`).
+For pinned or scroll-driven showcases, inspect captures at every half-viewport
+scroll increment across section hand-overs to catch dead wordless frames,
+leftover cropped image or card edge stubs from preceding bands, simultaneous
+adjacent scroll beats, and text clipped inside pinned containers.
 
 Example: a desktop build showed the native macOS title bar (traffic lights and the
 app name) above the app's own toolbar, so the window had two title bars. Every
@@ -155,6 +159,11 @@ three-finding limit does not truncate.
 4. **Vet.** Re-open every cited line and try to falsify it. Delete a candidate
    when it mismatches the code, the rule does not govern it, a deliberate reason
    exists, several corrections fit or another finding shares its root cause.
+   - **Pre-flag slop gate:** before reporting visual or layout choices as generic
+     template slop, check whether they are execution-sensitive—backed by real
+     brand identity or genuine domain structure—and drop supported matches. Keep
+     unconditional content fakes: hollow slogans, padded filler verbs, unsourced
+     claims or numbers, and missing loading, empty, or error states.
 5. **Report.** Top three at most, ordered by confidence, user impact, reach and
    cost: a table of problem, evidence, one proposed change, scope, confidence.
    Then one "improve first" pick, or "No supported findings were found." Ask
