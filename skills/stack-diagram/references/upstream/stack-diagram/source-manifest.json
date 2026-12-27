@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "repository": "https://github.com/caru-ini/stack-diagram",
-  "revision": "75dbd3e3c6fe28844322e6064d3a947b870a6c61",
+  "revision": "26a1b747afa04571d7a58e15d769a09b90cf92b3",
   "source_path": "skills/stack-diagram",
   "license": "MIT",
   "credit": "caru-ini; maintained Orbyn adaptations by Anh Dang and contributors",
@@ -22,9 +22,9 @@
       "relationship": "byte-identical-selected-source"
     },
     "SKILL.md": {
-      "sha256": "05c0aba2c2460d69d8720d371306ef11c5e2bdebf0f07fdc2250438c4742ba6c",
+      "sha256": "c329a1a4fc5db0e42c014a95c289bc718c849c6cc551864953ab431a1a584e36",
       "source_path": "skills/stack-diagram/SKILL.md",
-      "original_sha256": "b32b05b7eeb0f93fcc297fa1e1d8e56a7306b6b7c989c4ed4f8522a996a9086e",
+      "original_sha256": "569b934bb7a48d790562f6eb30c1d67cbf4364be7dc0c67cecffd3affe380030",
       "relationship": "maintained-adaptation"
     },
     "assets/generic/box.svg": {
@@ -108,43 +108,43 @@
     "assets/template.html": {
       "sha256": "b0d0bff529695786bbbd09aa1704de78871bfae86fb99d322413bafcaed1f720",
       "source_path": "skills/stack-diagram/assets/template.html",
-      "original_sha256": "6b4a32f762de15684e3ae09f51524c92edf5b27092f4fd6cf88ba73fb8811be0",
+      "original_sha256": "ea333400a25e58008e4ef98dd052a7a1de3271cea4f0a5ab2f2f3d3445fad02f",
       "relationship": "maintained-adaptation"
     },
     "references/aws.md": {
       "sha256": "093ffc59a37a20022ddf319b6bd3fc135c21ec056eba58ec1a5093a1479b6f17",
       "source_path": "skills/stack-diagram/SKILL.md",
-      "original_sha256": "b32b05b7eeb0f93fcc297fa1e1d8e56a7306b6b7c989c4ed4f8522a996a9086e",
+      "original_sha256": "569b934bb7a48d790562f6eb30c1d67cbf4364be7dc0c67cecffd3affe380030",
       "relationship": "maintained-adaptation"
     },
     "references/build-and-render.md": {
-      "sha256": "d69069b07b12fded224546a88631f8a65213d36d72d849d7b119c02cb19a20d4",
+      "sha256": "42cf8e1e2a0b51ce7eb5bded72581aeaaa54bb1b7c2dfe70c2a76fd4c98b50b0",
       "source_path": "skills/stack-diagram/SKILL.md",
-      "original_sha256": "b32b05b7eeb0f93fcc297fa1e1d8e56a7306b6b7c989c4ed4f8522a996a9086e",
+      "original_sha256": "569b934bb7a48d790562f6eb30c1d67cbf4364be7dc0c67cecffd3affe380030",
       "relationship": "maintained-adaptation"
     },
     "references/gcp-azure.md": {
       "sha256": "53759c43aae575392ceba17e5ae1a83a930996c87c4ea7eebdf13b2ef5762c69",
       "source_path": "skills/stack-diagram/SKILL.md",
-      "original_sha256": "b32b05b7eeb0f93fcc297fa1e1d8e56a7306b6b7c989c4ed4f8522a996a9086e",
+      "original_sha256": "569b934bb7a48d790562f6eb30c1d67cbf4364be7dc0c67cecffd3affe380030",
       "relationship": "maintained-adaptation"
     },
     "references/geometry.md": {
       "sha256": "33787f55cb91a42531fe67c82b4f0ada0e33028f7bcd598fa37f90422c81ff63",
       "source_path": "skills/stack-diagram/references/geometry.md",
-      "original_sha256": "0b823440933abb5c1c25dbd19f98e74bf3289e89b4adecb970c5e99c56e09f6e",
+      "original_sha256": "db717ec6548be962ea653f3a2fc486f4b88ae04cb23cac989c759be188f3e731",
       "relationship": "maintained-adaptation"
     },
     "references/icons.md": {
       "sha256": "8b6edfd138becd6cd634c8c6554f7f59461a68e616fcab7785b3edce34b9db1c",
       "source_path": "skills/stack-diagram/SKILL.md",
-      "original_sha256": "b32b05b7eeb0f93fcc297fa1e1d8e56a7306b6b7c989c4ed4f8522a996a9086e",
+      "original_sha256": "569b934bb7a48d790562f6eb30c1d67cbf4364be7dc0c67cecffd3affe380030",
       "relationship": "maintained-adaptation"
     },
     "references/kubernetes.md": {
       "sha256": "23914b565b385bc61e5f25fc7ba3eb78b06b99d99ca84ec4afa51d17802aaa25",
       "source_path": "skills/stack-diagram/SKILL.md",
-      "original_sha256": "b32b05b7eeb0f93fcc297fa1e1d8e56a7306b6b7c989c4ed4f8522a996a9086e",
+      "original_sha256": "569b934bb7a48d790562f6eb30c1d67cbf4364be7dc0c67cecffd3affe380030",
       "relationship": "maintained-adaptation"
     },
     "references/tsx.md": {
@@ -166,7 +166,7 @@
       "relationship": "original-helper-or-record"
     },
     "references/upstream/stack-diagram/SOURCE.md": {
-      "sha256": "34c439fb42378f49129c0dde584d03d0e75ba4cb73f4279d8d53e10b7b066d30",
+      "sha256": "979ad22fe31c7a25e8c231cd9a118ad1330fd835b765bd96b75e60e42a49f2d4",
       "source_path": "Orbyn-authored maintained support record/helper",
       "original_sha256": null,
       "relationship": "original-helper-or-record"
@@ -180,17 +180,17 @@
     "scripts/fetch_icons.py": {
       "sha256": "015d7cad5c96bf597652c4a7ceeb2211de731b2fa19b4331bd0fc665be202255",
       "source_path": "skills/stack-diagram/scripts/fetch_icons.py",
-      "original_sha256": "7d33945bd80aebef01d601295347021a2b74dc3c6772b86be0cf2fb0da74730a",
+      "original_sha256": "a3e31ac3252d055c01f1f03b308954fea14b00bc78f7b45c595e335afa17fe1c",
       "relationship": "maintained-adaptation"
     },
     "scripts/render_png.py": {
-      "sha256": "aa5db87a17d7e026958fdd215cf90eca3a5d593a5be39d86ece5f8bec9bfc115",
+      "sha256": "498b079884f5e9e3d19f4befece47f0f49271152fb0638a786611d2beea99fd8",
       "source_path": "skills/stack-diagram/scripts/render_png.py",
-      "original_sha256": "588873e0441cf4e796a1f916e00f90975c23c952def4a9477f01ef8ebb0f206b",
+      "original_sha256": "8c67416bae96476d4dfb2227bd6c89b8455e06bd90b5da71ecfa42ec53ba8bc7",
       "relationship": "maintained-adaptation"
     },
     "scripts/repo_guard.py": {
-      "sha256": "390b1db098bf0034f720fbf9b3288fb741db089235f8f8e21c669dcccc82caa7",
+      "sha256": "0f8a4fc6afbc61dba5c247dbbac806ce82c54e0ddc674346df732b187b747e6b",
       "source_path": "Orbyn-authored maintained support record/helper",
       "original_sha256": null,
       "relationship": "original-helper-or-record"
@@ -200,6 +200,12 @@
       "source_path": "Orbyn-authored maintained support record/helper",
       "original_sha256": null,
       "relationship": "original-helper-or-record"
+    },
+    "scripts/to_drawio.py": {
+      "sha256": "ce68146599b8875fd9ce6d4fdff13bf199e1cf5bd27538c63b772cf30c5d5627",
+      "source_path": "skills/stack-diagram/scripts/to_drawio.py",
+      "original_sha256": "3724b51eef2aa70d43b1ece4c927041c2ce8585a34ca84493ee685cbcd2d7593",
+      "relationship": "maintained-adaptation"
     }
   }
 }

@@ -19,11 +19,13 @@ pipe needs inherited file descriptors.
 """
 import argparse
 import base64
+import contextlib
 import fcntl
 import glob
 import json
 import os
 from pathlib import Path
+import resource
 import select
 import shutil
 import subprocess
@@ -101,13 +103,32 @@ class Browser:
         def wire():
             os.dup2(commands_read, 3)
             os.dup2(replies_write, 4)
+            # Mark all other fds close-on-exec instead of pass_fds=(3, 4), which fails with
+            # EBADF on macOS when fd 3 or 4 is closed or FD_CLOFORK in the parent process.
+            fd_dir = '/proc/self/fd' if os.path.isdir('/proc/self/fd') else '/dev/fd' if os.path.isdir('/dev/fd') else None
+            open_fds = None
+            if fd_dir:
+                try:
+                    open_fds = [int(name) for name in os.listdir(fd_dir) if name.isdigit()]
+                except OSError:
+                    open_fds = None
+            if open_fds is None:
+                soft = resource.getrlimit(resource.RLIMIT_NOFILE)[0]
+                limit = 4096 if soft == resource.RLIM_INFINITY or soft <= 0 else soft
+                open_fds = range(5, min(limit, 65536))
+            for fd in open_fds:
+                if fd >= 5:
+                    try:
+                        fcntl.fcntl(fd, fcntl.F_SETFD, fcntl.FD_CLOEXEC)
+                    except OSError:
+                        pass
 
         self.process = subprocess.Popen(
             [binary, '--headless=new', '--remote-debugging-pipe', f'--user-data-dir={self.profile}',
              '--no-first-run', '--no-default-browser-check', '--disable-extensions',
              '--disable-background-networking', '--disable-sync', '--hide-scrollbars',
              '--font-render-hinting=none', '--host-resolver-rules=MAP * ~NOTFOUND', 'about:blank'],
-            preexec_fn=wire, pass_fds=(3, 4), stdin=subprocess.DEVNULL,
+            preexec_fn=wire, close_fds=False, stdin=subprocess.DEVNULL,
             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         os.close(commands_read)
         os.close(replies_write)
@@ -197,12 +218,41 @@ def shoot(browser, session, selector, full_page, path):
     return path, base64.b64decode(shot['data'])
 
 
-def save(path, data):
+def write_atomic(path, data):
+    """Write bytes or UTF-8 text via a temporary sibling so failures never leave half-written output."""
     path.parent.mkdir(parents=True, exist_ok=True)
     partial = path.with_name(f'.{path.name}.{os.getpid()}.partial')
-    partial.write_bytes(data)
+    if isinstance(data, bytes):
+        partial.write_bytes(data)
+    else:
+        partial.write_text(data, encoding='utf-8')
     os.replace(partial, path)
+
+
+def save(path, data):
+    write_atomic(path, data)
     print(f'rendered {path}')
+
+
+@contextlib.contextmanager
+def open_page(source, scale=1):
+    """Open a built HTML file in headless Chrome over a DevTools pipe with network resolution blocked."""
+    browser = Browser(find_browser())
+    try:
+        target = browser.send('Target.createTarget', url='about:blank')['targetId']
+        session = browser.send('Target.attachToTarget', targetId=target, flatten=True)['sessionId']
+        for domain in ('Page', 'Runtime', 'Network'):
+            browser.send(f'{domain}.enable', session)
+        metrics = {'height': 1000, 'deviceScaleFactor': scale, 'mobile': False}
+        browser.send('Emulation.setDeviceMetricsOverride', session, width=1200, **metrics)
+        browser.send('Page.navigate', session, url=source.as_uri())
+        browser.wait_for('Page.loadEventFired')
+        width = evaluate(browser, session, "document.querySelector('.canvas')?.offsetWidth ?? 0")
+        if width + 100 > 1200:  # .scroller clips a canvas wider than the viewport.
+            browser.send('Emulation.setDeviceMetricsOverride', session, width=int(width)+100, **metrics)
+        yield browser, session
+    finally:
+        browser.close()
 
 
 def warn_missing_japanese_font(source):
@@ -221,19 +271,7 @@ def render(source, out, selector, scale, full_page, single, allow_tracked=False)
     if LOGO_MARKER in text and not allow_tracked:
         require_ignored(out.resolve().parent)
     shots = []
-    browser = Browser(find_browser())
-    try:
-        target = browser.send('Target.createTarget', url='about:blank')['targetId']
-        session = browser.send('Target.attachToTarget', targetId=target, flatten=True)['sessionId']
-        for domain in ('Page', 'Runtime', 'Network'):
-            browser.send(f'{domain}.enable', session)
-        metrics = {'height': 1000, 'deviceScaleFactor': scale, 'mobile': False}
-        browser.send('Emulation.setDeviceMetricsOverride', session, width=1200, **metrics)
-        browser.send('Page.navigate', session, url=source.as_uri())
-        browser.wait_for('Page.loadEventFired')
-        width = evaluate(browser, session, "document.querySelector('.canvas')?.offsetWidth ?? 0")
-        if width + 100 > 1200:  # .scroller clips a canvas wider than the viewport.
-            browser.send('Emulation.setDeviceMetricsOverride', session, width=int(width)+100, **metrics)
+    with open_page(source, scale=scale) as (browser, session):
         evaluate(browser, session, f"""(async () => {{
             const style = document.createElement('style');
             style.textContent = {json.dumps(SQUARE_CORNERS)};
@@ -256,8 +294,6 @@ def render(source, out, selector, scale, full_page, single, allow_tracked=False)
             raise RenderError(f"page is not self-contained, it requested: {', '.join(remote)}")
         for path, data in shots:  # Nothing is written until the page is known to be clean.
             save(path, data)
-    finally:
-        browser.close()
 
 
 def main(argv=None):

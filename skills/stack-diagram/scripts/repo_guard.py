@@ -18,14 +18,14 @@ def git_root(folder):
     return None
 
 
-def require_ignored(folder):
+def require_ignored(folder, extra=()):
     """Pass outside any repository, or when Git confirms every output name is ignored."""
     folder = Path(folder).resolve()
     existing = next(at for at in (folder, *folder.parents) if at.exists())
     if git_root(existing) is None:
         return
     env = {key: value for key, value in os.environ.items() if key not in ('GIT_DIR', 'GIT_WORK_TREE', 'GIT_INDEX_FILE')}
-    probes = [str(folder/name) for name in PROBES]
+    probes = [str(folder/name) for name in (*PROBES, *dict.fromkeys(extra))]
     try:
         result = subprocess.run(['git', '-C', str(existing), 'check-ignore', '--no-index', '--stdin', '-z'],
                                 input='\0'.join(probes), capture_output=True, text=True, env=env, timeout=30)
