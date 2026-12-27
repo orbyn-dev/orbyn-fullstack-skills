@@ -27,6 +27,17 @@ Write a short Markdown blueprint in the task record. Six sections are enough:
 Keep the blueprint in the task record. Do not paste private source, credentials or
 customer data into a public skill file.
 
+## Parity gate for hand-translated crates
+
+A hand-translated Rust crate (built directly without a generated unit-bridge manifest)
+still needs one combined gate before cutover or benchmarking: run Rust formatting,
+strict Clippy lints, `cargo test`, lockfile and `unsafe` audits, verify zero leftover
+`todo!()` or `unimplemented!()` stubs and no tests removed since the last passing gate,
+and run a fresh black-box replay of every recorded app-level case against the built
+binary (plus any migration obligation checklist). Neither `cargo test` alone nor a
+historical pass in a log proves parity; follow
+[rewrite parity](../../figure-it-out/references/rewrite-parity.md) for the replay rules.
+
 ## Benchmark ledger
 
 Record every measurement in one table, in the task record:

@@ -696,6 +696,13 @@
           "effort": "high",
           "date": "2026-12-18",
           "scope": "Rewrite parity: fix MIT-only upstream licence note for rust-anything at e32227075e53 and add rules for path-disjoint map claims, preserving outgoing errors, and offline stub verification for nondeterministic dependencies."
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon",
+          "effort": "medium",
+          "date": "2026-12-28",
+          "scope": "Rewrite parity: add >1s coarse-clock spacing note, deterministic ID/clock/PRNG pinning rules, full-corpus re-recording with all prior inputs, and fresh app-replay gating for hand-translated builds after reviewing rust-anything at 2cf22c7830cb."
         }
       ],
       "reviewed_sources": [
@@ -705,6 +712,13 @@
           "revision": "e32227075e536cf1075d6e4df92f29334c963ace",
           "license": "MIT",
           "relationship": "reviewed-inspiration (observed 2026-12-18); verified MIT-only LICENSE-MIT (prior Apache-2.0 dual-licence removed) and independently authored path-disjoint map claims, error-preservation and offline stub-verification rules in our own words; zero prose copied"
+        },
+        {
+          "credit": "Erkam Yaman (erkamyaman, rust-anything)",
+          "source": "https://github.com/erkamyaman/rust-anything/tree/2cf22c7830cb6895a530a72481390dd4a730cfe9/skills/rust-anything",
+          "revision": "2cf22c7830cb6895a530a72481390dd4a730cfe9",
+          "license": "MIT",
+          "relationship": "reviewed-inspiration (observed 2026-12-28); verified MIT-only LICENSE-MIT unchanged and independently authored deterministic ID/clock pinning, full-corpus re-recording with prior inputs, and fresh app-replay gating for hand-translated builds in references/rewrite-parity.md; zero prose copied"
         }
       ],
       "incorporated_material": [
@@ -713,24 +727,12 @@
           "credit": "Erkam Yaman (erkamyaman, rust-anything); Orbyn adaptations by Anh Dang and contributors",
           "copyright": "Copyright (c) 2026 Erkam Yaman (erkamyaman)",
           "license": "MIT",
-          "source": "https://github.com/erkamyaman/rust-anything/tree/94a9f2d012c68cd1ad8067f21037357cdd6bcf5f/skills/rust-anything",
-          "revision": "94a9f2d012c68cd1ad8067f21037357cdd6bcf5f",
+          "source": "https://github.com/erkamyaman/rust-anything/tree/2cf22c7830cb6895a530a72481390dd4a730cfe9/skills/rust-anything",
+          "revision": "2cf22c7830cb6895a530a72481390dd4a730cfe9",
           "local_path": "skills/figure-it-out/references/rewrite-parity.md",
           "license_file": "skills/figure-it-out/references/rust-anything-LICENSE.txt",
           "license_sha256": "f7c6d76768cf5bdcd8fbc9f4df6b040789ed9802707e49987dd8357a6bd92759",
-          "changes": "Record-and-replay method (equivalence bar, outside recording, two runs to separate noise, front door with falling fallback rate, mismatch is a port bug) rewritten for any language pair with the CLI optional; no tool code or command reference copied, nothing run from the source."
-        },
-        {
-          "relationship": "adapted",
-          "credit": "Erkam Yaman (erkamyaman, rust-anything); Orbyn adaptations by Anh Dang and contributors",
-          "copyright": "Copyright (c) 2026 Erkam Yaman (erkamyaman)",
-          "license": "MIT",
-          "source": "https://github.com/erkamyaman/rust-anything/tree/f887e503a7a2cfb28e186541d337d165a863776b/skills/rust-anything",
-          "revision": "f887e503a7a2cfb28e186541d337d165a863776b",
-          "local_path": "skills/figure-it-out/references/rewrite-parity.md",
-          "license_file": "skills/figure-it-out/references/rust-anything-LICENSE.txt",
-          "license_sha256": "f7c6d76768cf5bdcd8fbc9f4df6b040789ed9802707e49987dd8357a6bd92759",
-          "changes": "Whole-app methods added in our words, with the CLI left out: per-unit end state, recording side effects and comparing database dumps after a reset, a port map with measured state, a recorded rules file, drift replay. The candidate is dual-licensed MIT or Apache-2.0; we take it under MIT, and its LICENSE-MIT is byte-identical to the stored file (same sha256). The earlier pin-era entry stays for text adapted at 94a9f2d. No tool code or command reference copied, nothing run from the source."
+          "changes": "Record-and-replay method adapted at 94a9f2d (equivalence bar, outside recording, two runs to separate noise, front door with falling fallback rate, mismatch is a port bug) and extended at f887e50 (per-unit end state, side effects and database dumps after reset, port map with measured state, rules record, drift replay), e3222707 (path-disjoint map claims, preserving outgoing errors, offline replay stub checks), and 2cf22c78 (coarse-clock >1s pass spacing, deterministic ID/clock/PRNG pinning, full-corpus re-recording with prior inputs, fresh app-replay gating for hand-translated builds), rewritten for any language pair with the CLI optional. Upstream is MIT-only (LICENSE-MIT verified at e3222707 and 2cf22c78, prior temporary Apache-2.0 dual-licence removed) and byte-identical to the stored licence file (same sha256). No tool code or command reference copied, nothing run from the source."
         }
       ]
     },
@@ -7259,12 +7261,12 @@
           "credit": "Erkam Yaman (erkamyaman, rust-anything); Orbyn adaptations by Anh Dang and contributors",
           "copyright": "Copyright (c) 2026 Erkam Yaman (erkamyaman)",
           "license": "MIT",
-          "source": "https://github.com/erkamyaman/rust-anything/blob/94a9f2d012c68cd1ad8067f21037357cdd6bcf5f/skills/rust-anything/SKILL.md",
-          "revision": "94a9f2d012c68cd1ad8067f21037357cdd6bcf5f",
+          "source": "https://github.com/erkamyaman/rust-anything/blob/2cf22c7830cb6895a530a72481390dd4a730cfe9/skills/rust-anything/SKILL.md",
+          "revision": "2cf22c7830cb6895a530a72481390dd4a730cfe9",
           "local_path": "skills/language-best-practices/references/rust.md",
           "license_file": "skills/language-best-practices/references/rust-anything-LICENSE.txt",
           "license_sha256": "f7c6d76768cf5bdcd8fbc9f4df6b040789ed9802707e49987dd8357a6bd92759",
-          "changes": "Porting-into-Rust traps (FFI call cost and batching, UTF-16 offsets, regex Unicode classes, int and float handling, map order, errors versus panics) as a short checklist in Orbyn voice."
+          "changes": "Porting-into-Rust traps (FFI call cost and batching, UTF-16 offsets, regex Unicode classes, int and float handling, map order, errors versus panics) adapted at 94a9f2d, extended at e3222707 (no silent defaults / explicit equality and conversions), and verified at 2cf22c78 (MIT-only LICENSE-MIT matching stored sha256) as a short checklist in Orbyn voice."
         }
       ],
       "reviewed_sources": [
@@ -7305,6 +7307,13 @@
           "revision": "e32227075e536cf1075d6e4df92f29334c963ace",
           "license": "MIT",
           "relationship": "reviewed-inspiration (observed 2026-12-18); verified MIT-only LICENSE-MIT and independently authored no-silent-defaults / explicit-equality porting rule in references/rust.md in our own words; zero prose copied"
+        },
+        {
+          "credit": "Erkam Yaman (erkamyaman, rust-anything)",
+          "source": "https://github.com/erkamyaman/rust-anything/blob/2cf22c7830cb6895a530a72481390dd4a730cfe9/skills/rust-anything/SKILL.md",
+          "revision": "2cf22c7830cb6895a530a72481390dd4a730cfe9",
+          "license": "MIT",
+          "relationship": "reviewed (observed 2026-12-28); verified MIT-only LICENSE-MIT unchanged and confirmed references/rust.md already covers unbounded integers and explicit equality/conversions; no additional text imported"
         }
       ],
       "authoring": [
@@ -7469,7 +7478,7 @@
       "copyright": "Copyright (c) 2026 Anh Dang and Orbyn contributors",
       "license": "MIT",
       "source": "https://github.com/orbyn-dev/orbyn-fullstack-skills/tree/main/skills/rust-migration",
-      "changes": "New Orbyn skill for porting legacy codebases to Rust: source and baseline confirmation, parity-first vertical slices, a benchmark ledger and optional LLVM PGO. Written in Orbyn's words with an original reference; no upstream text, script or template copied. Google's migrate-to-rust skill was reviewed for its stage structure; its telemetry scorecard, first-person story and infographic were not adopted. Source-language notes (Python entries adapted, fragments kept) and the end-state, side-effect, port-map and rules-record steps were adapted from erkamyaman/rust-anything at f887e50 (MIT, taken under MIT from its dual MIT/Apache-2.0 licence); licence kept in the skill.",
+      "changes": "New Orbyn skill for porting legacy codebases to Rust: source and baseline confirmation, parity-first vertical slices, a benchmark ledger and optional LLVM PGO. Written in Orbyn's words with an original reference; no upstream text, script or template copied. Google's migrate-to-rust skill was reviewed for its stage structure; its telemetry scorecard, first-person story and infographic were not adopted. Source-language notes (Python entries adapted at f887e50 and updated at 2cf22c78, fragments kept) and the end-state, side-effect, port-map, rules-record and hand-translated replay-gate steps were adapted from erkamyaman/rust-anything (MIT-only LICENSE-MIT verified at 2cf22c78; licence kept in the skill).",
       "reviewed_inspiration": [
         {
           "credit": "Google LLC (google/skills, migrate-to-rust)",
@@ -7484,6 +7493,13 @@
           "revision": "f887e503a7a2cfb28e186541d337d165a863776b",
           "license": "MIT",
           "relationship": "reviewed-inspiration; whole-app method steps restated in our words, no code imported; per-language text is recorded under incorporated_material"
+        },
+        {
+          "credit": "Erkam Yaman (erkamyaman, rust-anything)",
+          "source": "https://github.com/erkamyaman/rust-anything/tree/2cf22c7830cb6895a530a72481390dd4a730cfe9/skills/rust-anything",
+          "revision": "2cf22c7830cb6895a530a72481390dd4a730cfe9",
+          "license": "MIT",
+          "relationship": "reviewed-inspiration (observed 2026-12-28); independently authored Python out-of-i64 recording, deterministic uuid4/clock pinning and full-input re-recording in references/source-language-notes.md, and hand-translated crate replay gating in references/blueprint-and-pgo.md; zero prose copied"
         }
       ],
       "incorporated_material": [
@@ -7492,12 +7508,12 @@
           "credit": "Erkam Yaman (erkamyaman, rust-anything); Orbyn adaptations by Anh Dang and contributors",
           "copyright": "Copyright (c) 2026 Erkam Yaman (erkamyaman)",
           "license": "MIT",
-          "source": "https://github.com/erkamyaman/rust-anything/tree/f887e503a7a2cfb28e186541d337d165a863776b/skills/rust-anything",
-          "revision": "f887e503a7a2cfb28e186541d337d165a863776b",
+          "source": "https://github.com/erkamyaman/rust-anything/tree/2cf22c7830cb6895a530a72481390dd4a730cfe9/skills/rust-anything",
+          "revision": "2cf22c7830cb6895a530a72481390dd4a730cfe9",
           "local_path": "skills/rust-migration/references/source-language-notes.md",
           "license_file": "skills/rust-migration/references/rust-anything-LICENSE.txt",
           "license_sha256": "f7c6d76768cf5bdcd8fbc9f4df6b040789ed9802707e49987dd8357a6bd92759",
-          "changes": "Per-language porting facts (Python, TypeScript, JavaScript, Swift, PHP, Ruby, PowerShell) condensed into short notes; some Python lines closely paraphrase the source, keeping fragments. The candidate is dual-licensed MIT or Apache-2.0; taken under MIT, and its LICENSE-MIT has the same sha256 as the stored file. No tool code copied, nothing run from the source."
+          "changes": "Per-language porting facts (Python, TypeScript, JavaScript, Swift, PHP, Ruby, PowerShell) condensed into short notes at f887e50 (some Python lines closely paraphrase the source, keeping fragments) and extended independently at 2cf22c78 (Python out-of-i64 recording, deterministic uuid4/clock pinning, full-input re-recording). Upstream is MIT-only (LICENSE-MIT verified at 2cf22c78) and byte-identical to the stored file (same sha256). No tool code copied, nothing run from the source."
         }
       ],
       "authoring": [
@@ -7514,6 +7530,13 @@
           "effort": "medium",
           "date": "2026-11-29",
           "scope": "Source-language notes reference and end-state, side-effect, port-map and rules steps, from rust-anything f887e50 review"
+        },
+        {
+          "tool": "Antigravity (Gemini)",
+          "model": "gemini-4-neon",
+          "effort": "medium",
+          "date": "2026-12-28",
+          "scope": "Python out-of-i64 integer capture, uuid4/clock/random deterministic pinning and full-input re-recording in references/source-language-notes.md, plus hand-translated crate replay gating in references/blueprint-and-pgo.md after reviewing rust-anything at 2cf22c7830cb."
         }
       ]
     },
