@@ -117,6 +117,15 @@ Pick the shape from what the product is valued for; a demo forced into the wrong
 
 ## The cursor
 
+Let the viewer decide when exploration matters. In a live control, real input owns
+the value and focus. In a scripted demonstration, choose a gesture that reveals
+a consequence. For example, turn a dial until a quiet waveform visibly clips,
+then pause so the viewer can connect the red peaks to the setting. If a demo
+allows takeover, cancel scripted input on interaction and resume only on replay.
+
+- **Aim with the active point.** Compare the arrow tip or fingertip to the measured target in stage coordinates. Scale the pointer around that point so the press stays put. If layout shifts during approach, measure again and redirect from the current pose before pressing.
+- **Keep a dial continuous.** Feed the same angle to the hand path and indicator. Across the angle boundary, accumulate the signed change (359° to 1° clockwise advances 2°), then apply the dial's physical stops.
+
 - **No cursor means no stand-in.** Never walk a focus ring, halo or spotlight between controls; states and timing carry a system story (`examples/cursors`).
 - **The elements decide the cursor's kind** via `data-cursor` (`ibeam`, `hand`, `open`, `crosshair`, `resize-ns` or `resize-ew` on an edge that drags, `resize-nwse` or `resize-nesw` on a corner, with `drag(..., { cursor: 'preserve' })` so it doesn't close to a fist), switching mid-path as it crosses the edge, never after arriving (`examples/cursors`, `examples/cursor-resize`).
 - **`drag()` closes and reopens the hand itself;** a drag over text stays an I-beam; `{ cursor: 'preserve' }` keeps the arrow for arrow-based creation (`examples/calendar`).
@@ -165,6 +174,8 @@ Pick the shape from what the product is valued for; a demo forced into the wrong
 - **Island filters** (blur 2.6, alpha matrix 9 -4) belong to that geometry; filter only the black shapes. Keep the dormant circle inside the pill and inspect the contour at contact, separation and rest.
 
 ## Recipes
+
+For a requested frame export, see [timing and transparent layouts](../../technical-illustration/references/film-pipeline.md#timing-and-transparent-layouts). Keep the kit for the interactive demo.
 
 - **A page swap inside one window** keeps the chrome and crossfades only the body (200ms, an 8px rise); tabs move with it; never slide whole pages sideways.
 - **A stepped demo keeps its object across steps;** swapping a Stage's script is a cut. An outside-switched variant gets one stable `play="once"` script; verify skip, reverse and mid-play change.

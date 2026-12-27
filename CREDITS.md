@@ -48,6 +48,7 @@ bundled, and they may carry other licences. Generated from `provenance.json` by
 | [assistant-ui/assistant-ui](https://github.com/assistant-ui/assistant-ui) | Agentbase AI and assistant-ui contributors | MIT | orbyn-ai-application, orbyn-ui-design |
 | [ChromeDevTools/chrome-devtools-mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp) | Chrome DevTools (chrome-devtools-mcp) | BSD-3-Clause | orbyn-ui-design |
 | [CopilotKit/CopilotKit](https://github.com/CopilotKit/CopilotKit) | CopilotKit contributors | MIT | orbyn-ai-application |
+| D3motion updated (user-supplied brief) | Author not stated | Not stated | product-illustration, technical-illustration |
 | [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) | DeepSeek | MIT | architect, orbyn-setup |
 | [enmerasoftware/ai-design-check](https://github.com/enmerasoftware/ai-design-check) | Enmera (ai-design-check) | See source | orbyn-ui-design |
 | [getsentry/skills](https://github.com/getsentry/skills) | Sentry (getsentry/skills) | Apache-2.0 | orbyn-workflow |

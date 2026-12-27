@@ -7822,6 +7822,13 @@
           "revision": "7b7b918bcc069941854a2973b2a26f71091c6fab",
           "license": "MIT",
           "relationship": "reviewed-inspiration; independently authored illustrated-statechart method and workshop replay plate; no upstream drawing code, fonts, models or assets imported"
+        },
+        {
+          "credit": "Author not stated",
+          "source": "D3motion updated (user-supplied brief)",
+          "revision": "sha256:842a457c798d5c5e41588784a2d43980a9591403da1898b8658bb3e750375dba",
+          "license": "Not stated",
+          "relationship": "reviewed-inspiration (observed 2026-12-27), ideas only, independently written guidance"
         }
       ],
       "authoring": [
@@ -7865,6 +7872,13 @@
           "effort": "medium",
           "date": "2026-12-15",
           "scope": "Cross-link visual-direction ready-made asset guidance for product UI alongside the code-only rule in SKILL.md."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-27",
+          "scope": "Connect pointer contact, layout bounds and reproducible export checks across product demos and timed scenes."
         }
       ]
     },
@@ -7909,6 +7923,22 @@
           "effort": "medium",
           "date": "2026-11-12",
           "scope": "Slimmed SKILL.md entry: detail moved to references, no rule changed"
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-27",
+          "scope": "Connect pointer contact, layout bounds and reproducible export checks across product demos and timed scenes."
+        }
+      ],
+      "reviewed_inspiration": [
+        {
+          "credit": "Author not stated",
+          "source": "D3motion updated (user-supplied brief)",
+          "revision": "sha256:842a457c798d5c5e41588784a2d43980a9591403da1898b8658bb3e750375dba",
+          "license": "Not stated",
+          "relationship": "reviewed-inspiration (observed 2026-12-27), ideas only, independently written guidance"
         }
       ]
     },
