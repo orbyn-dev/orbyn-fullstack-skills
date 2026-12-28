@@ -39,6 +39,11 @@ No repository access means conditional investigation steps, not fabricated facts
 Use supported host capabilities; a missing tool is a limitation, not permission
 to install a provider or impersonate a successful delegation.
 
+For a long plan, [budget the next decision](../../how/references/principles/guard-the-context-window.md).
+Link the active section and the outstanding deliverables by stable ID. Preserve
+the latest user correction and identify the assumption or earlier instruction
+it supersedes. Keep unaffected decisions and evidence in the owning plan.
+
 ## Carry decisions through a handoff
 
 Give the recipient the actual candidate, owned change, scope and next unfinished

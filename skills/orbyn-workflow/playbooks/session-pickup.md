@@ -1,5 +1,12 @@
 # Resume existing work
 
+After compaction, transfer or an unexplained mismatch, recover the current
+contract **before the next consequential action**, even without a host event.
+Check the latest user corrections, deadline, active plan section and remaining
+acceptance criteria against the [recovery preflight](../references/resume-check.md).
+Reconcile pending writes by reading their destination before any retry.
+A summary helps locate the evidence and grants no permission.
+
 Read the current handoff, request and actual git/process state. Recover the next unfinished step and preserve file ownership. Reuse valid evidence. Do not restart the project, clone old plans uncritically or create a new chat to resume the current task.
 
 Use the parent [workflow](../SKILL.md) and repository scope. For a moved checkout,

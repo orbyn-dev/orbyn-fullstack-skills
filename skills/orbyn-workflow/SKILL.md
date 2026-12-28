@@ -65,7 +65,7 @@ not maintain ([who owns the design](references/lead-contract.md#who-owns-the-des
 | Autonomous task, PR queue, no-merge handoff, dependent stack, standing program | [Autonomous run](playbooks/autonomous-run.md) |
 | Keep a PR queue landing (review latency, batch size, merge queue) | [Landing steward](playbooks/landing-steward.md) |
 | Research, answers, writing, non-code work | [General task](playbooks/general-task.md) |
-| Resume or pause work | [Session pickup](playbooks/session-pickup.md), [Pause safely](playbooks/pause-safely.md) |
+| Resume, compaction or pause | [Session pickup](playbooks/session-pickup.md), [Pause safely](playbooks/pause-safely.md) |
 | Large migration, staged delivery | [Multi-phase plan](playbooks/multi-phase-plan.md) |
 | PR delivery requested | [Opening a PR](playbooks/opening-a-pr.md) |
 | Upstream contribution | [Contribution intake](playbooks/contribution-intake.md) |
