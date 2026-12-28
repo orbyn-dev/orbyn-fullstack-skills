@@ -125,6 +125,48 @@ class HandoffTests(unittest.TestCase):
             path.write_text(json.dumps(self.record))
             self.assertEqual(subprocess.run(cli, capture_output=True).returncode, 0)
 
+    def test_draft_correction_limits_the_structured_step(self):
+        example = json.loads(EXAMPLE.with_name('contract-handoff.json').read_text())
+        checker.validate(example)
+        for kind in ('ready', 'merge', 'deploy', 'release'):
+            record = copy.deepcopy(example)
+            contract = record['contract']
+            contract['next']['kind'] = kind
+            with self.subTest(kind=kind), self.assertRaisesRegex(ValueError, 'outside recorded scope'):
+                checker.validate(record)
+            contract['prohibited'] = []
+            contract['permitted'].append(kind)
+            with self.assertRaisesRegex(ValueError, 'delivery limit'):
+                checker.validate(record)
+        example['contract']['prohibited'].append('test')
+        with self.assertRaisesRegex(ValueError, 'prohibitions'):
+            checker.validate(example)
+
+    def test_contract_keeps_history_and_candidate_consistent(self):
+        example = json.loads(EXAMPLE.with_name('contract-handoff.json').read_text())
+        for field, value in [('generation', True), ('generation', 0), ('delivery_limit', 'unknown'),
+                             ('corrections', []), ('permitted', ['anything']), ('next', None)]:
+            record = copy.deepcopy(example)
+            record['contract'][field] = value
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                checker.validate(record)
+        for key, value in [('deadline', '2000-01-01T00:00:00Z'), ('steering', ['New goal']),
+                           ('invalidated_evidence', ['checks/repro.log'])]:
+            record = copy.deepcopy(example)
+            record['run'][key] = value
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                checker.validate(record)
+        example['contract']['next']['revision'] = 'f' * 40
+        with self.assertRaisesRegex(ValueError, 'different checkout revision'):
+            checker.validate(example)
+        example.update(status='complete', next_action=None)
+        example['run']['remaining'] = []
+        example['verification'][0].update(state='passed', evidence=['mobile.log'])
+        with self.assertRaisesRegex(ValueError, 'null contract.next'):
+            checker.validate(example)
+        example['contract']['next'] = None
+        checker.validate(example)
+
     def test_cli_works_offline_and_refuses_stale_or_oversized_input(self):
         cli = [sys.executable, str(ROOT/'skills/orbyn-workflow/scripts/check_handoff.py')]
         self.assertEqual(subprocess.run(cli+[str(EXAMPLE)], capture_output=True).returncode, 0)
