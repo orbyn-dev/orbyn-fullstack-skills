@@ -5501,6 +5501,13 @@
           "effort": "medium lead and review, low implementation",
           "date": "2026-12-28",
           "scope": "Connect issue and plan handoffs with a repeatable offline check for conflicting edits."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-28",
+          "scope": "Compare the saved handoff with current Git and task evidence before continuing after a context change."
         }
       ]
     },
