@@ -3027,6 +3027,13 @@
           "model": "gpt-6.3-astra",
           "effort": "medium lead and review, low implementation",
           "date": "2026-12-28",
+          "scope": "Connect issue and plan handoffs with a repeatable offline check for conflicting edits."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-28",
           "scope": "Create or resume a dedicated planning worktree and link the plan, issues and archival revision."
         }
       ],
@@ -5466,6 +5473,13 @@
           "effort": "xhigh (lead), medium (worker)",
           "date": "2026-12-25",
           "scope": "Add bulk backlog triage in landing-steward.md, adversarial cost and waste sweeps in perf-issue.md, and read-only codebase slop audit in ambition-sweep.md."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-28",
+          "scope": "Connect issue and plan handoffs with a repeatable offline check for conflicting edits."
         }
       ]
     },
