@@ -1,0 +1,45 @@
+{
+  "schema_version": 3,
+  "goal": "Prepare the inbox fix for draft review.",
+  "excluded": ["Ready for review", "Merge and rollout"],
+  "allowed_actions": ["Inspect and test the inbox fix", "Update draft PR #94"],
+  "checkout": {
+    "path": "/workspace/inbox",
+    "revision": "0123456789abcdef0123456789abcdef01234567",
+    "diff_sha256": null
+  },
+  "owner": "Inbox engineer",
+  "owned_files": ["src/inbox/"],
+  "status": "in_progress",
+  "completed": [
+    {"result": "Reproduced duplicate messages", "evidence": ["checks/repro.log"]}
+  ],
+  "verification": [
+    {"check": "Reconnect twice on mobile", "required": true, "state": "unverified", "evidence": []}
+  ],
+  "decisions": [],
+  "next_action": "Verify mobile reconnect on the current draft.",
+  "delivery": {"state": "pushed", "evidence": ["Draft PR #94"]},
+  "run": {
+    "original_goal": "Fix the inbox and merge after verification.",
+    "deadline": null,
+    "steering": ["Leave the PR in draft. Do not merge."],
+    "remaining": ["Check mobile reconnect and update draft #94."],
+    "invalidated_evidence": ["checks/previous-head.log"]
+  },
+  "contract": {
+    "task_id": "example/inbox#82",
+    "generation": 2,
+    "delivery_limit": "draft-only",
+    "permitted": ["inspect", "test", "update_pr"],
+    "prohibited": ["ready", "merge", "deploy", "release"],
+    "next": {
+      "kind": "test",
+      "target": "mobile reconnect",
+      "revision": "0123456789abcdef0123456789abcdef01234567"
+    },
+    "corrections": [
+      {"instruction": "Leave the PR in draft. Do not merge.", "source": "user turn 12"}
+    ]
+  }
+}
