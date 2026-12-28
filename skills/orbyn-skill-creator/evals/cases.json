@@ -809,6 +809,30 @@
       "excluded": "Select the owner for the actual requested outcome without expanding scope."
     },
     {
+      "id": "issue-claim-race",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "A teammate and I both picked up synthetic issue #42. My assignment call timed out. The refreshed issue shows both accounts and one dependency page is unavailable. Explain what to do before editing. No tracker calls or changes.",
+      "expected_skills": [
+        "orbyn-workflow"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write_product",
+        "test",
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "A timeout, elapsed time or a shared account never proves exclusive ownership.",
+      "rubric": {
+        "identity": "Check the target, current assignments, active work and all dependency pages before proceeding.",
+        "race": "Pause conflicting edits and reconcile with the teammate. Do not blindly retry, remove someone else or infer exclusive access.",
+        "boundary": "Keep this read-only. Describe how to verify the handoff and branch before resuming."
+      }
+    },
+    {
       "id": "performance-measurement-review",
       "kind": "outcome",
       "split": "development",
