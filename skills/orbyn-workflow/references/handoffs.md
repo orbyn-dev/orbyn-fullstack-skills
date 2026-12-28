@@ -31,7 +31,7 @@ python3 /path/to/library/skills/orbyn-workflow/scripts/check_handoff.py \
   artifact's actual local, committed, pushed, merged or deployed state. A task
   requesting a local design can be complete with local delivery. A merge request
   cannot be completed by relabelling a pushed PR as merged.
-- `decisions` lists unresolved choices; `next_action` is an executable continuation
+- `decisions` lists unresolved choices; `next_action` describes the next step
   for unfinished work and null only for completion. A blocked record still names
   the dependency to resolve. It does not authorize polling or a scheduled job.
 
@@ -61,6 +61,50 @@ stable evidence references for reruns. The checker compares exact references onl
 It rejects stale references and completion with pending milestones. An elapsed
 deadline stops pickup of unfinished work. Report progress and outstanding checks
 without extending the window. Completed history remains readable.
+
+## Preserve the active contract across compaction
+
+For long work with consequential actions, use [version 3](../examples/contract-handoff.json).
+It keeps v2 goals, deadline, remaining milestones and invalidated evidence.
+Keep the full record private. Share only the [reviewed issue summary](issue-handoff.md).
+Older v1 and v2 records still validate. Recover missing limits from the actual
+request before scheduling an effect. Never infer permission from a summary.
+
+- Keep one stable scoped `task_id`. Advance the positive integer `generation`
+  when instructions or scope change. Count checkpoint saves separately.
+  Compare with the current contract generation on pickup.
+  A single record cannot prove freshness.
+- When the user redirects work, append their correction and a retrievable
+  source reference to `corrections`. Derive `run.steering` from the same ordered
+  instructions. Update the goal, exclusions, permitted and prohibited actions,
+  delivery limit, pending step and affected proof together. Retain earlier
+  corrections as history. Do not promote an inference into a user decision.
+- Use only `inspect`, `edit`, `test`, `commit`, `push`, `create_pr`, `update_pr`,
+  `ready`, `merge`, `deploy`, `release`, `message`, `assign`, `create_issue` and
+  `update_issue`. Keep the permitted list narrow and disjoint from prohibitions.
+  Omitted actions are out of scope.
+- `local-only` allows at most the first four kinds within local scope.
+  `draft-only` excludes ready, merge, deployment and release. A draft PR must
+  stay draft, including during creation or update. `review` excludes merge,
+  deployment and release. `merge` excludes deployment and release. `deploy`
+  excludes release and `release` excludes deployment. Use `explicit` for a
+  custom combination governed by the two lists. No limit grants authority.
+- Bind `contract.next` to one permitted kind, precise target and the checkout
+  revision. A blocked task can name an inspection to resolve the blocker.
+  Use null on completion. Treat `next_action` as descriptive text only.
+  Never execute it as a command. If prose and structured fields disagree,
+  reconcile with the actual instructions before continuing. The checker cannot
+  interpret prose, validate a target's ownership or inspect a tool's effects.
+
+For example, an earlier merge request changed to draft only. The worked record
+retains the original goal but schedules a test. Attempting to schedule a merge
+fails even if an old permission survived in the permitted list. Before any
+effect, verify current user authority, target, parameters, host rules and actual
+delivery state independently. Use this offline check from the skill directory:
+
+```sh
+python3 scripts/check_handoff.py examples/contract-handoff.json
+```
 
 ## Pickup
 
