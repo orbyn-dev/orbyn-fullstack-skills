@@ -5,6 +5,10 @@ asks to track a multi-PR plan on GitHub. Keep planning internal or in the
 existing [task record](../../orbyn-workflow/references/task-record.md) when a
 local plan suffices; never auto-file issues unprompted.
 
+Before filing, search for the same initiative and deliverables, including closed
+work. Reuse matching issues. Follow the [planning branch](planning-branch.md)
+method to link the plan, parent, child and handoff in both directions.
+
 ## Structure
 
 Create one parent tracking issue and one native child sub-issue per coherent

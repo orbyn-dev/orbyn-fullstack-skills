@@ -2008,6 +2008,13 @@
           "effort": "xhigh (lead), medium (worker)",
           "date": "2026-12-24",
           "scope": "Extend Three upfront checks in SKILL.md to pair dedupe, retry, or guard blocks with a near-identical allowed same-payload case."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-28",
+          "scope": "Create or resume a dedicated planning worktree and link the plan, issues and archival revision."
         }
       ]
     },
@@ -3014,6 +3021,13 @@
           "effort": "medium (lead and reviewer), low (worker)",
           "date": "2026-12-17",
           "scope": "Establish everyday design and review boundaries and evaluate simple services and optional capabilities."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-28",
+          "scope": "Create or resume a dedicated planning worktree and link the plan, issues and archival revision."
         }
       ],
       "reviewed_inspiration": [
@@ -7179,6 +7193,13 @@
           "effort": "medium",
           "date": "2026-12-14",
           "scope": "Add PID/cwd-verified process-termination safety rule in references/task-closeout.md."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-28",
+          "scope": "Create or resume a dedicated planning worktree and link the plan, issues and archival revision."
         }
       ],
       "reviewed_inspiration": [

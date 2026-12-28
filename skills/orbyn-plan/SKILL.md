@@ -57,7 +57,10 @@ For a task-scheduling change, make the domain/API/calendar dependencies explicit
 
 ## Plan format
 
-Use a concise in-chat plan for small work. When a durable handoff is useful, reuse the existing owning document; otherwise use one `docs/work/<task>.md` only when needed and consistent with the consumer's policy. Planning alone creates no separate log. Follow the [task-record defaults](../orbyn-workflow/references/task-record.md). Include:
+Keep small plans in chat. For multi-PR, shared or transferable initiatives, use a
+[dedicated planning branch](references/planning-branch.md) within the authorized
+scope. Reuse the owning document and follow [task-record defaults](../orbyn-workflow/references/task-record.md).
+Include:
 
 - Outcome, scope and current source evidence.
 - Selected design and relevant rejected alternative.
