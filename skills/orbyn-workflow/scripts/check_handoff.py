@@ -48,13 +48,72 @@ def validate_run(record):
             raise ValueError('Deadline elapsed. Report unfinished work before any extension.')
 
 
+LOCAL = {'inspect', 'edit', 'test', 'commit'}
+ACTIONS = LOCAL | {'push', 'create_pr', 'update_pr', 'ready', 'merge', 'deploy', 'release',
+                   'message', 'assign', 'create_issue', 'update_issue'}
+# A ceiling only removes actions. None of these names grants permission.
+FORBIDDEN = {
+    'local-only': ACTIONS - LOCAL,
+    'draft-only': {'ready', 'merge', 'deploy', 'release'},
+    'review': {'merge', 'deploy', 'release'},
+    'merge': {'deploy', 'release'},
+    'deploy': {'release'},
+    'release': {'deploy'},
+    'explicit': set(),
+}
+
+
+def validate_contract(record):
+    contract = record['contract']
+    fields(contract, ['task_id', 'generation', 'delivery_limit', 'permitted', 'prohibited',
+                      'next', 'corrections'], 'contract')
+    text(contract['task_id'], 'contract.task_id')
+    if type(contract['generation']) is not int or contract['generation'] < 1:
+        raise ValueError('Expected a positive contract generation')
+    corrections = contract['corrections']
+    if not isinstance(corrections, list):
+        raise ValueError('Expected ordered corrections')
+    for change in corrections:
+        fields(change, ['instruction', 'source'], 'correction')
+        text(change['instruction'], 'correction.instruction')
+        text(change['source'], 'correction.source')
+    if [change['instruction'] for change in corrections] != record['run']['steering']:
+        raise ValueError('Corrections must trace each steering entry in order')
+
+    limit = contract['delivery_limit']
+    text(limit, 'contract.delivery_limit')
+    if limit not in FORBIDDEN:
+        raise ValueError('Unknown delivery limit')
+    for key in ('permitted', 'prohibited'):
+        texts(contract[key], f'contract.{key}')
+        if set(contract[key]) - ACTIONS:
+            raise ValueError(f'Unknown action in contract.{key}')
+    permitted = set(contract['permitted'])
+    if permitted.intersection(contract['prohibited']) or permitted & FORBIDDEN[limit]:
+        raise ValueError('Permitted actions conflict with prohibitions or delivery limit')
+
+    action = contract['next']
+    if record['status'] == 'complete':
+        if action is not None:
+            raise ValueError('Complete requires a null contract.next')
+        return
+    fields(action, ['kind', 'target', 'revision'], 'contract.next')
+    text(action['kind'], 'contract.next.kind')
+    text(action['target'], 'contract.next.target')
+    if action['kind'] not in permitted:
+        raise ValueError('Next action outside recorded scope')
+    if action['revision'] != record['checkout']['revision']:
+        raise ValueError('Next action targets a different checkout revision')
+
+
 def validate(record, revision=None, diff_sha256=None):
     version = record.get('schema_version') if isinstance(record, dict) else None
-    if type(version) is not int or version not in (1, 2):
+    if type(version) is not int or version not in (1, 2, 3):
         raise ValueError('Unsupported handoff schema_version')
+    extra = {1: [], 2: ['run'], 3: ['run', 'contract']}
     fields(record, ['schema_version', 'goal', 'excluded', 'allowed_actions', 'checkout',
                     'owner', 'owned_files', 'status', 'completed', 'verification',
-                    'decisions', 'next_action', 'delivery'] + (['run'] if version == 2 else []), 'record')
+                    'decisions', 'next_action', 'delivery'] + extra[version], 'record')
     for key in ['goal', 'owner']:
         text(record[key], key)
     for key in ['excluded', 'allowed_actions', 'owned_files', 'decisions']:
@@ -99,8 +158,10 @@ def validate(record, revision=None, diff_sha256=None):
             raise ValueError('Complete requires completed evidence, resolved decisions, no next action and passed required checks')
     else:
         text(record['next_action'], 'next_action')
-    if version == 2:
+    if version >= 2:
         validate_run(record)
+    if version == 3:
+        validate_contract(record)
     return record
 
 
