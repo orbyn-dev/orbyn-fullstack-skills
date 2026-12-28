@@ -25,6 +25,9 @@ fixtures, capabilities and task scope for each condition. Keep user/system polic
 constant. Register only the intended skill selection; check that a baseline has
 not inherited the candidate through global discovery or conversation history.
 
+For context loss, use the [interrupted recovery exercise](recovery-evaluation.md)
+to compare the same task across zero, one and two cuts.
+
 ## Prepare and collect
 
 From a library or pinned consumer checkout, select the committed revision:
