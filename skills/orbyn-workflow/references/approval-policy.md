@@ -10,6 +10,9 @@ The risk labels are defined in
 [opening a PR](../playbooks/opening-a-pr.md#state-how-to-test-the-risk-and-how-to-undo-it).
 This file maps each label to the evidence and approvers it requires.
 
+For an external action after interruption, steering or a lost response, apply
+[the action check](action-check.md) before issuing or retrying the operation.
+
 ## Approval unit
 
 An approval covers one candidate: head SHA, stated intent, scope paths, risk class

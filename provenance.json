@@ -890,6 +890,13 @@
           "effort": "xhigh (lead), medium (worker)",
           "date": "2026-12-24",
           "scope": "Prefer already-configured semantic symbol/LSP tools or MCPs before rg/grep fallback in SKILL.md Step 2 without unasked installs."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-28",
+          "scope": "Protect current constraints, load only relevant evidence and give independent workers bounded assignments."
         }
       ]
     },
@@ -2022,6 +2029,13 @@
           "effort": "medium lead and review, low implementation",
           "date": "2026-12-28",
           "scope": "Create or resume a dedicated planning worktree and link the plan, issues and archival revision."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-28",
+          "scope": "Protect current constraints, load only relevant evidence and give independent workers bounded assignments."
         }
       ]
     },
@@ -5508,6 +5522,41 @@
           "effort": "medium lead and review, low implementation",
           "date": "2026-12-28",
           "scope": "Connect issue and plan handoffs with a repeatable offline check for conflicting edits."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-28",
+          "scope": "Validate structured actions against the current delivery limit, revision and ordered corrections in v3 handoffs while retaining older formats."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-28",
+          "scope": "Check the intended action against fresh scope and readback before proceeding, skipping confirmed results and holding uncertainty."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-28",
+          "scope": "Protect current constraints, load only relevant evidence and give independent workers bounded assignments."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-28",
+          "scope": "Compare the saved handoff with current Git and task evidence before continuing after a context change."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-28",
+          "scope": "Save validated local handoffs at meaningful events with generation checks and recovery from an interrupted write."
         }
       ]
     },

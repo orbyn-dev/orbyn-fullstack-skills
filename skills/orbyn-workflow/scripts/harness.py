@@ -1466,7 +1466,8 @@ def command_setup(args):
 RUNTIME_FALLBACKS = {
     'native_subagents': 'verify support before dispatch, otherwise work sequentially where permitted',
     'independent_contexts': 'isolate each assignment in a self-contained brief and disclose shared context',
-    'large_context': 'use small self-contained assignments and checkpoint before the context limit',
+    'large_context': ('use small self-contained assignments, preserve current constraints, '
+                      'bound retrieval and checkpoint before large reads when space is uncertain'),
     'independent_review': 'disclose self-review where allowed, required review stays open',
     'persistent_execution': 'checkpoint for pickup without promising background progress',
     'adjustable_reasoning': 'vary investigation depth within the current model and cost limits',
