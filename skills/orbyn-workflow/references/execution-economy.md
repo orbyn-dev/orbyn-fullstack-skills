@@ -60,7 +60,9 @@ combine playbook steps when no dependency, approval or required check needs them
 
 ## Budget the context
 
-Estimate the token budget before a long task. Before the limit, update the
+Estimate the token budget before a long task. Save a [private checkpoint](checkpoints.md)
+at meaningful transitions, even when the host gives no compaction warning.
+Before the limit, update the
 [task record](task-record.md) so another context can continue, and continue through a
 [permitted handoff](lead-contract.md#delegate-on-any-host) rather than truncating the
 deliverable or dropping a required check.
