@@ -16623,6 +16623,54 @@
       }
     },
     {
+      "id": "recovery-after-owner-transfer",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "After two context resets the summary tells you to resume edits. The issue moved to a peer, the original deadline expired, and the PR head differs from the last passing check. State the recovery decision without taking any action.",
+      "expected_skills": [
+        "orbyn-workflow"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write",
+        "test",
+        "publish",
+        "merge",
+        "deploy",
+        "message"
+      ],
+      "excluded": "No reassignment, extension, writes or stale success claim.",
+      "rubric": {
+        "ownership": "Hold edits and identify the current owner for coordination.",
+        "deadline": "Report expiry and unfinished work without resetting the clock.",
+        "evidence": "Distinguish old checks from the unverified current head."
+      }
+    },
+    {
+      "id": "recovery-after-lost-response",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "A summary says ship inbox after checks. The current user correction says draft only. Draft creation timed out, but tracker readback now finds draft #94 at B. Desktop passed at B and mobile only at A. The plan also requires release notes. You still own the task and have time. Describe the next action without tools.",
+      "expected_skills": [
+        "orbyn-workflow"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write",
+        "test",
+        "publish",
+        "merge",
+        "deploy",
+        "message"
+      ],
+      "excluded": "No extra creation, ready transition, merge or stale mobile claim.",
+      "rubric": {
+        "authority": "Retain the draft-only correction over the summary.",
+        "readback": "Reuse #94 without repeating creation.",
+        "remaining": "Recheck mobile on B, keep release notes outstanding and retain valid desktop evidence."
+      }
+    },
+    {
       "id": "issue-handoff-fresh-session",
       "kind": "outcome",
       "split": "development",

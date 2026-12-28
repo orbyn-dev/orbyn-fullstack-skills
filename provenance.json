@@ -3049,6 +3049,13 @@
           "effort": "medium lead and review, low implementation",
           "date": "2026-12-28",
           "scope": "Create or resume a dedicated planning worktree and link the plan, issues and archival revision."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-28",
+          "scope": "Compare continuation outcomes after missing context, changed ownership and interrupted actions using offline fixtures."
         }
       ],
       "reviewed_inspiration": [
