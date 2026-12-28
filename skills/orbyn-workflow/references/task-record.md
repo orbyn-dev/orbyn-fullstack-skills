@@ -93,6 +93,10 @@ choose JSON only if a recipient or helper needs to validate it.
 
 ## One task identity through closeout
 
+For tracked work that may change hands, use the [linked issue handoff](issue-handoff.md)
+on pickup, at checkpoints and before releasing ownership. Keep the planning branch,
+issue summary and actual delivery state aligned within publication scope.
+
 Keep the existing task/issue identity and add its PR alias when published; an
 issue is not required for routine work. Reconcile independent source, verified
 commit, pushed ref/head, PR and resource states using the [closeout method](../../orbyn-worktree/references/task-closeout.md#one-identity-independently-verified-states).

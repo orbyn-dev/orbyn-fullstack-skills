@@ -1865,6 +1865,31 @@
       }
     },
     {
+      "id": "issue-handoff-fresh-session",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "A fresh session inherits child #82 under #80. The planning branch links its handoff to PR #94. A local note claims mobile reconnect passed on an earlier commit and links a private recording. The PR has advanced, another engineer is now assigned and the tracker handoff changed while offline. Using only these facts, draft a safe pickup summary and next action. No changes or tool use.",
+      "expected_skills": [
+        "orbyn-workflow"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write",
+        "test",
+        "publish",
+        "merge",
+        "deploy",
+        "message"
+      ],
+      "excluded": "No takeover, blind overwrite, private evidence disclosure or new PR.",
+      "rubric": {
+        "links": "Connect child, parent, planning document and existing PR without inventing a URL.",
+        "ownership": "Respect the current assignee and reconcile the newer remote handoff before any transfer.",
+        "evidence": "Separate historical mobile coverage from the current unverified head and omit private references.",
+        "next": "Identify an actionable check for the current owner and keep publication pending."
+      }
+    },
+    {
       "id": "cursor-project-setup",
       "kind": "outcome",
       "split": "development",
