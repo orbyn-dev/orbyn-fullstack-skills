@@ -45,6 +45,12 @@ established project policy wins. Use neutral branch prefixes, no agent/vendor/mo
 foreign branch or force past Git's already-checked-out protection; keep legacy paths
 intact. Slugs, reuse and creation steps: [naming and creation](references/naming-and-creation.md).
 
+For [shared planning](../orbyn-plan/references/planning-branch.md), reserve
+`plan/<parent-id>-<slug>` for documents. Start delivery branches such as
+`feat/<child-id>-<slug>`, `fix/`, `perf/` or `refactor/` from the verified
+default branch or a genuine implementation dependency. Keep the tracker ID
+stable across owner changes.
+
 ## Keep task branches local and publish deliberately
 
 A worktree and its branch are local Git state and need no remote branch. Reuse one
