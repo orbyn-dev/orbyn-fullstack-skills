@@ -169,6 +169,31 @@ class GitChangeTests(unittest.TestCase):
                  'commit', '-qm', 'Fixture', '--no-verify')
         return self.git('rev-parse', 'HEAD')
 
+    def test_planning_branch_checks_both_git_modes_before_skipping_application(self):
+        self.git('checkout', '-qb', 'plan/51-inbox')
+        plan = 'docs/work/51-inbox/plan.md'
+        self.write(plan, 'Read the [handoff](handoffs/52-list.md)')
+        self.write('docs/work/51-inbox/handoffs/52-list.md', 'Next step')
+        plain = self.commit()
+
+        def select(base, head):
+            paths, complete = scope.changed_paths(self.root, base, head, 'push', policy=POLICY)
+            return scope.classify(paths, POLICY, complete)
+
+        self.assertEqual(select(self.base, plain)['scope'], 'docs')
+        blob = self.git('rev-parse', f'{plain}:{plan}')
+        # Direct index updates also work without filesystem symlink/chmod support.
+        for mode in ('100755', '120000'):
+            with self.subTest(mode=mode):
+                self.git('update-index', '--cacheinfo', f'{mode},{blob},{plan}')
+                self.git('-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid',
+                         'commit', '-qm', 'Change mode', '--no-verify')
+                special = self.git('rev-parse', 'HEAD')
+                for before, after in [(plain, special), (special, plain), (special, self.base)]:
+                    decision = select(before, after)
+                    self.assertTrue(decision['run_app'])
+                    self.assertFalse(decision['deploy'])
+
     def test_whole_push_sees_runtime_change_before_final_docs_commit(self):
         self.write('backend/code.ts', 'runtime')
         self.commit()

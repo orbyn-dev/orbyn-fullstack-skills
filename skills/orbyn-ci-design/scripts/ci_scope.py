@@ -9,6 +9,7 @@ import subprocess
 SHA = re.compile(r'[0-9a-f]{40}')
 LISTS = ('docs_files', 'docs_prefixes', 'skills_files', 'skills_prefixes',
          'deployment_files', 'deployment_prefixes', 'application_jobs')
+DOC_SUFFIXES = {'.md', '.rst', '.txt'}
 PROTECTED = ('.github/', 'skills/orbyn-ci-design/scripts/')
 
 
@@ -57,7 +58,7 @@ def classify(paths, policy, complete=True):
             kinds.append('skills')
         elif (path in policy['docs_files'] or
               (any(path.startswith(p) for p in policy['docs_prefixes'])
-               and PurePosixPath(path).suffix.lower() in {'.md', '.rst', '.txt'})):
+               and PurePosixPath(path).suffix.lower() in DOC_SUFFIXES)):
             kinds.append('docs')
         else:
             kinds.append('full')
@@ -69,17 +70,34 @@ def classify(paths, policy, complete=True):
                 reason='Changed paths mapped to project-owned checks')
 
 
-def changed_paths(root, base, head, event):
+def changed_paths(root, base, head, event, *, policy=None, check_docs=True):
     if not SHA.fullmatch(base or '') or base == '0'*40 or not SHA.fullmatch(head or ''):
         return [], False
     comparison = base + ('..' if event == 'push' else '...') + head
-    result = subprocess.run(['git', '-C', str(root), 'diff', '--no-renames', '--name-only',
+    result = subprocess.run(['git', '-C', str(root), 'diff', '--no-renames', '--raw',
+                             '--ignore-submodules=none', '--no-ext-diff',
                              '-z', comparison, '--'], capture_output=True)
     if result.returncode:
         return [], False
     try:
-        return [p for p in result.stdout.decode('utf-8').split('\0') if p], True
-    except UnicodeDecodeError:
+        # --raw -z with renames disabled emits one header/path pair per change.
+        fields = result.stdout.decode('utf-8').split('\0')
+        if fields.pop() or len(fields) % 2:
+            return [], False
+        paths = []
+        for header, path in zip(fields[::2], fields[1::2]):
+            old, new, _, _, status = header.split()
+            if not old.startswith(':') or status not in {'A', 'D', 'M', 'T'}:
+                return [], False
+            if check_docs and {old[1:], new} - {'000000', '100644'}:
+                # Neither an executable nor a link counts as an inert document,
+                # even when removed. Other paths retain their normal scope.
+                if (PurePosixPath(path).suffix.lower() in DOC_SUFFIXES
+                        or (policy is not None and path in policy['docs_files'])):
+                    return [], False
+            paths.append(path)
+        return paths, True
+    except ValueError:
         return [], False
 
 
@@ -206,7 +224,7 @@ def main():
             if not SHA.fullmatch(args.head):
                 raise ValueError('Expected a full candidate commit')
             policy = validate_policy(json.loads(args.config.read_text()))
-            paths, complete = changed_paths(args.root, args.base, args.head, args.event)
+            paths, complete = changed_paths(args.root, args.base, args.head, args.event, policy=policy)
             record = classify(paths, policy, complete)
             if args.force_full:
                 record.update(scope='full', run_app=True, reason='Explicit full-check override')
@@ -216,7 +234,7 @@ def main():
             output(args.github_output, {k: record[k] for k in ['scope', 'run_app']})
             print(json.dumps(record, sort_keys=True))
         elif args.command == 'services':
-            paths, complete = changed_paths(args.root, args.base, args.head, args.event)
+            paths, complete = changed_paths(args.root, args.base, args.head, args.event, check_docs=False)
             matrix = services_matrix(paths, json.loads(args.manifest.read_text()), args.environment, complete)
             output(args.github_output, {'matrix': json.dumps({'include': matrix}, separators=(',', ':')),
                                         'any': bool(matrix)})

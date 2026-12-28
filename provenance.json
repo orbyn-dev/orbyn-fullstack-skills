@@ -1745,6 +1745,13 @@
           "effort": "xhigh (lead), medium (worker)",
           "date": "2026-12-25",
           "scope": "Add runner-platform evaluation gate, three-line CI Win PR header with 30-day savings estimate, and ranked multi-PR delivery table to references/ci-speed.md."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-28",
+          "scope": "Use the existing CI scope rules to keep plain planning documents cheap and escalate uncertain changes."
         }
       ]
     },
