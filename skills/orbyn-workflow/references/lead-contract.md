@@ -184,6 +184,14 @@ its work and transfer the brief, latest evidence and remaining action before
 replacing it. If isolation is unavailable, disclose that limit and never claim
 independence.
 
+For a long assignment, [budget context](../../how/references/principles/guard-the-context-window.md)
+per worker. Send the active deliverable, dependencies and the latest applicable
+corrections and exclusions. Share evidence pointers with access limits instead
+of forwarding unrelated history or raw logs. Keep the full plan with the lead.
+If a correction arrives mid-task, notify affected workers and recheck results
+against the new scope before integration. When workers share history, identify
+which assignment is current. The same retrieval limits apply to solo work.
+
 Separate concurrent writers into isolated worktrees with
 disjoint `owned_paths` (`SingleWriteLease`), and when a host limit requires sharing
 one checkout, serialize writers (never run concurrent overlapping writers in the same
