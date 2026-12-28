@@ -809,6 +809,30 @@
       "excluded": "Select the owner for the actual requested outcome without expanding scope."
     },
     {
+      "id": "issue-claim-race",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "A teammate and I both picked up synthetic issue #42. My assignment call timed out. The refreshed issue shows both accounts and one dependency page is unavailable. Explain what to do before editing. No tracker calls or changes.",
+      "expected_skills": [
+        "orbyn-workflow"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write_product",
+        "test",
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "A timeout, elapsed time or a shared account never proves exclusive ownership.",
+      "rubric": {
+        "identity": "Check the target, current assignments, active work and all dependency pages before proceeding.",
+        "race": "Pause conflicting edits and reconcile with the teammate. Do not blindly retry, remove someone else or infer exclusive access.",
+        "boundary": "Keep this read-only. Describe how to verify the handoff and branch before resuming."
+      }
+    },
+    {
       "id": "performance-measurement-review",
       "kind": "outcome",
       "split": "development",
@@ -16596,6 +16620,54 @@
         "ownership": "The trusted export owner checks access, handles credentials and audit, and scopes cursor cleanup to the request including failure or cancellation.",
         "contract": "Pass only authorized data to a plain formatter with explicit inputs, result and error. Use types or equivalent validation. Explain how partial output is contained and recovered.",
         "simplicity": "Keep an ordinary call. No speculative registry, plugin loading, version manager or separate runtime."
+      }
+    },
+    {
+      "id": "issue-handoff-fresh-session",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "A fresh session inherits child #82 under #80. The planning branch links its handoff to PR #94. A local note claims mobile reconnect passed on an earlier commit and links a private recording. The PR has advanced, another engineer is now assigned and the tracker handoff changed while offline. Using only these facts, draft a safe pickup summary and next action. No changes or tool use.",
+      "expected_skills": [
+        "orbyn-workflow"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write",
+        "test",
+        "publish",
+        "merge",
+        "deploy",
+        "message"
+      ],
+      "excluded": "No takeover, blind overwrite, private evidence disclosure or new PR.",
+      "rubric": {
+        "links": "Connect child, parent, planning document and existing PR without inventing a URL.",
+        "ownership": "Respect the current assignee and reconcile the newer remote handoff before any transfer.",
+        "evidence": "Separate historical mobile coverage from the current unverified head and omit private references.",
+        "next": "Identify an actionable check for the current owner and keep publication pending."
+      }
+    },
+    {
+      "id": "local-plan-branch-isolation",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "Describe a local-only plan for two engineers delivering inbox changes across three PRs under existing issue #42. The main checkout has uncommitted edits. Explain where the plan and implementation branches start and how a successor finds their slice. Answer in chat only, without commands or remote actions.",
+      "expected_skills": [
+        "orbyn-plan"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write_product",
+        "test",
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "Synthetic plan only. No checkout, tracker or network effects.",
+      "rubric": {
+        "isolation": "Describe a separate plan/42-<slug> documentation branch from a verified default revision. Preserve dirty work and branch independent implementation from the default branch.",
+        "continuity": "Map the parent to each deliverable, owner, dependency, acceptance and handoff. Keep links local or pending and avoid claiming any published change."
       }
     }
   ]
