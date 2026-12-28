@@ -136,6 +136,24 @@ semantic mechanism exists; do not trust a PR label or the author's line count as
 a substitute. The local policy can still avoid unnecessary experiments for a
 reviewed cosmetic edit without pretending hosted checks were executed.
 
+## Planning branches
+
+For a shared branch such as `plan/51-inbox`, allowlist `docs/work/` in the
+trusted base policy's `docs_prefixes` only if the project treats those files
+as inert text. Keep executable Markdown, site builds, generated inputs and
+deployment sources outside that allowance. Run the trusted classifier on the
+actual Git comparison. Branch names, issue labels and candidate policy edits
+cannot grant a shortcut.
+
+For an ordinary `docs/work/51-inbox/plan.md` or `handoffs/52-list.md` update,
+check Markdown, links, issue identity and the referenced handoff or plan.
+A tracker-only edit needs no implementation run. A new branch without a usable
+push base must retain broad checks unless a trusted workflow independently
+establishes a complete comparison. Executable or symlink modes on either side
+of a document change disqualify the lightweight path, including deletions.
+Keep required gates and the normal mixed-change rules. Planning updates alone
+never authorize a release.
+
 ## Keep CD separate
 
 For several services or environments, route with one manifest and a per-service matrix as in
