@@ -2042,6 +2042,13 @@
           "model": "gpt-6.3-astra",
           "effort": "medium lead and review, low implementation",
           "date": "2026-12-29",
+          "scope": "Define owned project and subsystem measures with comparable baselines and guardrails."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-29",
           "scope": "Weigh consequential product proposals against approved principles, goals and safeguards."
         }
       ]
@@ -3084,6 +3091,20 @@
           "effort": "medium lead and review, low implementation",
           "date": "2026-12-28",
           "scope": "Compare continuation outcomes after missing context, changed ownership and interrupted actions using offline fixtures."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-29",
+          "scope": "Exercise scoped decision inference and single-decision routing."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-29",
+          "scope": "Exercise proposed targets, incompatible fixtures and an adjacent timer investigation."
         },
         {
           "tool": "Codex 0.180.0",
@@ -5578,6 +5599,13 @@
           "effort": "medium lead and review, low implementation",
           "date": "2026-12-28",
           "scope": "Save validated local handoffs at meaningful events with generation checks and recovery from an interrupted write."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-29",
+          "scope": "Carry scorecard evidence and measurement limits into task records."
         }
       ]
     },
@@ -5856,6 +5884,13 @@
           "effort": "medium",
           "date": "2026-12-14",
           "scope": "Add run post-mortem instruction-rewrite guidance in SKILL.md."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-29",
+          "scope": "Separate project principle approval from personal memory capture."
         }
       ]
     },
@@ -6762,6 +6797,13 @@
           "model": "unrecorded",
           "date": "2026-11-02",
           "scope": "Work before this record existed"
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-29",
+          "scope": "Infer bounded product principles from attributed decisions and counterexamples."
         }
       ]
     },
