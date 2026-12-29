@@ -3112,6 +3112,13 @@
           "effort": "medium lead and review, low implementation",
           "date": "2026-12-29",
           "scope": "Check competing project goals and safeguards while excluding routine fixes."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-29",
+          "scope": "Compare private historical decisions and predictions offline with explicit abstentions and coverage checks."
         }
       ],
       "reviewed_inspiration": [
@@ -5891,6 +5898,13 @@
           "effort": "medium lead and review, low implementation",
           "date": "2026-12-29",
           "scope": "Separate project principle approval from personal memory capture."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-29",
+          "scope": "Reserve unseen product decisions before extracting lessons."
         }
       ]
     },

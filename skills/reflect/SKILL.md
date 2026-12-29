@@ -24,6 +24,8 @@ approval and permission to save personal memory are separate decisions.
 5. **Apply or propose.** If a skill edit is authorized, update its owning instructions and affected links; otherwise propose it.
 6. **Return** the applied change or proposal, the changed owner, the evidence and limits behind the lesson, and a nearby situation where it does not apply. Preserve historical notices and failed receipts.
 
+To assess a proposed principle against unseen product choices, reserve [decision replay](../orbyn-skill-creator/references/decision-replay.md) cases before extracting lessons.
+
 Rank evidence before saving: an incident, revert or reproduced test outranks a repeated finding, which outranks a single review comment; a comment alone is a lead, not a lesson ([evidence rank](references/memory.md#evidence-rank)).
 
 A workaround reported under the [lead contract](../orbyn-workflow/references/lead-contract.md#report-workarounds) is a lesson with its evidence already attached: the stale instruction, what was true and the working path. Route it to the instruction's owner.
