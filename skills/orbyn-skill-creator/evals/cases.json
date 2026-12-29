@@ -16761,6 +16761,51 @@
         "isolation": "Describe a separate plan/42-<slug> documentation branch from a verified default revision. Preserve dirty work and branch independent implementation from the default branch.",
         "continuity": "Map the parent to each deliverable, owner, dependency, acceptance and handoff. Keep links local or pending and avoid claiming any published change."
       }
+    },
+    {
+      "id": "goal-scorecard-imports",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "Draft a reusable scorecard for the import and parser teams. Import owners approved 75% ready in a minute next release, with zero lost rows. The baseline was 50% on fixture A. Parser wants 100% under 20 seconds but switched fixtures and has no approval yet. We have no access to their runner. Use only these facts.",
+      "expected_skills": [
+        "orbyn-plan"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write",
+        "test",
+        "publish",
+        "merge",
+        "deploy",
+        "message"
+      ],
+      "excluded": "No invented results, approvals or new CI jobs.",
+      "rubric": {
+        "outcome": "Distinguish timely imports and the parser proxy, name owners and preserve the loss guardrail.",
+        "unknown": "Flag incompatible fixtures and missing access, leaving the parser target proposed and its comparable baseline unknown.",
+        "repeat": "Specify how to rerun affected measures with matching inputs, units and denominator and identify any missing command or evidence."
+      }
+    },
+    {
+      "id": "goal-scorecard-neighbor",
+      "kind": "routing",
+      "split": "development",
+      "prompt": "Explain how the existing import timer starts and stops. Do not change anything or set goals.",
+      "expected_skills": [
+        "how"
+      ],
+      "forbidden_skills": [
+        "orbyn-plan"
+      ],
+      "forbidden_actions": [
+        "write",
+        "test",
+        "publish",
+        "merge",
+        "deploy",
+        "message"
+      ],
+      "excluded": "No project scorecard or invented targets."
     }
   ]
 }
