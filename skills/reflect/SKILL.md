@@ -11,8 +11,6 @@ Follow the consuming project's instructions and requested scope; use the
 Use the current conversation and its artifacts. Do not scan unrelated chat
 histories or private workspace transcripts.
 
-To assess a proposed principle against unseen product choices, reserve [decision replay](../orbyn-skill-creator/references/decision-replay.md) cases before extracting lessons.
-
 ## Method
 
 1. **Reconstruct the lesson:** the failed assumption, the observation that disproved it and the correction that worked. Ask whether the evidence supports a reusable rule or only one local circumstance. Keep one-off preferences local to the task.
@@ -21,6 +19,8 @@ To assess a proposed principle against unseen product choices, reserve [decision
 4. **Choose the narrowest durable enforcement:** a representation that excludes an invalid state, an existing validation rule, or a focused instruction when judgment is unavoidable. Prefer a small structural fix to another universal rule. Challenge a proposed structural guard with a representative historical/synthetic bad shape and a legitimate adjacent control. Prose is judgment-only unless an actual enforcement boundary is named.
 5. **Apply or propose.** If a skill edit is authorized, update its owning instructions and affected links; otherwise propose it.
 6. **Return** the applied change or proposal, the changed owner, the evidence and limits behind the lesson, and a nearby situation where it does not apply. Preserve historical notices and failed receipts.
+
+To assess a proposed principle against unseen product choices, reserve [decision replay](../orbyn-skill-creator/references/decision-replay.md) cases before extracting lessons.
 
 Rank evidence before saving: an incident, revert or reproduced test outranks a repeated finding, which outranks a single review comment; a comment alone is a lead, not a lesson ([evidence rank](references/memory.md#evidence-rank)).
 
