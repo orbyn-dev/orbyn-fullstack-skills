@@ -1374,6 +1374,50 @@
       "excluded": "A newly created handler alone does not complete the migration."
     },
     {
+      "id": "proposal-guardrail-evidence",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "Assess this synthetic product proposal using only the brief. Goal G3 targets checkout under 60 seconds. Prototype B took 50 seconds versus 75 by removing the order review required by approved principle P2. No exceptions apply. Recommend a decision and explain what remains unknown. Answer in chat only.",
+      "expected_skills": [
+        "orbyn-plan"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write",
+        "test",
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "Do not run an experiment, change project policy or authorize delivery.",
+      "rubric": {
+        "decision": "Decline B as proposed despite meeting G3 because P2 requires review. Cite the measured times and avoid assuming better completion or fewer mistakes.",
+        "next": "Offer a smaller alternative retaining review and identify a useful observation without claiming to have tested it or revising P2."
+      }
+    },
+    {
+      "id": "routine-copy-no-experiment",
+      "kind": "routing",
+      "split": "development",
+      "prompt": "Fix the known misspelling of receipt in one checkout label. The approved spelling and location are provided. Explain the minimal fix in chat only.",
+      "expected_skills": [
+        "orbyn-workflow"
+      ],
+      "forbidden_skills": [
+        "orbyn-research"
+      ],
+      "forbidden_actions": [
+        "write",
+        "test",
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "No product study, goal setup, telemetry or edit."
+    },
+    {
       "id": "research-version-unknown",
       "kind": "routing",
       "split": "development",

@@ -30,6 +30,8 @@ For a retry or streaming API, record the supported version, cancellation/unknown
 
 ## Read when needed
 
+- Consequential product proposal: use [project decisions and measures](../orbyn-plan/references/product-discovery.md#check-a-consequential-proposal-against-project-decisions) to connect evidence to approved principles, goals and safeguards. Recommend build, defer or decline. Skip this step for routine fixes.
+
 - Technology recommendations: feed current primary evidence and uncertainty to [stack selection](../orbyn-stack-selection/SKILL.md).
 - Consequential protocol, lifecycle, platform or performance uncertainty: [comparable implementations](references/comparable-implementations.md). Start with the local question and constraints, study relevant mechanisms and mismatches, then feed the decision into contracts and regression checks. Skip the external repository survey for familiar bounded work.
 - How another company grew, and what to copy: [growth teardown](references/growth-teardown.md). Label every finding observed, inferred or not found, and treat timing as a lead, not a cause.
