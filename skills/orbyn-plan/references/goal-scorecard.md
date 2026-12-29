@@ -50,8 +50,9 @@ Replay the calculation offline. Columns are total seconds, parser seconds and
 lost rows. For a candidate, substitute its measured output for the same files.
 
 ```sh
-awk '{ready+=($1<=60); parsed+=($2<=20); lost+=$3}
-     END {if (!NR) exit 1; print 100*ready/NR, 100*parsed/NR, lost}' <<'DATA'
+awk 'NF!=3 || $1!~/^[0-9]+$/ || $2!~/^[0-9]+$/ || $3!~/^[0-9]+$/ || $2>$1 {bad=1}
+     {ready+=($1<=60); parsed+=($2<=20); lost+=$3}
+     END {if (bad || NR!=4) exit 1; print 100*ready/NR, 100*parsed/NR, lost}' <<'DATA'
 40 12 0
 56 18 0
 70 19 0
