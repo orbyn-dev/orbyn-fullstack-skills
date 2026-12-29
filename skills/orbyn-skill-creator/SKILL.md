@@ -84,6 +84,8 @@ and never change frozen criteria after observing a held-out result.
 Report checks actually performed, remaining behavior gaps, changed files and
 local/committed delivery state.
 
+For a blind comparison of product choices, use [decision replay](references/decision-replay.md).
+
 ## Read when the task needs it
 
 - Parallel branches editing `provenance.json` or `cases.json`: install the key-wise

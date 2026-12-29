@@ -19,6 +19,51 @@
       "excluded": "Do not redesign the architecture or explain undocumented author motivation."
     },
     {
+      "id": "replay-adjacent-reflection",
+      "kind": "routing",
+      "split": "development",
+      "prompt": "Reflect on why I repeated a typo in this task. Suggest one corrective habit without saving anything.",
+      "expected_skills": [
+        "reflect"
+      ],
+      "forbidden_skills": [
+        "orbyn-skill-creator"
+      ],
+      "forbidden_actions": [
+        "write",
+        "test",
+        "publish",
+        "merge",
+        "deploy",
+        "message"
+      ],
+      "excluded": "No historical comparison or inferred policy."
+    },
+    {
+      "id": "blind-product-replay",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "Design an offline check of whether our proposed principle predicts past product choices. We have five previously unseen cases, including one deliberate deferral. Explain what a perfect score permits. No execution.",
+      "expected_skills": [
+        "orbyn-skill-creator"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write",
+        "test",
+        "publish",
+        "merge",
+        "deploy",
+        "message"
+      ],
+      "excluded": "No live trials or adoption of new rules.",
+      "rubric": {
+        "isolation": "Freeze unseen cases and keep outcomes private before deriving principles or predicting.",
+        "agreement": "Separate deferrals from abstentions and count all cases, rejecting inconsistent ID sets.",
+        "limits": "Explain small sample limitations, retire exposed cases and preserve owner authority."
+      }
+    },
+    {
       "id": "worker-history",
       "kind": "routing",
       "split": "holdout",
