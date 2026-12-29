@@ -988,7 +988,7 @@
     "skills/orbyn-skill-creator/assets/contribution-lab/project/tools/forge.py": "095fed55870b90647a12900a9d537c3cf56118f8aaae01e4d639f91f68d4b21a",
     "skills/orbyn-skill-creator/evals/baselines/2026-10-24-55-skills.json": "0bd32833b884f715816e4b03c021c28120266aae8b31e429aa588341b13b7f14",
     "skills/orbyn-skill-creator/evals/baselines/2026-10-25-54-skills.json": "744d9724f0a8719bc0689ebade403d2452c8ffa0a8f19d47c8b5d7fdaa3659e6",
-    "skills/orbyn-skill-creator/evals/cases.json": "3341abde267ab2643637d4616f8b21ac7a68225c327dd2fd3c7f9ec21e489d53",
+    "skills/orbyn-skill-creator/evals/cases.json": "36dbd081539eebf91a32724efc5d9a6291be474358b9b9d3042f4ab203da4957",
     "skills/orbyn-skill-creator/evals/executable/background-job-no-poll/case.json": "060041ff8a6c0ddfe54cb6f8977795d65292ace084f8f67a9fb642820dee6aec",
     "skills/orbyn-skill-creator/evals/executable/background-job-no-poll/fake/bad.json": "dfa3d6745222735094f5b5b753b187c002ac60b4f6f70d38c4c8e13cabf9d490",
     "skills/orbyn-skill-creator/evals/executable/background-job-no-poll/fake/good.json": "74e76524c58205199caf8d0f0d9b06a2b9a8413c18899fa828b4e8dfde95e7b2",
@@ -1806,7 +1806,7 @@
     "skills/rea-tool-design/SKILL.md": "2ae80e977aba8eb40e93c32cc6dbb8209f83649a800604e1658aaf3c2abf261c",
     "skills/rea-tool-design/references/worked-example.md": "e90a811e15d6118727473287cf46c398f60177b4d38d1f397fd766f09c947bb7",
     "skills/reflect/LICENSE": "9c31ea886ff0fdc36aab948579bbb74a2e44bcb5a9c8a165cabc1b38e24175d4",
-    "skills/reflect/SKILL.md": "96d050f4d998c640e2c81524fac3a69fb6d2c44b887acf591d0a2b5efaf2d819",
+    "skills/reflect/SKILL.md": "bbacecd6707968c69c6778620dc9dee305c75b5297d6c24f836143b6f858dddc",
     "skills/reflect/examples/memory-draft.json": "d5e27947cdf8155d4df8f87cdd3b0a8752350485f57d864ccfbe6ae0f34f19d9",
     "skills/reflect/references/memory.md": "fad2b0993a445bc8567de16346da623d0f800579340d0ac5c4db860875f669fb",
     "skills/reflect/scripts/learning/__init__.py": "5e70e80b8f11e1729e4c77bcdf1d815eeb5eeb5a930867cb47fa053fc4c4d85b",
@@ -2046,7 +2046,8 @@
     "skills/unslop/references/short-by-default.md": "a3d8d7a48e9fe961e850fe769732dcc614d0e680eb60a13ed38855c47bc6556f",
     "skills/unslop/references/source-comments.md": "6bbdd6963d1b29221237aaee07eac7b6cc8c849c30e3eac1dc280af6b16d8b59",
     "skills/why/LICENSE": "9c31ea886ff0fdc36aab948579bbb74a2e44bcb5a9c8a165cabc1b38e24175d4",
-    "skills/why/SKILL.md": "56cf1aef0d624a2568c5f999bdca459a5194ed92f82688e9b65257b505bca6ac"
+    "skills/why/SKILL.md": "cfa046cfa64a5e3deb61d26445319a2887871ef39968a2b4b465650c657bcd31",
+    "skills/why/references/decision-principles.md": "b2008bb7872fb0c0f61876d751e6e5bf4ac09414b8a2882a9d83d13c46e989cc"
   },
   "repository": "https://github.com/orbyn-dev/orbyn-fullstack-skills",
   "schema_version": 1
