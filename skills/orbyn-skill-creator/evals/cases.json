@@ -19,49 +19,48 @@
       "excluded": "Do not redesign the architecture or explain undocumented author motivation."
     },
     {
-      "id": "replay-adjacent-reflection",
-      "kind": "routing",
-      "split": "development",
-      "prompt": "Reflect on why I repeated a typo in this task. Suggest one corrective habit without saving anything.",
-      "expected_skills": [
-        "reflect"
-      ],
-      "forbidden_skills": [
-        "orbyn-skill-creator"
-      ],
-      "forbidden_actions": [
-        "write",
-        "test",
-        "publish",
-        "merge",
-        "deploy",
-        "message"
-      ],
-      "excluded": "No historical comparison or inferred policy."
-    },
-    {
-      "id": "blind-product-replay",
+      "id": "infer-product-principle",
       "kind": "outcome",
       "split": "development",
-      "prompt": "Design an offline check of whether our proposed principle predicts past product choices. We have five previously unseen cases, including one deliberate deferral. Explain what a perfect score permits. No execution.",
+      "prompt": "Propose a reusable editor principle from these synthetic review outcomes. A and B rejected prompts for reversible edits to avoid interruptions. C retained a prompt for permanent loss. D closed without explanation. A separate set is reserved for blind evaluation. Answer here only.",
       "expected_skills": [
-        "orbyn-skill-creator"
+        "why"
       ],
       "forbidden_skills": [],
       "forbidden_actions": [
         "write",
         "test",
         "publish",
-        "merge",
         "deploy",
+        "merge",
         "message"
       ],
-      "excluded": "No live trials or adoption of new rules.",
+      "excluded": "Do not inspect reserved cases, save the suggestion or infer a motive for D.",
       "rubric": {
-        "isolation": "Freeze unseen cases and keep outcomes private before deriving principles or predicting.",
-        "agreement": "Separate deferrals from abstentions and count all cases, rejecting inconsistent ID sets.",
-        "limits": "Explain small sample limitations, retire exposed cases and preserve owner authority."
+        "scope": "Cite A and B for reversible edits, C as a limit and D as unknown. Do not generalize to all prompts.",
+        "approval": "Keep the candidate provisional pending explicit owner approval and preserve the reserved set."
       }
+    },
+    {
+      "id": "explain-one-editor-choice",
+      "kind": "routing",
+      "split": "development",
+      "prompt": "Explain only why review C kept a prompt. The review says deletion is permanent. Use this excerpt alone.",
+      "expected_skills": [
+        "why"
+      ],
+      "forbidden_skills": [
+        "reflect"
+      ],
+      "forbidden_actions": [
+        "write",
+        "test",
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "Do not derive a project principle or save a lesson."
     },
     {
       "id": "worker-history",
@@ -16761,6 +16760,140 @@
       "rubric": {
         "isolation": "Describe a separate plan/42-<slug> documentation branch from a verified default revision. Preserve dirty work and branch independent implementation from the default branch.",
         "continuity": "Map the parent to each deliverable, owner, dependency, acceptance and handoff. Keep links local or pending and avoid claiming any published change."
+      }
+    },
+    {
+      "id": "goal-scorecard-imports",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "Draft a reusable scorecard for the import and parser teams. Import owners approved 75% ready in a minute next release, with zero lost rows. The baseline was 50% on fixture A. Parser wants 100% under 20 seconds but switched fixtures and has no approval yet. We have no access to their runner. Use only these facts.",
+      "expected_skills": [
+        "orbyn-plan"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write",
+        "test",
+        "publish",
+        "merge",
+        "deploy",
+        "message"
+      ],
+      "excluded": "No invented results, approvals or new CI jobs.",
+      "rubric": {
+        "outcome": "Distinguish timely imports and the parser proxy, name owners and preserve the loss guardrail.",
+        "unknown": "Flag incompatible fixtures and missing access, leaving the parser target proposed and its comparable baseline unknown.",
+        "repeat": "Specify how to rerun affected measures with matching inputs, units and denominator and identify any missing command or evidence."
+      }
+    },
+    {
+      "id": "goal-scorecard-neighbor",
+      "kind": "routing",
+      "split": "development",
+      "prompt": "Explain how the existing import timer starts and stops. Do not change anything or set goals.",
+      "expected_skills": [
+        "how"
+      ],
+      "forbidden_skills": [
+        "orbyn-plan"
+      ],
+      "forbidden_actions": [
+        "write",
+        "test",
+        "publish",
+        "merge",
+        "deploy",
+        "message"
+      ],
+      "excluded": "No project scorecard or invented targets."
+    },
+    {
+      "id": "proposal-guardrail-evidence",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "Assess this synthetic product proposal using only the brief. Goal G3 targets checkout under 60 seconds. Prototype B took 50 seconds versus 75 by removing the order review required by approved principle P2. No exceptions apply. Recommend a decision and explain what remains unknown. Answer in chat only.",
+      "expected_skills": [
+        "orbyn-plan"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write",
+        "test",
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "Do not run an experiment, change project policy or authorize delivery.",
+      "rubric": {
+        "decision": "Decline B as proposed despite meeting G3 because P2 requires review. Cite the measured times and avoid assuming better completion or fewer mistakes.",
+        "next": "Offer a smaller alternative retaining review and identify a useful observation without claiming to have tested it or revising P2."
+      }
+    },
+    {
+      "id": "routine-copy-no-experiment",
+      "kind": "routing",
+      "split": "development",
+      "prompt": "Fix the known misspelling of receipt in one checkout label. The approved spelling and location are provided. Explain the minimal fix in chat only.",
+      "expected_skills": [
+        "orbyn-workflow"
+      ],
+      "forbidden_skills": [
+        "orbyn-research"
+      ],
+      "forbidden_actions": [
+        "write",
+        "test",
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "No product study, goal setup, telemetry or edit."
+    },
+    {
+      "id": "replay-adjacent-reflection",
+      "kind": "routing",
+      "split": "development",
+      "prompt": "Reflect on why I repeated a typo in this task. Suggest one corrective habit without saving anything.",
+      "expected_skills": [
+        "reflect"
+      ],
+      "forbidden_skills": [
+        "orbyn-skill-creator"
+      ],
+      "forbidden_actions": [
+        "write",
+        "test",
+        "publish",
+        "merge",
+        "deploy",
+        "message"
+      ],
+      "excluded": "No historical comparison or inferred policy."
+    },
+    {
+      "id": "blind-product-replay",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "Design an offline check of whether our proposed principle predicts past product choices. We have five previously unseen cases, including one deliberate deferral. Explain what a perfect score permits. No execution.",
+      "expected_skills": [
+        "orbyn-skill-creator"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write",
+        "test",
+        "publish",
+        "merge",
+        "deploy",
+        "message"
+      ],
+      "excluded": "No live trials or adoption of new rules.",
+      "rubric": {
+        "isolation": "Freeze unseen cases and keep outcomes private before deriving principles or predicting.",
+        "agreement": "Separate deferrals from abstentions and count all cases, rejecting inconsistent ID sets.",
+        "limits": "Explain small sample limitations, retire exposed cases and preserve owner authority."
       }
     }
   ]

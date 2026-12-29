@@ -19,6 +19,7 @@ For larger work, carry these facts into the existing plan or assignment.
 - **Scope** — target, exclusions, constraints, permitted actions and decisions reserved for the user.
 - **Proof** — observable acceptance criteria, required checks and evidence to return.
   For a numeric goal, fix the baseline, workload, units and quality floors before comparing.
+  When using a [goal scorecard](../../orbyn-plan/references/goal-scorecard.md), link its current revision and affected rows. Carry forward measurement limits and guardrail results.
 - **Execution** — any quality preference, autonomy and deadline. State what stops the
   assignment and what to return if it cannot succeed.
 

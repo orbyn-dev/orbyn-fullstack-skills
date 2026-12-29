@@ -8,6 +8,9 @@ description: "Investigate design rationale, regressions and trade-offs using Git
 Follow the consuming project's instructions and requested scope; use the
 [portable defaults](../orbyn-workflow/references/project-policy.md) only where guidance is missing.
 
+When asked to infer recurring product choices from past decisions, use the
+[decision principles method](references/decision-principles.md).
+
 ## Method
 
 1. **Anchor the question** in the changed code, symbol or behavior. Treat the user's proposed explanation as a hypothesis.

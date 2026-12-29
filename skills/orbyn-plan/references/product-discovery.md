@@ -21,6 +21,37 @@ users, accessibility, support/operation cost, reversibility and opportunity cost
 Avoid precise prioritization scores when inputs are unknown. Name assumptions
 that would change the priority and the actual decision owner when unresolved.
 
+## Check a consequential proposal against project decisions
+
+Use the current project brief. Cite the applicable approved principle and its
+exceptions, then identify the project goal and relevant subsystem measure from
+the goal scorecard, if available. Record the revisions used. Explain how the
+proposal could move that measure and what must stay safe. A local speed gain
+can hurt overall completion. Treat missing or stale records as gaps, without
+inventing a target or requiring new paperwork.
+
+Use existing evidence first. If it settles the choice, stop there. Otherwise
+name the observation that would change the recommendation and choose the
+smallest authorized check below. Separate a proposed check from a measured
+result. Return one recommendation with evidence, uncertainty and a next step.
+
+- **Build** when the expected benefit is supported and safeguards hold.
+  Identify the smallest reversible slice and how to verify its effect.
+- **Defer** when a material question remains. Name the missing evidence or
+  owner decision and what result would reopen the choice.
+- **Decline** when the proposal violates an applicable constraint or the
+  evidence rules out useful benefit. Explain which alternative remains viable.
+
+For example, a synthetic project wants faster exports but requires explicit
+confirmation before sending files externally (principle P4). A prototype
+skipping confirmation cuts median send time from 40 to 25 seconds against a
+30-second target (goal G2). Decline that shortcut. The timing says nothing
+about accidental disclosure. Compare prefilled destinations with confirmation
+retained if a further check is authorized.
+
+A recommendation gives no permission to ship. Propose lessons or changes to
+approved principles and goals for owner review. Keep the originals intact.
+
 ## Choose the smallest useful learning step
 
 Identify the riskiest uncertainty: need, usability, feasibility, authority, value
