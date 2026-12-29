@@ -2036,6 +2036,13 @@
           "effort": "medium lead and review, low implementation",
           "date": "2026-12-28",
           "scope": "Protect current constraints, load only relevant evidence and give independent workers bounded assignments."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-29",
+          "scope": "Define owned project and subsystem measures with comparable baselines and guardrails."
         }
       ]
     },
@@ -3070,6 +3077,13 @@
           "effort": "medium lead and review, low implementation",
           "date": "2026-12-28",
           "scope": "Compare continuation outcomes after missing context, changed ownership and interrupted actions using offline fixtures."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-29",
+          "scope": "Exercise proposed targets, incompatible fixtures and an adjacent timer investigation."
         }
       ],
       "reviewed_inspiration": [
@@ -5557,6 +5571,13 @@
           "effort": "medium lead and review, low implementation",
           "date": "2026-12-28",
           "scope": "Save validated local handoffs at meaningful events with generation checks and recovery from an interrupted write."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-29",
+          "scope": "Carry scorecard evidence and measurement limits into task records."
         }
       ]
     },
