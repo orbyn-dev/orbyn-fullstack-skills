@@ -11,6 +11,10 @@ Follow the consuming project's instructions and requested scope; use the
 Use the current conversation and its artifacts. Do not scan unrelated chat
 histories or private workspace transcripts.
 
+For recurring product trade-offs across authorized reviews, use the
+[decision principles method](../why/references/decision-principles.md). Project
+approval and permission to save personal memory are separate decisions.
+
 ## Method
 
 1. **Reconstruct the lesson:** the failed assumption, the observation that disproved it and the correction that worked. Ask whether the evidence supports a reusable rule or only one local circumstance. Keep one-off preferences local to the task.
