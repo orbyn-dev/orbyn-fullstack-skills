@@ -1088,6 +1088,9 @@ def render_text(result, explain):
             lines.append(f'    rule: {RULES["work.mode"]}')
             for old in work['mode']['overridden']:
                 lines.append(f'    overridden: {old["value"]} from {old["source"]}')
+        if work['mode']['value'] in ('isolated', 'parallel'):
+            lines.append('  Keep small clear corrections direct. Delegate substantial work, give each worker a distinct '
+                         'outcome and release finished assignments. Keep required reviews.')
         if work['mode']['value'] == 'parallel':
             lines.append(f'  max_active                {work["max_active"]["value"]}   [{work["max_active"]["source"]}]')
             lines.append('  parallel creates more worktrees: run the cleanup report at every closeout')
