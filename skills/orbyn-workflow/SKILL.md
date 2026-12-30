@@ -47,9 +47,10 @@ not maintain ([who owns the design](references/lead-contract.md#who-owns-the-des
 
 | Work | Playbook |
 | --- | --- |
+| Triage a backlog or choose a ready issue | [Choose ready work](references/issue-ownership.md#choose-ready-work) |
 | Explain current behavior | [Investigation](playbooks/investigation.md) |
 | Fix a defect | [Bug fix](playbooks/bug-fix.md) |
-| Improve measured performance | [Performance](playbooks/perf-issue.md) |
+| Investigate a slowdown or improve measured performance | [Performance](playbooks/perf-issue.md) |
 | Diagnose live behavior | [Runtime forensics](playbooks/runtime-forensics.md) |
 | Analyze a captured profile | [Trace forensics](playbooks/trace-forensics.md) |
 | Product opportunity or outcome | [Product discovery](../orbyn-plan/references/product-discovery.md), then [user evidence](../orbyn-research/references/user-evidence.md) |
@@ -78,11 +79,9 @@ not maintain ([who owns the design](references/lead-contract.md#who-owns-the-des
 
 ## Hand off to the owner
 
-Select handoffs from the [skill system](references/project-policy.md#routing); the
-[handoff index](references/operating-method.md#handoff-index) lists every owner
-(plan, research, why, backend, data, CI, language, stack, upstream, mobile, scope,
-artifacts). Always:
+Use [routing](references/project-policy.md#routing) and the [handoff index](references/operating-method.md#handoff-index).
 
+- Product decisions: [handoff from discovery to delivery](references/lead-contract.md#from-discovery-to-delivery).
 - Changing unfamiliar behavior: [how](../how/SKILL.md). Consequential data/ownership decisions: [architect](../architect/SKILL.md).
 - Threat modelling or design-stage security review, or an explicitly requested portable/offline source audit: [orbyn-security-audit](../orbyn-security-audit/SKILL.md).
 - Setup: [orbyn-setup](../orbyn-setup/SKILL.md). Isolation or a worktree: [orbyn-worktree](../orbyn-worktree/SKILL.md).

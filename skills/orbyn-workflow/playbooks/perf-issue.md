@@ -1,5 +1,35 @@
 # Performance
 
+## Choose the owner
+
+Keep ordinary fixes with the assigned builder when the cause is known and
+existing checks cover the risk. A label change on a busy page alone needs
+no benchmark. For a reported slowdown, first check existing observations
+against the affected revision and workload. Bring in performance expertise
+when the bottleneck is uncertain, a budget is at risk or competing changes
+need measurement. Use existing roles as needed, without a standing team.
+
+- **Investigator** works read-only. Identify the costly phase and recommend
+  the smallest check that could change the decision. Return missing inputs
+  if the symptom cannot be reproduced or the comparison is unreliable.
+- **Engineer** owns the supported change as the sole writer for that slice.
+  Keep measurement conditions stable and preserve a reversible baseline.
+- **Verifier** checks the exact candidate against the baseline using the
+  same workload, success measure and quality limits. A changed candidate
+  needs fresh evidence. If the writer is the only person available, label
+  self-checks accurately and leave required separate verification pending.
+
+Stop tuning at the agreed limit or when the evidence settles the choice.
+If the gain is negligible, uncertain or breaks a guardrail, report the
+result and return the decision to the owner. Keep the baseline as the
+recommendation until the trade-off is resolved.
+
+For example, a batch export appears faster at 8 seconds versus 12, but
+the candidate emits 980 of 1,000 required rows. Reject the comparison.
+The builder investigates the dropped rows before anyone repeats the timing.
+
+## Compare equivalent work
+
 The lead pins the workload and baseline, owns the interpretation and uses the
 parent [workflow](../SKILL.md) for substantial diagnosis and implementation.
 Write the throughput checkpoint, delegate bounded investigation of expensive
