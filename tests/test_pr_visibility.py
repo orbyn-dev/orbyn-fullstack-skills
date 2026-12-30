@@ -53,3 +53,40 @@ class Visibility(unittest.TestCase):
                 patch('builtins.print') as output:
             self.assertEqual(tool.main(), 2)
             self.assertEqual(json.loads(output.call_args.args[0])['status'], 'unknown')
+
+    def test_scope_uses_stricter_published_or_local_comparison(self):
+        import sys
+        parent = '2' * 40
+        args = argparse.Namespace(**vars(ARGS), scope=['1', parent])
+        detail = dict(PR, base=dict(PR['base'], sha=parent), additions=30, deletions=10,
+                      changed_files=2, commits=1)
+        with patch.object(sys, 'path', [str(PATH.parent), *sys.path]):
+            import pr_scope
+        for remote, local, decision in [(40, 2, 'ok'), (500, 2, 'split'), (2000, 2, 'oversize'),
+                                        (40, 100, 'oversize')]:
+            replies = ['refs/heads/topic', SHA, json.dumps([[PR]]),
+                       json.dumps(dict(detail, additions=remote - 10)), 'refs/heads/topic', SHA]
+            measured = dict(pr_scope.assess(30, 10, local, 1), base=parent, head=SHA)
+            with patch.object(subprocess, 'check_output', side_effect=replies) as run, \
+                    patch.object(pr_scope, 'measure', return_value=measured) as measure:
+                result = tool.verify(args)
+            self.assertEqual(result['scope']['decision'], decision)
+            self.assertEqual(run.call_args_list[3].args[0][-1], 'repos/team/app/pulls/1')
+            measure.assert_called_once_with('.', parent, SHA)
+
+    def test_scope_cannot_reuse_a_stale_or_partial_detail(self):
+        import sys
+        parent = '2' * 40
+        args = argparse.Namespace(**vars(ARGS), scope=['1', parent])
+        detail = dict(PR, base=dict(PR['base'], sha=parent), additions=30, deletions=10,
+                      changed_files=2, commits=1)
+        for change in [dict(number=2), dict(base=dict(PR['base'], sha='3' * 40)),
+                       dict(head=dict(PR['head'], sha='4' * 40)), dict(state='closed', merged_at=None),
+                       dict(changed_files=None), dict(commits=True)]:
+            replies = ['refs/heads/topic', SHA, json.dumps([[PR]]), json.dumps(dict(detail, **change))]
+            with patch.object(sys, 'path', [str(PATH.parent), *sys.path]), \
+                    patch.object(subprocess, 'check_output', side_effect=replies), \
+                    patch.object(argparse.ArgumentParser, 'parse_args', return_value=args), \
+                    patch('builtins.print') as output:
+                self.assertEqual(tool.main(), 2)
+                self.assertEqual(json.loads(output.call_args.args[0])['status'], 'unknown')
