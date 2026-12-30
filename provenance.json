@@ -3196,6 +3196,13 @@
           "effort": "medium lead and review, low implementation",
           "date": "2026-12-30",
           "scope": "Check priority selection and explicit assignment boundaries."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-30",
+          "scope": "Exercise incomplete performance comparisons and a label-only fix."
         }
       ],
       "reviewed_inspiration": [
@@ -5732,6 +5739,13 @@
           "effort": "medium lead and review, low implementation",
           "date": "2026-12-30",
           "scope": "Select ready work from an ordered snapshot without acquiring ownership."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-30",
+          "scope": "Route uncertain performance work through bounded investigation, one writer and candidate-specific verification."
         }
       ]
     },
