@@ -3119,6 +3119,13 @@
           "effort": "medium lead and review, low implementation",
           "date": "2026-12-29",
           "scope": "Compare private historical decisions and predictions offline with explicit abstentions and coverage checks."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-30",
+          "scope": "Assess redundant steps against coverage, approval and recovery with synthetic cases."
         }
       ],
       "reviewed_inspiration": [
@@ -5905,6 +5912,13 @@
           "effort": "medium lead and review, low implementation",
           "date": "2026-12-29",
           "scope": "Reserve unseen product decisions before extracting lessons."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-30",
+          "scope": "Route repeated process costs to a review of the original rule."
         }
       ]
     },
