@@ -47,6 +47,7 @@ not maintain ([who owns the design](references/lead-contract.md#who-owns-the-des
 
 | Work | Playbook |
 | --- | --- |
+| Triage a backlog or choose a ready issue | [Choose ready work](references/issue-ownership.md#choose-ready-work) |
 | Explain current behavior | [Investigation](playbooks/investigation.md) |
 | Fix a defect | [Bug fix](playbooks/bug-fix.md) |
 | Improve measured performance | [Performance](playbooks/perf-issue.md) |
