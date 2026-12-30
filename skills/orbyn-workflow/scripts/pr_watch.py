@@ -43,7 +43,7 @@ GH_ERROR = 2
 MERGE_ROLES = {'admin', 'maintain', 'write'}
 FAIL_CONCLUSIONS = {'FAILURE', 'TIMED_OUT', 'CANCELLED', 'ACTION_REQUIRED', 'STARTUP_FAILURE'}
 FAIL_STATUSES = {'FAILURE', 'ERROR'}
-PASS_CONCLUSIONS = {'SUCCESS', 'NEUTRAL', 'SKIPPED'}
+FINISHED_CONCLUSIONS = {'SUCCESS', 'NEUTRAL', 'SKIPPED'}
 
 QUERY = '''
 query($owner: String!, $name: String!, $cursor: String) {
@@ -187,9 +187,10 @@ def read_checks(node):
     for item in nodes_of(contexts):
         if item.get('__typename') == 'CheckRun':
             conclusion = item.get('conclusion')
-            pending = item.get('status') != 'COMPLETED' or conclusion not in PASS_CONCLUSIONS | FAIL_CONCLUSIONS
+            pending = item.get('status') != 'COMPLETED' or conclusion not in FINISHED_CONCLUSIONS | FAIL_CONCLUSIONS
             checks.append({'name': item.get('name') or 'check', 'pending': pending,
-                           'failed': conclusion in FAIL_CONCLUSIONS})
+                           'failed': conclusion in FAIL_CONCLUSIONS,
+                           'inconclusive': conclusion in {'NEUTRAL', 'SKIPPED'}})
         else:
             status = item.get('state')
             checks.append({'name': item.get('context') or 'status', 'pending': status not in FAIL_STATUSES | {'SUCCESS'},
@@ -247,6 +248,10 @@ def ci_status(record, required):
         missing = sorted(names - {c['name'] for c in judged})
     failed = [c['name'] for c in judged if c['failed']]
     optional_failed = [c['name'] for c in optional if c['failed']]
+    # A skip or neutral conclusion cannot stand in for a required success.
+    # Keep concrete failures visible even when a dependent check skipped.
+    if not failed:
+        missing.extend(c['name'] for c in judged if c.get('inconclusive'))
     if not judged:
         verdict = 'none'
     elif missing or any(c['pending'] for c in judged):

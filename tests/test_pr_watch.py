@@ -344,6 +344,14 @@ class ReadinessTests(unittest.TestCase):
             self.assertEqual(self.ready(node(merge_state='CLEAN', checks=checks)), 'no')
         self.assertEqual(self.ready(dict(self.owner_node(), isDraft=True)), 'no')
 
+    def test_inconclusive_required_checks_block_but_optional_ones_do_not(self):
+        for result in ('SKIPPED', 'NEUTRAL'):
+            check = run('test', conclusion=result)
+            self.assertEqual(self.ready(node(merge_state='CLEAN', checks=[check])), 'no')
+            self.assertEqual(self.ready(self.owner_node(checks=[check])), 'no')
+            self.assertEqual(self.ready(node(merge_state='CLEAN', checks=[run('test'),
+                                        run('optional', conclusion=result)])), 'yes')
+
     def test_clean_without_authority_is_no(self):
         self.assertEqual(self.ready(node(1, merge_state='CLEAN', checks=self.CHECKS), role='read', can_merge=False), 'no')
 
