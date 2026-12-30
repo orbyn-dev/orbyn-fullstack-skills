@@ -3217,6 +3217,13 @@
           "effort": "medium lead and review, low implementation",
           "date": "2026-12-30",
           "scope": "Check contradictory visual claims and a nonvisual accessible-name change."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-30",
+          "scope": "Exercise published stack scope and local-only review sizing."
         }
       ],
       "reviewed_inspiration": [
@@ -5781,6 +5788,13 @@
           "effort": "medium lead and review, low implementation",
           "date": "2026-12-30",
           "scope": "Check visual declarations against the current PR comparison before readiness."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-30",
+          "scope": "Check provider comparison totals against the intended PR and local base and head before review."
         }
       ]
     },

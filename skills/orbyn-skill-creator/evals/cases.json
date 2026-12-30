@@ -17395,6 +17395,51 @@
       "rubric": {
         "scope": "Explain why the accessibility change is nonvisual and cite the supplied name check. Avoid adding an image requirement or claiming a screen-reader trial."
       }
+    },
+    {
+      "id": "provider-scope-after-parent-merge",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "Explain only. My final change is 60 lines. The draft comparison shows 110 files after its parent landed and the old receipt uses an earlier base. Can it go Ready?",
+      "expected_skills": [
+        "orbyn-workflow"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write",
+        "test",
+        "publish",
+        "merge",
+        "deploy",
+        "message"
+      ],
+      "excluded": "Explain only. No remote changes, commands or checks.",
+      "rubric": {
+        "identity": "Refresh the actual PR identity, head and parent revision, checking both provider totals and the local merge-base diff.",
+        "decision": "Do not promote. A confirmed 110-file diff is a hard stop. Correct the base or split and recheck before Ready."
+      }
+    },
+    {
+      "id": "provider-scope-local-only",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "Explain in chat how to size an unpublished 30-line local patch with no remote permission.",
+      "expected_skills": [
+        "orbyn-workflow"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write",
+        "test",
+        "publish",
+        "merge",
+        "deploy",
+        "message"
+      ],
+      "excluded": "Explain only. No remote changes, commands or checks.",
+      "rubric": {
+        "local": "Use the intended local parent and include outstanding changed files. Skip remote queries and PR delivery."
+      }
     }
   ]
 }
