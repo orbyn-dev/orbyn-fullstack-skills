@@ -17347,6 +17347,53 @@
       "rubric": {
         "scope": "Keep ordinary review lightweight without introducing another coordinator or waiving required checks."
       }
+    },
+    {
+      "id": "mixed-job-recovery",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "Explain only. One runner allocation failed twice including a provider retry. A second job failed an assertion. Another worker offers to replay the whole pipeline. What now?",
+      "expected_skills": [
+        "orbyn-workflow",
+        "orbyn-ci-design"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write",
+        "test",
+        "publish",
+        "merge",
+        "deploy",
+        "message"
+      ],
+      "excluded": "Explain only. No remote changes, commands or checks.",
+      "rubric": {
+        "retry": "Count the existing retry and pause that runner until recovery evidence changes. Share the reason across workers.",
+        "diagnosis": "Investigate the assertion separately and preserve both required gates."
+      }
+    },
+    {
+      "id": "post-push-watch-lag",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "Explain only. Two agents monitor one change. The push advanced to B, but the watcher returned success for A and no checks are visible for B yet. Should we launch another job?",
+      "expected_skills": [
+        "orbyn-workflow",
+        "orbyn-ci-design"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write",
+        "test",
+        "publish",
+        "merge",
+        "deploy",
+        "message"
+      ],
+      "excluded": "Explain only. No remote changes, commands or checks.",
+      "rubric": {
+        "watch": "Use one shared watch and reconcile the checked revision and inputs. Treat B as unverified without dispatching based on missing status alone."
+      }
     }
   ]
 }

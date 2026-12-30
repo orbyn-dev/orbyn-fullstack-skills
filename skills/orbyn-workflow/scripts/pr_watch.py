@@ -17,7 +17,8 @@ and nothing else runs, `ci_missing` names it.
 With no known names every check counts as required.
 
 Readiness (`ready=` on every event line, plus a `ready` event once per head and value):
-yes = mergeStateStatus CLEAN (or HAS_HOOKS/UNSTABLE with every required check passed) and the person may merge;
+yes = CLEAN, HAS_HOOKS or UNSTABLE with passing checks on the current head and the person may merge;
+drafts, missing or mismatched commits and truncated check pages cannot establish readiness;
 owner = BLOCKED only by the approval GitHub will not let an admin give their own PR (required checks passed, no
 conflict, REVIEW_REQUIRED, no unresolved threads, role admin, author is the person); no = anything else, and always
 when labels are incomplete, an agent-requested PR lacks human-reviewed, or a library PR has needs-disclosure.
@@ -42,7 +43,7 @@ GH_ERROR = 2
 MERGE_ROLES = {'admin', 'maintain', 'write'}
 FAIL_CONCLUSIONS = {'FAILURE', 'TIMED_OUT', 'CANCELLED', 'ACTION_REQUIRED', 'STARTUP_FAILURE'}
 FAIL_STATUSES = {'FAILURE', 'ERROR'}
-PENDING_STATUSES = {'PENDING', 'EXPECTED'}
+PASS_CONCLUSIONS = {'SUCCESS', 'NEUTRAL', 'SKIPPED'}
 
 QUERY = '''
 query($owner: String!, $name: String!, $cursor: String) {
@@ -56,7 +57,7 @@ query($owner: String!, $name: String!, $cursor: String) {
         reviewThreads(first: 100) { nodes { id isResolved } }
         latestReviews(first: 30) { nodes { author { login } state submittedAt } }
         closingIssuesReferences(first: 10) { nodes { number assignees(first: 20) { nodes { login } } } }
-        commits(last: 1) { nodes { commit { oid committedDate statusCheckRollup { state contexts(first: 100) { nodes {
+        commits(last: 1) { nodes { commit { oid committedDate statusCheckRollup { state contexts(first: 100) { pageInfo { hasNextPage } nodes {
           __typename
           ... on CheckRun { name status conclusion }
           ... on StatusContext { context state }
@@ -176,15 +177,22 @@ def owner_reason(node, login):
 def read_checks(node):
     """The checks of the current head: [{'name', 'pending', 'failed'}]."""
     commits = nodes_of(node.get('commits'))
-    rollup = (commits[0].get('commit') or {}).get('statusCheckRollup') if commits else None
+    commit = (commits[0].get('commit') or {}) if len(commits) == 1 else {}
+    if not commit.get('oid') or commit['oid'] != node.get('headRefOid'):
+        return []
+    contexts = (commit.get('statusCheckRollup') or {}).get('contexts') or {}
+    if (contexts.get('pageInfo') or {}).get('hasNextPage') is not False:
+        return []
     checks = []
-    for item in nodes_of((rollup or {}).get('contexts')):
+    for item in nodes_of(contexts):
         if item.get('__typename') == 'CheckRun':
-            checks.append({'name': item.get('name') or 'check', 'pending': item.get('status') != 'COMPLETED',
-                           'failed': item.get('conclusion') in FAIL_CONCLUSIONS})
+            conclusion = item.get('conclusion')
+            pending = item.get('status') != 'COMPLETED' or conclusion not in PASS_CONCLUSIONS | FAIL_CONCLUSIONS
+            checks.append({'name': item.get('name') or 'check', 'pending': pending,
+                           'failed': conclusion in FAIL_CONCLUSIONS})
         else:
             status = item.get('state')
-            checks.append({'name': item.get('context') or 'status', 'pending': status in PENDING_STATUSES,
+            checks.append({'name': item.get('context') or 'status', 'pending': status not in FAIL_STATUSES | {'SUCCESS'},
                            'failed': status in FAIL_STATUSES})
     return checks
 
@@ -251,7 +259,7 @@ def ci_status(record, required):
 
 def readiness(record, ci, ctx):
     """yes, owner or no. See the module docstring; the helper only reports, it never merges."""
-    if not record.get('labels_complete'):
+    if record['draft'] or ci['verdict'] != 'passed' or not record.get('labels_complete'):
         return 'no'
     labels = set(record.get('labels', []))
     if 'agent-requested' in labels and 'human-reviewed' not in labels:
@@ -259,10 +267,9 @@ def readiness(record, ci, ctx):
     if 'needs-disclosure' in labels and ctx.get('repo', '').lower() == 'orbyn-dev/orbyn-fullstack-skills':
         return 'no'
     authority = ctx['authority']
-    if authority['can_merge'] and (record['merge_state'] == 'CLEAN' or (
-            record['merge_state'] in ('HAS_HOOKS', 'UNSTABLE') and ci['verdict'] == 'passed')):
+    if authority['can_merge'] and record['merge_state'] in ('CLEAN', 'HAS_HOOKS', 'UNSTABLE'):
         return 'yes'
-    if (record['merge_state'] == 'BLOCKED' and ci['verdict'] == 'passed' and record['mergeable'] != 'CONFLICTING'
+    if (record['merge_state'] == 'BLOCKED' and record['mergeable'] != 'CONFLICTING'
             and record['review_decision'] == 'REVIEW_REQUIRED' and record['unresolved'] == 0
             and authority.get('role') == 'admin' and record['author'].lower() == ctx['login'].lower()):
         return 'owner'
