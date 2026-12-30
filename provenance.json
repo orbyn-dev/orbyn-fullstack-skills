@@ -2459,6 +2459,13 @@
           "effort": "medium",
           "date": "2026-12-14",
           "scope": "Add agent context-budget CI ratchet pattern in references/prune-instructions.md."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-30",
+          "scope": "Recover from an incompatible helper runtime and share verified argument lists within one environment."
         }
       ],
       "reviewed_inspiration": [
@@ -3259,6 +3266,13 @@
           "effort": "medium lead and review, low implementation",
           "date": "2026-12-30",
           "scope": "Exercise mixed runner and assertion failures and delayed status updates."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-30",
+          "scope": "Check compatible interpreter recovery and a missing trusted runtime."
         }
       ],
       "reviewed_inspiration": [
@@ -5844,6 +5858,13 @@
           "effort": "medium lead and review, low implementation",
           "date": "2026-12-30",
           "scope": "Check the watcher against the current head and complete checks before reporting readiness."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-30",
+          "scope": "Expose the compatible running Python command and unverified fallback paths without launching candidates."
         }
       ]
     },

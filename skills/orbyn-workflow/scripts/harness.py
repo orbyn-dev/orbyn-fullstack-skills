@@ -1054,6 +1054,13 @@ def delivery_commands(root):
 
 def render_text(result, explain):
     lines = [f'Harness for {result["target"]}']
+    helper = result.get('helper_python')
+    if helper:
+        if helper['argv']:
+            lines.append('Python 3.11+ helper argv: ' + json.dumps(helper['argv']))
+        else:
+            lines.append('Python 3.11+ helpers unresolved. Rerun resolve with a trusted host interpreter. '
+                         'Unverified paths (never run blindly): ' + json.dumps(helper['candidates']))
     lines.append('Layers, highest first:')
     for layer in reversed(result['layers']):
         lines.append(f'  {layer["name"]:<17}{layer["status"]:<15}{layer["where"]}')
@@ -1493,6 +1500,37 @@ def runtime_observations(items):
             for name, fallback in RUNTIME_FALLBACKS.items()}
 
 
+def helper_python(target):
+    """Only attest the running interpreter. PATH matches are untrusted hints, never executed."""
+    current = Path(sys.executable or '')
+    root = Path(target).resolve()
+
+    def outside_target(path):
+        try:
+            if not path.is_absolute():
+                return False
+            resolved = path.resolve(strict=True)
+            return root != resolved and root not in resolved.parents and root not in path.parents
+        except (OSError, RuntimeError, ValueError):
+            return False
+
+    if (3, 11) <= sys.version_info[:2] < (4, 0) and outside_target(current):
+        return {'argv': [str(current)], 'version': list(sys.version_info[:3]), 'candidates': []}
+
+    candidates = []
+    names = ['python3', 'python', *(f'python3.{minor}' for minor in range(11, 17))]
+    for entry in os.get_exec_path():
+        directory = Path(entry)
+        if not outside_target(directory):
+            continue
+        for name in names:
+            path = directory / (name + '.exe' if os.name == 'nt' else name)
+            if (path != current and outside_target(path) and path.is_file()
+                    and os.access(path, os.X_OK) and str(path) not in candidates):
+                candidates.append(str(path))
+    return {'argv': [], 'version': None, 'candidates': candidates}
+
+
 def command_resolve(args):
     hosts = [args.host] if args.host else list(PROVIDERS)
     if args.host == 'portable':
@@ -1511,6 +1549,7 @@ def command_resolve(args):
         versions = {args.host: found}
     result = resolve(args.target, hosts, sets=args.set, workspace=args.workspace, slug=args.slug,
                      defaults_path=args.defaults, versions=versions, probe=not args.no_probe)
+    result['helper_python'] = helper_python(result['target'])
     if args.test_growth_base is not None:
         import growth_report
         try:

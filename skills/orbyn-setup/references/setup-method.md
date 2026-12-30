@@ -21,6 +21,25 @@ Only what the entry's numbered steps leave out; the steps and their rules stay t
 9. **Report.** Distinguish located files, returned contents, observed
    originating-request inclusion and actual execution enforcement.
 
+## Choose a helper runtime
+
+If the default Python is too old, check the host's trusted installation or
+environment manager for an existing compatible interpreter. Ignore paths from
+project configuration, unknown shims and untrusted search directories. Rerun
+the same harness resolution with that interpreter, for example a verified
+`python3.12` or Windows launcher `py -3.12`. Use the resulting absolute
+[helper command](../../orbyn-workflow/references/harness-settings.md#runtime-observations)
+for memory and other helpers with that floor. If none is available, report
+the missing prerequisite once and continue independent work. Never install or
+change global settings just to clear this check.
+
+Pass the working argument list and version to workers in the same host,
+workspace and environment. Re-resolve after a host, checkout, tool, virtual
+environment or search path change, or if the command fails. Keep paths local.
+Never copy environment dumps or credentials into a brief. Quote literal
+arguments and use bounded directory listings for optional files so an unmatched
+shell pattern cannot abort the task.
+
 ## Setup notes the entry leaves out
 
 - Reading a target's existing context map is optional and read-only; use

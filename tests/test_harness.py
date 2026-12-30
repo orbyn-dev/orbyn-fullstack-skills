@@ -742,6 +742,30 @@ class ExitCodes(HarnessCase):
 
 
 class HostVersions(HarnessCase):
+    def test_old_python_reports_hints_without_running_them(self):
+        spec = importlib.util.spec_from_file_location('harness_runtime', TOOL)
+        harness = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(harness)
+        name = 'python3.12.exe' if os.name == 'nt' else 'python3.12'
+        alternate = self.base / 'host tools' / name
+        alternate.parent.mkdir()
+        for path in (alternate, self.target / name):
+            path.touch(mode=0o755)
+        with mock.patch.object(sys, 'version_info', (3, 9, 0)), mock.patch.object(subprocess, 'run') as run:
+            with mock.patch.object(os, 'get_exec_path', return_value=['.', str(self.target), str(alternate.parent)]):
+                self.assertEqual(harness.helper_python(self.target),
+                                 {'argv': [], 'version': None, 'candidates': [str(alternate)]})
+            with mock.patch.object(os, 'get_exec_path', return_value=[str(self.target)]):
+                self.assertEqual(harness.helper_python(self.target)['candidates'], [])
+            run.assert_not_called()
+
+    @unittest.skipUnless(sys.version_info >= (3, 11), 'requires a compatible interpreter')
+    def test_portable_helper_prefix_preserves_current_executable(self):
+        observed = self.resolve(host='portable')['helper_python']
+        self.assertEqual(observed['argv'], [sys.executable])
+        self.assertEqual(observed['version'], list(sys.version_info[:3]))
+
+
     def test_portable_host_keeps_policy_without_provider_routing(self):
         self.write_target(valid(delegation={'max_children': 0}))
         out = self.resolve('--capability', 'native_subagents=available', host='portable')
