@@ -175,12 +175,22 @@ Choose one path before pushing anything:
    alone for bounded, lower-risk changes. Preserve every required check. If only
    full runs can supply required evidence, use one. Defer optional full runs to
    a stable integration candidate. Confirm the run tests the intended revision.
-5. Record why another run is needed and what changed. For a completed failure
-   on unchanged inputs, retry only the failed jobs and necessary dependents after
-   identifying a transient infrastructure cause. If partial retry is unavailable,
-   justify any full replay under the same scope rules. Fix code failures first.
+5. Record why another run is needed and what changed. Apply the
+   [per-job retry decision](../../orbyn-ci-design/references/ci-speed.md#decide-whether-to-retry)
+   across all workers. Fix code failures first. If partial retry is unavailable,
+   justify any full replay under the same limits.
 
 ## Establish the CI gate
+
+Right after a push, a watcher can briefly return the previous commit's green
+checks or no runs. Match the full observed head to the intended push and
+confirm the checked revision and inputs before acting. A delayed update
+stays pending. Share one watch handle and its revision with other workers
+waiting for the same checks. Reconcile once on wake or before landing.
+
+The read-only `pr_watch.py` helper withholds readiness for stale or truncated
+check data. If the host returned only the first page, inspect all pages for
+the current revision. A missing status alone never justifies another run.
 
 Use the target's required checks/rules and
 [CI guidance](../../orbyn-ci-design/SKILL.md). Record head SHA, check/workflow
@@ -194,7 +204,7 @@ changes. Never reuse success for an old head as evidence for the new candidate.
 | Required check pending, queued or awaiting approval | Pending; an action approval or unavailable credential may require a human |
 | Required check absent, cancelled, skipped or API response empty | Gate unknown or unsatisfied until the target's policy establishes an acceptable result |
 | Optional irrelevant check skipped by documented policy | Record the legitimate skip; do not turn it into a required failure or blanket all-CI waiver |
-| Infrastructure timeout/outage | Preserve failure; retry only with a concrete transient hypothesis and permitted mechanism |
+| Infrastructure timeout/outage | Preserve the failure and apply the per-job retry decision above |
 | Draft, requested changes, unresolved human review or branch rule | Name that separate gate; green CI alone does not make the PR mergeable |
 | Checks green at the current candidate | Inspect new feedback and re-read head/base before the authorized next effect |
 

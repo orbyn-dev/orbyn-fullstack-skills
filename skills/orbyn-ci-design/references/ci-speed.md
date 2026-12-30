@@ -21,6 +21,33 @@ The time is often not where you guess. In one project a Windows test job was slo
 because its runner starts a process per test, and process creation is expensive on
 Windows; compiling was not the limiter.
 
+## Decide whether to retry
+
+Read each failed job's first failing step, annotations and prior attempts.
+Trace a failed summary back to its prerequisites. A cancelled job, timeout or
+red summary alone cannot identify the cause.
+
+| Evidence | Next move |
+| --- | --- |
+| Reproducible assertion, build or configuration error | Correct the cause and verify the new candidate. |
+| Same test alternates on equivalent inputs | Preserve both attempts and investigate instability. |
+| Provider confirms a temporary outage or runner allocation failure | Check capacity and the shared retry record below. |
+| Missing logs, unexplained cancellation or ambiguous cause | Collect evidence or report the blocker. Keep required checks open. |
+
+For confirmed transient failures, assign one run owner. Within existing
+authority and provider limits, allow at most one automatic retry on unchanged
+evidence across workers, sessions and equivalent runs. Count provider retries
+too. If history is incomplete, reconcile it first. Prefer only affected jobs
+and required dependents. If the same failure returns, wait for evidence of
+recovery or a permitted equivalent runner. Time passing, a new run ID or
+changing the PR head alone does not prove capacity returned.
+
+Keep the failing job, cause, first attempt, retry outcome and condition for
+resuming in the existing shared handoff. Reuse that diagnosis for matching
+work. For example, when a hosted runner never starts and another platform
+reports an assertion, pause the affected runner after its retry and investigate
+the assertion immediately. Both required checks still need current proof.
+
 ## Shard the tests
 
 - **Build once:** one job builds the binaries or service and uploads an artifact

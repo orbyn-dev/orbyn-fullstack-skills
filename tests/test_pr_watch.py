@@ -32,7 +32,7 @@ def node(number=1, author=LOGIN, head=HEAD, checks=(), issues=(), threads=(), re
         'latestReviews': {'nodes': [{'author': {'login': a}, 'state': s, 'submittedAt': t} for a, s, t in reviews]},
         'closingIssuesReferences': {'nodes': [{'number': n, 'assignees': {'nodes': [{'login': u} for u in users]}}
                                               for n, users in issues]},
-        'commits': {'nodes': [{'commit': {'oid': head, 'statusCheckRollup': {'contexts': {'nodes': list(checks)}}
+        'commits': {'nodes': [{'commit': {'oid': head, 'statusCheckRollup': {'contexts': {'nodes': list(checks), 'pageInfo': {'hasNextPage': False}}}
                                           if checks else None}}]}}
 
 
@@ -321,6 +321,36 @@ class ReadinessTests(unittest.TestCase):
 
     def test_clean_with_authority_is_yes(self):
         self.assertEqual(self.ready(node(1, merge_state='CLEAN', checks=self.CHECKS)), 'yes')
+
+    def test_a_stale_or_truncated_rollup_cannot_clear_a_new_head(self):
+        _, state = step(None, [node()], required=['test'])
+        for stale in (True, False):
+            candidate = node(head=HEAD2, merge_state='CLEAN', checks=self.CHECKS)
+            commit = candidate['commits']['nodes'][0]['commit']
+            if stale:
+                commit['oid'] = HEAD
+            else:
+                commit['statusCheckRollup']['contexts']['pageInfo']['hasNextPage'] = True
+            events, pending = step(state, [candidate], required=['test'])
+            self.assertEqual(kinds(events), ['new_head'])
+            self.assertEqual(events[0]['ready'], 'no')
+            current = node(head=HEAD2, merge_state='CLEAN', checks=self.CHECKS)
+            events, _ = step(pending, [current], required=['test'])
+            self.assertEqual(kinds(events), ['ci_passed', 'ready'])
+
+    def test_clean_state_cannot_substitute_for_required_checks_or_end_a_draft(self):
+        for checks in ([], [run('other')], [run('test', 'IN_PROGRESS')], [run('test', conclusion=None)],
+                       [run('test', conclusion='FAILURE')]):
+            self.assertEqual(self.ready(node(merge_state='CLEAN', checks=checks)), 'no')
+        self.assertEqual(self.ready(dict(self.owner_node(), isDraft=True)), 'no')
+
+    def test_inconclusive_required_checks_block_but_optional_ones_do_not(self):
+        for result in ('SKIPPED', 'NEUTRAL'):
+            check = run('test', conclusion=result)
+            self.assertEqual(self.ready(node(merge_state='CLEAN', checks=[check])), 'no')
+            self.assertEqual(self.ready(self.owner_node(checks=[check])), 'no')
+            self.assertEqual(self.ready(node(merge_state='CLEAN', checks=[run('test'),
+                                        run('optional', conclusion=result)])), 'yes')
 
     def test_clean_without_authority_is_no(self):
         self.assertEqual(self.ready(node(1, merge_state='CLEAN', checks=self.CHECKS), role='read', can_merge=False), 'no')
