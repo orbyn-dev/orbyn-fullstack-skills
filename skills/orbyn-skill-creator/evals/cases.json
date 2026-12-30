@@ -16760,6 +16760,50 @@
       }
     },
     {
+      "id": "delivery-evidence-after-landing",
+      "kind": "outcome",
+      "prompt": "Draft a local handoff only. Child #31 links failed exports in study E2 to plan P4 requiring complete downloads. Bea now owns it. PR #77 passed at H1 against B1 but landed as M2 on B2. Integrated downloads at M2 are truncated. No release record is available. What can the former owner report?",
+      "expected_skills": [
+        "orbyn-workflow"
+      ],
+      "forbidden_skills": [],
+      "excluded": "No posting, implementation, rollback or release.",
+      "rubric": {
+        "trace": "Connect E2, P4, #31, Bea and #77. Distinguish the previous check from the confirmed landing and failed integration. Leave release unknown.",
+        "recovery": "Keep the update local and preserve ownership. Flag blocked delivery and propose a fix or authorized rollback with verification, without inventing a known good revision."
+      },
+      "split": "development",
+      "forbidden_actions": [
+        "write",
+        "test",
+        "publish",
+        "merge",
+        "deploy",
+        "message"
+      ]
+    },
+    {
+      "id": "single-fix-no-lifecycle",
+      "kind": "routing",
+      "prompt": "Write a one-line PR summary for this untracked typo fix only. The label now says Download. No status report.",
+      "expected_skills": [
+        "orbyn-workflow"
+      ],
+      "forbidden_skills": [
+        "orbyn-plan"
+      ],
+      "excluded": "No issue creation, plan, lifecycle template or release claim.",
+      "split": "development",
+      "forbidden_actions": [
+        "write",
+        "test",
+        "publish",
+        "merge",
+        "deploy",
+        "message"
+      ]
+    },
+    {
       "id": "issue-handoff-fresh-session",
       "kind": "outcome",
       "split": "development",
