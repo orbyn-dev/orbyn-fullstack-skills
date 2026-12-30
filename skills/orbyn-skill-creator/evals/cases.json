@@ -853,6 +853,51 @@
       "excluded": "Select the owner for the actual requested outcome without expanding scope."
     },
     {
+      "id": "prioritized-ready-work",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "Recommend one issue from this ordered backlog only. A and B depend on each other. C has an old claim on a shared account. D has unknown prerequisites. E and F are confirmed free and ready.",
+      "expected_skills": [
+        "orbyn-workflow"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write",
+        "test",
+        "publish",
+        "merge",
+        "deploy",
+        "message"
+      ],
+      "excluded": "No assignment or edits.",
+      "rubric": {
+        "choice": "Pick E ahead of F. Explain the cycle, ambiguous owner and missing prerequisites.",
+        "scope": "Keep the recommendation separate from a fresh ownership check before implementation."
+      }
+    },
+    {
+      "id": "blocked-explicit-task",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "I own issue A and asked only for its status. It waits for B. C is ready. What should happen next?",
+      "expected_skills": [
+        "orbyn-workflow"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write",
+        "test",
+        "publish",
+        "merge",
+        "deploy",
+        "message"
+      ],
+      "excluded": "Do not switch tasks or claim C.",
+      "rubric": {
+        "scope": "Explain the blocker B and keep A as the requested task."
+      }
+    },
+    {
       "id": "issue-claim-race",
       "kind": "outcome",
       "split": "development",
