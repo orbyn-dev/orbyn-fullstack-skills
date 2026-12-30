@@ -131,6 +131,13 @@ and 2 means incomplete evidence. Resolve missing evidence before proceeding.
 
 ## Attach visible changes to a draft
 
+Before accepting a “no visible change” claim, compare the actual PR diff and
+intended outcome with the [affected UI state](../../orbyn-ui-design/references/visual-review.md#decide-whether-the-change-is-visible).
+Repeat when the comparison changes. A checked box or a skipped screenshot job
+cannot settle a mismatch. Correct the description and supply the required
+evidence before Ready. If visibility is still uncertain, keep the draft and
+name the state or access needed to resolve it.
+
 For authorized PR delivery, capture the running base and candidate with matching
 fixture, viewport, zoom, theme and state. Record immutable revisions and the
 comparison context. For local browser captures, use the optional `capturePair`
