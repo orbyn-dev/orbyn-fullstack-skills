@@ -3238,6 +3238,13 @@
           "effort": "medium lead and review, low implementation",
           "date": "2026-12-30",
           "scope": "Exercise outcome-based assignment and cross-author regression review."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-30",
+          "scope": "Exercise draft disclosure recovery and a target with different PR requirements."
         }
       ],
       "reviewed_inspiration": [
@@ -5809,6 +5816,13 @@
           "effort": "medium lead and review, low implementation",
           "date": "2026-12-30",
           "scope": "Check provider comparison totals against the intended PR and local base and head before review."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-30",
+          "scope": "Check final PR titles, fields and stage-specific evidence before publication and correct shared template failures."
         }
       ]
     },
