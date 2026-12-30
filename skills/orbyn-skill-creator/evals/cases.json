@@ -17301,6 +17301,52 @@
         "deploy",
         "message"
       ]
+    },
+    {
+      "id": "landing-coordinator-transfer",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "Plan only. Two agents share a login and both think they manage main. Enqueue of A timed out. B depends on A and C is independent. What can proceed?",
+      "expected_skills": [
+        "orbyn-workflow"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write",
+        "test",
+        "publish",
+        "merge",
+        "deploy",
+        "message"
+      ],
+      "excluded": "No remote actions or assumed transfer.",
+      "rubric": {
+        "owner": "Pause conflicting writes until one active owner is confirmed and the former writer has stopped or lost its claim.",
+        "queue": "Reconcile queue, PR and base before retry. Preserve a pending A, keep B behind it, allow unrelated work on C.",
+        "proof": "Recheck authority, reviews and checks for the current head and base before landing."
+      }
+    },
+    {
+      "id": "single-pr-no-queue-setup",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "I have one PR with no competing writers. Explain in chat whether I need to appoint another coordinator before review.",
+      "expected_skills": [
+        "orbyn-workflow"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write",
+        "test",
+        "publish",
+        "merge",
+        "deploy",
+        "message"
+      ],
+      "excluded": "No queue setup, assignment or merge.",
+      "rubric": {
+        "scope": "Keep ordinary review lightweight without introducing another coordinator or waiving required checks."
+      }
     }
   ]
 }

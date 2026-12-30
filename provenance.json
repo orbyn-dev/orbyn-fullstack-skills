@@ -3203,6 +3203,13 @@
           "effort": "medium lead and review, low implementation",
           "date": "2026-12-30",
           "scope": "Exercise incomplete performance comparisons and a label-only fix."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-30",
+          "scope": "Check landing ownership conflicts and the single-PR exception."
         }
       ],
       "reviewed_inspiration": [
@@ -5746,6 +5753,13 @@
           "effort": "medium lead and review, low implementation",
           "date": "2026-12-30",
           "scope": "Route uncertain performance work through bounded investigation, one writer and candidate-specific verification."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-30",
+          "scope": "Coordinate competing landings and reconcile pending writes on takeover."
         }
       ]
     },

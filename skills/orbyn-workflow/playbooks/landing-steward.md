@@ -10,6 +10,42 @@ gate below conflicts with them, follow the project.
 For one PR's review, fixes or merge, use [PR iteration](pr-iteration.md) and
 [opening a PR](opening-a-pr.md); this playbook owns the queue around them.
 
+## Coordinate competing landings
+
+When several changes can advance the same branch, agree on one active
+coordinator for that host, destination repository and base branch. Keep builds,
+review and independent fixes parallel. A lone PR with no competing writer
+uses the ordinary merge procedure.
+
+- Prefer the provider's protected merge queue for ordering. Let it integrate
+  eligible entries without a second manual merge path. If coordinating by
+  hand, use an existing exclusive claim and read it back, or have the team
+  explicitly agree on one owner in its existing issue or plan. Identify the
+  person or session even under a shared login. A local lock cannot exclude
+  other machines. If ownership is disputed, pause conflicting writes only.
+- Before each action, verify the owner's current mandate and the user's
+  merge authorization for that change. Recheck the destination, base commit,
+  exact head, dependencies, review requirements and required checks. Match
+  evidence to the current candidate, including the integration revision when
+  applicable. Pin the head in the merge request where supported. Use project
+  protections to guard concurrent updates. If the target moves, reassess the
+  diff and affected checks. Never push directly to the base or bypass a gate
+  to settle a race.
+- Land prerequisites before dependents. Let an independent ready item pass
+  a blocked one where policy allows. With a manual queue, confirm each result
+  before the next conflicting action. On timeout or takeover, read the current
+  PR, queue entry, base history and merge result before retrying. An accepted
+  enqueue is pending. If the result is unknown, hold the affected action.
+- At transfer, confirm the previous writer has stopped or lost its write
+  claim under the project's rules. Hand over pending entries, pinned revisions
+  and the next unresolved action. The successor verifies ownership and live
+  state before acting. Neither silence nor a stale timestamp proves release.
+
+For example, B depends on A and C is independent. A times out on enqueue.
+The next coordinator finds A in the queue and leaves it there. C can enter
+the same queue if authorized. After A lands, compare B with the actual new
+base, refresh any stale checks and confirm review still applies before B goes in.
+
 ## The job, in task order
 
 **1. Inventory the queue.** Take one current snapshot with the provider's own
