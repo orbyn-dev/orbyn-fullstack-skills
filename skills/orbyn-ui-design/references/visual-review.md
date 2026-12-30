@@ -3,6 +3,24 @@
 Use before capturing UI, briefing a visual inspector or presenting a preview.
 Follow the consuming project's visual-review policy and the changed surface.
 
+## Decide whether the change is visible
+
+Trace what changed to the person using it. Look beyond file names. A formatter
+can add text to a receipt. A stylesheet can change only an accessibility
+technique while preserving every visible state.
+
+- Identify the affected screen, trigger and state. Check displayed copy,
+  layout, navigation, focus, scrolling and transient feedback. For mixed work,
+  include each affected visible outcome even if most edits are internal.
+- Compare the same state on the base and candidate. For a menu that wraps
+  after a retry on a narrow screen, capture the open menu at that width after
+  the retry. An idle desktop view misses the change. For timing or motion, add
+  interaction evidence where still images miss the effect.
+- For a nonvisual change, give the reason and the relevant check. For example,
+  a screen-reader name change with unchanged visible text and focus behavior
+  calls for an accessible-name check. Follow the project's evidence rules.
+  If the diff is inconclusive, inspect the affected state or report the gap.
+
 ## Choose proportional evidence
 
 Choose the [evidence surface](prototypes.md#choose-the-evidence-surface-before-building)

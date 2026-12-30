@@ -131,6 +131,13 @@ and 2 means incomplete evidence. Resolve missing evidence before proceeding.
 
 ## Attach visible changes to a draft
 
+Before accepting a “no visible change” claim, compare the actual PR diff and
+intended outcome with the [affected UI state](../../orbyn-ui-design/references/visual-review.md#decide-whether-the-change-is-visible).
+Repeat when the comparison changes. A checked box or a skipped screenshot job
+cannot settle a mismatch. Correct the description and supply the required
+evidence before Ready. If visibility is still uncertain, keep the draft and
+name the state or access needed to resolve it.
+
 For authorized PR delivery, capture the running base and candidate with matching
 fixture, viewport, zoom, theme and state. Record immutable revisions and the
 comparison context. For local browser captures, use the optional `capturePair`
@@ -216,6 +223,23 @@ absence. Other hosts can use their native read-only query with the same fields
 and complete pagination. When drafts are unsupported, follow the host's review
 policy and report the limitation. Verification grants no publication authority.
 
+### Check the published comparison
+
+After publication, after a parent lands or the base changes, and before Ready,
+read the full comparison for the intended PR. Pin its number, source, head,
+destination and current base revision. On GitHub add `--scope NUMBER BASE_SHA`
+to the visibility command using the freshly fetched parent commit. Other hosts
+can supply those identities and total additions, deletions, files and commits
+from their native PR details. Never substitute a final commit or a partial list.
+
+Check both local and published totals against the [same limits](#keep-prs-small-and-open-drafts-early).
+Visibility alone cannot clear scope. In scope mode exit 1 also covers `split`
+and `oversize`. Use the stricter decision. For stale or incomplete comparisons
+(exit 2), keep the draft, refresh the parent and recheck. If a small change
+includes unlanded siblings, keep integration proof separate and wait for the
+dependencies or correct the base within authority. Check unrelated changes
+even below budget.
+
 ## Commit and push gate
 
 Verification, staging, commit, push and PR/CI actions are dependent steps. Stop
@@ -250,6 +274,35 @@ For an upstream contribution, start with [intake](contribution-intake.md) to che
 the target instructions, issue overlap and reproduction. Once a PR exists, use
 [bounded iteration](pr-iteration.md) for feedback, current-head checks and honest
 delivery gates. PR creation alone does not authorize comments, merge or a monitor.
+
+## Check the final title and body
+
+Before creating or updating a PR, check the exact title and expanded body you
+will submit. Use the target's current template and trusted local validators.
+Apply the rules for this stage. For example, a draft can still need an upload
+that requires its URL. Validate disclosure, evidence and any remaining
+placeholders again before Ready. Check that each claimed result belongs to the
+candidate. Reopen the saved description to check rendering and attachments.
+
+For simple Markdown templates without a local checker, this offline example
+checks a target that requires a 72-character limit and a result under Checks:
+
+```sh
+python3 "$workflow/scripts/pr_preflight.py" --title "$title" --body "$body_file" \
+  --title-limit 72 --field Checks Result --placeholder "insert result"
+```
+
+Set `workflow` to this skill's directory. Pass only applicable requirements.
+Repeat `--section HEADING` for filled `##` sections, `--field HEADING LABEL`
+for exact `- Label: value` lines and `--placeholder VALUE` for whole placeholder
+values. Exit 0 clears these structural checks only. Exit 1 lists corrections,
+and 2 means invalid input. Review complex markup, title conventions, conditional
+fields and evidence quality against the target rules directly.
+
+When a shared template fails, stop reusing that version for the affected
+target. Give the team the failing field and correction within the authorized
+channel. Fix the source once, recheck pending drafts and preserve human edits.
+Keep unrelated work moving.
 
 ## Disclose how it was built
 
