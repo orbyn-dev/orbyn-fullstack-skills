@@ -78,12 +78,9 @@ not maintain ([who owns the design](references/lead-contract.md#who-owns-the-des
 
 ## Hand off to the owner
 
-Select handoffs from the [skill system](references/project-policy.md#routing); the
-[handoff index](references/operating-method.md#handoff-index) lists every owner
-(plan, research, why, backend, data, CI, language, stack, upstream, mobile, scope,
-artifacts). Always:
+Use [routing](references/project-policy.md#routing) and the [handoff index](references/operating-method.md#handoff-index).
 
-- When a product recommendation becomes delivery work, [carry the owner's decision forward](references/lead-contract.md#from-discovery-to-delivery).
+- Product decisions: [handoff from discovery to delivery](references/lead-contract.md#from-discovery-to-delivery).
 - Changing unfamiliar behavior: [how](../how/SKILL.md). Consequential data/ownership decisions: [architect](../architect/SKILL.md).
 - Threat modelling or design-stage security review, or an explicitly requested portable/offline source audit: [orbyn-security-audit](../orbyn-security-audit/SKILL.md).
 - Setup: [orbyn-setup](../orbyn-setup/SKILL.md). Isolation or a worktree: [orbyn-worktree](../orbyn-worktree/SKILL.md).

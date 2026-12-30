@@ -1406,7 +1406,7 @@
     "skills/orbyn-webapp-testing/references/upstream/anthropic-webapp-testing/snapshot.json": "91bdd6a4b8e6e84fd298ceb41812084a7bbccf8d838d3b1ca3ba980d0b15ed98",
     "skills/orbyn-webapp-testing/scripts/capture-pair.mjs": "b61c42ff70101005c190a3631aa90a243ca4efe7ed8bf94ef2a786127a96c94a",
     "skills/orbyn-workflow/LICENSE": "9c31ea886ff0fdc36aab948579bbb74a2e44bcb5a9c8a165cabc1b38e24175d4",
-    "skills/orbyn-workflow/SKILL.md": "a4ddf33070f2e8ae0f3640421f6ca21ac18926d2f0e03ad9b9ea7e5b82ea4e33",
+    "skills/orbyn-workflow/SKILL.md": "1de4268ed8192b22e44635313e2173fd848280debf4fa94f085f3852dba9bd64",
     "skills/orbyn-workflow/examples/contract-handoff.json": "40f25bd9ee504402abccbebb3175d5246ca195d6ca289bb64d531f7e2f9007b0",
     "skills/orbyn-workflow/examples/public-only-handoff.json": "94ec5b7570e9a4da4ca6bb1f97bd5fbcbe2fe1eb2db5e7c7ef66c15e01681773",
     "skills/orbyn-workflow/playbooks/ambition-sweep.md": "a039081cd71ae95d2c15f4e23badaef8c9506cad45114527668621b84aefce06",
