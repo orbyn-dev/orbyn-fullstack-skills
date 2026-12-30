@@ -6,9 +6,15 @@ A small clear edit or narrow explanation can proceed directly under the
 
 ## Small clear edit
 
-A small clear edit is a few lines in one or two files that adds no test and no new
-behavior, such as a rename, a log message, a doc comment, or a literal or typo fix.
-Anything larger is implementation, which goes to a worker once the design is chosen
+Keep a small, reversible correction in one or two files direct when its cause
+and intended result are clear and existing checks can prove it. Examples include
+a typo, a clipped label fixed with an existing layout rule or a known bug fixed
+by restoring an established default. Keep required checks and review, including
+visual evidence where applicable. Treat new behavior, test writing, uncertain
+causes, consequential risk or shared contract changes as substantial even in
+one line. Never omit a needed test or split a larger task to qualify.
+
+Substantial implementation goes to a worker once the design is chosen
 ([delegate on any host](#delegate-on-any-host)). Every playbook rule that sends work
 to a child keeps that section's fallback: inline fallback is strictly allowed
 only when `max_children` is `0`, all slots are full and the work cannot wait, or
@@ -72,6 +78,22 @@ For read-only investigation, one line naming the independent slices or why one
 investigator is sufficient is enough. Revisit the checkpoint when a phase changes
 ownership or dependencies.
 
+## Give each worker a distinct outcome
+
+Use current, verified evidence before assigning another investigation. Check
+that the candidate, question and inputs still match. For each optional helper,
+name the decision its result could change or the independent work it can finish
+sooner than the handoff costs. Skip duplicates and keep coupled edits with one
+writer. Required separate review still provides a distinct check. Available
+slots are limits, never a target.
+
+When the result arrives, verify the artifact and any remaining obligations.
+If work overlaps or becomes obsolete, request a stop and collect partial work
+and outstanding actions. Confirm the writer has stopped before transferring
+ownership. Release the slot when supported, otherwise end the assignment and
+leave the worker idle. Do not cancel shared jobs or discard uncommitted work.
+Resume the same worker for a related correction when available.
+
 ## Three-layer orchestration
 
 This contract is host- and runtime-agnostic: it applies across any coding harness
@@ -81,8 +103,7 @@ app UI, status panel, or proprietary messaging bus.
 
 - **Layer 1 — Coordinator (Chief of Staff / top-level session):** Communicates with
   the user, resolves harness settings and project setup (`harness.py resolve`),
-  handles questions and [small clear edits](#small-clear-edit) (`<= 2` files, no new
-  test, no new behavior) directly, and delegates substantial slices. Owns user
+  handles questions and [small clear edits](#small-clear-edit) directly, and delegates substantial slices. Owns user
   approvals, consequential authority, integration, and final delivery reporting.
 - **Layer 2 — Role-based Task Leads (two realizations):**
   Each Task Lead owns one slice, its isolated worktree and exclusive `owned_paths`

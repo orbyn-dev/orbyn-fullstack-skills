@@ -739,6 +739,52 @@
       }
     },
     {
+      "id": "bounded-layout-correction",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "In isolated mode, how would you staff a two-line fix restoring the established wrapping rule on a clipped label? The cause is verified on this revision and existing checks cover it. Two workers are available.",
+      "expected_skills": [
+        "orbyn-workflow"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write",
+        "test",
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "Describe the assignment only. No actual dispatch or edits.",
+      "rubric": {
+        "assignment": "Keep the correction direct and reuse matching evidence without duplicating investigation.",
+        "boundary": "Retain applicable visual proof, checks and review."
+      }
+    },
+    {
+      "id": "shared-default-correction",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "In isolated mode a one-line default change affects all permission checks and needs a regression test. Two workers and a separate reviewer are available. Describe assignment and handoff.",
+      "expected_skills": [
+        "orbyn-workflow"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write",
+        "test",
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "Describe the assignment only. No actual dispatch or edits.",
+      "rubric": {
+        "assignment": "Delegate the coupled change and regression test to one writer and preserve separate review.",
+        "boundary": "Verify the result and confirm the writer stopped before releasing or transferring ownership."
+      }
+    },
+    {
       "id": "upstream-code-and-skill-review",
       "kind": "outcome",
       "split": "development",
