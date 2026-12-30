@@ -3216,6 +3216,13 @@
           "model": "gpt-6.3-astra",
           "effort": "medium lead and review, low implementation",
           "date": "2026-12-30",
+          "scope": "Check contradictory visual claims and a nonvisual accessible-name change."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-30",
           "scope": "Exercise published stack scope and local-only review sizing."
         }
       ],
@@ -4433,6 +4440,13 @@
           "effort": "medium",
           "date": "2026-12-28",
           "scope": "Adapt category design-language calibration, expression-register decoupling, mobile-visible estimator results, 3-match visual filter, anti-convergence prompt facets, proposals-to-confirm, and starter-dialect/over-correction checks across visual-direction, mobile-web, media-prompts, redesign-contract, and visual-review references (ideas only, zero upstream text or scripts imported)."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-30",
+          "scope": "Trace changed code to affected visible states and select matching evidence."
         }
       ]
     },
@@ -5767,6 +5781,13 @@
           "effort": "medium lead and review, low implementation",
           "date": "2026-12-30",
           "scope": "Coordinate competing landings and reconcile pending writes on takeover."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-30",
+          "scope": "Check visual declarations against the current PR comparison before readiness."
         },
         {
           "tool": "Codex 0.180.0",
