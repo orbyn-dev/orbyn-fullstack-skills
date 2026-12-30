@@ -58,8 +58,8 @@ changes, user data and configuration.
   (`Agent`/`Task`, `spawn_agent`, `task`, `runSubagent`, `define_subagent` +
   `invoke_subagent`, or equivalent — registering or launching a write-capable
   worker when pre-registered `orbyn-*` agents are not present) rather than
-  editing inline (only a small clear edit — a few lines in 1–2 files with no new
-  test or behavior — or `simple` mode stays direct); a spawned child completes
+  editing inline (only a [small clear edit](skills/orbyn-workflow/references/lead-contract.md#small-clear-edit)
+  or `simple` mode stays direct); a spawned child completes
   its assigned slice directly and follows its brief. When running as Chief of
   Staff in Orbyn Team mode (`<chief_of_staff_coordinator>` is present with enabled
   Project Crew bots), delegate substantial work via `crew_delegate` to the

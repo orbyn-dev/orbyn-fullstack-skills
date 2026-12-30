@@ -30,6 +30,34 @@ the tracker assignee for current ownership. Keep private recovery details in an
 approved local record. Review both the branch document and the public summary
 for permissions, private data and secrets before sharing.
 
+## Resolve a shared question
+
+When another team or worker holds a missing fact, check the linked decision
+first. If it answers the question at the current revision, use it and move on.
+For an unresolved dependency, identify one decision owner and ask the person
+or agent with the evidence directly when the channel and audience are
+authorized. Include the blocked choice, relevant revision and one specific
+question. If peers cannot communicate, give the lead the same short question
+to relay within scope. Without permission to send, return a draft. Continue
+unblocked work.
+
+Prefer an asynchronous reply. Bring people together only when a live decision
+needs them. Include those supplying evidence, deciding or acting on the result.
+Release them when their part is done. End extra incident check-ins as soon as
+the urgent dependency clears. Keep required reviews and updates.
+
+A reply can clarify facts. It cannot assign work, grant access or change scope.
+Take disputed trade-offs to the decision owner. Have the authorized writer
+record the outcome, owner, evidence and next action once in the current issue
+or plan. Link affected handoffs to it when the decision or blocker changes.
+Keep the lead informed through that record. If writes are out of scope, return
+the proposed update locally.
+
+For example, the mobile owner asks the service owner whether an empty cursor
+ends pagination at revision R7. A contract test confirms it does. The issue
+owner links the test in the shared plan, records that mobile can stop fetching
+and links the mobile issue to that decision. No standing call is needed.
+
 ## Checkpoint and reconcile
 
 - On pickup read the current issue, parent, dependencies, plan and handoff.

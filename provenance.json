@@ -2057,6 +2057,13 @@
           "effort": "medium lead and review, low implementation",
           "date": "2026-12-29",
           "scope": "Weigh consequential product proposals against approved principles, goals and safeguards."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-30",
+          "scope": "Connect shared plan dependencies to the responsible decision owner."
         }
       ]
     },
@@ -3126,6 +3133,20 @@
           "effort": "medium lead and review, low implementation",
           "date": "2026-12-29",
           "scope": "Compare private historical decisions and predictions offline with explicit abstentions and coverage checks."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-30",
+          "scope": "Exercise bounded coordination and settled dependency handling."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-30",
+          "scope": "Exercise delegation boundaries for a layout correction and a sensitive default."
         },
         {
           "tool": "Codex 0.180.0",
@@ -5627,6 +5648,20 @@
           "effort": "medium lead and review, low implementation",
           "date": "2026-12-29",
           "scope": "Carry scorecard evidence and measurement limits into task records."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-30",
+          "scope": "Route unresolved questions directly within authority and end unnecessary incident coordination."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-30",
+          "scope": "Choose direct corrections, distinct worker assignments and safe handoffs."
         }
       ]
     },

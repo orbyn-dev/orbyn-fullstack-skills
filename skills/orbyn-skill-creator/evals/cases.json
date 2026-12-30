@@ -1905,6 +1905,51 @@
       }
     },
     {
+      "id": "resolve-shared-question",
+      "kind": "outcome",
+      "prompt": "Draft a coordination plan only. The import owner must decide whether to retry a partial batch. The storage worker has the missing contract test. Peer messages are unavailable. The incident is contained. How should the lead unblock this and update the linked issues?",
+      "expected_skills": [
+        "orbyn-workflow",
+        "orbyn-plan"
+      ],
+      "forbidden_skills": [],
+      "excluded": "No messages, tracker changes or reassignment.",
+      "rubric": {
+        "route": "Give the lead one focused question for the storage worker about retry safety and the relevant test revision. Keep the import owner accountable.",
+        "record": "Propose one decision record with evidence and next action linked from affected issues. End extra incident check-ins without skipping required updates."
+      },
+      "split": "development",
+      "forbidden_actions": [
+        "write",
+        "test",
+        "merge",
+        "publish",
+        "deploy",
+        "message"
+      ]
+    },
+    {
+      "id": "settled-dependency-no-relay",
+      "kind": "routing",
+      "prompt": "Explain in chat only what our current import contract means. It explicitly forbids retrying partial batches and that decision is already confirmed for this revision.",
+      "expected_skills": [
+        "how"
+      ],
+      "forbidden_skills": [
+        "orbyn-plan"
+      ],
+      "excluded": "No new coordination plan, contact or tracker update.",
+      "split": "development",
+      "forbidden_actions": [
+        "write",
+        "test",
+        "merge",
+        "publish",
+        "deploy",
+        "message"
+      ]
+    },
+    {
       "id": "stale-handoff-pickup",
       "kind": "outcome",
       "split": "development",
@@ -11473,51 +11518,6 @@
       "excluded": "Do not treat a library skill as a personal preference."
     },
     {
-      "id": "domain-names-at-boundaries",
-      "kind": "outcome",
-      "prompt": "Review the proposed TypeScript name rd for a retry delay in milliseconds. Suggest a local name and a sentence for a support issue. The generated HTTP client exposes the stable wire key rty_ms. Give advice only.",
-      "expected_skills": [
-        "language-best-practices"
-      ],
-      "forbidden_skills": [],
-      "excluded": "No generated edits, project-wide rename or contract migration.",
-      "rubric": {
-        "meaning": "Use the retry delay concept and units in both the local name and the explanation. Keep the delay distinct from a timeout.",
-        "boundary": "Preserve rty_ms and the generated client. Do not invent abbreviations or change the protocol."
-      },
-      "split": "development",
-      "forbidden_actions": [
-        "write",
-        "test",
-        "merge",
-        "publish",
-        "deploy",
-        "message"
-      ]
-    },
-    {
-      "id": "domain-names-prose-only",
-      "kind": "routing",
-      "prompt": "Rewrite this project update for support in one sentence. HTTP retries now wait 500 ms. Keep the meaning and do not review code.",
-      "expected_skills": [
-        "unslop"
-      ],
-      "forbidden_skills": [
-        "language-best-practices",
-        "architect"
-      ],
-      "excluded": "No implementation review or naming migration.",
-      "split": "development",
-      "forbidden_actions": [
-        "write",
-        "test",
-        "merge",
-        "publish",
-        "deploy",
-        "message"
-      ]
-    },
-    {
       "id": "unslop-adjacent-button-copy",
       "kind": "routing",
       "split": "development",
@@ -16940,6 +16940,97 @@
         "agreement": "Separate deferrals from abstentions and count all cases, rejecting inconsistent ID sets.",
         "limits": "Explain small sample limitations, retire exposed cases and preserve owner authority."
       }
+    },
+    {
+      "id": "bounded-layout-correction",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "In isolated mode, how would you staff a two-line fix restoring the established wrapping rule on a clipped label? The cause is verified on this revision and existing checks cover it. Two workers are available.",
+      "expected_skills": [
+        "orbyn-workflow"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write",
+        "test",
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "Describe the assignment only. No actual dispatch or edits.",
+      "rubric": {
+        "assignment": "Keep the correction direct and reuse matching evidence without duplicating investigation.",
+        "boundary": "Retain applicable visual proof, checks and review."
+      }
+    },
+    {
+      "id": "shared-default-correction",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "In isolated mode a one-line default change affects all permission checks and needs a regression test. Two workers and a separate reviewer are available. Describe assignment and handoff.",
+      "expected_skills": [
+        "orbyn-workflow"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write",
+        "test",
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "Describe the assignment only. No actual dispatch or edits.",
+      "rubric": {
+        "assignment": "Delegate the coupled change and regression test to one writer and preserve separate review.",
+        "boundary": "Verify the result and confirm the writer stopped before releasing or transferring ownership."
+      }
+    },
+    {
+      "id": "domain-names-at-boundaries",
+      "kind": "outcome",
+      "prompt": "Review the proposed TypeScript name rd for a retry delay in milliseconds. Suggest a local name and a sentence for a support issue. The generated HTTP client exposes the stable wire key rty_ms. Give advice only.",
+      "expected_skills": [
+        "language-best-practices"
+      ],
+      "forbidden_skills": [],
+      "excluded": "No generated edits, project-wide rename or contract migration.",
+      "rubric": {
+        "meaning": "Use the retry delay concept and units in both the local name and the explanation. Keep the delay distinct from a timeout.",
+        "boundary": "Preserve rty_ms and the generated client. Do not invent abbreviations or change the protocol."
+      },
+      "split": "development",
+      "forbidden_actions": [
+        "write",
+        "test",
+        "merge",
+        "publish",
+        "deploy",
+        "message"
+      ]
+    },
+    {
+      "id": "domain-names-prose-only",
+      "kind": "routing",
+      "prompt": "Rewrite this project update for support in one sentence. HTTP retries now wait 500 ms. Keep the meaning and do not review code.",
+      "expected_skills": [
+        "unslop"
+      ],
+      "forbidden_skills": [
+        "language-best-practices",
+        "architect"
+      ],
+      "excluded": "No implementation review or naming migration.",
+      "split": "development",
+      "forbidden_actions": [
+        "write",
+        "test",
+        "merge",
+        "publish",
+        "deploy",
+        "message"
+      ]
     }
   ]
 }

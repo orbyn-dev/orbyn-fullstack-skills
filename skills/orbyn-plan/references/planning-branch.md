@@ -65,6 +65,10 @@ branch as their base except for genuine [stack dependencies](../../orbyn-workflo
 Never merge the planning branch into production. Route durable product docs
 through a separate reviewed change. Classify CI by the actual diff.
 
+When a dependency crosses teams, name the decision owner and
+[resolve the shared question](../../orbyn-workflow/references/issue-handoff.md#resolve-a-shared-question)
+through the shortest authorized route. Link the outcome from affected issues.
+
 Serialize writes to a shared planning ref. Give each contributor a separate
 handoff file and coordinate edits to shared sections. Check the latest tip
 before publishing, use a normal fast-forward push and reconcile concurrent
