@@ -4,6 +4,16 @@ import json
 import sys
 
 
+def read_snapshot(stream):
+    def unique_fields(pairs):
+        fields = dict(pairs)
+        if len(fields) != len(pairs):
+            raise ValueError('duplicate task field')
+        return fields
+
+    return json.load(stream, object_pairs_hook=unique_fields)
+
+
 def valid_id(value):
     return isinstance(value, str) and value and value.strip() == value
 
@@ -56,6 +66,6 @@ def select(rows):
 
 if __name__ == '__main__':
     try:
-        print(json.dumps(select(json.load(sys.stdin))))
+        print(json.dumps(select(read_snapshot(sys.stdin))))
     except ValueError as error:
         sys.exit(str(error))

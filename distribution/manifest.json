@@ -1496,7 +1496,7 @@
     "skills/orbyn-workflow/scripts/pr_visibility.py": "8ce39f8bf4e02a8cccac38f5871073903dcfe0fd81765a293459cfa8f689b3a8",
     "skills/orbyn-workflow/scripts/pr_watch.py": "ea4ef118db713c086a2e63d675acb19f63a22bb9fa4a288a9b9b35a81e61981e",
     "skills/orbyn-workflow/scripts/proof_reuse.py": "976bf7a34391bb870389513fff7d7fbae87c0b5ad1d1b483407694ff38dcb155",
-    "skills/orbyn-workflow/scripts/ready_work.py": "8093822afae828438956d59ab0a8c582834e5eb37a84f560811b1d774bdf9ccd",
+    "skills/orbyn-workflow/scripts/ready_work.py": "2c89f1d067fb71161ca2d8877e2320a35047e883195081f22e4f6fc6c18cc68b",
     "skills/orbyn-workflow/scripts/resume_check.py": "1fb2e509f937d5e46174c96991d50f6bf040976eded5aee06cca43238c54070a",
     "skills/orbyn-workflow/scripts/run_claim.py": "14d98134ae2d61b6eac9fcbb9f0b1aea69e811f20f58cfe5ef8892ebdfefd662",
     "skills/orbyn-workflow/scripts/run_identity.py": "7ef81a8d76b8585cfb647e8b89f4b72c7622eaaf46f732cbc8984f991ef94a2a",

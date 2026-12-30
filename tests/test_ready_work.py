@@ -1,4 +1,5 @@
 import importlib.util
+from io import StringIO
 from pathlib import Path
 import unittest
 
@@ -25,3 +26,5 @@ class ReadyWork(unittest.TestCase):
         self.assertIsNone(ready.select([task('A', [], state='blocked')])['candidate'])
         with self.assertRaises(ValueError):
             ready.select([task('A', [], 'held'), task('A', [])])
+        with self.assertRaisesRegex(ValueError, 'duplicate task field'):
+            ready.read_snapshot(StringIO('[{"id":"A","state":"open","claim":"held","claim":"free","needs":[]}]'))
