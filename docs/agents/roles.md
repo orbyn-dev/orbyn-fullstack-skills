@@ -3,6 +3,11 @@
 Roles describe responsibility, not separate permanent chats or model identities.
 A role runs on a tier chosen by the resolved [harness](harness.md).
 
+For a product choice, the Investigator can act as **Research Lead** and
+the Lead as **Engineering Manager**. These are responsibilities within the
+existing [discovery and delivery handoff](../../skills/orbyn-workflow/references/lead-contract.md#from-discovery-to-delivery).
+They add no permission, model tier or staffing requirement.
+
 | Role | Owns | Never | Returns | Default tier |
 | --- | --- | --- | --- | --- |
 | Lead | Scope, decisions, integration and delivery | Never codes substantial slices inline when `max_children > 0` or merges without user authorization | Reviewed result with actual evidence/limits | lead |

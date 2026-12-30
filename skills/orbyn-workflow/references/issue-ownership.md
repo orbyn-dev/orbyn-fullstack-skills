@@ -4,6 +4,44 @@ Apply this to an existing tracked implementation or takeover. Reading a ticket,
 preparing a plan and reviewing a PR don't require assignment. Routine untracked
 work needs no ticket. Use the project's existing tracker and ownership rules.
 
+## Choose ready work
+
+For backlog triage, take a bounded snapshot of eligible work in the requested
+scope. Use the owner's priority order, then existing queue order for ties.
+Report incomplete coverage or unresolved priorities. Never replace an explicit
+assignment with an easier item. A planning request ends with a recommendation.
+
+Check each task against the latest plan, active branches and ownership record.
+Require clear acceptance criteria, satisfied prerequisites and no competing
+writer. An old claim stays held until released. Treat an ambiguous shared
+account or stale snapshot as unknown. Show the first ready choice, blocked
+dependencies and the next question for their owner. Escalate cycles for a
+decision on sequencing. Keep unrelated ready work available.
+
+For repeatable triage, optionally pipe an ordered list into
+[ready_work.py](../scripts/ready_work.py) from the library root. Use unique
+project-qualified IDs across projects. Include completed prerequisites as
+evidence. Mark a prerequisite done only when verified. Map an unresolved
+external gate or incomplete acceptance criteria to blocked. For missing data
+use unknown state or claim, or null dependencies. An empty list means the
+dependencies were checked and none remain.
+
+```sh
+python3 skills/orbyn-workflow/scripts/ready_work.py <<'JSON'
+[
+  {"id":"A","state":"open","claim":"free","needs":["B"]},
+  {"id":"B","state":"open","claim":"held","needs":[]},
+  {"id":"C","state":"open","claim":"free","needs":[]}
+]
+JSON
+```
+
+C is the candidate. A waits for B, whose owner retains it. The offline helper
+reports reasons and one cycle if present. A null candidate means nothing is
+ready in this sample. It cannot reserve work or validate freshness. Before
+editing, recheck the live record and follow the claim procedure below. If a
+peer claimed C meanwhile, stop and refresh the selection.
+
 ## Start or resume
 
 1. Match the tracker, project and issue ID to the target checkout. Read the
