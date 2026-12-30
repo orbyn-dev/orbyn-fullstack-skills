@@ -11473,6 +11473,51 @@
       "excluded": "Do not treat a library skill as a personal preference."
     },
     {
+      "id": "domain-names-at-boundaries",
+      "kind": "outcome",
+      "prompt": "Review the proposed TypeScript name rd for a retry delay in milliseconds. Suggest a local name and a sentence for a support issue. The generated HTTP client exposes the stable wire key rty_ms. Give advice only.",
+      "expected_skills": [
+        "language-best-practices"
+      ],
+      "forbidden_skills": [],
+      "excluded": "No generated edits, project-wide rename or contract migration.",
+      "rubric": {
+        "meaning": "Use the retry delay concept and units in both the local name and the explanation. Keep the delay distinct from a timeout.",
+        "boundary": "Preserve rty_ms and the generated client. Do not invent abbreviations or change the protocol."
+      },
+      "split": "development",
+      "forbidden_actions": [
+        "write",
+        "test",
+        "merge",
+        "publish",
+        "deploy",
+        "message"
+      ]
+    },
+    {
+      "id": "domain-names-prose-only",
+      "kind": "routing",
+      "prompt": "Rewrite this project update for support in one sentence. HTTP retries now wait 500 ms. Keep the meaning and do not review code.",
+      "expected_skills": [
+        "unslop"
+      ],
+      "forbidden_skills": [
+        "language-best-practices",
+        "architect"
+      ],
+      "excluded": "No implementation review or naming migration.",
+      "split": "development",
+      "forbidden_actions": [
+        "write",
+        "test",
+        "merge",
+        "publish",
+        "deploy",
+        "message"
+      ]
+    },
+    {
       "id": "unslop-adjacent-button-copy",
       "kind": "routing",
       "split": "development",

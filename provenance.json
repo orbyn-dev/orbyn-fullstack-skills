@@ -535,6 +535,13 @@
           "effort": "high",
           "date": "2026-12-18",
           "scope": "Expand references/mobile-boundaries.md with Expo SDK 59 Android/Kotlin v2 annotations, Swift-first migration ordering, and observing/error-code/timing pitfalls."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-30",
+          "scope": "Connect boundary names with project terminology."
         }
       ]
     },
@@ -3119,6 +3126,13 @@
           "effort": "medium lead and review, low implementation",
           "date": "2026-12-29",
           "scope": "Compare private historical decisions and predictions offline with explicit abstentions and coverage checks."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-30",
+          "scope": "Exercise domain naming and prose-only routing."
         }
       ],
       "reviewed_inspiration": [
@@ -6774,6 +6788,13 @@
           "effort": "xhigh (lead), medium (worker)",
           "date": "2026-12-25",
           "scope": "Default multi-item replies, proposals, gaps, options, PRs, and status updates to compact Markdown tables in SKILL.md and references/short-by-default.md while keeping single-fact replies to 1-2 plain lines and strict-format outputs raw."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-30",
+          "scope": "Preserve searchable identifiers alongside plain issue and review wording."
         }
       ]
     },
@@ -7777,6 +7798,13 @@
           "effort": "high",
           "date": "2026-12-18",
           "scope": "Add no-silent-defaults and explicit equality/conversion/iteration porting rule under Porting into Rust in references/rust.md after reviewing rust-anything at e32227075e53."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-30",
+          "scope": "Distinguish readable internal names from stable external identifiers."
         }
       ],
       "reviewed_inspiration": [

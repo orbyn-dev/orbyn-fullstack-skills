@@ -15,6 +15,7 @@ and trace the current design with [how](../how/SKILL.md). Use
 
 Human and agent authors and reviewers must trace one real call and its failure. A simple function can satisfy this contract.
 
+- [Name boundaries for the reader](../language-best-practices/references/code-quality.md#name-for-the-reader) using the same domain terms as the implementation.
 - Name who owns identity, mutable state and effects. Make dependencies explicit. Define typed service inputs, results and errors, or validate equivalent contracts at dynamic boundaries.
 - Show how long each resource lives, who releases it on completion, cancellation or partial failure, how failures stay contained and how callers recover.
 - Centralize permission enforcement at the trusted owner of each operation. It handles credentials and audit records. Callers cannot grant themselves access.
