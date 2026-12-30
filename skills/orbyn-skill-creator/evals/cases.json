@@ -17347,6 +17347,53 @@
       "rubric": {
         "scope": "Keep ordinary review lightweight without introducing another coordinator or waiving required checks."
       }
+    },
+    {
+      "id": "plan-independent-fixes-shared-file",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "Plan only in chat. The same page needs an account menu wording change and a retry fix involving a changed upload response plus its callers. They can ship independently. Three upfront checks are listed. How would you divide the work and assign regression coverage?",
+      "expected_skills": [
+        "orbyn-plan",
+        "tdd"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write",
+        "test",
+        "publish",
+        "merge",
+        "deploy",
+        "message"
+      ],
+      "excluded": "No assignment, code changes, test execution or publication.",
+      "rubric": {
+        "split": "Separate wording from upload retry even though the file overlaps. Coordinate edits to the shared file and keep the contract and required callers compatible.",
+        "checks": "Use existing evidence first. Assign primary coverage for distinct risks without treating three acceptance checks as three new tests."
+      }
+    },
+    {
+      "id": "test-shared-retry-distinct-recovery",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "Review the testing plan in chat. Two contributors both propose the same single-upload assertion at the same public boundary using equivalent fixtures. An existing test covers it. One screen can also report success when a late reply arrives after cancellation. The other new test verifies permission denial. Should we cut these to hit a test count?",
+      "expected_skills": [
+        "tdd"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write",
+        "test",
+        "publish",
+        "merge",
+        "deploy",
+        "message"
+      ],
+      "excluded": "No edits, test runs or changes to protected checks.",
+      "rubric": {
+        "reuse": "Reuse the existing upload check and avoid both duplicate proposals. Explain which failure each retained check catches.",
+        "protect": "Preserve separate late-reply recovery and permission denial coverage despite shared setup. Reject a fixed count."
+      }
     }
   ]
 }

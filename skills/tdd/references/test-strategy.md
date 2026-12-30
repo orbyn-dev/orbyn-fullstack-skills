@@ -178,6 +178,20 @@ if it misses part of the outcome. Add a case only when you can name a plausible
 failure that leaves the others green. Apply that question to each table row,
 alternate mode and extra layer. A required check always stays.
 
+When several people or agents contribute, review their proposed cases together
+by outcome before assigning tests and again when combining changes. Ask which
+defect would escape if each new assertion or case were dropped. If two authors
+name the same failure at the same boundary, choose one owner and reuse the
+stronger fixture. Fold missing assertions into it. Keep distinct denial,
+ordering and recovery risks even when they share setup. A short explanation in
+the existing review is enough.
+
+For example, two screens use the same uploader. Both authors propose testing
+that retry sends one file. Cover that once at the upload boundary. If one
+screen can show success for a cancelled transfer after a late reply, keep
+that screen's recovery case too. A nearby edit to the account menu can be
+reviewed separately.
+
 Optional planning prompts for **new durable cases** follow. These are neither
 minimums nor caps. Stop when the risks are covered, even at zero. Keep going
 when a distinct risk remains.
