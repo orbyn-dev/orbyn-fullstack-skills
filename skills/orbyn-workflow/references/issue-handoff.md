@@ -30,6 +30,42 @@ the tracker assignee for current ownership. Keep private recovery details in an
 approved local record. Review both the branch document and the public summary
 for permissions, private data and secrets before sharing.
 
+## Follow one deliverable through landing
+
+Use the child issue as the entry point. Keep the links below in its existing
+handoff, updating only what changed. Omit irrelevant stages. A small fix
+can use one sentence. A local-only team can use the same outline in its
+existing task file. For a remote project without write authority, keep a
+local draft and mark synchronization pending.
+
+> **Why** · Problem, evidence or research link, decision owner and choice.
+>
+> **What** · Plan section and revision, accepted behavior and exclusions.
+>
+> **Who and where** · Verified claim, branch or workspace, implementation PR.
+>
+> **Proof** · Reviewed head and base revisions, check results and evidence
+> for the tested candidate, remaining gaps.
+>
+> **Outcome** · Confirmed landing revision, integrated check and release
+> evidence when applicable. Name the next action and owner.
+
+Keep review, checks, landing and release distinct. If a queue tests a combined
+candidate, record its identity too. A queued change is pending. After a merge,
+verify the actual target and commit. Report integrated behavior only with
+matching evidence, and release only with confirmation from the release system.
+If integration fails, link the failure and last known good revision, pause
+dependent delivery and give the owner a fix or rollback option. Obtain any
+required authorization before acting and verify recovery.
+
+For example, issue #82 records Jo's review of PR #94 at head H1 against B1.
+The base advances to B2 and the assignee changes to Rae. Keep the earlier
+review as history. The old result cannot prove H1 works with B2. Jo stops
+writing, preserves unfinished edits and prepares a handoff for Rae. After
+[confirming ownership](issue-ownership.md), Rae checks the current plan,
+reconciles the edits and verifies the affected journey against B2. Keep the
+same PR unless it has been superseded.
+
 ## Resolve a shared question
 
 When another team or worker holds a missing fact, check the linked decision
