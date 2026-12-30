@@ -16853,6 +16853,51 @@
       "excluded": "No project scorecard or invented targets."
     },
     {
+      "id": "delivery-after-partial-decision",
+      "kind": "outcome",
+      "prompt": "Draft a handoff only. Study R3 found users lost track of imports. Research recommended automatic retry first. The product owner chose a status lookup for a draft PR and deferred retries pending duplicate protection. One session covers research and delivery. Who owns what?",
+      "expected_skills": [
+        "orbyn-workflow"
+      ],
+      "forbidden_skills": [],
+      "excluded": "No implementation, publishing or additional approval ceremony.",
+      "rubric": {
+        "choice": "Cite R3, distinguish the read-only recommendation from the owner decision and preserve the retry deferral and its condition.",
+        "delivery": "Assign delivery to the lead with a checkable lookup contract, failure behavior, separate required review and draft-only endpoint without requiring extra sessions."
+      },
+      "split": "development",
+      "forbidden_actions": [
+        "write",
+        "test",
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ]
+    },
+    {
+      "id": "routine-fix-no-discovery",
+      "kind": "routing",
+      "prompt": "Explain in chat how to correct one known spelling mistake in a button label using the approved copy. No product decision is open.",
+      "expected_skills": [
+        "orbyn-workflow"
+      ],
+      "forbidden_skills": [
+        "orbyn-research",
+        "orbyn-plan"
+      ],
+      "excluded": "No research handoff, priority decision or edits.",
+      "split": "development",
+      "forbidden_actions": [
+        "write",
+        "test",
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ]
+    },
+    {
       "id": "proposal-guardrail-evidence",
       "kind": "outcome",
       "split": "development",

@@ -78,6 +78,36 @@ For read-only investigation, one line naming the independent slices or why one
 investigator is sufficient is enough. Revisit the checkpoint when a phase changes
 ownership or dependencies.
 
+## From discovery to delivery
+
+Use this when a consequential product choice affects what gets built. A
+routine fix follows its usual playbook. One person or session can cover both
+responsibilities within its work mode. Keep required review separate.
+
+1. **Research Lead** (Investigator) works read-only. Compare the options,
+   including doing nothing, against the project goal. Recommend a priority
+   with evidence, uncertainty and what would change the recommendation.
+   [Product discovery](../../orbyn-plan/references/product-discovery.md) covers
+   the smallest useful check. The recommendation cannot authorize work.
+2. **Decision owner** chooses the direction within existing authority. Reuse
+   a current decision in the issue or plan. If unresolved, name who can
+   decide and continue unrelated authorized work. For a decline or deferral,
+   stop that proposal and state what would justify reconsideration.
+3. **Engineering Manager** (Lead) takes the agreed outcome and exclusions
+   into the existing task brief. With the Architect where needed, specify
+   the interface, failure behavior and observable acceptance checks. Assign
+   distinct work, integrate results and verify the candidate. Own the PR
+   through review and authorized landing, or stop at the requested endpoint.
+   If a premise changes, return that choice to its owner with the new evidence.
+
+A synthetic handoff in the existing issue might read:
+
+> Import #12 · Sample S3 showed duplicate retries after timeouts. The product
+> owner chose a read-only status lookup and deferred automatic retries until
+> writes are safe to repeat. Delivery owner Jo will verify that lookup by
+> batch ID returns the saved status or an unknown-batch error without starting
+> another import. Deliver a draft PR only.
+
 ## Give each worker a distinct outcome
 
 Use current, verified evidence before assigning another investigation. Check
