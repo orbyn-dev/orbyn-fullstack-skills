@@ -2050,6 +2050,13 @@
           "effort": "medium lead and review, low implementation",
           "date": "2026-12-29",
           "scope": "Weigh consequential product proposals against approved principles, goals and safeguards."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-30",
+          "scope": "Compare team delivery times with coverage, coordination costs and production quality."
         }
       ]
     },
@@ -3119,6 +3126,13 @@
           "effort": "medium lead and review, low implementation",
           "date": "2026-12-29",
           "scope": "Compare private historical decisions and predictions offline with explicit abstentions and coverage checks."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-30",
+          "scope": "Check incomplete shipping windows and routine summary routing."
         }
       ],
       "reviewed_inspiration": [
@@ -5613,6 +5627,13 @@
           "effort": "medium lead and review, low implementation",
           "date": "2026-12-29",
           "scope": "Carry scorecard evidence and measurement limits into task records."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-30",
+          "scope": "Route process impact questions to optional team measurements."
         }
       ]
     },

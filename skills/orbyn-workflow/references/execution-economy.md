@@ -3,6 +3,10 @@
 Use these rules on a long task or an autonomous window. They keep effort proportional
 to the work; they never lower a required gate, a human approval or the evidence bar.
 
+When asked whether coordination changes helped, compare
+[shipping measures](../../orbyn-plan/references/goal-scorecard.md#measure-shipping-and-coordination)
+from existing evidence. Keep required reviews and checks even when they add time.
+
 ## Choose checks by impact
 
 Choose [checks by impact](../../orbyn-ci-design/references/change-scope.md)

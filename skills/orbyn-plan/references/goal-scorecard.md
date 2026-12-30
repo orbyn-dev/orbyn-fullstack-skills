@@ -34,6 +34,53 @@ regressions even if the primary target passes. If results are noisy or too early
 state what remains uncertain and when to revisit. Stop when the decision is
 supported or the agreed budget runs out. This adds no recurring CI job.
 
+## Measure shipping and coordination
+
+Use this comparison for a process decision. A routine task needs no extra
+report. Use approved team aggregates from existing records. Keep message
+contents and individual identities out. Never rank contributors, set activity
+quotas or add tracking or CI jobs for this exercise.
+
+Compare tasks started before and after one change. Match work type, risk,
+size and review policy. Fix a follow-up window per start, time zone, sources,
+sampling rules and exclusions before comparing. Report sample sizes and
+coverage. Missing records mean unknown, never zero.
+
+- **Time to review.** Measure elapsed hours from first active work to the
+  first linked PR with a complete reviewable slice, required pre-review
+  evidence and ready status. Opening a draft alone does not count. Use the
+  equivalent event on other systems. Report the median among observed
+  completions alongside the fraction ready within the window. Count unfinished
+  tasks as censored and flag cancellations and missing timestamps separately.
+- **Coordination cost.** Per observed task, count handoffs or delegations
+  adding no distinct decision, evidence or necessary ownership transfer,
+  investigations repeated despite usable evidence, and optional duplicate CI
+  runs on equivalent inputs. Exclude required work, changed inputs and valid
+  retries. Use the same classification rules for both samples. Leave uncertain
+  cases unclassified. Report coordination messages per task separately when
+  aggregate counts exist. Fewer messages alone prove little.
+- **Quality.** Compare confirmed production defects per 100 shipped tasks with
+  equal post-release observation time. Count each incident once, show severity
+  and flag immature releases. Investigate worse quality before recommending
+  wider adoption.
+
+These synthetic groups of similar fixes have a 24-hour window. Each pair gives
+hours from start to draft and to readiness. A missing readiness time here
+means still in progress at cutoff.
+
+```sh
+python3 - <<'END'
+from statistics import median
+for group, tasks in [('before', [(1, 8), (2, 10), (1, 12)]),
+                     ('after', [(1, 4), (2, 8), (1, None)])]:
+    ready = [r for _, r in tasks if r is not None and r <= 24]
+    print(group, median(ready) if ready else 'unknown', len(ready), '/', len(tasks))
+END
+```
+
+The median falls from 10 to 6 hours while coverage falls from 3/3 to 2/3.
+Inspect the unfinished task and wait for defect data before claiming a gain.
+
 ## Synthetic example
 
 The import team wants more files ready within a minute. The fictional owner
