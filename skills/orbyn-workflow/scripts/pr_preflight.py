@@ -21,11 +21,14 @@ def visible_lines(body):
 
 def check(title, body, *, title_limit=None, sections=(), fields=(), placeholders=()):
     """Return structural issues only. Target validators own semantics and rendering."""
+    def normalize(value):
+        return ' '.join(value.split()).strip(' `*_').casefold()
+
     empty = {'', '-', '?', 'todo', 'tbd', '...'}
-    empty.update(value.strip().casefold() for value in placeholders)
+    empty.update(normalize(value) for value in placeholders)
 
     def filled(value):
-        return value.strip(' `*_').casefold() not in empty
+        return normalize(value) not in empty
 
     issues = []
     if not filled(title) or len(title.splitlines()) != 1 or '\n' in title or '\r' in title:

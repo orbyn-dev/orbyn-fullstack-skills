@@ -12,7 +12,7 @@ class Preflight(unittest.TestCase):
         requirements = dict(fields=[('Trial', 'Outcome')], placeholders=['insert result'])
         body = '## Trial\r\n- Outcome: passed\r\n## Notes\r\n- Outcome: unrelated'
         self.assertEqual(check('Fix search', body, **requirements), [])
-        for replacement in ('<!-- passed -->', 'TBD', 'insert result', 'ok\n- Outcome: duplicate',
+        for replacement in ('<!-- passed -->', '\tTBD', 'insert\tresult', 'ok\n- Outcome: duplicate',
                             '\n```md\n- Outcome: passed\n```', 'ok\n## Trial\n- Outcome: ok'):
             with self.subTest(replacement=replacement):
                 self.assertTrue(check('Fix search', body.replace('passed', replacement), **requirements))
@@ -22,4 +22,5 @@ class Preflight(unittest.TestCase):
         self.assertEqual(check('Test', 'Local text only'), [])
         self.assertTrue(check('Tests', 'Local text only', title_limit=4))
         self.assertTrue(check('Title\nbody', 'Local text only'))
+        self.assertTrue(check(' \t ', 'Local text only'))
         self.assertTrue(check('Test', '## Proof\n<!-- run me -->\n## Other\npassed', sections=['Proof']))

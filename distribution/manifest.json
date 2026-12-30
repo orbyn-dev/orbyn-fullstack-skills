@@ -1492,7 +1492,7 @@
     "skills/orbyn-workflow/scripts/issue_handoff.py": "c69f8da919980b3371b9634ec7550766e192fdd4dab971b5cbfbfe07a8c1488d",
     "skills/orbyn-workflow/scripts/outcome_ledger.py": "635d42085a28844476d1dbc22d8972ae88ba553fd8ded590bea14fcf04180aaf",
     "skills/orbyn-workflow/scripts/pr-media.mjs": "e121b0376139543b07853f7c7efed14d9e3b707678e6c0a04543ce60025d47ca",
-    "skills/orbyn-workflow/scripts/pr_preflight.py": "2627b0fa32f7898c26d4c2dc6e7c1bf121d04b8486e434a66c94c90e848c0f1d",
+    "skills/orbyn-workflow/scripts/pr_preflight.py": "771de4b6e40b52fae417f86d59ce911486e6bda5e28739e06be038034c3a2d6c",
     "skills/orbyn-workflow/scripts/pr_scope.py": "495d62ae4dc3f457653bb402259a277d400e23a58e5f8f36b81d621567358d02",
     "skills/orbyn-workflow/scripts/pr_visibility.py": "8ce39f8bf4e02a8cccac38f5871073903dcfe0fd81765a293459cfa8f689b3a8",
     "skills/orbyn-workflow/scripts/pr_watch.py": "ea4ef118db713c086a2e63d675acb19f63a22bb9fa4a288a9b9b35a81e61981e",
