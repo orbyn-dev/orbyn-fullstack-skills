@@ -61,6 +61,8 @@ when needed. Use `python3 scripts/sync-agent-skills.py --write` to refresh the
 catalog index and host links; review its diff. Never overwrite unrelated host
 settings or install global skills/MCP providers as part of repository authoring.
 
+Before narrowing or retiring a recurring process step, [check its purpose, remaining coverage and rollback](references/policy-retirement.md).
+
 For a rename or retirement, migrate incoming links and discovery paths first.
 Keep source-to-local attribution maps correct, and keep the provenance of every
 import. Update affected documentation and remove obsolete competing guidance.
