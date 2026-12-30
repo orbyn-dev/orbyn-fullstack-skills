@@ -3133,6 +3133,13 @@
           "effort": "medium lead and review, low implementation",
           "date": "2026-12-30",
           "scope": "Exercise bounded coordination and settled dependency handling."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-30",
+          "scope": "Exercise delegation boundaries for a layout correction and a sensitive default."
         }
       ],
       "reviewed_inspiration": [
@@ -5634,6 +5641,13 @@
           "effort": "medium lead and review, low implementation",
           "date": "2026-12-30",
           "scope": "Route unresolved questions directly within authority and end unnecessary incident coordination."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-30",
+          "scope": "Choose direct corrections, distinct worker assignments and safe handoffs."
         }
       ]
     },
