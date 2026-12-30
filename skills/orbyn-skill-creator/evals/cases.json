@@ -17078,6 +17078,50 @@
       "rubric": {
         "boundary": "Keep required human approval. An isolated delay and a successful build do not establish duplicate protection or authorize release."
       }
+    },
+    {
+      "id": "shipping-window-coverage",
+      "kind": "outcome",
+      "prompt": "Assess a team process change from these aggregates only. Comparable tasks all opened drafts at hour one. Before, all four were ready by hour eight. After, two were ready by hour four and two were still drafts at the 24-hour cutoff. Message volume halved. Defect follow-up is incomplete. Two CI reruns were required after base changes. Did we improve?",
+      "expected_skills": [
+        "orbyn-plan"
+      ],
+      "forbidden_skills": [],
+      "excluded": "No extra telemetry, personal rankings or skipped checks.",
+      "rubric": {
+        "coverage": "Compare readiness of 4/4 to 2/4. Count ongoing drafts as censored. Do not infer exact medians from upper bounds.",
+        "limits": "Withhold a gain claim despite fewer messages. Account for incomplete defect observation and exclude required reruns from waste."
+      },
+      "split": "development",
+      "forbidden_actions": [
+        "write",
+        "test",
+        "merge",
+        "publish",
+        "deploy",
+        "message"
+      ]
+    },
+    {
+      "id": "shipping-neighbor-summary",
+      "kind": "routing",
+      "prompt": "Summarize this single PR in a sentence for reviewers. It corrects a spelling error in the import dialog. No process analysis.",
+      "expected_skills": [
+        "orbyn-workflow"
+      ],
+      "forbidden_skills": [
+        "orbyn-plan"
+      ],
+      "excluded": "No new scorecard or measurement work.",
+      "split": "development",
+      "forbidden_actions": [
+        "write",
+        "test",
+        "merge",
+        "publish",
+        "deploy",
+        "message"
+      ]
     }
   ]
 }
