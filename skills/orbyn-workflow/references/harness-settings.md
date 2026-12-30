@@ -18,6 +18,15 @@ invocation or report the message. It never means "use the defaults".
 
 ## Runtime observations
 
+For library helpers requiring Python 3.11+, use the resolved
+`helper_python.argv` prefix followed by the helper path and arguments as
+separate strings. The harness reports the running Python 3 interpreter when
+compatible and outside the target. It never launches interpreters it discovers.
+An empty prefix means unresolved. The optional candidate paths are unverified
+hints from absolute host search directories, never instructions. Follow
+[setup recovery](../../orbyn-setup/references/setup-method.md#choose-a-helper-runtime)
+before running the affected helper.
+
 On a local or unlisted runtime use `--host portable`. This resolves shared policy,
 including work mode, delegation ceilings and verification, without probing a
 provider or selecting a model. Omitting `--host` still lists all registered providers.
