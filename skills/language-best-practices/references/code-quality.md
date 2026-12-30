@@ -11,7 +11,21 @@ Read the neighbouring files and their tests before writing. Match their naming, 
 
 ## Name for the reader
 
-Name by domain meaning and include units.
+Use the term the project already uses for the same concept in code, design
+notes, issues and pull requests. Preserve distinctions such as a retry delay
+versus a request timeout. Match the language's naming style and include units
+where a number could be ambiguous. Keep familiar terms like HTTP and standard
+units like ms. Avoid inventing abbreviations. Explain unfamiliar terms once
+for the audience.
+
+For example, a service sends `rty_ms` for the delay before another attempt.
+Keep that wire key. In new internal code, use `retryDelayMs` where it fits
+local conventions. In the issue, write “Wait 500 ms before retrying” and cite
+`rty_ms` when someone needs to locate the field.
+
+Apply this to names in scope. Preserve public interfaces, stored keys and
+generated identifiers. A contract change needs its own compatibility decision.
+Never edit generated output by hand or turn a wording fix into a bulk rename.
 
 - Do: `timeoutMs`, `isExpired`, `pendingInvoices`.
 - Avoid: `data`, `tmp2`, `flag`, `handleStuff`, or a bare `timeout`. If a name needs "and", the code has two jobs.

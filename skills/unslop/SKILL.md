@@ -27,6 +27,7 @@ targets.
    action. Use familiar words and verbs, one main idea per paragraph and paragraph
    breaks that follow the reasoning. Add headings only when they help navigation.
    Keep terminology consistent with the owning product or API contract.
+   In issues and pull requests, [use familiar domain terms](../language-best-practices/references/code-quality.md#name-for-the-reader) and keep exact identifiers searchable.
 5. Replace vague claims with supported actions or outcomes. Remove filler,
    repetition, duplicated setup, inflated claims, forced contrasts and decorative
    formatting. Do not manufacture metrics or a numerical benefit, and do not remove

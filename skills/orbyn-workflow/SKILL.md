@@ -104,6 +104,7 @@ dispatching or reviewing a child, and before a commit or push. In Orbyn Team mod
 (`<chief_of_staff_coordinator>` present with enabled Project Crew bots), delegate
 via `crew_delegate` instead of native subagents.
 
+- [Give each worker a distinct outcome](references/lead-contract.md#give-each-worker-a-distinct-outcome). Reuse verified findings and release finished assignments.
 - Spawned children (`max_depth: 1`) complete their slice directly; peer `parallel`
   sessions keep their own `max_children` budget.
 - Use [three-layer orchestration](references/lead-contract.md#three-layer-orchestration):
