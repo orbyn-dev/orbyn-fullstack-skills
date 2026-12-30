@@ -2071,6 +2071,13 @@
           "effort": "medium lead and review, low implementation",
           "date": "2026-12-30",
           "scope": "Compare team delivery times with coverage, coordination costs and production quality."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-30",
+          "scope": "Group assignments by independent outcomes and separate acceptance criteria from test counts."
         }
       ]
     },
@@ -3224,6 +3231,13 @@
           "effort": "medium lead and review, low implementation",
           "date": "2026-12-30",
           "scope": "Exercise published stack scope and local-only review sizing."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-30",
+          "scope": "Exercise outcome-based assignment and cross-author regression review."
         }
       ],
       "reviewed_inspiration": [
@@ -6807,6 +6821,13 @@
           "effort": "xhigh (lead), medium (worker)",
           "date": "2026-12-25",
           "scope": "Add flake baseline, 30-day good-test protection, three junk-test tells, and CI wall-time bottleneck verification to references/suite-audit.md."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-30",
+          "scope": "Check proposed tests across contributors for distinct failure coverage while preserving recovery cases."
         }
       ]
     },
