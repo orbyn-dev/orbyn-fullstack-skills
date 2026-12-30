@@ -7,6 +7,10 @@ approval for each routine correction already covered by that scope.
 
 Before triggering CI yourself, [check for an existing run](#before-manual-ci-dispatch).
 
+For competing writes to one base, follow the
+[landing coordinator](landing-steward.md#coordinate-competing-landings).
+Keep the existing PR owner for implementation and feedback.
+
 ## Read the current candidate
 
 Use [publication guidance](../references/contribution-publication.md) when updating
