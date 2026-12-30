@@ -7,6 +7,10 @@ substantive task. Keep any JSON beside the existing owning document, outside the
 shared skill export. The agent prepares it internally; the human does not need
 another invocation. The template ships synthetic examples, not project run logs.
 
+For tracked work, link the [delivery evidence](issue-handoff.md#follow-one-deliverable-through-landing)
+from the owning issue or local task. Keep the plan, review and release links
+there without adding fields to the JSON format.
+
 The version-1 JSON format is shown in the [worked record](../examples/public-only-handoff.json).
 Use the same fields; the local [validator](../scripts/check_handoff.py) rejects
 missing or unknown fields and contradictory completion states without dependencies:

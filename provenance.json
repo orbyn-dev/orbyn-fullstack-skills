@@ -3182,6 +3182,13 @@
           "effort": "medium lead and review, low implementation",
           "date": "2026-12-30",
           "scope": "Exercise partial product decisions and routine fixes without discovery."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-30",
+          "scope": "Exercise failed integration after landing and a routine summary with no lifecycle record."
         }
       ],
       "reviewed_inspiration": [
@@ -5704,6 +5711,13 @@
           "effort": "medium lead and review, low implementation",
           "date": "2026-12-30",
           "scope": "Map product research and delivery responsibilities to existing roles and preserve the decision owner and authorized endpoint."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-30",
+          "scope": "Link decision, claim and candidate evidence in the current handoff through landing, integration and recovery."
         }
       ]
     },
