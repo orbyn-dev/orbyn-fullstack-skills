@@ -3210,6 +3210,13 @@
           "effort": "medium lead and review, low implementation",
           "date": "2026-12-30",
           "scope": "Check landing ownership conflicts and the single-PR exception."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-30",
+          "scope": "Exercise draft disclosure recovery and a target with different PR requirements."
         }
       ],
       "reviewed_inspiration": [
@@ -5760,6 +5767,13 @@
           "effort": "medium lead and review, low implementation",
           "date": "2026-12-30",
           "scope": "Coordinate competing landings and reconcile pending writes on takeover."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-30",
+          "scope": "Check final PR titles, fields and stage-specific evidence before publication and correct shared template failures."
         }
       ]
     },

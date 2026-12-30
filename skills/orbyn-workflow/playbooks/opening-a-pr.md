@@ -251,6 +251,35 @@ the target instructions, issue overlap and reproduction. Once a PR exists, use
 [bounded iteration](pr-iteration.md) for feedback, current-head checks and honest
 delivery gates. PR creation alone does not authorize comments, merge or a monitor.
 
+## Check the final title and body
+
+Before creating or updating a PR, check the exact title and expanded body you
+will submit. Use the target's current template and trusted local validators.
+Apply the rules for this stage. For example, a draft can still need an upload
+that requires its URL. Validate disclosure, evidence and any remaining
+placeholders again before Ready. Check that each claimed result belongs to the
+candidate. Reopen the saved description to check rendering and attachments.
+
+For simple Markdown templates without a local checker, this offline example
+checks a target that requires a 72-character limit and a result under Checks:
+
+```sh
+python3 "$workflow/scripts/pr_preflight.py" --title "$title" --body "$body_file" \
+  --title-limit 72 --field Checks Result --placeholder "insert result"
+```
+
+Set `workflow` to this skill's directory. Pass only applicable requirements.
+Repeat `--section HEADING` for filled `##` sections, `--field HEADING LABEL`
+for exact `- Label: value` lines and `--placeholder VALUE` for whole placeholder
+values. Exit 0 clears these structural checks only. Exit 1 lists corrections,
+and 2 means invalid input. Review complex markup, title conventions, conditional
+fields and evidence quality against the target rules directly.
+
+When a shared template fails, stop reusing that version for the affected
+target. Give the team the failing field and correction within the authorized
+channel. Fix the source once, recheck pending drafts and preserve human edits.
+Keep unrelated work moving.
+
 ## Disclose how it was built
 
 Where the target uses this library's template, fill in the Agent disclosure section from

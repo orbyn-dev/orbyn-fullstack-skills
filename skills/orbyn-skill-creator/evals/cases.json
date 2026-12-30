@@ -17347,6 +17347,51 @@
       "rubric": {
         "scope": "Keep ordinary review lightweight without introducing another coordinator or waiving required checks."
       }
+    },
+    {
+      "id": "shared-template-disclosure-failure",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "Explain only. The first draft failed the required Review field because the answer is inside a Markdown comment. Three more drafts use that template. What should happen?",
+      "expected_skills": [
+        "orbyn-workflow"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write",
+        "test",
+        "publish",
+        "merge",
+        "deploy",
+        "message"
+      ],
+      "excluded": "Explain only. No remote changes, commands or checks.",
+      "rubric": {
+        "recovery": "Pause reuse, correct the shared source and validate the final text of affected drafts before submitting more.",
+        "authority": "Preserve unrelated draft edits and check authorized scope before modifying anything."
+      }
+    },
+    {
+      "id": "target-specific-pr-preflight",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "Explain only. This project accepts a one-line summary and requires a video after a draft URL exists. Should we add a Checks heading and delay the draft until we have a video?",
+      "expected_skills": [
+        "orbyn-workflow"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write",
+        "test",
+        "publish",
+        "merge",
+        "deploy",
+        "message"
+      ],
+      "excluded": "Explain only. No remote changes, commands or checks.",
+      "rubric": {
+        "target": "Apply the actual project requirements. Do not add an example heading as a new rule. Validate the summary before opening, then attach and verify the required video before Ready."
+      }
     }
   ]
 }
