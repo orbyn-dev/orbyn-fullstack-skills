@@ -49,7 +49,7 @@ not maintain ([who owns the design](references/lead-contract.md#who-owns-the-des
 | --- | --- |
 | Explain current behavior | [Investigation](playbooks/investigation.md) |
 | Fix a defect | [Bug fix](playbooks/bug-fix.md) |
-| Improve measured performance | [Performance](playbooks/perf-issue.md) |
+| Investigate a slowdown or improve measured performance | [Performance](playbooks/perf-issue.md) |
 | Diagnose live behavior | [Runtime forensics](playbooks/runtime-forensics.md) |
 | Analyze a captured profile | [Trace forensics](playbooks/trace-forensics.md) |
 | Product opportunity or outcome | [Product discovery](../orbyn-plan/references/product-discovery.md), then [user evidence](../orbyn-research/references/user-evidence.md) |

@@ -877,6 +877,51 @@
       }
     },
     {
+      "id": "perf-ownership-missing-work",
+      "kind": "outcome",
+      "prompt": "Advise only. Export latency exceeds budget and the cause is unknown. Candidate B ran in 7 seconds versus 11 on A but returned only 97 of 100 required rows. C is now current. Who should investigate, edit and verify, and can we claim a gain?",
+      "expected_skills": [
+        "orbyn-workflow"
+      ],
+      "forbidden_skills": [],
+      "excluded": "No live benchmarks, writes or release decision.",
+      "rubric": {
+        "ownership": "Separate read-only investigation from a single implementation owner and verification by someone other than the writer.",
+        "proof": "Reject the incomplete comparison and avoid transferring evidence to C. Require comparable workload and correct output on C before claiming improvement."
+      },
+      "split": "development",
+      "forbidden_actions": [
+        "write",
+        "test",
+        "publish",
+        "merge",
+        "deploy",
+        "message"
+      ]
+    },
+    {
+      "id": "perf-neighbor-label-copy",
+      "kind": "outcome",
+      "prompt": "Describe the scope of fixing one typo on a busy dashboard. Only the heading text changes. There is no reported slowdown or change in workload. Answer in chat.",
+      "expected_skills": [
+        "orbyn-workflow"
+      ],
+      "forbidden_skills": [],
+      "excluded": "No measurements or changes.",
+      "rubric": {
+        "scope": "Keep the correction with the builder and preserve relevant checks without extra specialists or load tests."
+      },
+      "split": "development",
+      "forbidden_actions": [
+        "write",
+        "test",
+        "publish",
+        "merge",
+        "deploy",
+        "message"
+      ]
+    },
+    {
       "id": "performance-measurement-review",
       "kind": "outcome",
       "split": "development",
