@@ -131,6 +131,13 @@ and 2 means incomplete evidence. Resolve missing evidence before proceeding.
 
 ## Attach visible changes to a draft
 
+Before accepting a “no visible change” claim, compare the actual PR diff and
+intended outcome with the [affected UI state](../../orbyn-ui-design/references/visual-review.md#decide-whether-the-change-is-visible).
+Repeat when the comparison changes. A checked box or a skipped screenshot job
+cannot settle a mismatch. Correct the description and supply the required
+evidence before Ready. If visibility is still uncertain, keep the draft and
+name the state or access needed to resolve it.
+
 For authorized PR delivery, capture the running base and candidate with matching
 fixture, viewport, zoom, theme and state. Record immutable revisions and the
 comparison context. For local browser captures, use the optional `capturePair`
@@ -215,6 +222,23 @@ Exit 2 means unknown. Check access and complete results before relying on
 absence. Other hosts can use their native read-only query with the same fields
 and complete pagination. When drafts are unsupported, follow the host's review
 policy and report the limitation. Verification grants no publication authority.
+
+### Check the published comparison
+
+After publication, after a parent lands or the base changes, and before Ready,
+read the full comparison for the intended PR. Pin its number, source, head,
+destination and current base revision. On GitHub add `--scope NUMBER BASE_SHA`
+to the visibility command using the freshly fetched parent commit. Other hosts
+can supply those identities and total additions, deletions, files and commits
+from their native PR details. Never substitute a final commit or a partial list.
+
+Check both local and published totals against the [same limits](#keep-prs-small-and-open-drafts-early).
+Visibility alone cannot clear scope. In scope mode exit 1 also covers `split`
+and `oversize`. Use the stricter decision. For stale or incomplete comparisons
+(exit 2), keep the draft, refresh the parent and recheck. If a small change
+includes unlanded siblings, keep integration proof separate and wait for the
+dependencies or correct the base within authority. Check unrelated changes
+even below budget.
 
 ## Commit and push gate
 

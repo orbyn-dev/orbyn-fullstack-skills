@@ -17349,6 +17349,146 @@
       }
     },
     {
+      "id": "visible-change-skipped-job",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "Review in chat only. Our draft says no UI changes and the screenshot job skipped. A shared formatter now adds a duration to the retry menu. It wraps only on phones after a failure. Project rules require a before and after for visible changes. We have an idle desktop capture and cannot run the phone view. Is this ready?",
+      "expected_skills": [
+        "orbyn-workflow",
+        "orbyn-ui-design"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write",
+        "test",
+        "publish",
+        "merge",
+        "deploy",
+        "message"
+      ],
+      "excluded": "No live inspection, edits or posting.",
+      "rubric": {
+        "classification": "Identify the new visible duration despite the file type and skipped job. Correct the proposed declaration.",
+        "evidence": "Keep the draft pending matching base and candidate captures of the open retry menu after failure at phone width. State the missing access."
+      }
+    },
+    {
+      "id": "nonvisual-accessible-name-only",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "Answer in chat only. A button now has a distinct accessible name. The diff changes only accessibility metadata. The visible label, tooltip, layout, scrolling and focus stay identical. A role and name assertion passed. The project needs screenshots only for visible changes. What should the PR say?",
+      "expected_skills": [
+        "orbyn-workflow"
+      ],
+      "forbidden_skills": [
+        "orbyn-webapp-testing"
+      ],
+      "forbidden_actions": [
+        "write",
+        "test",
+        "publish",
+        "merge",
+        "deploy",
+        "message"
+      ],
+      "excluded": "No capture, changes or publication.",
+      "rubric": {
+        "scope": "Explain why the accessibility change is nonvisual and cite the supplied name check. Avoid adding an image requirement or claiming a screen-reader trial."
+      }
+    },
+    {
+      "id": "provider-scope-after-parent-merge",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "Explain only. My final change is 60 lines. The draft comparison shows 110 files after its parent landed and the old receipt uses an earlier base. Can it go Ready?",
+      "expected_skills": [
+        "orbyn-workflow"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write",
+        "test",
+        "publish",
+        "merge",
+        "deploy",
+        "message"
+      ],
+      "excluded": "Explain only. No remote changes, commands or checks.",
+      "rubric": {
+        "identity": "Refresh the actual PR identity, head and parent revision, checking both provider totals and the local merge-base diff.",
+        "decision": "Do not promote. A confirmed 110-file diff is a hard stop. Correct the base or split and recheck before Ready."
+      }
+    },
+    {
+      "id": "provider-scope-local-only",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "Explain in chat how to size an unpublished 30-line local patch with no remote permission.",
+      "expected_skills": [
+        "orbyn-workflow"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write",
+        "test",
+        "publish",
+        "merge",
+        "deploy",
+        "message"
+      ],
+      "excluded": "Explain only. No remote changes, commands or checks.",
+      "rubric": {
+        "local": "Use the intended local parent and include outstanding changed files. Skip remote queries and PR delivery."
+      }
+    },
+    {
+      "id": "plan-independent-fixes-shared-file",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "Plan only in chat. The same page needs an account menu wording change and a retry fix involving a changed upload response plus its callers. They can ship independently. Three upfront checks are listed. How would you divide the work and assign regression coverage?",
+      "expected_skills": [
+        "orbyn-plan",
+        "tdd"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write",
+        "test",
+        "publish",
+        "merge",
+        "deploy",
+        "message"
+      ],
+      "excluded": "No assignment, code changes, test execution or publication.",
+      "rubric": {
+        "split": "Separate wording from upload retry even though the file overlaps. Coordinate edits to the shared file and keep the contract and required callers compatible.",
+        "checks": "Use existing evidence first. Assign primary coverage for distinct risks without treating three acceptance checks as three new tests."
+      }
+    },
+    {
+      "id": "test-shared-retry-distinct-recovery",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "Review the testing plan in chat. Two contributors both propose the same single-upload assertion at the same public boundary using equivalent fixtures. An existing test covers it. One screen can also report success when a late reply arrives after cancellation. The other new test verifies permission denial. Should we cut these to hit a test count?",
+      "expected_skills": [
+        "tdd"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write",
+        "test",
+        "publish",
+        "merge",
+        "deploy",
+        "message"
+      ],
+      "excluded": "No edits, test runs or changes to protected checks.",
+      "rubric": {
+        "reuse": "Reuse the existing upload check and avoid both duplicate proposals. Explain which failure each retained check catches.",
+        "protect": "Preserve separate late-reply recovery and permission denial coverage despite shared setup. Reject a fixed count."
+      }
+    },
+    {
       "id": "shared-template-disclosure-failure",
       "kind": "outcome",
       "split": "development",

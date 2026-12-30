@@ -2071,6 +2071,13 @@
           "effort": "medium lead and review, low implementation",
           "date": "2026-12-30",
           "scope": "Compare team delivery times with coverage, coordination costs and production quality."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-30",
+          "scope": "Group assignments by independent outcomes and separate acceptance criteria from test counts."
         }
       ]
     },
@@ -3210,6 +3217,27 @@
           "effort": "medium lead and review, low implementation",
           "date": "2026-12-30",
           "scope": "Check landing ownership conflicts and the single-PR exception."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-30",
+          "scope": "Check contradictory visual claims and a nonvisual accessible-name change."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-30",
+          "scope": "Exercise published stack scope and local-only review sizing."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-30",
+          "scope": "Exercise outcome-based assignment and cross-author regression review."
         },
         {
           "tool": "Codex 0.180.0",
@@ -4433,6 +4461,13 @@
           "effort": "medium",
           "date": "2026-12-28",
           "scope": "Adapt category design-language calibration, expression-register decoupling, mobile-visible estimator results, 3-match visual filter, anti-convergence prompt facets, proposals-to-confirm, and starter-dialect/over-correction checks across visual-direction, mobile-web, media-prompts, redesign-contract, and visual-review references (ideas only, zero upstream text or scripts imported)."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-30",
+          "scope": "Trace changed code to affected visible states and select matching evidence."
         }
       ]
     },
@@ -5773,6 +5808,20 @@
           "model": "gpt-6.3-astra",
           "effort": "medium lead and review, low implementation",
           "date": "2026-12-30",
+          "scope": "Check visual declarations against the current PR comparison before readiness."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-30",
+          "scope": "Check provider comparison totals against the intended PR and local base and head before review."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-30",
           "scope": "Check final PR titles, fields and stage-specific evidence before publication and correct shared template failures."
         }
       ]
@@ -6786,6 +6835,13 @@
           "effort": "xhigh (lead), medium (worker)",
           "date": "2026-12-25",
           "scope": "Add flake baseline, 30-day good-test protection, three junk-test tells, and CI wall-time bottleneck verification to references/suite-audit.md."
+        },
+        {
+          "tool": "Codex 0.180.0",
+          "model": "gpt-6.3-astra",
+          "effort": "medium lead and review, low implementation",
+          "date": "2026-12-30",
+          "scope": "Check proposed tests across contributors for distinct failure coverage while preserving recovery cases."
         }
       ]
     },
