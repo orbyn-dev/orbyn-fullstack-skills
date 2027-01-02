@@ -9218,6 +9218,23 @@
           "scope": "wrapper skill, overrides, offline guide search and bundling"
         }
       ]
+    },
+    "orbyn-planner": {
+      "relationship": "original",
+      "credit": "Anh Dang and Orbyn contributors",
+      "copyright": "Copyright (c) 2026 Anh Dang and Orbyn contributors",
+      "license": "MIT",
+      "source": "https://github.com/orbyn-dev/orbyn-fullstack-skills/tree/main/skills/orbyn-planner",
+      "changes": "Original guide for outside agents using Orbyn Planner's local MCP server. Tool names, arguments, limits and error codes were read from the connector and the Planner code behind it before that connector reached Planner's main branch. Not tested against a live Planner.",
+      "authoring": [
+        {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-6",
+          "effort": "low",
+          "date": "2027-01-03",
+          "scope": "New skill with connection and project setup guides, routing and outcome cases"
+        }
+      ]
     }
   }
 }

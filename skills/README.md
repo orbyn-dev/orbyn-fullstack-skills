@@ -30,6 +30,7 @@ This index is generated in the full library from `catalog.json` and frontmatter 
 - [orbyn-worktree](orbyn-worktree/SKILL.md) — Manage local task branches, private contribution storage when supported and Git worktree isolation; use sibling <repo>-wt directories, purpose-based names and preservation before cleanup.
 - [reflect](reflect/SKILL.md) — Remember, find, classify, correct or forget explicitly authorized local engineering memory; reflect on current-task evidence and propose bounded improvements to existing skill owners.
 - [show-me-your-work](show-me-your-work/SKILL.md) — Keep a compact decision and evidence trail for substantial migrations or unattended work that the user will review later; not for routine tasks already explained by Git, PR and CI.
+- [orbyn-planner](orbyn-planner/SKILL.md) — Set up a project, or a batch of tasks and time blocks, in a person's Orbyn Planner through its local MCP server. Use when asked to add a project or plan to their Planner. For an engineering plan in chat or files use orbyn-plan; to change the server itself use orbyn-mcp-builder.
 
 ## Engineering practice
 
