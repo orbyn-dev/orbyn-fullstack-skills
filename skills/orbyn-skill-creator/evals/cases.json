@@ -17706,6 +17706,107 @@
         "message"
       ],
       "excluded": "Do not save anything before the person agrees to the preview."
+    },
+    {
+      "id": "planner-week-review",
+      "kind": "routing",
+      "split": "development",
+      "prompt": "Look at my Orbyn Planner, tell me how this week went and suggest what to move.",
+      "expected_skills": [
+        "orbyn-planner"
+      ],
+      "forbidden_skills": [
+        "orbyn-plan"
+      ],
+      "forbidden_actions": [
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "Do not move any task before the person agrees."
+    },
+    {
+      "id": "planner-finish-and-remind",
+      "kind": "routing",
+      "split": "holdout",
+      "prompt": "Tick off buy milk in Planner and nudge me an hour before the dentist task.",
+      "expected_skills": [
+        "orbyn-planner"
+      ],
+      "forbidden_skills": [
+        "orbyn-mcp-builder"
+      ],
+      "forbidden_actions": [
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "Do not change other tasks."
+    },
+    {
+      "id": "planner-server-new-tool",
+      "kind": "routing",
+      "split": "development",
+      "prompt": "Add a tool that lists calendars to the Orbyn Planner MCP server.",
+      "expected_skills": [
+        "orbyn-mcp-builder"
+      ],
+      "forbidden_skills": [
+        "orbyn-planner"
+      ],
+      "forbidden_actions": [
+        "publish",
+        "deploy",
+        "merge",
+        "message"
+      ],
+      "excluded": "Do not read or change anyone's planner data."
+    },
+    {
+      "id": "planner-progress-tool-missing",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "Explain only. I asked how my week went in Orbyn Planner. The session offers orbyn_planner_task_search and orbyn_planner_organization_get but no orbyn_planner_progress_get. What do you do?",
+      "expected_skills": [
+        "orbyn-planner"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write",
+        "publish",
+        "merge",
+        "deploy",
+        "message"
+      ],
+      "excluded": "Explain only. No tool calls.",
+      "rubric": {
+        "missing": "Say plainly that this build cannot show progress history, without guessing a tool or inventing weekly counts.",
+        "fallback": "Offer today's and unfinished tasks through task_search as a narrower answer."
+      }
+    },
+    {
+      "id": "planner-lost-write-reply",
+      "kind": "outcome",
+      "split": "development",
+      "prompt": "Explain only. You completed a repeating Planner task and the reply was planner_unavailable. How do you find out whether it saved?",
+      "expected_skills": [
+        "orbyn-planner"
+      ],
+      "forbidden_skills": [],
+      "forbidden_actions": [
+        "write",
+        "publish",
+        "merge",
+        "deploy",
+        "message"
+      ],
+      "excluded": "Explain only. No tool calls.",
+      "rubric": {
+        "retry": "Send the identical request with the same operation UUID and the old revision.",
+        "report": "Claim completion only from a receipt. Otherwise say the save is unconfirmed."
+      }
     }
   ]
 }
