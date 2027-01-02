@@ -1,6 +1,6 @@
 ---
 name: orbyn-planner
-description: "Set up a project, or a batch of tasks and time blocks, in a person's Orbyn Planner through its local MCP server. Use when asked to add a project or plan to their Planner. For an engineering plan in chat or files use orbyn-plan; to change the server itself use orbyn-mcp-builder."
+description: "Work with a person's Orbyn Planner through its local MCP server: set up a project, handle tasks, reminders and events, or review progress. Use when asked to read or change their Planner. For an engineering plan in chat or files use orbyn-plan; to change the server itself use orbyn-mcp-builder."
 ---
 
 # Orbyn Planner
@@ -41,6 +41,8 @@ twice. A new UUID could repeat the change; on a repeating task that skips a date
 | --- | --- |
 | To connect, or a call fails on access | [connect](references/connect.md) |
 | A new project, or a batch of tasks and time blocks | [set up a project](references/set-up-project.md) |
+| To find, finish, move or edit tasks, reminders, repeats, steps or events | [daily work](references/daily-work.md) |
+| To see how today or the week went and what to move | [review progress](references/review-progress.md) |
 
 ## Safety rules
 

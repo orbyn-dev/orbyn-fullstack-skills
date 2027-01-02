@@ -17,7 +17,7 @@ tier for explicit selection.
 | ----------------------------------- | ------------------------------------------ | --------------------------------------------------------------------------------------------------- |
 | Clear bounded implementation        | `orbyn-workflow`                           | Small clear edit → direct change; substantial work → delegate → lead review and authorized evidence |
 | Prompt refinement or requested plan | `orbyn-plan`                               | Outcome + stack + findings → ordered executable plan                                                |
-| Set up a project in a person's Orbyn Planner | `orbyn-planner` | Request + offered MCP tools → previewed, approved and saved plan |
+| Read or change a person's Orbyn Planner | `orbyn-planner` | Request + offered MCP tools → approved plan, confirmed change or progress review |
 | Demonstrated reusable skill gap | `reflect` → `orbyn-skill-creator` | Concrete general proposal → optional scoped user consent → checked contribution; company-only lessons stay local |
 | Remember, search, tag, categorize, correct or forget | `reflect` | Explicit local memory request → private scoped CRUD, revision receipt and honest deletion coverage |
 | Unknown current behavior            | `how`                                      | Owning files → mechanism and evidence                                                               |
