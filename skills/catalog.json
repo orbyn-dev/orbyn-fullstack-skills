@@ -537,6 +537,14 @@
         "orbyn-upstream-review",
         "tdd"
       ]
+    },
+    {
+      "name": "orbyn-planner",
+      "category": "Workflow and planning",
+      "related": [
+        "orbyn-plan",
+        "orbyn-mcp-builder"
+      ]
     }
   ],
   "retired_skills": {
